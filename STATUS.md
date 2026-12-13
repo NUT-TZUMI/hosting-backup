@@ -17,7 +17,7 @@
 | T-103 | Propose backend hosting + stack for `/api/v1` (static site stays on GitHub Pages); write in ARCHITECTURE.md | codex | free | | | T-001 | Needs owner answer to REQUIREMENTS Q-03 |
 | T-104 | Booking + leads API skeleton with fake data and tests (no deploy yet) | codex | free | | | T-101, T-103 | |
 | T-105 | Database schema + migrations for services, slots, bookings, leads (PDPA: minimal fields, retention) | codex | free | | | T-103 | Retention period: Q-06 |
-| T-201 | Design system: tokens (colour, type scale, spacing), base CSS, components; Thai-first typography | claude | free | | | T-001 | Brand assets: Q-09 |
+| T-201 | Design system: tokens (colour, type scale, spacing), base CSS, components; Thai-first typography | claude | claimed | claude | 2026-12-13 09:47 | T-001 | Brand assets: Q-09 |
 | T-202 | Site structure under `site/` + new landing page; keep `colorectal-risk-quiz/` URL working | claude | free | | | T-201 | |
 | T-203 | Booking UI (service → slot → details + consent → reference) against `site/mock/` | claude | free | | | T-101, T-201 | |
 | T-204 | Contact/lead form UI with PDPA consent and API-down fallback | claude | free | | | T-101, T-201 | |
@@ -28,3 +28,4 @@
 
 - 2026-12-13 claude: created board and shared docs on branch `claude/collab-setup` (T-001), PR opened for owner review.
 - 2026-12-13 claude: T-001 merged into main (PR #1). Codex tasks T-101..T-105 are free to claim.
+- 2026-12-13 claude: claimed T-201 (design system).
