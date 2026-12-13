@@ -1,0 +1,51 @@
+# api/ — clinic website API (backend)
+
+> สรุปภาษาไทย: หลังบ้านของระบบจองคิวและฟอร์มติดต่อ เขียนด้วย Python มาตรฐาน + SQLite ไม่ต้องติดตั้งแพ็กเกจ
+> ไม่ต้องสมัครบริการใด ๆ รันบนเครื่องไหนก็ได้ที่มี Python 3.10 ขึ้นไป ยังไม่ได้ขึ้นออนไลน์ (รอเจ้าของเลือกที่วาง Q-03)
+> ข้อมูลผู้ป่วยอยู่ในไฟล์ฐานข้อมูลบนเครื่องที่รันเท่านั้น ห้ามนำขึ้น GitHub
+
+Implements `docs/openapi.yaml` v0.2. Tasks: T-103 (stack), T-104 (API), T-105 (database).
+Written by Claude on Codex's behalf while Codex was out of quota (owner's request, 13 Dec 2026); Codex may review and take it back.
+
+## Stack
+- Python 3.10+ standard library only (WSGI app + `sqlite3`). No packages, no accounts, no paid services.
+- SQLite database at `BKN_DB_PATH` (default `data/private/bkn.sqlite`, ignored by git). Schema: `db/migrations/*.sql`.
+- Any WSGI host can run `api.app:App()`; `python -m api serve` runs a small threaded server for local use.
+
+## Try it locally (fake data)
+```bash
+# from the repository root
+python -m api seed-demo                 # sample services + slots for the next 14 days (fake)
+python -m api serve --site site         # open http://127.0.0.1:8080/booking/
+```
+With `--site`, the server also serves the website and points the forms at this API
+(it adds `window.BKN_API_BASE = "/api/v1"` to each HTML page it serves). Without it, only `/api/v1/*` is served.
+
+## Settings (environment variables)
+| name | default | meaning |
+|---|---|---|
+| `BKN_DB_PATH` | `data/private/bkn.sqlite` | database file; keep it off the repo and back it up |
+| `BKN_CONSENT_VERSIONS` | `privacy-draft-v0` | privacy-notice versions accepted (comma list); must match `CONSENT_VERSION` in `site/assets/js/validate.js` |
+| `BKN_ALLOWED_ORIGINS` | empty | website origins allowed to call the API from the browser (comma list), e.g. `https://clinic.example` |
+| `BKN_RATE_LIMIT` | `5/600` | form submissions per visitor per seconds (in memory) |
+| `BKN_TRUST_PROXY` | `0` | `1` only behind your own HTTPS proxy, to read the visitor address from `X-Forwarded-For` |
+
+## Staff commands (until a dashboard exists, Q-05)
+```bash
+python -m api open-slots SERVICE_ID 2030-01-07 09:00 12:00 [--capacity 2]
+python -m api list                      # pending bookings + new leads (shows personal data: staff only)
+python -m api set-status BKN-7Q4K2 confirmed
+python -m api purge --days N            # delete records older than N days (retention, Q-06)
+```
+Services are added in code for now (`db.add_service`); real services and opening hours are owner question Q-04.
+
+## Rules this code keeps
+- POST `/bookings` returns only `pending`; staff confirm later. The reference never means a confirmed slot.
+- Responses and logs never contain name, phone, LINE id, note or message. No IP address is stored.
+- One booking per place: the check and the insert run in one write transaction (`BEGIN IMMEDIATE`).
+- Errors use the contract codes with messages in th / en / lo (zh and vi fall back to Thai, as the contract says).
+- Staff notification is a log line (`api.app.notify`) until the owner picks a channel (Q-05).
+
+## Before it goes online (owner decisions)
+Q-03 where it runs · Q-04 real services and hours · Q-05 where staff get new bookings · Q-06 how long data is kept.
+It must run behind HTTPS (the host's or a proxy's); the built-in server has no TLS.
