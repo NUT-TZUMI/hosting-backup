@@ -3,10 +3,10 @@
 > สรุปภาษาไทย: ข้อตกลงกลางว่าหน้าเว็บกับหลังบ้านคุยกันด้วยข้อมูลหน้าตาแบบไหน
 > ฉบับร่าง v0.1 ทั้งสองฝ่ายแก้ได้ผ่าน PR ชื่อ `contract: ...` เท่านั้น ไฟล์ที่เครื่องอ่านได้อยู่ที่ `docs/openapi.yaml`
 
-- **Version:** v0.1 (draft) — base path `/api/v1`
+- **Version:** v0.2 (draft) — base path `/api/v1`
 - **Machine-readable source of truth:** `docs/openapi.yaml`. If this file and the YAML disagree, the YAML wins; fix both in one PR.
 - **Format:** JSON, UTF-8. Dates `YYYY-MM-DD`, times ISO 8601 with offset (clinic time zone `Asia/Bangkok`, +07:00).
-- **Languages:** requests may send `Accept-Language: th | en | lo`; text fields return in that language, falling back to `th`.
+- **Languages:** requests may send `Accept-Language: th | en | lo | zh | vi`; text fields return in that language, falling back to `th`.
 
 ## 1. Data model
 
@@ -18,6 +18,7 @@
 | `description` | string | localised, short |
 | `duration_minutes` | integer | |
 | `bookable_online` | boolean | |
+| `visit_modes` | string[] | optional, supported specialist routes |
 
 ### Slot
 | field | type | notes |
@@ -32,9 +33,10 @@
 |---|---|---|---|
 | `service_id` | string | yes | |
 | `slot_start` | string (date-time) | yes | must match an available slot |
+| `visit_mode` | string | conditional | required when the service lists visit modes |
 | `name` | string | yes | 1–100 chars |
-| `phone` | string | yes | digits, `+`, spaces; 9–15 digits |
-| `preferred_language` | `th`/`en`/`lo` | no | default `th` |
+| `phone` | string | yes | 9–15 ASCII digits, optional leading + and one space between adjacent digits |
+| `preferred_language` | `th`/`en`/`lo`/`zh`/`vi` | no | default `th` |
 | `note` | string | no | max 500 chars; UI warns "do not include medical history" |
 | `consent_pdpa` | boolean | yes | must be `true`; UI checkbox not pre-ticked |
 | `consent_version` | string | yes | id of the privacy notice text shown |
@@ -46,20 +48,25 @@
 | `status` | `pending` / `confirmed` / `cancelled` | |
 | `service_id` | string | |
 | `slot_start` | string (date-time) | |
+| `visit_mode` | string | present if submitted |
 
-The booking response never echoes name or phone back.
+**Staff confirmation:** POST returns only `pending`. A reference acknowledges a request, never a confirmed slot or authority to pay. A later staff decision may confirm or cancel. Serialize only the documented fields. Never echo personal data in success or error bodies.
+
+**Specialist routes:** offer `hospital_in_person` (travel independently to Khon Kaen) or `clinic_telemedicine` (attend Mukdahan clinic for a Microsoft Teams consultation). Require an explicit supported choice if the service advertises routes. Reject missing or unsupported choices with 400. The backend must check service eligibility and availability at write time. Existing single-site services without visit_modes keep the original flow. If no slot is available, offer a staff callback via the lead form with topic booking, without inventing a slot or submitting a second request automatically.
 
 ### LeadRequest (contact form → CRM)
 | field | type | required | notes |
 |---|---|---|---|
 | `name` | string | yes | |
-| `phone` | string | one of phone / line_id | |
-| `line_id` | string | one of phone / line_id | |
+| `phone` | string | at least one of phone / line_id | |
+| `line_id` | string | at least one of phone / line_id | |
 | `topic` | string | yes | e.g. `booking`, `checkup-package`, `other` |
 | `message` | string | no | max 1000 chars |
 | `source_page` | string | no | path of the page |
 | `consent_pdpa` | boolean | yes | must be `true` |
 | `consent_version` | string | yes | |
+
+Both requests require a nonblank name and current notice version. Consent must be true. Omit unused contact fields, never send empty placeholders. Leads accept either or both nonblank contact methods. Use the same phone rules as booking. Keep health details out of free text. Send only the source path, without query parameters. The lead response contains only id.
 
 ### Error
 ```json
@@ -86,4 +93,5 @@ No endpoint returns personal data to the public site. Staff/admin endpoints are 
 - Until the API exists, the frontend uses `site/mock/*.json` with exactly these shapes.
 
 ## 4. Change log
+- v0.2 (proposed, T-101): staff-confirmed bookings, route selection, five locales, tightened contact and response validation. Update mocks to omit blank fields and return pending at creation.
 - v0.1 (2026-12-13, Claude): first draft for review by Codex (task T-101).
