@@ -1,8 +1,11 @@
-# DESIGN.md — คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร (final spec, as built in T-209, 13 Dec 2026)
+# DESIGN.md — คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร (final spec, as built in T-209, updated T-212 / T-213 / T-218 / T-217, 13 Dec 2026)
 
 > สรุปภาษาไทย: เว็บคลินิกต้องดูเป็น "ครอบครัวเดียวกัน" กับเว็บโรงพยาบาลกรุงเทพขอนแก่น คือแถบบนสีกรมท่าเข้ม (เวลาเปิด สายด่วน 1719 ภาษา)
 > แถวโลโก้สีขาวกับปุ่มโทรสีแดง แถบกรมท่าโค้งลงมา รูปจริงเป็นตัวนำ ไทล์ทางลัดซ้อนบนรอยต่อ การ์ดบริการมีไอคอน แถบส่งต่อโรงพยาบาล 1719
 > แถบผู้ป่วยลาว แถบ LINE @bknmuk พร้อม QR การ์ดแผนที่ ส่วนท้ายกรมท่าพร้อมโลโก้ BKN และ BDMS ปุ่ม LINE ลอยมุมขวาล่าง
+> (T-218) ทุกจุดที่มี LINE @bknmuk มี WhatsApp ของคลินิกอยู่ข้างกัน เบอร์เดียวกับโทรศัพท์ 096-293-2888 (wa.me/66962932888)
+> (T-217) หน้าแรกมีส่วน "ความประทับใจของผู้รับบริการ" รีวิวจริง 5 รายการจาก Google Maps คัดลอกตามต้นฉบับ แสดงคะแนน 5.0 จาก 12 รีวิว พร้อมวันที่และลิงก์ ไม่มีรูปภาพ
+> การ์ดเลื่อนด้านข้างพร้อมปุ่มก่อนหน้า/ถัดไป ไม่เลื่อนเอง ต้องผ่านการอนุมัติโฆษณาก่อนเปิดเว็บ (ข้อ 13)
 > หัวข้อตัวหนาใหญ่ ลูกเล่นเคลื่อนไหว 36 แบบ ปิดทั้งหมดเมื่อผู้ใช้ตั้งค่าลดการเคลื่อนไหว เนื้อหาอ่านได้แม้ไม่มี JavaScript
 > ค่าสี ตัวอักษร ระยะ ความโค้ง อยู่ใน `assets/css/tokens.css` เท่านั้น
 
@@ -19,8 +22,9 @@ Files:
 | `assets/css/motion.css` | The animation library (42 `m-*` effects, see section 6). All off under `prefers-reduced-motion: reduce` and in print. |
 | `assets/css/home.css` | Sections of the home page and the 404 pages; loaded last so it can tune motion.css (loop counts, back-to-top position). |
 | `assets/js/motion.js` | Runs the `m-*` entrances (IntersectionObserver), splits titles into words, count-up, ripple, back-to-top. Loaded in `<head>` without `defer` so hidden-before-entrance states apply before first paint; if it is missing nothing is hidden. |
-| `assets/js/reveal.js` | Sticky logo row (`.site-header.is-stuck`), menu drawer (Escape / tap outside closes), floating LINE hides over the LINE band and footer, and the old `.reveal` fade. |
-| `assets/icons/sprite.svg` | Font Awesome Free 6.7.2 symbols (CC BY 4.0, `assets/icons/LICENSE-icons.txt`). Use: `<svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-phone"/></svg>`. |
+| `assets/js/reviews.js` | T-217: previous / next buttons of the reviews row on the home pages (hidden without JS; no autoplay; jumps without smooth scroll under reduced motion). |
+| `assets/js/reveal.js` | Sticky logo row (`.site-header.is-stuck`), menu drawer (Escape / tap outside closes, Tab stays inside while open, closes past 1024 px), floating LINE hides over the LINE band and footer, `aria-current` on the phone action bar, and the old `.reveal` fade. |
+| `assets/icons/sprite.svg` | Font Awesome Free 6.7.2 symbols (CC BY 4.0, `assets/icons/LICENSE-icons.txt`; brands `line` and, since T-218, `whatsapp`). Use: `<svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-phone"/></svg>`. |
 | `assets/img/` | Real photos (WebP, each under 120 KB), BKN and BDMS logos, LINE QR. Sources in `assets/img/SOURCES.md`. |
 | `assets/fonts/` | Self-hosted WOFF2 (Noto Sans Thai, Noto Sans Thai Looped, Noto Sans Lao; SIL OFL 1.1). |
 | `design-system/index.html` | Living style guide, now with the T-209 parts. |
@@ -38,6 +42,7 @@ Load order on the home and 404 pages:
 <link rel="stylesheet" href="assets/css/home.css">      <!-- home and 404 only -->
 <script src="assets/js/motion.js"></script>
 <script src="assets/js/reveal.js" defer></script>
+<script src="assets/js/reviews.js" defer></script>   <!-- home pages only (T-217) -->
 ```
 
 Inner pages need tokens, base, components; add motion.css + motion.js for the header and footer animations and reveal.js
@@ -101,6 +106,7 @@ Base palette (5 named colours): **BDMS navy** `#092C74`, **BDMS red** `#B31C27`,
 | `--c-line-600` | `#00873C` | LINE button fill (white text) |
 | `--c-line-700` | `#006B30` | LINE hover, green text |
 | `--c-line-500` | `#06C755` | LINE logo bubble only, never behind text |
+| `--c-wa-600` (= `--color-wa-icon`) | `#128C7E` | T-218: WhatsApp glyph only (on white, 4.14:1 as a UI graphic); never behind text, never a button fill |
 | `--c-sun-400` | `#FFC233` | sparkles, the "open now" dot, focus ring on navy; never text |
 | `--c-gray-900` | `#14213D` | body text (navy-tinted, never pure black) |
 | `--c-gray-600` | `#4E5D78` | secondary text |
@@ -127,6 +133,8 @@ Contrast (WCAG 2.1, computed by `tools/contrast.py`, all pass):
 | red-600 text on white | 6.75 | 4.5 |
 | red-700 on red-050 (emergency bar) | 7.79 | 4.5 |
 | white on LINE green `#00873C` | 4.63 | 4.5 |
+| WhatsApp button: navy-900 text on white / on sky-050 (hover) | 12.93 / 12.11 | 4.5 |
+| WhatsApp glyph `#128C7E` on white | 4.14 | 3.0 |
 | LINE text `#006B30` on white | 6.68 | 4.5 |
 | navy on sun sticker | 8.01 | 4.5 |
 | navy-500 icon/border on white | 4.20 | 3.0 |
@@ -137,6 +145,8 @@ Contrast (WCAG 2.1, computed by `tools/contrast.py`, all pass):
 Rules:
 - Red is for "call" and "emergency" and errors only. One red element per screen (header phone pill counts).
 - LINE green appears only on things that open LINE @bknmuk.
+- WhatsApp (T-218): the button `.btn--wa` is white with navy text and a navy-500 border; the WhatsApp colour is on the glyph
+  only. The only WhatsApp address anywhere is `https://wa.me/66962932888` (the clinic phone 096-293-2888).
 - Sky colours are backgrounds and decoration, never text.
 - No gradient behind text. The one allowed gradient: a 2-stop navy-900 to navy-700 inside the header band, top to bottom,
   under white text (both stops pass 4.5:1).
@@ -203,8 +213,12 @@ Rules:
   `fill: var(--color-band)`, with a 2 px `--c-sky-300` highlight stroke following the same path. Path (viewBox 0 0 1440 80):
   `M0 0H1440V24C1140 74 300 74 0 24Z` (shallow downward smile). Redraw it; do not hotlink the hospital's SVG.
 - Sticky: row 1 only. The band scrolls away.
-- Menu drawer (mobile): full-height sheet from the right, white, links 56 px tall with icons, the phone pill and LINE button
-  at the bottom, close button 48 px. Focus is trapped and returned.
+- Menu drawer (mobile): full-height sheet from the right, white, links 56 px tall with icons, the phone pill, LINE button and
+  (T-218) the white WhatsApp button at the bottom, close button 48 px. Focus is trapped and returned.
+- As built (T-213, `reveal.js`): `<details>` so it opens without JS; the menu button reports `aria-expanded`; while open, Tab and
+  Shift+Tab loop between the menu button and the panel links; Escape closes and puts focus back on the menu button; a tap
+  outside or on a link closes it; it also closes when the window grows past 1024 px (the button disappears there). On phones the
+  panel keeps its last link above the action bar (5.9b).
 
 ### 5.2 Hero with real photo (`.hero`)
 - Desktop: 12-col grid, text 6 cols left, photo 6 cols right bleeding to the container edge; photo panel `--radius-lg` with the
@@ -212,6 +226,14 @@ Rules:
 - Text: display headline (2 to 3 short lines), one lead sentence, an "open today" line with a sun dot
   ("เปิดทุกวัน 08.00–20.00 น."), then one primary action (LINE, green) and the phone as a text link with icon.
 - No pill tag above the headline, no stats row, no outline-pill twin button.
+- As built (T-212, "cinematic"): the hero is a navy stage (`.hero--cinema .hero__stage`): one linear gradient navy-950 -> navy-900
+  (-> a touch of navy-700 at the far bottom), no blobs, no glass, no blur. The header curve sits on navy-950 on the home page
+  (`body.page-home`), so the header band and the hero read as one stage. White display headline, sky-300 kicker with a sun rule,
+  navy-200 lead, white phone link, (T-218) a white "แชท WhatsApp" button beside the green LINE button, an open pill (white 10 % fill + 20 % border). Photo: the clinic team in front of
+  the clinic (`team-clinic-front.webp`, 60 KB, staff only), in a `figure` with a small caption "ทีมงานของคลินิก" and a navy fade
+  at its bottom (and at its left edge on desktop, where it bleeds to the container edge, 5 + 7 columns). The stage ends in the
+  signature curve, filled with the services sky and traced with a sky line; the 4 quick tiles rise 32 px (96 px on desktop)
+  onto the stage. Phones: headline, LINE button and phone link first, the photo after them (max 30 vh); 640-1023 px photo first.
 
 ### 5.3 Quick-action tiles (`.quick-tiles`)
 - 4 tiles that overlap the curve by half their height (negative margin = `--curve-h`), white, `--radius`, `--shadow-2`,
@@ -220,7 +242,12 @@ Rules:
 
 ### 5.4 Service cards with icon (`.service-card`)
 - White card, 1 px `--color-line`, `--radius`, padding 24 px; icon tile 56 px (`--color-icon-tile` circle, navy solid icon
-  28 px); h3 name; one line who it is for; whole card is one link (LINE or the service's info). Hover: lift `--lift`,
+  28 px); h3 name; one line who it is for; whole card is one link (LINE or the service's info). As built (T-212): each clinic
+  service card opens the booking page with that service chosen, `booking/?service=ID` (the en / lo home pages link their own
+  `en/booking/`, `lo/booking/`): general, checkup, vaccine, lab, consult, telemedicine, anti-ageing, insurance-claim (the same IDs
+  as the booking page's choices). Visible arrow "นัดบริการนี้" / "Book this service" / "ນັດບໍລິການນີ້", and the link name ends
+  with the same words for screen readers. The emergency card still calls 1669. LINE stays one tap away in the services lead,
+  hero, Lao band, LINE band, footer and the phone action bar. Hover: lift `--lift`,
   `--shadow-lift`, border navy-500, icon plays its slot animation.
 - Grid: 1 column under 480 px, 2 columns to 1024 px, 3 columns above. The first card (ตรวจรักษาโรคทั่วไป) spans 2 columns on
   desktop with a photo, so the grid is not identical cards.
@@ -241,14 +268,15 @@ Rules:
 
 ### 5.7 Visit / map card (`.visit-card`)
 - White card `--radius-lg`, split: photo left (as built: the clinic's entrance door with its logo, because the clinic front is the hero photo) (from the clinic Facebook page or the hospital clinic page), info
-  right as hospital-style info rows (icon + label + value): location-dot ที่อยู่, clock เวลาทำการ, phone โทร, LINE.
+  right as hospital-style info rows (icon + label + value): location-dot ที่อยู่, clock เวลาทำการ, phone โทร, LINE, and (T-218)
+  WhatsApp (096-293-2888 on the Thai page, +66 96 293 2888 on EN / LO).
   Button "เปิดใน Google Maps" (opens https://maps.app.goo.gl/CEeWfKvtxEbkavT38). No embedded Google Map iframe (no
   third-party load at runtime).
 - As built: the what-to-bring list is left out (no source). A booking notice (นัดก่อนมา ช่วยลดเวลารอ) sits under the card.
 
 ### 5.8 Footer with BKN + BDMS logos (`.site-footer`)
 - Navy-950, curve on top. Column 1: logo pair in white versions, clinic name, address. Column 2: ติดต่อ (phone, 1719, LINE,
-  map). Column 3: links (นัดหมาย, ฝากให้คลินิกติดต่อกลับ, ประกาศความเป็นส่วนตัว). Bottom row: "Member of" + BDMS logo
+  WhatsApp (T-218), map); the icon row is Facebook, LINE, WhatsApp, Maps. Column 3: links (นัดหมาย, ฝากให้คลินิกติดต่อกลับ, ประกาศความเป็นส่วนตัว). Bottom row: "Member of" + BDMS logo
   (white), copyright line. Text white / navy-200.
 
 ### 5.9 Floating LINE button (`.float-line`)
@@ -258,9 +286,32 @@ Rules:
   Mobile: 60 px circle, logo only, `aria-label="แชทกับคลินิกทาง LINE @bknmuk"`.
 - Hidden while the LINE band or the footer is in view (no duplicate CTA on screen). Animation slots: `float-line-enter`,
   `float-line-nudge`.
+- T-213: hidden on phones (under 768 px) wherever the phone action bar exists (`.mobile-bar ~ .float-line`), because on a
+  390 px screen the circle sat on top of service text and the bar already has LINE. Still shown from 768 px up.
+
+### 5.9b Phone action bar (`.mobile-bar`, T-213, chat sheet T-218)
+- Under 768 px, a white bar fixed to the bottom with 4 equal buttons, each 68 px tall (`--mbar-h`, plus the safe-area inset
+  under it): นัดหมาย (booking page), โทร (096-293-2888; +66 on en / lo), แชท / Chat / ແຊັດ (LINE + WhatsApp, see below), and a
+  red 1669 button ("ฉุกเฉิน", white on red-600). Labels 16 px bold (15 px under 360 px); the phone number, "LINE หรือ WhatsApp"
+  and "โทร 1669" are in visually-hidden text so every button has a full name.
+- T-218 chat button: five buttons do not fit a 320 px phone with visible labels ("WhatsApp" and "Emergency" need about 80 px
+  each; five columns give 64 px), so LINE and WhatsApp share one button. It is a `<details class="mobile-bar__chat">`: the
+  `summary` is the bar button (comment-dots icon), and a small white sheet opens above the bar with two full-width 48 px
+  buttons, "แชท LINE @bknmuk" (green) and "แชท WhatsApp" (white, navy text, WhatsApp glyph). It opens without JavaScript and
+  with Enter / Space; `reveal.js` adds `aria-expanded`, Escape (focus back on the chat button) and closing on a tap outside or
+  on one of its links. 4 columns stay at 80 px or more at 320 px. The sheet's button colours are set with two classes
+  (`.mobile-bar__sheet .btn--wa`) so the footer's `.site-footer a { color: white }` cannot turn them white. `aria-current="page"` marks the button of the page you are on.
+- It lives inside the shared footer (before the floating LINE button), so `build_pages.py` copies it into every en / lo inner
+  page; the `<nav>` stays in the footer's flow as a spacer and only its list is fixed, so nothing is covered at the end of the
+  page.
+- Emergency: 1669 is always one tap away in the bar. Where the bar exists the emergency strip stops being fixed on phones and
+  sits in the page above the footer, as on desktop (`body:has(.mobile-bar)`); browsers without `:has` keep the fixed strip
+  under the bar, which then covers it, and 1669 is still in the bar. Back-to-top sits above the bar
+  (`bottom: calc(var(--mbar-h) + ...)`). The open menu drawer lies above the bar.
+- 768-1023 px keep the T-209 behaviour: fixed emergency strip with the floating LINE circle above it.
 
 ### 5.10 Kept components (restyle only)
-Buttons (`.btn--primary` navy, `.btn--line` new, `.btn--emergency` red, `.btn--outline` and `.btn--on-navy`), `.link-arrow`
+Buttons (`.btn--primary` navy, `.btn--line` new, `.btn--wa` white with navy text and WhatsApp glyph (T-218), `.btn--emergency` red, `.btn--outline` and `.btn--on-navy`), `.link-arrow`
 (arrow drawn as an icon, not a typed "→"), notices, emergency bar, forms, error summary, fallback, rate-limit notice,
 draft banner, badge, contact list, doctor card. Button radius `--radius` 16 px; only the floating button, phone pill and
 language chips are pills.
@@ -268,7 +319,8 @@ language chips are pills.
 ### 5.11 Icons
 - Font Awesome **Free** 6 (solid style, matching the hospital's solid FA Pro set), as an SVG sprite in
   `assets/icons/sprite.svg` (self-hosted, no icon font, no CDN). Licence: CC BY 4.0 for icons, keep the attribution
-  comment in the sprite file. LINE logo from FA Free brands (`line`).
+  comment in the sprite file. LINE logo from FA Free brands (`line`); WhatsApp glyph from FA Free brands (`whatsapp`, T-218),
+  noted in `LICENSE-icons.txt`; brand logos only mark links to that service.
 - Sizes: 20 px in buttons, 24 px in info rows, 28 px in tiles. `fill: currentColor`, `aria-hidden="true"`; the label carries
   the meaning.
 - Mapping from the hospital set: `phone-solid-red` -> `phone` in red; `magnifying-glass-solid` -> `magnifying-glass`;
@@ -279,6 +331,29 @@ language chips are pills.
   แฟกซ์เคลมประกัน `file-medical`; อุบัติเหตุฉุกเฉิน `kit-medical` (red tile, calls 1669); referral band `truck-medical` / `hospital`;
   แบบประเมินมะเร็งลำไส้ `notes-medical`. Info rows: `location-dot`, a drawn clock (for `m-clock-tick`), `phone`, `line`, `language`,
   `bridge`, `money-bill`.
+
+
+### 5.12 Patient impressions (`.reviews`, `.review-card`, T-217)
+- White section right after the services sky and before the first-aid photo band (sky -> white -> photo, so no two sky
+  sections touch). `id="reviews"` on all three home pages.
+- Head: h2 "ความประทับใจของผู้รับบริการ" / "What patients say" / "ຄວາມປະທັບໃຈຂອງຜູ້ມາໃຊ້ບໍລິການ"; the rating line "5.0 ★★★★★ จาก 12 รีวิวบน
+  Google Maps (ข้อมูล ณ 13 ธ.ค. 2569)" (EN "as of 13 December 2026", LO "13 ທັນວາ 2026", AD like the Lao guide). The stars are
+  decorative (`aria-hidden`, amber-700, 6.16:1); screen readers get "คะแนน 5.0 จาก 5" / "Rated 5.0 out of 5" / "ຄະແນນ 5.0 ຈາກ 5".
+  Link "อ่านรีวิวทั้งหมดบน Google Maps" to the clinic listing (`rel="noopener"`, same tab). Under the row, one line:
+  "ความเห็นจากผู้รับบริการแต่ละราย ประสบการณ์ของแต่ละคนอาจแตกต่างกัน".
+- 5 cards, quotes copied as written from the listing (`docs/sources/reviews.md` holds the source, the date read, the left-out
+  reviews and the advertising rules). Each card: big sky quote mark, the quote, an initial in a sky circle, "คุณ ป." and
+  "รีวิวบน Google Maps". No date on the card, no reviewer name, photo or profile link, no images anywhere in the section.
+  EN / LO cards show a plain translation and "Translated from a Thai review" / "ແປຈາກຣີວິວພາສາໄທ" (the Lao page keeps no Thai
+  script except the clinic name, so the Thai original is not repeated there or on the English page; the link leads to it).
+- Sliding row: `.reviews__viewport` (`role="region"`, `aria-label`, `tabindex="0"`, so arrow keys scroll it) holds a flex
+  `ul` with CSS scroll snap. 85 % wide cards on phones (the next one peeks), 2 from 640 px, 3 from 1024 px; no page overflow at
+  320 px. Previous / next buttons (48 px circles, `aria-label`, `aria-controls="reviews-viewport"`) are `hidden` in the HTML and
+  shown by `reviews.js`; at the row ends they get `aria-disabled="true"` (they stay focusable). No autoplay. Without JS the row
+  still scrolls sideways.
+- Motion: h2 `m-title-rise`, rating `m-fade-up`, cards `m-stagger` (slide in one after another), buttons `m-jelly`; smooth scroll
+  only under `prefers-reduced-motion: no-preference`.
+- Tests: `tests/test_reviews.py`, `tests/reviews.page.test.js`.
 
 ---
 
@@ -311,25 +386,26 @@ Slots used in `page-plan.md` (the catalogue must cover at least these):
 `form-check-tick`, `notice-pop`, `lao-doodle-wave` (sky doodle; no national flags as icons), `404-number-wobble`,
 `404-curve-sway`, `privacy-toc-highlight`.
 
-### Animations in use (T-209)
+### Animations in use (T-209, checked again in T-212 / T-213)
 
-36 distinct classes from `motion.css` on the home pages (TH / EN / LO), the 404 pages and the shared header and footer
+Still **36** distinct animations after T-212 / T-213 / T-217 (no class added or dropped; T-217 reuses four of them; the phone action bar has no motion so it is
+always there). 36 distinct classes from `motion.css` on the home pages (TH / EN / LO), the 404 pages and the shared header and footer
 (allowed: 30 to 48). Checked by `tests/test_home.py`. Every one is off under `prefers-reduced-motion: reduce` (motion.css block D,
 plus motion.js does not split titles, count, ripple or squish), and entrance states only hide content under `html.m-js`, which
 motion.js sets, so the page reads fully without JS. Idle loops are capped at 3 runs in `home.css`.
 
 | # | Class | Where it is used | Trigger |
 |---|---|---|---|
-| 1 | `m-fade-up` | Hero kicker and lead, section leads, photo-band caption, Lao kicker, visit card, footer logo, emergency strip (slides up) | Scroll, once |
+| 1 | `m-fade-up` | Reviews rating line (T-217), hero kicker and lead, section leads, photo-band caption, Lao kicker, visit card, footer logo, emergency strip (slides up) | Scroll, once |
 | 2 | `m-pop-in` | Service cards (each `li`), visit notice, floating LINE button, 404 number | Scroll, once |
-| 3 | `m-title-rise` | Hero h1, h2 of services / referral / LINE band / visit, 404 h1 (word chunks, never inside a Thai word) | Scroll, once |
-| 4 | `m-stagger` | Header band links, quick tiles, referral list, Lao info rows, LINE check list, footer lists | Scroll, once |
+| 3 | `m-title-rise` | Hero h1, h2 of services / reviews (T-217) / referral / LINE band / visit, 404 h1 (word chunks, never inside a Thai word) | Scroll, once |
+| 4 | `m-stagger` | Review cards (T-217), header band links, quick tiles, referral list, Lao info rows, LINE check list, footer lists | Scroll, once |
 | 5 | `m-curve-wave` | The navy header curve; the sky line under 404 | Load, once |
-| 6 | `m-photo-kenburns` | Hero clinic photo, visit card door photo | Scroll, once + hover |
+| 6 | `m-photo-kenburns` | Hero team photo (T-212), visit card door photo | Scroll, once + hover |
 | 7 | `m-photo-reveal-mask` | Feature service card photo (reception), hospital photo in the referral band | Scroll, once |
 | 8 | `m-wave-hand` | Hand icon in the "patients from Laos" heading | Scroll, once + hover |
 | 9 | `m-float` | Mekong doodle in the Lao band; map icon on 404 | Loop, 3 runs |
-| 10 | `m-scroll-cue` | Chevron at the bottom of the hero (desktop) | Loop, 3 runs |
+| 10 | `m-scroll-cue` | White chevron at the bottom of the navy hero stage, above the tile row (desktop) | Loop, 3 runs |
 | 11 | `m-bounce-icon` | Service icons (lab, consult, telemedicine, anti-ageing, fax claim, emergency), language tile, ambulance icon in the referral band, quiz row | Scroll, once + hover |
 | 12 | `m-heartbeat` | Health check-up icon | Loop, 3 runs |
 | 13 | `m-stethoscope-swing` | General care icon (feature card) | Scroll, once + hover |
@@ -338,9 +414,9 @@ motion.js sets, so the page reads fully without JS. Idle loops are capped at 3 r
 | 16 | `m-hover-lift` | Quick tiles, service cards, quiz row | Hover / focus inside |
 | 17 | `m-card-tilt` | LINE QR card (mouse only) | Hover |
 | 18 | `m-underline-draw` | Header band links (sun-yellow bar), footer links | Hover / focus |
-| 19 | `m-arrow-nudge` | "ทัก LINE" arrows on service cards, quiz row | Loop, 3 runs |
+| 19 | `m-arrow-nudge` | "นัดบริการนี้" arrows on service cards (T-212; was "ทัก LINE"), quiz row | Loop, 3 runs |
 | 20 | `m-shine` | "เปิดใน Google Maps", hospital website button, 404 home button | Hover / focus |
-| 21 | `m-jelly` | Header phone pill, LINE buttons, emergency call button, floating LINE | Tap |
+| 21 | `m-jelly` | Review previous / next buttons (T-217), header phone pill, LINE buttons, emergency call button, floating LINE | Tap |
 | 22 | `m-ripple` | Hero LINE button, LINE band button, 404 LINE button | Tap |
 | 23 | `m-line-bubble` | "@bknmuk" chat bubble above the LINE band heading | Scroll, once + hover |
 | 24 | `m-typing-dots` | Inside that bubble | Loop, 3 runs |
@@ -357,11 +433,13 @@ motion.js sets, so the page reads fully without JS. Idle loops are capped at 3 r
 | 35 | `m-lang-switch-flip` | Wrapper of the language chips (ไทย / EN / ລາວ) | Load, once + hover |
 | 36 | `m-back-to-top-hop` | Back-to-top button, bottom-left on home pages (the floating LINE button owns bottom-right) | Scroll + hover |
 
-Total: **36** distinct animations. Not used here (kept for the form pages): `m-progress-steps`, `m-skeleton-shimmer`,
+Total: **36** distinct animations (`m-ripple` is counted by hand: the test regex in `tests/test_home.py` sees 35 because
+`m-ripple` only appears inside selector lists). Not used here (kept for the form pages): `m-progress-steps`, `m-skeleton-shimmer`,
 `m-toggle-squish`, `m-shake-error`, `m-check-draw`, `m-confetti-mini`.
 
 Own CSS motion outside the library (also off under reduced motion): header row drop-in when it sticks (`header-drop`), menu drawer
-slide (`drawer-in`), floating LINE hide/show transition.
+slide (`drawer-in`), floating LINE hide/show transition, and (T-217) smooth scrolling of the reviews row (`scroll-behavior` /
+`behavior: "smooth"`, off under reduced motion).
 
 ---
 
@@ -405,7 +483,8 @@ Banned words in page copy (Thai medical-advertising approval):
 เพียง, เท่านั้น, พิเศษ, ฟรี, ล้ำสมัย, ครบวงจร, เหนือกว่า, สูงกว่า, เก่งที่สุด, กูรู, GURU, ความสวยรอไม่ได้.
 Also avoid: ที่สุด, อันดับ 1, หายขาด, การันตี, รับประกัน, 100%, ไม่มีผลข้างเคียง, ไม่เจ็บ, เห็นผลทันที, เชี่ยวชาญ (use
 ผู้ชำนาญการ only with approval), best, No.1, guarantee, cure, painless, free. No prices, discounts or promotions on the site
-unless approved wording. No made-up numbers, ratings, reviews or patient counts.
+unless approved wording. No made-up numbers, ratings, reviews or patient counts. Real reviews only as in 5.12: quoted as
+written, with the source, the date read and an exact count, and on the approval list (section 13).
 
 ---
 
@@ -413,7 +492,7 @@ unless approved wording. No made-up numbers, ratings, reviews or patient counts.
 
 1. No template hero: pill tag above + two-line headline with one coloured or italic word + filled pill and outline pill
    buttons + stats row.
-2. No made-up numbers, stars, reviews, testimonials, "10,000+ patients".
+2. No made-up numbers, stars, reviews, testimonials, "10,000+ patients". (The T-217 reviews are real, sourced and dated; see 5.12.)
 3. No gradient blobs, glassmorphism, neon glow, purple/pink AI gradients, gradient text.
 4. No emoji as icons; one icon set (Font Awesome Free solid) at fixed sizes.
 5. No grid of identical cards with the same soft grey shadow; vary span (feature card), and use navy-tinted shadows only.
@@ -425,10 +504,10 @@ unless approved wording. No made-up numbers, ratings, reviews or patient counts.
 10. No auto-rotating carousel, no autoplay video, no motion on text being read, no infinite loops.
 11. No pure black `#000`; ink is `#14213D`. No cream backgrounds; the world is white and sky blue.
 12. No third-party runtime loads (fonts, icons, maps, analytics) and no Google Maps iframe.
-13. Red only for call / emergency / errors; LINE green only for LINE.
+13. Red only for call / emergency / errors; LINE green only for LINE; WhatsApp colour only on the WhatsApp glyph.
 14. No pill-shaped everything: pills only for the floating LINE button, phone pill and language chips.
 15. No break inside a Thai word; no letter-spacing or italics on Thai.
-16. Never the old personal LINE link; only @bknmuk.
+16. Never the old personal LINE link; only @bknmuk. WhatsApp only `https://wa.me/66962932888`, never another number.
 17. Hospital-only services never appear as clinic services; they live in the referral band.
 
 ---
@@ -474,7 +553,7 @@ no doctor list of its own; doctors' Mukdahan schedules stay on the hospital site
 - English and Lao text was written by Claude: a native reader should check it before launch. The translated privacy notice says the Thai notice applies.
 - T-209 home pages: the three languages carry the same sections, cards, rows and animations (checked by `tests/test_home.py`).
   New Lao and English lines written in T-209 (telemedicine, consult and anti-ageing lines, referral coordination line, LINE band rows,
-  hours counts, photo caption, menu and tile labels) need the same native check.
+  hours counts, photo caption, menu and tile labels) need the same native check. So do the T-217 review translations and labels.
 - On the Lao home page Thai text appears only as the clinic's official name (test in `tests/test_i18n.py`), so the Thai-script
   address for drivers from `copy.lo.md` was left out.
 
@@ -501,7 +580,8 @@ Decisions taken while building (safe option each time):
 - The X-ray room photo, the opening-day photos with guests and the waiting-room photo with a guest are not used.
 - The kicker rule is sky blue, not red, so red stays for call / emergency (one red pill per screen).
 - Mobile: the emergency strip is one slim line (about 62 px) with "โทร 1669"; the floating LINE circle sits above it; the
-  phone pill is in the sticky logo row, the LINE button is the first thing under the headline.
+  phone pill is in the sticky logo row, the LINE button is the first thing under the headline. (T-213: under 768 px the phone
+  action bar replaces the fixed strip and the floating circle, see 5.9b.)
 - Sticky header: only the white logo row returns (fixed) once the whole header has scrolled away; the band scrolls away.
 - 404 pages (`404.html`, `en/404.html`, `lo/404.html`): a tiny inline script in `<head>` sets `<base>` to the folder of that
   404 file (path up to `/site/`), so CSS, images and links work at any depth. The skip link points to `404.html#main` because of
@@ -515,5 +595,70 @@ Page weight, Thai home page (bytes on disk; gzip in brackets): HTML 45 KB (8 KB)
 66 KB (Lao page +32 KB). First screen about 377 KB raw, about 240 KB over the wire. Below the fold, lazy: reception 34 KB, first-aid
 team 57 KB, hospital 101 KB, door 24 KB, QR 1 KB, BDMS logo 28 KB. Whole home page about 620 KB.
 
+### T-212 / T-213 (13 Dec 2026)
+
+- Hero: navy stage + team photo (5.2). The photo band of the first-aid team now fades into navy at its bottom, so it runs into
+  the referral band's arch; the referral band is a navy-900 -> navy-950 linear gradient. No other section changed colour.
+- Service cards open booking with the service chosen (5.4). The Lao band links the Savannakhet travel guide built in T-216
+  (`savannakhet/` in each language: "คู่มือเดินทางสำหรับผู้ป่วยจากสะหวันนะเขต" / "Travel guide for patients from Savannakhet" /
+  "ຄູ່ມືການເດີນທາງສຳລັບຄົນເຈັບຈາກສະຫວັນນະເຂດ"); `tests/check_repo.py` reports those 3 links missing until T-216 merges.
+- Phone action bar on home, 404, booking, contact and privacy in TH / EN / LO (5.9b); floating LINE hidden on phones, back-to-top
+  above the bar, drawer focus loop (5.1).
+- Page weight after T-212 (bytes on disk; first screen = HTML, 5 CSS, 2 JS, icon sprite, BKN logo, preloaded fonts, hero photo):
+  TH 344 KB, EN 337 KB, LO 376 KB raw, about 180 KB over the wire (gzip on text). The hero photo is 60 KB (was 106 KB).
+  Whole home page (every asset it can load) TH 590 KB, EN 583 KB, LO 622 KB raw. `tests/test_home.py` keeps the first screen
+  under 450 KB.
+- `clinic-front.webp` is no longer used by any page (kept in `assets/img/`).
+
 Still to do by someone with a normal browser: screenshots at 360 / 390 / 768 / 1024 / 1440 px (no browser could run in this
 sandbox), eyedrop the hospital navy, and a native Lao and English read.
+
+### T-218 (13 Dec 2026): WhatsApp beside LINE
+
+Source: the clinic owner. The clinic's WhatsApp is its phone 096-293-2888, so every WhatsApp link is `https://wa.me/66962932888`
+(with `?text=` only where a message is prefilled). Lao patients commonly use WhatsApp.
+
+Contact routes now (every page in TH / EN / LO):
+
+| Place | LINE @bknmuk | WhatsApp |
+|---|---|---|
+| Menu drawer, footer list and footer icon row | yes | yes ("แชท WhatsApp" / "Chat on WhatsApp" / "ແຊັດ WhatsApp") |
+| Phone bar (under 768 px) | in the chat sheet | in the chat sheet (5.9b) |
+| Home: hero, Lao band, visit card | yes | white button beside LINE; visit card row with the number |
+| Booking and contact hand-off | `#line-main`, `a.line-send` | `#wa-main` and the API-down fallback link, `a.wa-send` |
+| Booking API mode, a route or service not bookable online | link | link beside it (`booking.js`) |
+| Savannakhet guide, call-back section | prefilled `oaMessage` | the same prefilled text, `wa.me/66962932888?text=` |
+| Privacy notice | paragraph | paragraph on WhatsApp added (TH source, EN / LO in `build_pages.py`) |
+| Style guide | sample | sample |
+
+Not added, to keep the page calm: the quick tile "นัดหมายทาง LINE", the services lead line, the referral band button, the LINE QR
+band (a LINE-only band) and the floating LINE button (desktop only; one floating button).
+
+Hand-off (`line.js`): `a.wa-send` goes through the same `check()` as `a.line-send` (same errors, same consent), builds the same
+message (`message(form)`) and puts it in `?text=` with `encodeURIComponent`; when the check fails or JS is off the link is the
+plain `https://wa.me/66962932888` with nothing personal in it. `after()` shows the same note, which now says "กดส่งในแอป LINE
+หรือ WhatsApp ..." (nothing is sent until the visitor presses Send). No "sent" screen.
+`build_pages.py` now also moves `../assets/` to `../../assets/` inside the page body, for the WhatsApp icon on generated pages.
+Tests: `tests/test_whatsapp.py`, `tests/whatsapp.page.test.js`. A native reader should still check the new EN / LO lines.
+
+### T-217 (13 Dec 2026): patient impressions
+
+Section 5.12 on the three home pages, between services and the photo band. Sources and rules: `docs/sources/reviews.md`.
+Section ids on the home pages are now services, reviews, referral, lao, line, visit.
+
+---
+
+## 13. Before launch: advertising approval (พ.ร.บ.สถานพยาบาล พ.ศ. 2541 มาตรา 38)
+
+Advertising a medical facility needs approval before it is published (Medical Facilities Act B.E. 2541, section 38). The
+site stays `noindex` and unannounced until the owner has the approval and approves the launch. Send these with the
+application, as built, in Thai (and the EN / LO pages if they are to be published too):
+
+| Part | Pages | Notes for the reviewer |
+|---|---|---|
+| Whole home page copy, services, referral band, Lao band, visit card | `site/index.html`, `en/`, `lo/` | Banned words checked by `site/tests` (section 8). |
+| Patient impressions (T-217) | home pages, section `#reviews` | 5 real Google Maps reviews quoted as written, rating 5.0 from 12 reviews with the date read (13 ธ.ค. 2569) and a link; no images (หมวด ก ข้อ 23), exact count with source (หมวด ร ข้อ 19); one-person-view note. Source file `docs/sources/reviews.md`. |
+| Savannakhet travel guide | `site/savannakhet/` (TH / EN / LO) | Facts and official sources listed on the page. |
+| Booking, contact, privacy pages | `site/booking/`, `site/contact/`, `site/privacy/` | No prices or promotions. |
+
+If the office asks for changes, change the Thai page first, then EN / LO, and update this table.

@@ -1,5 +1,6 @@
 /* validate.js — client-side checks for the booking and contact forms (th/en/lo messages via i18n.js).
-   handoff(): the default LINE / phone request (no backend): service, day, time window, name, phone, consent.
+   handoff(): the default LINE / phone request (no backend): service, route (referral only, T-214), day, time window,
+   name, phone, consent.
    booking() / lead(): mirror docs/openapi.yaml v0.2 (BookingRequest, LeadRequest) for API mode; the backend validates again.
    No free-text field exists on the site any more (PDPA: no symptoms in forms), so none is checked or sent.
    Works in the browser (window.BKNValidate) and in Node tests (module.exports).
@@ -21,6 +22,8 @@
   /* services the clinic itself offers (content/copy.*.md, facts-ledger F-20..F-34; telemedicine: clinic Facebook
      banner 19 May 2026); emergencies are not booked: they call 1669 */
   var SERVICES = ["general", "checkup", "vaccine", "lab", "consult", "anti-ageing", "telemedicine", "insurance-claim", "referral", "other"];
+  /* T-214: in the LINE hand-off, the referral path needs an explicit route (travel to Khon Kaen, or video at the clinic) */
+  var ROUTED_SERVICES = ["referral"];
   /* time windows inside opening hours 08.00–20.00: [start hour, end hour] */
   var WINDOWS = { morning: [8, 12], afternoon: [12, 16], evening: [16, 20] };
 
@@ -124,7 +127,7 @@
   }
 
   /* Default mode: the request the visitor sends themselves in LINE (or reads out on the phone).
-     input: { service, date (YYYY-MM-DD), window, name, phone, consent_pdpa }; now: Date (for tests).
+     input: { service, visit_mode (referral only), date (YYYY-MM-DD), window, name, phone, consent_pdpa }; now: Date (for tests).
      Returns { payload, errors }; payload never holds free text. */
   function handoff(input, now) {
     var errors = {};
@@ -134,6 +137,11 @@
     var service = clean(input.service);
     if (SERVICES.indexOf(service) < 0) errors.service_id = "service_required";   // same box as API mode
     else payload.service = service;
+    if (ROUTED_SERVICES.indexOf(service) >= 0) {
+      var mode = clean(input.visit_mode);
+      if (VISIT_MODES.indexOf(mode) < 0) errors.visit_mode = "visit_mode_required";
+      else payload.visit_mode = mode;
+    }
     var date = clean(input.date);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) errors.date = "date_required";
     else if (date < today) errors.date = "date_past";
@@ -150,6 +158,14 @@
     return { payload: payload, errors: errors };
   }
 
+  /* T-214: ?service=<id> in the page address. Only an exact id from the given list (default SERVICES) is returned;
+     anything else gives "". The value is never shown or sent as typed: callers use it only to find a known radio. */
+  function serviceFromQuery(search, list) {
+    var ids = list || SERVICES, value = null;
+    try { value = new URLSearchParams(String(search || "")).get("service"); } catch (e) { value = null; }
+    return typeof value === "string" && ids.indexOf(value) >= 0 ? value : "";
+  }
+
   /* In the browser, i18n.js (window.BKNText) gives the message in the page language (T-207). */
   function message(code) {
     var T = typeof self !== "undefined" ? self.BKNText : null;
@@ -159,7 +175,7 @@
 
   return {
     PHONE: PHONE, LANGS: LANGS, TOPICS: TOPICS, API_TOPICS: API_TOPICS, VISIT_MODES: VISIT_MODES,
-    SERVICES: SERVICES, WINDOWS: WINDOWS, CONSENT_VERSION: CONSENT_VERSION,
-    normalizePhone: normalizePhone, ymd: ymd, handoff: handoff, lead: lead, booking: booking, message: message
+    SERVICES: SERVICES, ROUTED_SERVICES: ROUTED_SERVICES, WINDOWS: WINDOWS, CONSENT_VERSION: CONSENT_VERSION,
+    serviceFromQuery: serviceFromQuery, normalizePhone: normalizePhone, ymd: ymd, handoff: handoff, lead: lead, booking: booking, message: message
   };
 });

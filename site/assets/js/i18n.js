@@ -32,10 +32,21 @@
       full: "เต็ม",
       slot_taken: "เวลานี้มีผู้จองแล้ว กรุณาเลือกเวลาใหม่",
       at_time: "{date} เวลา {time} น.",
-      mode_clinic_telemedicine: "พบแพทย์เฉพาะทางผ่านวิดีโอ ที่คลินิกมุกดาหาร",
-      mode_clinic_telemedicine_desc: "มาที่คลินิก แล้วคุยกับแพทย์ของโรงพยาบาลกรุงเทพขอนแก่นทาง Microsoft Teams",
+      /* T-214 routes. Telemedicine at the clinic: clinic Facebook banner 19 May 2026 ("บริการ Telemedicine").
+         No source names Microsoft Teams or the doctors on the video call, so neither is said. No prices, no promises. */
+      mode_clinic_telemedicine: "พบแพทย์ผ่านวิดีโอ (Telemedicine) ที่คลินิกมุกดาหาร",
+      mode_clinic_telemedicine_where: "คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร ถนนพิทักษ์พนมเขต",
+      mode_clinic_telemedicine_travel: "ไม่ต้อง มาที่คลินิกในเมืองมุกดาหาร",
+      mode_clinic_telemedicine_what: "มาที่คลินิก แล้วพบแพทย์ผ่านวิดีโอ (Telemedicine)",
       mode_hospital_in_person: "ไปพบแพทย์ที่โรงพยาบาลกรุงเทพขอนแก่น",
-      mode_hospital_in_person_desc: "เดินทางไปจังหวัดขอนแก่นด้วยตนเอง"
+      mode_hospital_in_person_where: "โรงพยาบาลกรุงเทพขอนแก่น ถนนมะลิวัลย์ จังหวัดขอนแก่น",
+      mode_hospital_in_person_travel: "ใช่ คุณจัดการเดินทางเอง",
+      mode_hospital_in_person_what: "คลินิกประสานการส่งต่อ แล้วคุณไปพบแพทย์ที่โรงพยาบาล",
+      route_where: "ที่ไหน", route_travel: "ต้องเดินทางไปขอนแก่น", route_what: "สิ่งที่เกิดขึ้น",
+      route_not_online: "ทางนี้ยังนัดผ่านเว็บไซต์ไม่ได้ ติดต่อทาง",
+      contact_back: "ฝากให้เจ้าหน้าที่ติดต่อกลับ",
+      service_picked: "เลือกบริการ: {service}",
+      service_not_online: "“{service}” ยังนัดผ่านเว็บไซต์ไม่ได้ ติดต่อทาง"
     },
     en: {
       line_booking_title: "Appointment request (from the website)",
@@ -64,10 +75,19 @@
       full: "full",
       slot_taken: "This time was just taken. Please choose another time.",
       at_time: "{date} at {time}",
-      mode_clinic_telemedicine: "See a specialist by video at the Mukdahan clinic",
-      mode_clinic_telemedicine_desc: "Come to the clinic and talk with a Bangkok Hospital Khon Kaen doctor on Microsoft Teams.",
+      mode_clinic_telemedicine: "See a doctor by video (Telemedicine) at the Mukdahan clinic",
+      mode_clinic_telemedicine_where: "Bangkok Khon Kaen Clinic, Mukdahan Branch, Phithak Phanom Khet Road",
+      mode_clinic_telemedicine_travel: "No. You come to the clinic in Mukdahan town.",
+      mode_clinic_telemedicine_what: "You come to the clinic and see the doctor by video (Telemedicine).",
       mode_hospital_in_person: "See a doctor at Bangkok Hospital Khon Kaen",
-      mode_hospital_in_person_desc: "You arrange your own travel to Khon Kaen."
+      mode_hospital_in_person_where: "Bangkok Hospital Khon Kaen, Maliwan Road, Khon Kaen",
+      mode_hospital_in_person_travel: "Yes. You arrange your own travel.",
+      mode_hospital_in_person_what: "The clinic coordinates your referral, then you see the doctor at the hospital.",
+      route_where: "Where", route_travel: "Travel to Khon Kaen", route_what: "What happens",
+      route_not_online: "This option can't be booked online yet. Message us on",
+      contact_back: "request a call-back",
+      service_picked: "Service selected: {service}",
+      service_not_online: "“{service}” can't be booked online yet. Message us on"
     },
     lo: {
       line_booking_title: "ຂໍນັດພົບທ່ານໝໍ (ສົ່ງຈາກເວັບໄຊ)",
@@ -96,10 +116,19 @@
       full: "ເຕັມ",
       slot_taken: "ເວລານີ້ມີຄົນຈອງແລ້ວ ກະລຸນາເລືອກເວລາໃໝ່",
       at_time: "{date} ເວລາ {time} ໂມງ",
-      mode_clinic_telemedicine: "ພົບທ່ານໝໍຊ່ຽວຊານຜ່ານວິດີໂອ ທີ່ຄລີນິກມຸກດາຫານ",
-      mode_clinic_telemedicine_desc: "ມາທີ່ຄລີນິກ ແລ້ວລົມກັບທ່ານໝໍຂອງໂຮງໝໍກຸງເທບຂອນແກ່ນທາງ Microsoft Teams",
+      mode_clinic_telemedicine: "ພົບທ່ານໝໍຜ່ານວິດີໂອ (Telemedicine) ທີ່ຄລີນິກມຸກດາຫານ",
+      mode_clinic_telemedicine_where: "ຄລີນິກໃນຕົວເມືອງມຸກດາຫານ ຖະໜົນພິທັກພະນົມເຂດ",
+      mode_clinic_telemedicine_travel: "ບໍ່ຕ້ອງ ມາທີ່ຄລີນິກໃນຕົວເມືອງມຸກດາຫານ",
+      mode_clinic_telemedicine_what: "ມາທີ່ຄລີນິກ ແລ້ວພົບທ່ານໝໍຜ່ານວິດີໂອ (Telemedicine)",
       mode_hospital_in_person: "ໄປພົບທ່ານໝໍທີ່ໂຮງໝໍກຸງເທບຂອນແກ່ນ",
-      mode_hospital_in_person_desc: "ເດີນທາງໄປແຂວງຂອນແກ່ນດ້ວຍຕົນເອງ"
+      mode_hospital_in_person_where: "ໂຮງໝໍກຸງເທບຂອນແກ່ນ ຖະໜົນມະລິວັນ ແຂວງຂອນແກ່ນ",
+      mode_hospital_in_person_travel: "ແມ່ນ ທ່ານຈັດການເດີນທາງເອງ",
+      mode_hospital_in_person_what: "ຄລີນິກປະສານການສົ່ງຕໍ່ ແລ້ວທ່ານໄປພົບທ່ານໝໍທີ່ໂຮງໝໍ",
+      route_where: "ທີ່ໃສ", route_travel: "ຕ້ອງເດີນທາງໄປຂອນແກ່ນ", route_what: "ສິ່ງທີ່ເກີດຂຶ້ນ",
+      route_not_online: "ທາງນີ້ຍັງນັດຜ່ານເວັບໄຊບໍ່ໄດ້ ຕິດຕໍ່ທາງ",
+      contact_back: "ຝາກໃຫ້ພະນັກງານຕິດຕໍ່ກັບ",
+      service_picked: "ເລືອກບໍລິການ: {service}",
+      service_not_online: "“{service}” ຍັງນັດຜ່ານເວັບໄຊບໍ່ໄດ້ ຕິດຕໍ່ທາງ"
     }
   };
   var DATE_LOCALE = { th: "th-TH", en: "en-GB", lo: "lo-LA" };

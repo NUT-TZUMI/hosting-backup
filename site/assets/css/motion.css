@@ -528,3 +528,8 @@
 @media print {
   .m-back-to-top-hop, .m-ripple__wave, .m-confetti-mini::before, .m-confetti-mini::after { display: none !important; }
 }
+
+/* T-213: on phones the back-to-top button sits above the action bar (components.css .mobile-bar), never on it */
+@media (max-width: 767px) {
+  .m-back-to-top-hop, .has-emergency-bar .m-back-to-top-hop { bottom: calc(var(--mbar-h, 4.25rem) + 1rem + env(safe-area-inset-bottom, 0px)); }
+}

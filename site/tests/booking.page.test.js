@@ -91,7 +91,7 @@ test("default: LINE button opens @bknmuk with service, day, time window, name an
   ]);
   const note = d.getElementById("line-note");
   assert.strictEqual(note.hidden, false);
-  assert.match(note.textContent, /กดส่งในแอป LINE เพื่อส่งคำขอ เจ้าหน้าที่จะตอบกลับเพื่อยืนยันเวลา/);
+  assert.match(note.textContent, /กดส่งในแอป LINE หรือ WhatsApp เพื่อส่งคำขอ เจ้าหน้าที่จะตอบกลับเพื่อยืนยันเวลา/);
   assert.doesNotMatch(d.body.textContent, FALSE_CLAIMS, "never claims it was sent or booked");
   assert.strictEqual(d.getElementById("booking-form").hidden, false, "the form stays; nothing was sent by the site");
   const steps = [...d.querySelectorAll("#booking-steps li")];
@@ -289,4 +289,147 @@ test("API: a real base in <meta name=\"bkn-api-base\"> switches to the server, n
   assert.ok(calls.length >= 1 && calls.every((c) => c.url.startsWith(base)), calls.map((c) => c.url).join(" "));
   assert.doesNotMatch(d.body.textContent, /MOCK-/);
   window.close();
+});
+
+/* ---------------- T-214: service carried from the home page, route comparison ---------------- */
+
+test("?service=vaccine: pre-selected, short note, focus moves to the day-and-time step", { skip }, async () => {
+  const { document: d, window } = await H.load("booking/index.html", "?service=vaccine");
+  const radio = d.querySelector('#service-list input[value="vaccine"]');
+  assert.strictEqual(radio.checked, true);
+  const note = d.getElementById("service-picked");
+  assert.strictEqual(note.hidden, false);
+  assert.match(note.textContent, /^เลือกบริการ: วัคซีนภูมิคุ้มกันโรค/);
+  assert.ok(note.querySelector('a[href="#service-list"]'), "a way back to change the service");
+  assert.strictEqual(d.getElementById("step-mode").hidden, true, "no route step for vaccines");
+  assert.strictEqual(d.activeElement, d.getElementById("step-time"), "focus is on the next step");
+  const steps = [...d.querySelectorAll("#booking-steps li")];
+  assert.ok(steps[0].classList.contains("is-done"));
+  assert.strictEqual(steps[1].getAttribute("aria-current"), "step");
+  window.close();
+});
+
+test("?service= that is not on the list is ignored and never shown or injected", { skip }, async () => {
+  for (const q of ["?service=%3Cimg%20src%3Dx%20onerror%3Dalert(1)%3E", "?service=VACCINE", "?service=mock-specialist", "?service="]) {
+    const { document: d, window } = await H.load("booking/index.html", q);
+    assert.strictEqual(d.querySelector('input[name="service_id"]:checked'), null, q);
+    assert.strictEqual(d.getElementById("service-picked").hidden, true, q);
+    assert.strictEqual(d.getElementById("step-mode").hidden, true, q);
+    assert.strictEqual(d.querySelector("main img"), null, q);
+    assert.doesNotMatch(d.body.innerHTML, /onerror|VACCINE|mock-specialist/, q);
+    assert.notStrictEqual(d.activeElement, d.getElementById("step-time"), "normal start: focus not moved");
+    window.close();
+  }
+});
+
+test("referral: both routes side by side (where, travel, what happens), no prices, and a route is required", { skip }, async () => {
+  const { document: d, window } = await H.load("booking/index.html", "?service=referral");
+  const mode = d.getElementById("step-mode");
+  assert.strictEqual(mode.hidden, false);
+  assert.strictEqual(d.activeElement, mode, "focus goes to the route step");
+  const cards = [...d.querySelectorAll("#mode-list > label.choice")];
+  assert.deepStrictEqual(cards.map((c) => c.querySelector("input").value), ["hospital_in_person", "clinic_telemedicine"]);
+  assert.ok(cards.every((c) => c.classList.contains("span-6")), "two columns on wide screens");
+  assert.ok(cards.every((c) => !c.querySelector("input").checked), "no route is pre-chosen");
+  const hosp = cards[0].textContent.replace(/\s+/g, " "), tele = cards[1].textContent.replace(/\s+/g, " ");
+  assert.match(hosp, /ไปพบแพทย์ที่โรงพยาบาลกรุงเทพขอนแก่น/);
+  assert.match(hosp, /ที่ไหน: โรงพยาบาลกรุงเทพขอนแก่น ถนนมะลิวัลย์/);
+  assert.match(hosp, /ต้องเดินทางไปขอนแก่น: ใช่/);
+  assert.match(tele, /พบแพทย์ผ่านวิดีโอ \(Telemedicine\) ที่คลินิกมุกดาหาร/);
+  assert.match(tele, /ต้องเดินทางไปขอนแก่น: ไม่ต้อง/);
+  assert.doesNotMatch(hosp + tele, /บาท|฿|ราคา|ค่าใช้จ่าย|รับรอง|ทันที|Teams/, "no prices, promises or unsourced tools");
+  pick(window, d.querySelector('input[value="morning"]'));
+  details(d);
+  const out = pressLine(window, d.getElementById("line-main"));
+  assert.strictEqual(out.prevented, true, "LINE does not open without a route");
+  assert.match(mode.querySelector(".field__error").textContent, /เลือกวิธีพบแพทย์/);
+  assert.ok(mode.classList.contains("field--invalid"));
+  assert.ok(!d.querySelectorAll("#booking-steps li")[0].classList.contains("is-done"), "step 1 is not done without a route");
+  window.close();
+});
+
+test("referral: the chosen route goes into the LINE message in words", { skip }, async () => {
+  const { document: d, window } = await H.load("booking/index.html", "?service=referral");
+  pick(window, d.querySelector('#mode-list input[value="hospital_in_person"]'));
+  pick(window, d.querySelector('input[value="morning"]'));
+  details(d);
+  const out = pressLine(window, d.getElementById("line-main"));
+  assert.strictEqual(out.prevented, false);
+  const rows = lineText(out.href).split("\n");
+  assert.strictEqual(rows[1], "บริการ: ส่งต่อโรงพยาบาลกรุงเทพขอนแก่น");
+  assert.strictEqual(rows[2], "วิธีพบแพทย์: ไปพบแพทย์ที่โรงพยาบาลกรุงเทพขอนแก่น");
+  assert.ok(rows.every((r) => !/ที่ไหน|ต้องเดินทาง|สิ่งที่เกิดขึ้น/.test(r)), "only the route name, no extra text");
+  pick(window, d.querySelector('#mode-list input[value="clinic_telemedicine"]'));
+  const rows2 = lineText(pressLine(window, d.getElementById("line-main")).href).split("\n");
+  assert.strictEqual(rows2[2], "วิธีพบแพทย์: พบแพทย์ผ่านวิดีโอ (Telemedicine) ที่คลินิกมุกดาหาร");
+  window.close();
+});
+
+test("switching from referral to another service hides the route and drops it from the LINE message", { skip }, async () => {
+  const { document: d, window } = await H.load("booking/index.html", "?service=referral");
+  pick(window, d.querySelector('#mode-list input[value="clinic_telemedicine"]'));
+  pick(window, d.querySelector('#service-list input[value="checkup"]'));
+  assert.strictEqual(d.getElementById("step-mode").hidden, true);
+  assert.strictEqual(d.querySelector('input[name="visit_mode"]:checked'), null);
+  pick(window, d.querySelector('input[value="evening"]'));
+  details(d);
+  const rows = lineText(pressLine(window, d.getElementById("line-main")).href).split("\n");
+  assert.ok(!rows.some((r) => r.startsWith("วิธีพบแพทย์")), rows.join(" | "));
+  window.close();
+});
+
+test("emergency line 1669 stays on the booking page in every state", { skip }, async () => {
+  for (const q of ["", "?service=referral", "?service=vaccine", "?mock=1&service=referral"]) {
+    const { document: d, window } = await H.load("booking/index.html", q);
+    await new Promise((r) => setTimeout(r, q.includes("mock") ? 600 : 0));
+    const bar = d.querySelector(".emergency-bar");
+    assert.ok(bar && !bar.hidden && !bar.closest("[hidden]"), q);
+    assert.match(bar.textContent, /อาการฉุกเฉิน/, q);
+    assert.ok(bar.querySelector('a[href="tel:1669"]'), q);
+    assert.match(d.querySelector('[data-field="service_id"]').textContent, /โทร 1669/, q);
+    window.close();
+  }
+});
+
+test("API mode: ?service= that the API does not list goes to LINE or the call-back page, never guessed", { skip }, async () => {
+  const ctx = await openApi("?mock=1&service=referral");
+  const { document: d, window } = ctx;
+  await H.until(() => !d.getElementById("service-offline").hidden);
+  const off = d.getElementById("service-offline");
+  assert.match(off.textContent, /“ส่งต่อโรงพยาบาลกรุงเทพขอนแก่น” ยังนัดผ่านเว็บไซต์ไม่ได้/);
+  assert.ok(off.querySelector('a[href="https://line.me/R/ti/p/@bknmuk"]'));
+  assert.strictEqual(d.getElementById("service-offline-contact").getAttribute("href"), "../contact/?topic=referral");
+  assert.strictEqual(d.querySelector('input[name="service_id"]:checked'), null, "no API service is picked for it");
+  assert.strictEqual(d.getElementById("service-picked").hidden, true);
+  pick(window, d.querySelector('#service-list input[value="mock-general"]'));
+  assert.strictEqual(off.hidden, true, "the note goes once a service is chosen");
+  window.close();
+});
+
+test("API mode: a routed service shows the comparison; a route the API does not list falls back to LINE / call-back", { skip }, async () => {
+  const ctx = await openApi();
+  await chooseService(ctx, "mock-specialist");
+  let cards = [...ctx.document.querySelectorAll("#mode-list > label.choice")];
+  assert.deepStrictEqual(cards.map((c) => c.querySelector("input").value), ["hospital_in_person", "clinic_telemedicine"]);
+  assert.ok(cards.every((c) => /ที่ไหน: .+ต้องเดินทางไปขอนแก่น: .+สิ่งที่เกิดขึ้น: /.test(c.textContent.replace(/\s+/g, " "))));
+  ctx.window.close();
+
+  /* same sample data, but the routed service lists only clinic_telemedicine (as a real API may) */
+  const onlyVideo = '<script>(function () { var f = window.fetch; window.fetch = function (u, i) { return f(u, i).then(function (r) {' +
+    ' if (String(u).indexOf("/mock/services") < 0) return r;' +
+    ' return { ok: true, status: 200, json: function () { return r.json().then(function (l) {' +
+    ' l.forEach(function (s) { if (s.visit_modes) s.visit_modes = ["clinic_telemedicine"]; }); return l; }); } }; }); }; })();</script>\n';
+  const one = await H.load("booking/index.html", "?mock=1", { html: (h) => h.replace('  <script src="../assets/js/i18n.js">', onlyVideo + '  <script src="../assets/js/i18n.js">') });
+  const d = one.document;
+  await H.until(() => d.querySelectorAll('#service-list input').length > 0);
+  await chooseService(one, "mock-specialist");
+  const radios = [...d.querySelectorAll('#mode-list input[name="visit_mode"]')].map((i) => i.value);
+  assert.deepStrictEqual(radios, ["clinic_telemedicine"], "only the route the API supports can be chosen");
+  const off = d.querySelector("#mode-list .route-off");
+  assert.ok(off, "the other route is still shown for comparison");
+  assert.match(off.textContent, /ไปพบแพทย์ที่โรงพยาบาลกรุงเทพขอนแก่น/);
+  assert.match(off.textContent, /ยังนัดผ่านเว็บไซต์ไม่ได้/);
+  assert.ok(off.querySelector('a[href="https://line.me/R/ti/p/@bknmuk"]'));
+  assert.ok(off.querySelector('a[href="../contact/?topic=referral"]'));
+  one.window.close();
 });
