@@ -1,0 +1,24 @@
+[
+  {
+    "id": "mock-general",
+    "name": "[ตัวอย่าง] ตรวจรักษาโรคทั่วไป",
+    "description": "ข้อมูลทดสอบ รอรายการบริการจริงจากคลินิก",
+    "duration_minutes": 15,
+    "bookable_online": true
+  },
+  {
+    "id": "mock-specialist",
+    "name": "[ตัวอย่าง] ปรึกษาแพทย์เฉพาะทาง",
+    "description": "ข้อมูลทดสอบ เลือกได้ว่าจะไปโรงพยาบาลหรือพบแพทย์ผ่านวิดีโอที่คลินิก",
+    "duration_minutes": 30,
+    "bookable_online": true,
+    "visit_modes": ["clinic_telemedicine", "hospital_in_person"]
+  },
+  {
+    "id": "mock-phone-only",
+    "name": "[ตัวอย่าง] บริการที่นัดทางโทรศัพท์เท่านั้น",
+    "description": "ข้อมูลทดสอบ บริการนี้ไม่เปิดจองออนไลน์",
+    "duration_minutes": 60,
+    "bookable_online": false
+  }
+]

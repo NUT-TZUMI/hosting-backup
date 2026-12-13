@@ -13,6 +13,9 @@ Files:
 | `assets/css/base.css` | Reset, element defaults, `.container`, `.section`, `.grid` (4 → 12 columns), helpers, skip link, `.placeholder`. |
 | `assets/css/components.css` | Buttons, header, language switch, cards, service list, doctor card, notices, emergency bar, badge, form fields, consent checkbox, footer, reveal. |
 | `assets/js/reveal.js` | Optional fade-in on scroll. Pages work without it. |
+| `assets/js/validate.js` | Form checks that mirror `docs/openapi.yaml` (Thai messages). Also runs in Node tests. |
+| `assets/js/api.js` | The only code that calls `/api/v1`; mock mode reads `site/mock/` until `window.BKN_API_BASE` is set. |
+| `assets/js/forms.js` | Error summary, field errors, phone + LINE fallback, 60 s pause after 429. |
 | `assets/fonts/` | Self-hosted WOFF2 (Noto Sans Thai, Noto Sans Thai Looped, Noto Sans Lao; SIL OFL 1.1, see `OFL.txt`). |
 | `design-system/index.html` | Living style guide: every token and component on one page. |
 | `design-system/tools/check_contrast.py` | WCAG contrast check of the token pairs; exit 1 on failure (for CI). |
@@ -100,6 +103,9 @@ Rules:
 - **Notices** (`.notice--info|success|warning|danger`): icon + bold label + text; never colour alone.
 - **Forms**: label above field, 18 px text, hint under label, error in words (`.field--invalid .field__error`, `aria-invalid`, `aria-describedby`).
   PDPA consent (`.check--consent`) never pre-ticked. No free-text symptom field by default.
+- **Forms that send data**: error summary at top (`.error-summary`, takes focus), `[data-field]` boxes with `.field__error`,
+  a `.fallback` block with phone + LINE shown on network error or 5xx (typed data kept), `.rate-limit` notice on 429.
+  Never show a booking as confirmed: the API returns `pending` only.
 - **Icons**: one line set (Lucide-style), 1.5 px stroke, `aria-hidden="true"`. No emoji.
 - **Ink panel + task index** (`.panel-ink`, `.task-index`): one navy field per page holding "what do you need today" rows. Added in T-202.
 - **Contact list** (`.contact-list`): label / value rows for phone, LINE, address, hours.
