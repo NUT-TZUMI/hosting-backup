@@ -1,0 +1,32 @@
+name: Rust appointment checks
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'rust/next-slots/**'
+      - 'api/**'
+      - 'db/migrations/**'
+      - 'tests/test_next_slots.py'
+      - '.github/workflows/rust-slots.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Check and build the read-only finder
+        working-directory: rust/next-slots
+        run: |
+          cargo fmt --check
+          cargo clippy --locked --all-targets -- -D warnings
+          cargo test --locked
+          cargo build --locked
+      - name: Run private HTTPS integration tests with the Rust binary
+        run: |
+          export BKN_NEXT_SLOTS_BIN="$PWD/rust/next-slots/target/debug/bkn-next-slots"
+          test -x "$BKN_NEXT_SLOTS_BIN"
+          python3 -m unittest discover -s tests -p 'test_next_slots.py' -v
