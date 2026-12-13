@@ -71,6 +71,11 @@
 @media (max-width: 639px) {
   .site-header__actions .btn__label-long { display: none; }
   .brand__name span { display: none; }
+  .lang-switch a { min-width: 44px; min-height: 44px; }
+}
+@media (max-width: 479px) {
+  .brand__name { display: none; }          /* the link keeps the clinic name in aria-label; the h1 shows it below */
+  .site-header__actions { gap: var(--space-1); }
 }
 
 /* ---------- Language switcher (markup for T-205) ---------- */
