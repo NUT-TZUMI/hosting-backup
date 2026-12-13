@@ -607,7 +607,7 @@
   .mobile-bar__chat > summary:focus-visible { outline: none; }
   .mobile-bar__chat > summary:focus-visible .mobile-bar__item { box-shadow: inset 0 0 0 3px var(--color-focus); }
   .mobile-bar__chat > summary:hover .mobile-bar__item, .mobile-bar__chat[open] .mobile-bar__item { background: var(--c-sky-050); }
-  .mobile-bar__chat[open] .mobile-bar__item { box-shadow: inset 0 4px 0 var(--c-navy-900); }
+  .mobile-bar__chat[open] .mobile-bar__item { box-shadow: inset 0 0 0 2px var(--c-navy-500); }  /* not the "you are here" bar */
   .mobile-bar .mobile-bar__item--chat .icon { color: var(--c-navy-700); }
   .mobile-bar__sheet {
     position: absolute; left: var(--space-2); right: var(--space-2); bottom: calc(100% + var(--space-2)); z-index: 1;

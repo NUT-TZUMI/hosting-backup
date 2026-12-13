@@ -225,3 +225,20 @@ for (const page of ["index.html", "en/index.html", "lo/booking/index.html", "con
     window.close();
   });
 }
+
+test("LINE/WhatsApp hand-off: the filled address is for one tap only", { skip }, async () => {
+  const { document: d, window } = await H.load("booking/index.html");
+  fillBooking(window, d);
+  for (const sel of ["a.wa-send", "a.line-send"]) {
+    const a = d.querySelector(sel + '[data-form="booking-form"]');
+    let seen = "";
+    const grab = (ev) => { seen = a.href; ev.preventDefault(); };     // window: runs after the page's document listener
+    window.addEventListener("click", grab);
+    a.click();
+    assert.match(seen, /(text=|oaMessage)/, "a valid tap fills the message in");
+    await new Promise((r) => setTimeout(r, 5));
+    assert.match(a.href, /^https:\/\/(wa\.me\/66962932888|line\.me\/R\/ti\/p\/@bknmuk)$/, "then the plain address is back");
+    window.removeEventListener("click", grab);
+  }
+  window.close();
+});

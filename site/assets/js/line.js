@@ -87,6 +87,9 @@
     }
     var text = form ? message(form) : "";
     a.href = wa ? waLink(text) : link(text);
+    /* the filled address is for this tap only: put the plain address back right after, so a later
+       long-press, middle-click or "copy link" (no click event, no checks) never carries the name or phone */
+    setTimeout(function () { a.href = wa ? WA : ADD; }, 0);
     if (hook.after) hook.after(wa ? "whatsapp" : "line");
   });
 

@@ -34,10 +34,10 @@ check them before launch.
 | # | English | Lao |
 |---|---|---|
 | 1 | Good service, quick, and friendly staff. | ບໍລິການດີ ໄວ ພະນັກງານເປັນກັນເອງ |
-| 2 | The staff are very lovely and gave very good advice. | ພະນັກງານໜ້າຮັກຫຼາຍ ໃຫ້ຄຳແນະນຳດີຫຼາຍ |
-| 3 | The doctor is kind, friendly and very lovely. | ທ່ານໝໍໃຈດີ ເປັນກັນເອງ ໜ້າຮັກຫຼາຍ |
-| 4 | The doctor is very lovely. The staff give very good service. | ທ່ານໝໍໜ້າຮັກຫຼາຍ ພະນັກງານບໍລິການດີຫຼາຍ |
-| 5 | Another interesting option, and I recommend it to others. | ເປັນອີກທາງເລືອກໜຶ່ງທີ່ໜ້າສົນໃຈ ແລະ ແນະນຳບອກຕໍ່ກັນ |
+| 2 | The staff are lovely and gave really good advice. | ພະນັກງານໜ້າຮັກຫຼາຍ ໃຫ້ຄຳແນະນຳດີຫຼາຍ |
+| 3 | The doctor is kind, friendly and really nice. | ທ່ານໝໍໃຈດີ ເປັນກັນເອງ ໜ້າຮັກຫຼາຍ |
+| 4 | The doctor is really nice. The staff give great service. | ທ່ານໝໍໜ້າຮັກຫຼາຍ ພະນັກງານບໍລິການດີຫຼາຍ |
+| 5 | Another option worth considering, and I'd recommend it. | ເປັນອີກທາງເລືອກໜຶ່ງທີ່ໜ້າສົນໃຈ ແລະ ແນະນຳບອກຕໍ່ກັນ |
 
 ## Left out on purpose
 
@@ -67,3 +67,10 @@ https://hss.moph.go.th/fileupload/2568-A00369.pdf (checked by Claude on 13 Dec 2
   approval before it is published. This section is on the pre-launch approval list in `site/DESIGN.md` (section 13) and goes
   to the approving office with the rest of the site before launch. It is not public: every page keeps `noindex` until the
   owner approves launch.
+
+## Before launch: permission to quote
+
+Section 38 approval covers this section as advertising; submit it with the rest of the site. The guideline's written-consent
+rule (หมวด ก ข้อ 23) is about review pictures, and no pictures are used, but the reviewers did not agree to their words being
+quoted in the clinic's own advertising. Plan: get the approval first; the clinic may also ask each reviewer through Google
+(owner reply) before launch. Re-read the listing and update the 5.0 / 12 figure and its date just before launch.

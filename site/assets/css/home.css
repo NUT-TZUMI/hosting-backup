@@ -80,6 +80,8 @@ a.info-row__value { color: var(--color-link); }
 .hero .hero__lead { margin-bottom: var(--space-4); color: var(--c-navy-200); }
 .hero .link-phone, .hero .link-phone:hover { color: var(--c-white); }
 .hero .link-phone .icon { color: var(--c-sky-300); }
+/* T-218 review: WhatsApp is a text link beside the phone, so LINE stays the one primary action */
+.hero .link-wa { min-height: var(--tap); }
 .hero__stage a:focus-visible { box-shadow: var(--focus-ring-on-navy); }
 .hero__open {
   display: inline-flex; align-items: center; gap: .65em; margin: 0;
@@ -346,7 +348,7 @@ a.info-row__value { color: var(--color-link); }
 .reviews__btn:hover { background: var(--c-navy-050); border-color: var(--c-navy-900); }
 .reviews__btn[aria-disabled="true"] { border-color: var(--c-gray-200); color: var(--c-gray-600); cursor: default; }
 .reviews__viewport {
-  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--space-2);
   margin-inline: calc(var(--space-2) * -1); padding: var(--space-2); border-radius: var(--radius);
 }
 .reviews__track {
