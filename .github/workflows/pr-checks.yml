@@ -21,6 +21,8 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/checks"
           "$RUNNER_TEMP/checks/bin/pip" install --only-binary=:all: -r tests/ci-requirements.txt
           echo "$RUNNER_TEMP/checks/bin" >> "$GITHUB_PATH"
+          npm install --no-save --no-audit --no-fund --prefix "$RUNNER_TEMP/jsdom" jsdom@25.0.1
+          echo "JSDOM_PATH=$RUNNER_TEMP/jsdom/node_modules/jsdom" >> "$GITHUB_ENV"
       - name: Validate tracked files and OpenAPI
         id: audit
         run: python tests/check_repo.py
@@ -34,8 +36,7 @@ jobs:
         run: |
           python site/design-system/tools/check_contrast.py
           python -m unittest discover -s site/tests -p 'test_*.py' -v
-          npm install --no-save --no-audit --no-fund --prefix "$RUNNER_TEMP/jsdom" jsdom@25.0.1
-          JSDOM_PATH="$RUNNER_TEMP/jsdom/node_modules/jsdom" node --test site/tests/*.test.js
+          node --test site/tests/*.test.js
       - name: Report on the PR checks tab
         if: always()
         run: |

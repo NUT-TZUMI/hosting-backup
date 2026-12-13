@@ -12,14 +12,30 @@ Written by Claude on Codex's behalf while Codex was out of quota (owner's reques
 - SQLite database at `BKN_DB_PATH` (default `data/private/bkn.sqlite`, ignored by git). Schema: `db/migrations/*.sql`.
 - Any WSGI host can run `api.app:App()`; `python -m api serve` runs a small threaded server for local use.
 
-## Try it locally (fake data)
+## Try it locally with synthetic data (T-108)
+
+The website accepts an absolute HTTPS API address. To exercise real submissions privately, use
+a development certificate trusted by your browser on this machine with IP SAN `127.0.0.1`.
+Keep both TLS files outside the repository and outside the directory being served. Do not
+bypass certificate warnings. For an automated test that handles its own temporary certificate
+and database, see [the integration test instructions](../docs/handoff/T-108.md).
+
 ```bash
-# from the repository root
-python -m api seed-demo                 # sample services + slots for the next 14 days (fake)
-python -m api serve --site site         # open http://127.0.0.1:8080/booking/
+# From the repository root, in a test shell. Supply paths to a local cert and its key.
+unset BKN_LINE_CHANNEL_TOKEN BKN_LINE_STAFF_TO
+export BKN_DB_PATH="$(mktemp -d)/demo.sqlite"
+python -m api seed-demo
+python -m api serve --site site --port 8443 --certfile "$LOCAL_CERT" --keyfile "$LOCAL_KEY"
+# Open https://127.0.0.1:8443/booking/ and /contact/ on this machine.
+# Stop the server with Ctrl+C. Inspect the pending requests in this same shell.
+python -m api list
 ```
-With `--site`, the server also serves the website and points the forms at this API
-(it adds `window.BKN_API_BASE = "/api/v1"` to each HTML page it serves). Without it, only `/api/v1/*` is served.
+
+HTTPS preview is restricted to 127.0.0.1. It fills the existing empty `bkn-api-base` meta tag
+in the response using the actual port. Source pages stay unchanged. Use only synthetic data,
+choose an open demo day and submit via the form. Do not send test requests via LINE.
+Plain `python -m api serve --site site` retains the LINE/phone hand-off. Omitting `--site`
+serves just the API. Neither command configures public hosting.
 
 ## Settings (environment variables)
 | name | default | meaning |
@@ -44,15 +60,15 @@ Services are added in code for now (`db.add_service`); real services and opening
 - Responses and logs never contain name, phone, LINE id, note or message. No IP address is stored.
 - One booking per place: the check and the insert run in one write transaction (`BEGIN IMMEDIATE`).
 - Errors use the contract codes with messages in th / en / lo (zh and vi fall back to Thai, as the contract says).
-- Staff notification is a log line (`api.app.notify`) until the owner picks a channel (Q-05).
+- Staff notifications contain only the event label and generated reference. Staff use the private queue to look up contact details.
 
 ## Before it goes online (owner decisions)
 Q-03 where it runs · Q-04 real services and hours · Q-05 where staff get new bookings · Q-06 how long data is kept.
-It must run behind HTTPS (the host's or a proxy's); the built-in server has no TLS.
+Use a production WSGI service behind managed HTTPS. The built-in server is for local testing only.
 
 ## LINE Official Account push to staff (T-208)
 
-When a visitor books or asks to be called back, the API can push the request to the clinic's
+When a visitor books or asks to be called back, the API can push a reference-only alert to the clinic's
 LINE Official Account @bknmuk chat for staff. It is off until both settings exist on the server:
 
 | Environment variable | What it is |
