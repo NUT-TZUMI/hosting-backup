@@ -2,7 +2,8 @@
 
   python -m api migrate                      create or update the database
   python -m api seed-demo                    add sample services and slots (fake data, for testing)
-  python -m api serve --site site            run the API, and the website, on http://127.0.0.1:8080
+  python -m api serve --site site            HTTP preview with LINE/phone hand-off
+  python -m api serve --site site --certfile CERT --keyfile KEY   private HTTPS with working forms
   python -m api open-slots SERVICE DATE FROM TO [--capacity N]   open real slots (staff)
   python -m api list                         new bookings and leads (staff, shows personal data)
   python -m api set-status REFERENCE confirmed|cancelled          (staff)
@@ -15,6 +16,7 @@ from __future__ import annotations
 import argparse
 import logging
 import mimetypes
+import ssl
 import sys
 from datetime import date, time
 from pathlib import Path
@@ -34,11 +36,11 @@ class _QuietHandler(WSGIRequestHandler):
         sys.stderr.write("%s %s\n" % (self.command, self.path.split("?")[0]))
 
 
-def site_app(api: App, root: Path):
-    """Serve the static site next to the API, for local testing. HTML pages get
-    window.BKN_API_BASE so the forms talk to this API instead of site/mock/."""
+def site_app(api: App, root: Path, https_port: int | None = None):
+    """Only enable the existing form configuration on the local TLS listener."""
     root = root.resolve()
-    inject = b'<head>\n  <script>window.BKN_API_BASE = "' + PREFIX.encode() + b'";</script>'
+    placeholder = b'<meta name="bkn-api-base" content="">'
+    configured = f'<meta name="bkn-api-base" content="https://127.0.0.1:{https_port}{PREFIX}">'.encode()
 
     def handler(environ, start_response):
         path = environ.get("PATH_INFO", "/")
@@ -58,12 +60,44 @@ def site_app(api: App, root: Path):
         data = target.read_bytes()
         kind = mimetypes.guess_type(target.name)[0] or "application/octet-stream"
         if kind == "text/html":
-            data = data.replace(b"<head>", inject, 1)
+            if https_port is not None:
+                data = data.replace(placeholder, configured, 1)
             kind += "; charset=utf-8"
         start_response(status, [("Content-Type", kind), ("Content-Length", str(len(data))), ("Cache-Control", "no-store")])
         return [data]
 
     return handler
+
+
+def local_server(settings: Settings, host: str, port: int, site: Path | None = None,
+                 certfile: Path | None = None, keyfile: Path | None = None):
+    """Build a local test server. Never derive the form destination from a request header."""
+    if bool(certfile) != bool(keyfile):
+        raise ValueError("supply both --certfile and --keyfile")
+    if site:
+        root = site.resolve()
+        for private in (Path(settings.db_path), keyfile, certfile):
+            if private and private.resolve().is_relative_to(root):
+                raise ValueError("keep the database and TLS files outside the served directory")
+    context = None
+    if certfile:
+        if host != "127.0.0.1":
+            raise ValueError("private HTTPS requires --host 127.0.0.1")
+        context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+        context.minimum_version = ssl.TLSVersion.TLSv1_2
+        context.load_cert_chain(certfile, keyfile)
+    api = App(settings)
+    server = make_server(host, port, api, server_class=_Server, handler_class=_QuietHandler)
+    try:
+        if context:
+            server.socket = context.wrap_socket(server.socket, server_side=True)
+            server.base_environ["HTTPS"] = "on"
+        if site:
+            server.set_app(site_app(api, site, server.server_port if context else None))
+        return server
+    except BaseException:
+        server.server_close()
+        raise
 
 
 def main(argv=None):
@@ -77,6 +111,8 @@ def main(argv=None):
     serve.add_argument("--host", default="127.0.0.1")
     serve.add_argument("--port", type=int, default=8080)
     serve.add_argument("--site", type=Path, help="also serve this folder (e.g. site) as the website")
+    serve.add_argument("--certfile", type=Path, help="local certificate with IP SAN 127.0.0.1")
+    serve.add_argument("--keyfile", type=Path, help="local certificate key outside the site and repo")
     slots = sub.add_parser("open-slots")
     slots.add_argument("service_id")
     slots.add_argument("day", type=date.fromisoformat, help="YYYY-MM-DD")
@@ -93,6 +129,16 @@ def main(argv=None):
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(message)s")
     settings = Settings.from_env()
+    if args.cmd == "serve":
+        try:
+            server = local_server(settings, args.host, args.port, args.site, args.certfile, args.keyfile)
+        except (OSError, ValueError) as exc:
+            parser.error(str(exc))
+        with server:
+            scheme = "https" if args.certfile else "http"
+            print(f"listening on {scheme}://{args.host}:{server.server_port}{'/' if args.site else PREFIX + '/health'}")
+            server.serve_forever()
+        return
     conn = db.connect(settings.db_path)
     applied = db.migrate(conn)
     if args.cmd == "migrate":
@@ -117,14 +163,6 @@ def main(argv=None):
     elif args.cmd == "purge":
         b, l = db.purge_older_than(conn, args.days)
         print(f"deleted {b} bookings and {l} leads")
-    elif args.cmd == "serve":
-        conn.close()
-        api = App(settings)
-        app = site_app(api, args.site) if args.site else api
-        with make_server(args.host, args.port, app, server_class=_Server, handler_class=_QuietHandler) as httpd:
-            print(f"listening on http://{args.host}:{args.port}{'/' if args.site else PREFIX + '/health'}")
-            httpd.serve_forever()
-        return
     conn.close()
 
 

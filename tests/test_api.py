@@ -2,12 +2,14 @@
 Run: python -m unittest discover -s tests -p 'test_api.py' -v. Uses a temporary database and fake data only."""
 import io
 import json
+import os
 import sys
 import tempfile
 import threading
 import unittest
 from datetime import datetime, time, timedelta
 from pathlib import Path
+from unittest.mock import patch
 
 import yaml
 from openapi_schema_validator import OAS30Validator
@@ -31,6 +33,9 @@ def schema_for(path, method, status):
 
 class ApiTest(unittest.TestCase):
     def setUp(self):
+        env = patch.dict(os.environ, BKN_LINE_CHANNEL_TOKEN="", BKN_LINE_STAFF_TO="")
+        env.start()
+        self.addCleanup(env.stop)
         self.tmp = tempfile.TemporaryDirectory()
         self.settings = Settings(db_path=str(Path(self.tmp.name) / "t.sqlite"),
                                  allowed_origins=("https://example.test",), rate_limit=50)
@@ -239,30 +244,27 @@ class ApiTest(unittest.TestCase):
             st, body, _ = self.call(method, path)
             self.assertEqual((st, body["error"]["code"]), (404, "not_found"))
 
-    def test_line_push_only_with_secrets(self):
-        import api.app as appmod
-        sent = []
-        real = appmod._line_push
-        appmod._line_push = lambda token, to, text, ident: sent.append((token, to, text, ident))
-        try:
-            import os
+    def test_alerts_only_send_generated_references_when_configured(self):
+        from queue import Queue
+
+        sent = Queue()
+        with patch("api.app._line_push", side_effect=lambda *args: sent.put(args)) as push:
             self.assertEqual(self.call("POST", "/api/v1/bookings", self.booking())[0], 201)
-            self.assertEqual(sent, [], "no push without the LINE secrets")
-            os.environ["BKN_LINE_CHANNEL_TOKEN"], os.environ["BKN_LINE_STAFF_TO"] = "test-token", "test-to"
-            body = self.booking()
-            st, res, _ = self.call("POST", "/api/v1/bookings", body)
-            for _ in range(50):
-                if sent:
-                    break
-                threading.Event().wait(0.02)
-            self.assertEqual(len(sent), 1)
-            self.assertIn(res["reference"], sent[0][2])
-            self.assertIn(SECRET_NAME, sent[0][2], "staff see who to call")
-            self.assertNotIn(SECRET_NAME, json.dumps(res), "the visitor's response still has no personal data")
-        finally:
-            appmod._line_push = real
-            os.environ.pop("BKN_LINE_CHANNEL_TOKEN", None)
-            os.environ.pop("BKN_LINE_STAFF_TO", None)
+            push.assert_not_called()
+            os.environ.update(BKN_LINE_CHANNEL_TOKEN="test-token", BKN_LINE_STAFF_TO="test-to")
+            with self.assertLogs("bkn.api", level="INFO") as logs:
+                st, booking, _ = self.call("POST", "/api/v1/bookings", self.booking(note="SYNTHETIC-NOTE"))
+                self.assertEqual(st, 201)
+                ref = booking["reference"]
+                self.assertEqual(sent.get(timeout=2), ("test-token", "test-to", f"คำขอนัดใหม่ (รอยืนยัน) {ref}", ref))
+                st, lead, _ = self.call("POST", "/api/v1/leads", dict(
+                    name=SECRET_NAME, phone=SECRET_PHONE, line_id="synthetic.line", topic="checkup-package",
+                    message="SYNTHETIC-MESSAGE", consent_pdpa=True, consent_version="privacy-bkn-2026-12-13"))
+                self.assertEqual(st, 201)
+                ident = lead["id"]
+                self.assertEqual(sent.get(timeout=2), ("test-token", "test-to", f"คำขอติดต่อกลับใหม่ {ident}", ident))
+            self.assertEqual([r.getMessage() for r in logs.records], [f"new booking {ref}", f"new lead {ident}"])
+            self.assertEqual(push.call_count, 2)
 
     def test_purge_and_migrate_twice(self):
         self.assertEqual(self.call("POST", "/api/v1/bookings", self.booking())[0], 201)
