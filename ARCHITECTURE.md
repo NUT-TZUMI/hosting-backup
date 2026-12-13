@@ -16,7 +16,7 @@
 ```
 
 - **Type:** static website, no build step, no framework, no backend, no database.
-- **Hosting:** GitHub Pages via Actions (`actions/upload-pages-artifact@v3`, `actions/deploy-pages@v4`).
+- **Hosting:** GitHub Pages via Actions (`actions/upload-pages-artifact` v3.0.1 and `actions/deploy-pages` v4.0.5, pinned to commit SHAs; run by hand only).
   The workflow copies only `index.html` and `colorectal-risk-quiz/` into `_site`, so docs (`*.md`, `docs/`) are **not** published to the site.
   Note: the repository itself is public, so docs are still readable on GitHub.
 - **Quiz page (`colorectal-risk-quiz/index.html`):**

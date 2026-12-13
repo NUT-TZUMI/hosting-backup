@@ -751,8 +751,8 @@ Tests: `site/tests/test_polish.py`, quiz checks in `tests/test_quiz.py` and `sit
 - LINE / WhatsApp send buttons that open a new window say so to screen readers ("(เปิดหน้าต่างใหม่)" / "(opens in a new window)" /
   "(ເປີດໜ້າຕ່າງໃໝ່)"), as the quiz buttons do. The brand lockup has a visually hidden separator, the privacy notice shows its
   date next to the version id, the 404 skip link points at the page itself under `<base>`, and `--fw-heavy` is 700.
-- Pages workflow: `actions/checkout` pinned to the same SHA as `pr-checks.yml`; `upload-pages-artifact@v3` and
-  `deploy-pages@v4` keep their tags (no SHA recorded in this repo yet: pin them before the first run). No `*.md` is published.
+- Pages workflow: every action is pinned to a commit SHA (`checkout` v4.2.2 as in `pr-checks.yml`, `upload-pages-artifact`
+  v3.0.1, `deploy-pages` v4.0.5). No `*.md` is published.
 
 ### T-217 (13 Dec 2026): patient impressions
 
