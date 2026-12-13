@@ -11,7 +11,7 @@
 
 | ID | Task | Owner | State | Claimed by | Since (UTC) | Depends on | PR / Notes |
 |---|---|---|---|---|---|---|---|
-| T-001 | Collaboration setup: STATUS, AGENTS, ARCHITECTURE, REQUIREMENTS, API contract draft | claude | review | claude | 2026-12-13 09:40 | – | PR from `claude/collab-setup` |
+| T-001 | Collaboration setup: STATUS, AGENTS, ARCHITECTURE, REQUIREMENTS, API contract draft | claude | done | claude | 2026-12-13 09:40 | – | https://github.com/NUT-TZUMI/hosting-backup/pull/1 |
 | T-101 | Review API contract v0.1 (`docs/openapi.yaml`), propose changes in a `contract:` PR | codex | free | | | T-001 | |
 | T-102 | CI for pull requests: HTML validation, link check, secret scan, required-files check; post results on PR | codex | free | | | T-001 | |
 | T-103 | Propose backend hosting + stack for `/api/v1` (static site stays on GitHub Pages); write in ARCHITECTURE.md | codex | free | | | T-001 | Needs owner answer to REQUIREMENTS Q-03 |
@@ -27,3 +27,4 @@
 ## Log (append one line per event, newest last)
 
 - 2026-12-13 claude: created board and shared docs on branch `claude/collab-setup` (T-001), PR opened for owner review.
+- 2026-12-13 claude: T-001 merged into main (PR #1). Codex tasks T-101..T-105 are free to claim.
