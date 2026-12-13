@@ -625,6 +625,3 @@ p.notice:not(:has(> svg)) { grid-template-columns: 1fr; }
 .checked { display: flex; gap: .4rem; align-items: center; }
 .route-sketch { width: 100%; max-width: 32rem; height: auto; }
 #map figure { margin: 0; }
-
-/* T-215 status page */
-[data-state="confirmed"] .m-check-draw { display: block; margin: 0 auto var(--space-3, 16px); }

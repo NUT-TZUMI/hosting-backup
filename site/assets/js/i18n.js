@@ -84,10 +84,10 @@
       mode_hospital_in_person_travel: "Yes. You arrange your own travel.",
       mode_hospital_in_person_what: "The clinic coordinates your referral, then you see the doctor at the hospital.",
       route_where: "Where", route_travel: "Travel to Khon Kaen", route_what: "What happens",
-      route_not_online: "This option cannot be booked on the website yet. Contact us on",
-      contact_back: "ask our staff to contact you back",
+      route_not_online: "This option can't be booked online yet. Message us on",
+      contact_back: "request a call-back",
       service_picked: "Service selected: {service}",
-      service_not_online: "“{service}” cannot be booked on the website yet. Contact us on"
+      service_not_online: "“{service}” can't be booked online yet. Message us on"
     },
     lo: {
       line_booking_title: "ຂໍນັດພົບທ່ານໝໍ (ສົ່ງຈາກເວັບໄຊ)",

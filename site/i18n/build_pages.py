@@ -89,10 +89,10 @@ STRINGS = {
     # ---------- booking: T-214 service carried from the home page, route comparison ----------
     '<a href="#service-list">เปลี่ยนบริการ</a>': ('<a href="#service-list">Change service</a>', '<a href="#service-list">ປ່ຽນບໍລິການ</a>'),
     "<span>บริการนี้ยังนัดผ่านเว็บไซต์ไม่ได้ ติดต่อทาง</span>": (
-        "<span>This service cannot be booked on the website yet. Contact us on</span>",
+        "<span>This service can't be booked online yet. Message us on</span>",
         "<span>ບໍລິການນີ້ຍັງນັດຜ່ານເວັບໄຊບໍ່ໄດ້ ຕິດຕໍ່ທາງ</span>"),
     '<a id="service-offline-contact" href="../contact/?topic=booking">ฝากให้เจ้าหน้าที่ติดต่อกลับ</a>': (
-        '<a id="service-offline-contact" href="../contact/?topic=booking">ask our staff to contact you back</a>',
+        '<a id="service-offline-contact" href="../contact/?topic=booking">request a call-back</a>',
         '<a id="service-offline-contact" href="../contact/?topic=booking">ຝາກໃຫ້ພະນັກງານຕິດຕໍ່ກັບ</a>'),
     "สองทางนี้ต่างกันที่สถานที่และการเดินทาง เลือกหนึ่งทาง เจ้าหน้าที่จะตอบกลับเพื่อยืนยัน": (
         "The two options differ in where you go and whether you travel to Khon Kaen. Choose one, and our staff will reply to confirm.",
@@ -279,6 +279,9 @@ def build(page: str, lang: str) -> str:
     head = src[: src.index("<body")]
     head = head.replace('<html lang="th">', f'<html lang="{lang}">', 1)
     head = re.sub(r'(href|src)="\.\./assets/', r'\1="../../assets/', head)
+    if lang == "lo":  # like lo/index.html: the Lao face is needed on first paint
+        thai_font = '  <link rel="preload" href="../../assets/fonts/NotoSansThai.woff2" as="font" type="font/woff2" crossorigin>\n'
+        head = head.replace(thai_font, thai_font + thai_font.replace("NotoSansThai.woff2", "NotoSansLao.woff2"), 1)
     body_tag = re.search(r"<body[^>]*>", src).group(0)
     between = src[src.index("</header>", src.index('<header class="site-header">')) + len("</header>"): src.index("<main")]
     main = src[src.index("<main"): src.index("</main>") + len("</main>")]

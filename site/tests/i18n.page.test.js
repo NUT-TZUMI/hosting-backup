@@ -181,7 +181,7 @@ test("Lao booking: ?service=referral is pre-selected; note, routes and LINE mess
 });
 
 test("Lao and English API mode: a service the API does not book is explained in the page language", { skip }, async () => {
-  for (const [lang, re] of [["en", /cannot be booked on the website yet/], ["lo", /ຍັງນັດຜ່ານເວັບໄຊບໍ່ໄດ້/]]) {
+  for (const [lang, re] of [["en", /can.t be booked online yet\. Message us on/], ["lo", /ຍັງນັດຜ່ານເວັບໄຊບໍ່ໄດ້/]]) {
     const { document: d, window } = await H.load(lang + "/booking/index.html", "?mock=1&service=telemedicine");
     await H.until(() => !d.getElementById("service-offline").hidden);
     const t = d.getElementById("service-offline").textContent;
