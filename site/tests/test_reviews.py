@@ -84,8 +84,10 @@ class Reviews(unittest.TestCase):
             sec = section(HOMES[code].read_text(encoding="utf-8"))
             self.assertEqual(sec.count('<li class="review-card"'), 5, code)
             self.assertEqual(len(parse(sec).quotes), 5, code)
-            note = "Translated from a Thai review" if code == "en" else "ແປຈາກຣີວິວພາສາໄທ"
-            self.assertEqual(sec.count(note), 5, code)
+            note = "Translated from Thai reviews." if code == "en" else "ແປຈາກຣີວິວພາສາໄທ."
+            self.assertEqual(sec.count(note), 1, code)            # T-219 round 4: once under the heading
+            self.assertIn(f'<p class="reviews__tr">{note}</p>', sec, code)
+            self.assertNotIn("review-card__tr", sec, code)
             md = SOURCES.read_text(encoding="utf-8")
             for q in parse(sec).quotes:
                 self.assertIn(q.strip(), md, (code, q))   # translations are recorded in the sources file too

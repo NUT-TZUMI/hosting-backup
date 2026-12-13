@@ -1,8 +1,10 @@
 /* ==========================================================================
    motion.css — playful micro-motion ("ดุ๊กดิ๊กน่ารัก") for
    คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร (Bangkok Khon Kaen Clinic, Mukdahan Branch).
-   36 effects (T-219 removed the unused 17 card-tilt, 24 typing-dots, 31 skeleton-shimmer, 32 toggle-squish,
-   35 check-draw and 36 confetti-mini; the numbers of the others stay as in the catalogue). Catalogue: motion/catalogue.md.
+   34 effects (T-219 removed the unused 17 card-tilt, 24 typing-dots, 31 skeleton-shimmer, 32 toggle-squish,
+   35 check-draw and 36 confetti-mini; T-219 round 4 removed 28 blink-dot, which read as "open now" at any hour, and
+   37 count-up, which showed wrong travel times mid-count; the numbers of the others stay as in the catalogue).
+   Catalogue: motion/catalogue.md.
 
    House rules kept here:
    - movement uses transform and opacity only (GPU friendly);
@@ -42,12 +44,12 @@
 /* Inline wrappers need a box to move. :where() keeps specificity 0 so .btn/.badge layouts win. */
 :where(span, i, b, em, strong, small, time, abbr):where(.m-bounce-icon, .m-heartbeat, .m-stethoscope-swing,
   .m-syringe-tap, .m-wiggle-hover, .m-float, .m-wave-hand, .m-scroll-cue, .m-phone-ring, .m-map-pin-drop,
-  .m-clock-tick, .m-calendar-flip, .m-badge-pulse, .m-sticker-peel, .m-count-up, .m-fade-up, .m-pop-in,
+  .m-clock-tick, .m-calendar-flip, .m-badge-pulse, .m-sticker-peel, .m-fade-up, .m-pop-in,
   .m-jelly, .m-hover-lift, .m-arrow) { display: inline-block; }
 
 /* Effects that draw on ::before / ::after or hold a child layer */
 .m-shine, .m-ripple, .m-hover-lift, .m-focus-glow, .m-map-pin-drop, .m-photo-kenburns, .m-photo-reveal-mask,
-.m-sticker-peel, .m-tooltip-pop, .m-blink-dot, .m-underline-draw { position: relative; }
+.m-sticker-peel, .m-tooltip-pop, .m-underline-draw { position: relative; }
 .m-shine, .m-ripple, .m-photo-kenburns, .m-photo-reveal-mask { overflow: hidden; }
 
 /* 06/07 photo wrappers */
@@ -103,13 +105,6 @@
 /* 27 clock hand: <g class="m-hand"> or <path class="m-hand"> drawn pointing up from the centre */
 .m-clock-tick .m-hand { transform-box: fill-box; transform-origin: 50% 100%; }
 
-/* 28 open-every-day dot */
-.m-blink-dot {
-  display: inline-block; flex: none; width: .7em; height: .7em; border-radius: 50%;
-  background: var(--m-green); vertical-align: .02em;
-}
-.m-blink-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: inherit; opacity: 0; }
-
 /* 29 calendar tile flips from its top edge */
 .m-calendar-flip { transform-origin: 50% 0; }
 
@@ -143,9 +138,6 @@
   content: ""; position: absolute; inset: -5px; border-radius: calc(var(--radius, 12px) + 5px); pointer-events: none;
   box-shadow: 0 0 0 4px rgba(29, 111, 209, .28), 0 0 18px rgba(29, 111, 209, .32); opacity: 0;
 }
-
-/* 37 numbers keep their width while counting */
-.m-count-up { font-variant-numeric: tabular-nums; }
 
 /* 39 tooltip: <button class="m-tooltip-pop" data-tip="…" aria-label="…">. Text also needs aria-label or visible text. */
 .m-tooltip-pop::after {
@@ -286,9 +278,6 @@
   /* 27 clock-tick */
   .m-clock-tick.is-in:not(.m-done) .m-hand, .m-clock-tick:hover .m-hand, .m-host:hover .m-clock-tick .m-hand { animation: m-tick 700ms steps(12, end); }
 
-  /* 28 blink-dot (a soft sonar ring, not a flash) */
-  .m-blink-dot::after { animation: m-sonar 1.8s var(--m-ease) 3; }
-
   /* 29 calendar-flip */
   html.m-js .m-calendar-flip:not(.is-in) { opacity: 0; }
   .m-calendar-flip.is-in:not(.m-done) { animation: m-cal-drop 600ms var(--m-back) backwards; }
@@ -306,9 +295,6 @@
   .m-shake-error[aria-invalid="true"], .field--invalid.m-shake-error, .field--invalid .m-shake-error {
     animation: m-shake 420ms var(--m-ease);
   }
-
-  /* 37 count-up (numbers by motion.js; this is the little settle at the end) */
-  .m-count-up.is-counted { animation: m-count-settle 320ms var(--m-back); }
 
   /* 38 badge-pulse */
   .m-badge-pulse { animation: m-swell 2.6s ease-in-out 3; }
@@ -394,7 +380,6 @@
 }
 @keyframes m-pin-shadow { 0% { opacity: 0; transform: scale(.3); } 55% { opacity: 1; transform: scale(1.1); } 75% { transform: scale(.85); } 100% { opacity: 1; transform: none; } }
 @keyframes m-tick { from { transform: rotate(0); } to { transform: rotate(360deg); } }
-@keyframes m-sonar { 0% { opacity: .55; transform: scale(1); } 100% { opacity: 0; transform: scale(2.6); } }
 @keyframes m-cal-drop {
   0% { opacity: 0; transform: perspective(500px) rotateX(-95deg); }
   65% { opacity: 1; transform: perspective(500px) rotateX(12deg); } 100% { opacity: 1; transform: perspective(500px) rotateX(0); }
@@ -406,7 +391,6 @@
   0%, 100% { transform: none; } 15% { transform: translateX(-7px); } 35% { transform: translateX(6px); }
   55% { transform: translateX(-4px); } 75% { transform: translateX(3px); }
 }
-@keyframes m-count-settle { from { transform: scale(1.14); } to { transform: none; } }
 @keyframes m-swell { 0%, 40%, 100% { transform: none; } 20% { transform: scale(1.07); } }
 @keyframes m-tip-pop { from { opacity: 0; transform: translateX(-50%) translateY(6px) scale(.85); } to { opacity: 1; transform: translateX(-50%); } }
 @keyframes m-sticker-slap {

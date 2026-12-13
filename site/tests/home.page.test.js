@@ -70,9 +70,10 @@ test("reduced motion: nothing is split or hidden", { skip }, async () => {
   window.close();
 });
 
-test("count-up only counts to the number printed in the page", { skip }, async () => {
+test("facts never count up: the printed number is the only number shown (T-219 round 4)", { skip }, async () => {
   const { window, document: d } = await open("index.html");
-  d.querySelectorAll("[data-count-to]").forEach((el) => assert.strictEqual(el.textContent.trim(), el.getAttribute("data-count-to")));
+  assert.strictEqual(d.querySelectorAll("[data-count-to], .m-count-up").length, 0);
+  assert.match(d.body.textContent, /20 นาที/);
   window.close();
 });
 

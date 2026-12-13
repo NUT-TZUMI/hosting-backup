@@ -68,7 +68,7 @@ test("default: LINE message carries topic, name, phone and LINE ID only; honest 
   const rows = decodeURIComponent(out.href.split("?")[1]).split("\n");
   assert.deepStrictEqual(rows, [
     "ขอให้คลินิกติดต่อกลับ (ส่งจากเว็บไซต์)",
-    "เรื่อง: ประกัน / แฟกซ์เคลม",
+    "เรื่อง: แฟกซ์เคลมประกัน",
     "ชื่อ: ทดสอบ",
     "โทร: 096-293-2888",
     "LINE ID: test-line"

@@ -8,7 +8,6 @@
    ========================================================================== */
 
 /* ---------- motion.css tuning ---------- */
-.open-dot.m-blink-dot { background: var(--c-sun-400); }
 .m-back-to-top-hop { right: auto; left: var(--float-offset); }
 @media (max-width: 1023px) {
   .has-emergency-bar .m-back-to-top-hop { bottom: calc(var(--mbar-h) + var(--float-offset) + env(safe-area-inset-bottom)); }
@@ -16,7 +15,6 @@
 /* idle loops play at most 3 times, then rest (DESIGN.md 6.5) */
 @media screen and (prefers-reduced-motion: no-preference) {
   .m-heartbeat, .m-float, .m-scroll-cue, .m-badge-pulse, .m-phone-ring.m-phone-ring--loop,
-  .m-blink-dot::after,
   .m-arrow-nudge .m-arrow, .m-arrow-nudge::after { animation-iteration-count: 3; }
 }
 
@@ -380,7 +378,8 @@ a.info-row__value { display: inline-flex; align-items: center; min-height: var(-
 }
 .review-card__meta { display: grid; min-width: 0; }
 .review-card__name { font-family: var(--font-heading); font-weight: var(--fw-bold); color: var(--c-navy-900); }
-.review-card__src, .review-card__tr { font-size: var(--fs-small); color: var(--color-text-muted); }
+.review-card__src { font-size: var(--fs-small); color: var(--color-text-muted); }
+.reviews__tr { margin: var(--space-2) 0 0; font-size: var(--fs-small); color: var(--color-text-muted); }   /* EN / LO: said once, not on each card */
 .reviews__note { margin: var(--space-4) 0 0; color: var(--color-text-muted); }
 @media (min-width: 640px) { .review-card { flex-basis: calc((100% - var(--space-4)) / 2); } }
 @media (min-width: 1024px) { .review-card { flex-basis: calc((100% - 2 * var(--space-4)) / 3); } }

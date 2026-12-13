@@ -15,6 +15,12 @@
   <link rel="preload" href="../assets/fonts/NotoSansThai.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/NotoSansThaiLooped.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/NotoSansLao.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร">
+  <meta property="og:locale" content="lo_LA">
+  <meta property="og:title" content="ບໍ່ພົບໜ້ານີ້ · คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร">
+  <meta property="og:description" content="ບໍ່ພົບໜ້າທີ່ທ່ານຊອກຫາ. ກັບໜ້າຫຼັກ ຫຼື ໂທ +66 96 293 2888.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/css/tokens.css">
   <link rel="stylesheet" href="../assets/css/base.css">
   <link rel="stylesheet" href="../assets/css/components.css">
@@ -25,11 +31,12 @@
 </head>
 <body class="has-emergency-bar page-404">
   <a class="skip-link" href="404.html#main">ຂ້າມໄປເນື້ອຫາຫຼັກ</a>
+  <script>/* under <base>, "#main" would leave this page: point the skip link at this very URL */document.querySelector(".skip-link").href=location.href.split("#")[0]+"#main";</script>
 
   <header class="site-header">
     <div class="utility-bar">
       <div class="container utility-bar__inner">
-        <p class="utility-bar__hours"><span class="open-dot m-blink-dot" aria-hidden="true"></span><span><span class="utility-bar__hours-long">ເປີດທຸກມື້ </span>08:00–20:00 ໂມງ</span></p>
+        <p class="utility-bar__hours"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-clock"/></svg><span><span class="utility-bar__hours-long">ເປີດທຸກມື້ </span>08:00–20:00 ໂມງ</span></p>
         <div class="utility-bar__end">
           <a class="utility-bar__hotline" href="tel:1719" aria-label="ໂທສາຍດ່ວນໂຮງໝໍກຸງເທບ 1719 (ໂທຈາກເບີໄທ)"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-phone"/></svg><span class="utility-bar__hours-long">ສາຍດ່ວນໂຮງໝໍກຸງເທບ</span> <b>1719</b></a>
           <div class="m-lang-switch-flip">
@@ -44,7 +51,7 @@
           <a class="brand" href="./" aria-label="ໜ້າຫຼັກ คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร">
             <img class="brand__logo" src="../assets/img/logo-bkn.svg" alt="" width="129" height="42">
             <span class="brand__rule" aria-hidden="true"></span>
-            <span class="brand__name"><span class="brand__name-main" lang="th">คลินิกเวชกรรมกรุงเทพขอนแก่น</span><span lang="th">สาขามุกดาหาร</span></span>
+            <span class="brand__name"><span class="brand__name-main" lang="th">คลินิกเวชกรรมกรุงเทพขอนแก่น</span><span class="visually-hidden"> </span><span lang="th">สาขามุกดาหาร</span></span>
           </a>
           <div class="site-header__actions">
             <a class="phone-pill m-jelly" href="tel:+66962932888" aria-label="ໂທຫາຄລີນິກ +66 96 293 2888"><span class="m-phone-ring"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-phone"/></svg></span>ໂທ<span class="btn__label-long">&nbsp;+66 96 293 2888</span></a>
@@ -52,7 +59,7 @@
               <summary aria-label="ເມນູ"><svg class="icon nav-drawer__open" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-bars"/></svg><svg class="icon nav-drawer__close" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-xmark"/></svg></summary>
               <div class="nav-drawer__panel">
                 <nav aria-label="ເມນູ">
-                  <ul class="nav-drawer__list"><li><a href="./"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-house"/></svg><span>ໜ້າຫຼັກ</span></a></li><li><a href="booking/"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-calendar-check"/></svg><span>ນັດໝາຍ</span></a></li><li><a href="./#services"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-stethoscope"/></svg><span>ບໍລິການ</span></a></li><li><a href="./#referral"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-hospital"/></svg><span>ສົ່ງຕໍ່ໂຮງໝໍ</span></a></li><li><a href="savannakhet/"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-language"/></svg><span>ຄົນເຈັບຈາກ ສປປ ລາວ</span></a></li><li><a href="./#visit"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-location-dot"/></svg><span>ການເດີນທາງ</span></a></li><li><a href="contact/"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-comment-dots"/></svg><span>ຝາກໃຫ້ຄລີນິກໂທກັບ</span></a></li></ul>
+                  <ul class="nav-drawer__list"><li><a href="./"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-house"/></svg><span>ໜ້າຫຼັກ</span></a></li><li><a href="booking/"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-calendar-check"/></svg><span>ນັດໝາຍ</span></a></li><li><a href="./#services"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-stethoscope"/></svg><span>ບໍລິການ</span></a></li><li><a href="./#referral"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-hospital"/></svg><span>ສົ່ງຕໍ່ໂຮງໝໍ</span></a></li><li><a href="savannakhet/"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-language"/></svg><span>ຄົນເຈັບຈາກ ສປປ ລາວ</span></a></li><li><a href="./#visit"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-location-dot"/></svg><span>ການເດີນທາງ</span></a></li><li><a href="contact/"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-comment-dots"/></svg><span>ຝາກໃຫ້ຄລີນິກຕິດຕໍ່ກັບ</span></a></li></ul>
                 </nav>
                 <div class="nav-drawer__actions">
                   <a class="btn btn--line btn--block" href="https://line.me/R/ti/p/@bknmuk" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-line"/></svg>ແຊັດ LINE @bknmuk</a>
@@ -118,7 +125,7 @@
           <img src="../assets/img/logo-bkn.svg" alt="ໂຮງໝໍກຸງເທບຂອນແກ່ນ" width="129" height="42" loading="lazy" decoding="async">
         </div>
         <h2 lang="th">คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร</h2>
-        <p>ໃນເຄືອໂຮງໝໍກຸງເທບຂອນແກ່ນ · Member of BDMS</p>
+        <p>ໃນເຄືອໂຮງໝໍກຸງເທບຂອນແກ່ນ</p>
         <p>35 ຖະໜົນພິທັກພະນົມເຂດ ເມືອງມຸກດາຫານ ແຂວງມຸກດາຫານ 49000 ປະເທດໄທ<br>ເປີດທຸກມື້ 08:00–20:00 ໂມງ</p>
         <ul class="site-footer__icons"><li><a class="m-tooltip-pop" href="https://www.facebook.com/profile.php?id=61561921286725" rel="noopener" aria-label="Facebook ຄລີນິກ" data-tip="Facebook ຄລີນິກ"><span class="m-wiggle-hover"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-facebook"/></svg></span></a></li><li><a class="m-tooltip-pop" href="https://line.me/R/ti/p/@bknmuk" rel="noopener" aria-label="LINE @bknmuk" data-tip="LINE @bknmuk"><span class="m-wiggle-hover"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-line"/></svg></span></a></li><li><a class="m-tooltip-pop" href="https://wa.me/66962932888" rel="noopener" aria-label="WhatsApp" data-tip="WhatsApp"><span class="m-wiggle-hover"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-whatsapp"/></svg></span></a></li><li><a class="m-tooltip-pop" href="https://maps.app.goo.gl/CEeWfKvtxEbkavT38" rel="noopener" aria-label="Google Maps" data-tip="Google Maps"><span class="m-wiggle-hover"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-map-location-dot"/></svg></span></a></li></ul>
       </div>
@@ -128,7 +135,7 @@
       </div>
       <div class="span-3">
         <h2>ລິ້ງ</h2>
-        <ul class="site-footer__list m-stagger"><li><a class="m-underline-draw" href="booking/">ນັດໝາຍ</a></li><li><a class="m-underline-draw" href="contact/">ຝາກໃຫ້ຄລີນິກໂທກັບ</a></li><li><a class="m-underline-draw" href="savannakhet/">ຄູ່ມືເດີນທາງ ສຳລັບຄົນເຈັບຈາກສະຫວັນນະເຂດ</a></li><li><a class="m-underline-draw" href="privacy/">ປະກາດຄວາມເປັນສ່ວນຕົວ</a></li><li><a class="m-underline-draw" href="https://www.facebook.com/profile.php?id=61561921286725" rel="noopener">Facebook ຄລີນິກ</a></li></ul>
+        <ul class="site-footer__list m-stagger"><li><a class="m-underline-draw" href="booking/">ນັດໝາຍ</a></li><li><a class="m-underline-draw" href="contact/">ຝາກໃຫ້ຄລີນິກຕິດຕໍ່ກັບ</a></li><li><a class="m-underline-draw" href="savannakhet/">ຄູ່ມືເດີນທາງ ສຳລັບຄົນເຈັບຈາກສະຫວັນນະເຂດ</a></li><li><a class="m-underline-draw" href="privacy/">ປະກາດຄວາມເປັນສ່ວນຕົວ</a></li></ul>
       </div>
     </div>
     <div class="container site-footer__bottom">

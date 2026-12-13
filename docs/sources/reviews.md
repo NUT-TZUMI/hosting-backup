@@ -26,8 +26,8 @@ added, cut or corrected. The relative date is the one Google Maps showed on 13 D
 | 4 | คุณ จ. | about 2 years before | คุณหมอน่ารักมากค่ะ พนักงานบริการดีมากค่ะ | Google Maps listing above |
 | 5 | คุณ A. | about 2 years before | เป็นอีกหนึ่งทางเลือกที่น่าสนใจและแนะนำบอกต่อกันค่ะ | Google Maps listing above |
 
-English and Lao pages show a translation of each quote with the line "Translated from a Thai review" /
-"ແປຈາກຣີວິວພາສາໄທ". The initials there are P., C., A., J., A. (English) and ປ., C., A., ຈ., A. (Lao).
+English and Lao pages show a translation of each quote; one line under the rating says "Translated from Thai reviews." /
+"ແປຈາກຣີວິວພາສາໄທ." (T-219 round 4: once for the section, not on every card). The initials there are P., C., A., J., A. (English) and ປ., C., A., ຈ., A. (Lao).
 The translations were written by Claude and kept plain and close to the Thai; a native English and Lao reader should
 check them before launch.
 

@@ -104,7 +104,7 @@ class HomePages(unittest.TestCase):
         self.assertEqual(ids(HOMES["th"]), ["services", "reviews", "referral", "lao", "line", "visit"])
         for code in ("en", "lo"):
             self.assertEqual(ids(HOMES[code]), ids(HOMES["th"]), code)
-            for cls in ("info-row", "tile", "service-card", "m-count-up"):
+            for cls in ("info-row", "tile", "service-card"):
                 self.assertEqual(len(parse(HOMES[code]).find(cls=cls)), len(parse(HOMES["th"]).find(cls=cls)), (code, cls))
 
     def test_at_most_two_small_labels(self):
@@ -190,7 +190,8 @@ class HomePages(unittest.TestCase):
             self.assertEqual(d.tags[0][1].get("lang"), code, path)
             # the base script sits before the first relative URL so CSS and links work from any depth
             self.assertLess(html.index("createElement(\"base\")"), html.index("<link "), path)
-            self.assertIn('href="404.html#main"', html, path)
+            self.assertIn('href="404.html#main"', html, path)   # without JS
+            self.assertIn('document.querySelector(".skip-link").href=location.href.split("#")[0]+"#main"', html, path)
             self.assertTrue(d.find("a", href="./"), path)
 
     def test_chrome_blocks_stay_copyable(self):

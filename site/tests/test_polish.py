@@ -86,13 +86,15 @@ class EnglishCopy(unittest.TestCase):
 
     def test_home_wording(self):
         en = read(HOMES["en"])
-        for text in ("A Bangkok Hospital Khon Kaen network clinic with doctor-led care and Lao-speaking staff. "
+        for text in ("A Bangkok Hospital Khon Kaen network clinic where doctors see every patient, with Lao-speaking staff. "
                      "Book ahead on LINE, WhatsApp or by phone.",
                      ">General medical care<", "Vaccines include 4-strain flu, 9-strain HPV and shingles.",
-                     "Healthy-aging and preventive care.", ">Direct billing to insurers (fax claim)<",
+                     "Healthy aging and preventive care.", ">Direct billing to insurers (fax claim)<",
                      "Use your health insurance with participating insurers, subject to your policy terms. "
                      "Our staff check your coverage before your visit.",
-                     "average from 12 Google Maps reviews (as of", "<p>Good, quick service and friendly staff.</p>"):
+                     "average of 12 Google Maps reviews (as of <time datetime=\"2026-12-13\">December 13, 2026</time>)",
+                     "<strong>Booking ahead can shorten your wait.</strong>", "by credit card, or by scanning a QR code.",
+                     "<p>Good, quick service and friendly staff.</p>"):
             self.assertIn(text, en, msg=text)
         self.assertNotIn("by doctors", en)
         self.assertIn("| 1 | Good, quick service and friendly staff. |", read(ROOT / "docs/sources/reviews.md"))
@@ -125,6 +127,34 @@ class EnglishCopy(unittest.TestCase):
         self.assertIn("Tell us your insurer and the service you need, and our staff will check what your policy covers.", html)
         self.assertNotIn("As per your policy terms.", html)
 
+    def test_round_4_english(self):
+        """T-219 round 4: US dates, one spelling of callback, one name per service, guide rows as sentences."""
+        months = "January|February|March|April|May|June|July|August|September|October|November|December"
+        for path in sorted((SITE / "en").rglob("*.html")):
+            html = read(path)
+            self.assertNotRegex(html, rf"\b\d{{1,2}} ({months}) \d{{4}}", msg=f"{path}: US dates (December 13, 2026)")
+            self.assertNotRegex(html, r"(?i)call-back|healthy-aging|QR code scan", msg=str(path))
+            self.assertNotRegex(html, r">(Vaccines|Vaccinations|Health check-ups|Health checkups?)<", msg=str(path))
+        for path in (HOMES["en"], SITE / "en/booking/index.html", SITE / "en/contact/index.html"):
+            self.assertRegex(read(path), r">Vaccination<", msg=str(path))
+            self.assertRegex(read(path), r">Health check-up<", msg=str(path))
+        guide = read(SITE / "en/savannakhet/index.html")
+        values = re.findall(r'class="info-row__value">(.*?)</span>', guide)
+        self.assertTrue(values)
+        for value in values:
+            self.assertTrue(value.endswith("."), msg=value)
+        self.assertIn("Lao ordinary passport holders don't need a visa (Thailand–Laos visa exemption agreement).", guide)
+        self.assertIn('our staff will check what your policy covers.</span><span class="guide-row__more">Subject to your policy terms.</span>', guide)
+        contact = read(SITE / "en/contact/index.html")
+        self.assertIn("<h1>Ask the clinic to contact you</h1>", contact)
+        self.assertIn("<span>Ask the clinic to contact you</span>", contact)   # menu label = heading
+        for lang, h1 in (("", "ฝากให้คลินิกติดต่อกลับ"), ("lo/", "ຝາກໃຫ້ຄລີນິກຕິດຕໍ່ກັບ")):
+            html = read(SITE / f"{lang}contact/index.html")
+            self.assertIn(f"<h1>{h1}</h1>", html, msg=lang)
+            self.assertIn(f"<span>{h1}</span>", html, msg=lang)
+        self.assertIn("<strong>นัดก่อนมาช่วยให้รอน้อยลง</strong>", read(HOMES["th"]))
+        self.assertIn(">แฟกซ์เคลมประกัน</option>", read(SITE / "contact/index.html"))
+
     def test_i18n_plural_and_full(self):
         js = read(SITE / "assets/js/i18n.js")
         self.assertIn('retry_in_one: "Try again in 1 second"', js)
@@ -140,9 +170,8 @@ class HomeFacts(unittest.TestCase):
         for lang, path in HOMES.items():
             html = read(path)
             self.assertNotRegex(html, r"(?i)x-ray|เอกซเรย์|ເອັກສະເຣ", msg=lang)
-            self.assertNotIn('data-count-to="12"', html, msg=lang)
-            self.assertNotIn('data-count-to="7"', html, msg=lang)
-            self.assertIn('data-count-to="20"', html, msg=lang)   # minutes from the bridge stays
+            self.assertNotIn('data-count-to', html, msg=lang)     # round 4: no fact counts up (a wrong value mid-count)
+            self.assertNotIn('m-count-up', html, msg=lang)
 
     def test_hero_has_one_contact_line_with_two_links(self):
         for lang, path in HOMES.items():
@@ -174,8 +203,52 @@ def used_classes():
     return used
 
 
+def added_classes():
+    """Stricter than used_classes(): a class counts only if some page carries it in a class attribute, or a script
+    puts it on an element (classList.add / toggle / replace, className, setAttribute("class"), class="..." markup,
+    MMotion replay(el, "cls")). A JS string that merely names a class, as in the old reveal.js helper that looked for
+    `.reveal` and set `js` on <html> for a `.js .reveal` rule no page used, does not keep a selector alive."""
+    added = set()
+    scripts = []
+    for path in [p for p in SITE.rglob("*.html") if "tests" not in p.parts]:
+        text = read(path)
+        for value in re.findall(r'class="([^"]*)"', text):
+            added.update(value.split())
+        scripts += re.findall(r"<script\b[^>]*>(.*?)</script>", text, re.S)
+    scripts += [read(p) for p in (SITE / "assets/js").glob("*.js")]
+    for js in scripts:
+        for args in re.findall(r"classList\.(?:add|toggle|replace)\(([^)]*)\)", js) + re.findall(r"replay\([^,()]+,([^)]*)\)", js):
+            for lit in re.findall(r"[\"']([\w -]+)[\"']", args):
+                added.update(lit.split())
+        for rhs in re.findall(r"className\s*\+?=\s*([^;\n]*)", js) + re.findall(r"setAttribute\(\s*[\"']class[\"']\s*,\s*([^)]*)\)", js):
+            for lit in re.findall(r"[\"']([^\"']*)[\"']", rhs):
+                added.update(re.findall(r"[\w-]+", lit))
+        for value in re.findall(r'class=\\?"([^"\\]*)', js):
+            added.update(value.split())
+    return added
+
+
+def css_selector_classes():
+    for css in sorted((SITE / "assets/css").glob("*.css")):
+        text = re.sub(r"/\*.*?\*/", "", read(css), flags=re.S)
+        text = re.sub(r"url\([^)]*\)", "", text)
+        for selector in re.findall(r"([^{}]+)\{", text):
+            if selector.strip().startswith("@"):
+                continue
+            for cls in re.findall(r"\.([a-zA-Z][\w-]*)", selector):
+                yield cls, css.name
+
+
 class CleanUp(unittest.TestCase):
     longMessage = False
+
+    def test_every_selector_class_is_put_on_some_element(self):
+        """T-219 round 4: catches `.js .reveal`-style rules whose classes only live in a script's strings."""
+        added = added_classes()
+        dead = {cls: name for cls, name in css_selector_classes() if cls not in added}
+        self.assertEqual(dead, {}, msg=f"CSS classes no page or script ever sets: {dead}")
+        self.assertNotIn("--dur-reveal", read(SITE / "assets/css/tokens.css"))
+        self.assertNotRegex(read(SITE / "assets/js/reveal.js"), r"[\"']\.reveal[\"']|\.add\([\"']js[\"']\)")
 
     def test_no_unused_class_selectors(self):
         used = used_classes()
@@ -232,6 +305,124 @@ class CleanUp(unittest.TestCase):
         html = read(SITE / "design-system/index.html")
         for gone in ('class="placeholder"', "doctor-card", "service-list"):
             self.assertNotIn(gone, html, msg=gone)
+
+
+class RoundFour(unittest.TestCase):
+    """T-219 round 4 of the strict review."""
+    longMessage = False
+    NAME, NAME_EN = "คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร", "Bangkok Khon Kaen Clinic, Mukdahan Branch"
+
+    def test_open_graph_favicon_and_theme_colour_on_every_page(self):
+        import html as h
+        locale = {"th": "th_TH", "en": "en_US", "lo": "lo_LA"}
+        for path in all_pages():
+            text = read(path)
+            head = text[: text.index("</head>")]
+            lang = re.search(r'<html lang="(\w+)"', text).group(1)
+            meta = lambda prop: h.unescape(re.search(rf'<meta property="og:{prop}" content="([^"]*)">', head).group(1))
+            self.assertEqual(meta("type"), "website", msg=path)
+            self.assertEqual(meta("locale"), locale[lang], msg=path)
+            self.assertEqual(meta("site_name"), self.NAME_EN if lang == "en" else self.NAME, msg=path)
+            self.assertEqual(meta("title"), h.unescape(re.search(r"<title>(.*?)</title>", head, re.S).group(1).strip()), msg=path)
+            self.assertEqual(meta("description"), h.unescape(re.search(r'<meta name="description" content="([^"]*)">', head).group(1)), msg=path)
+            self.assertNotRegex(head, r"og:(url|image)", msg=path)   # both need the final domain
+            self.assertIn('<meta name="theme-color" content="#092C74">', head, msg=path)
+            icon = re.search(r'<link rel="icon" href="([^"]+)" type="image/svg\+xml">', head)
+            self.assertTrue(icon, msg=path)
+            base = path.parent if "404" not in path.name else (SITE / ("" if path.parent == SITE else path.parent.name))
+            self.assertTrue((base / icon.group(1)).resolve().is_file(), msg=f"{path}: {icon.group(1)}")
+        for quiz in sorted((ROOT / "colorectal-risk-quiz").rglob("*.html")):
+            self.assertIn('hreflang="x-default"', read(quiz), msg=quiz)
+        mark = read(SITE / "assets/img/favicon.svg")
+        self.assertLess(len(mark), 2500)
+        for d in re.findall(r' d="([^"]+)"', mark):
+            self.assertIn(d, read(SITE / "assets/img/logo-bkn.svg"))   # the logo's own B+ mark, unchanged
+        self.assertEqual(mark, read(ROOT / "colorectal-risk-quiz/assets/img/favicon.svg"))
+
+    def test_no_open_now_dot_and_no_counting_facts(self):
+        for path in all_pages():
+            text = read(path)
+            self.assertNotRegex(text, r"m-blink-dot|open-dot|m-count-up|data-count-to", msg=path)
+        for name in ("motion.css", "home.css", "components.css"):
+            css = re.sub(r"/\*.*?\*/", "", read(SITE / "assets/css" / name), flags=re.S)
+            self.assertNotRegex(css, r"blink-dot|open-dot|count-up", msg=name)
+        self.assertNotIn("data-count-to", read(SITE / "assets/js/motion.js"))
+
+    def test_referral_band_promises_no_completeness(self):
+        expect = {"th": "และช่วยประสานข้อมูลการรักษาและผลตรวจที่เกี่ยวข้องให้ทีมแพทย์ปลายทาง</p>",
+                  "en": "and helps send your treatment records and relevant test results to the receiving medical team.</p>",
+                  "lo": "ແລະ ຊ່ວຍປະສານຂໍ້ມູນການປິ່ນປົວ ແລະ ຜົນກວດທີ່ກ່ຽວຂ້ອງໃຫ້ທີມທ່ານໝໍປາຍທາງ.</p>"}
+        for lang, path in HOMES.items():
+            html = read(path)
+            self.assertIn(expect[lang], html, msg=lang)
+            self.assertNotRegex(html, r"ครบถ้วน|complete information|ຄົບຖ້ວນ", msg=lang)
+
+    def test_less_clutter(self):
+        footers = {}
+        for lang, path in HOMES.items():
+            html = read(path)
+            lao = re.search(r'<div class="cluster lao__actions">.*?</div>', html, re.S).group(0)
+            self.assertNotIn("btn--line", lao, msg=lang)          # the LINE band follows right after
+            self.assertIn("btn--wa", lao, msg=lang)
+        for path in all_pages():
+            html = read(path)
+            if '<footer class="site-footer">' not in html or "design-system" in path.parts:
+                continue
+            footer = re.search(r'<footer class="site-footer">.*?</footer>', html, re.S).group(0)
+            self.assertEqual(footer.count("Member of"), 1, msg=path)
+            self.assertEqual(footer.count('href="https://www.facebook.com/profile.php?id=61561921286725"'), 1, msg=path)
+            lang = re.search(r'<html lang="(\w+)"', html).group(1)
+            footers.setdefault(lang, set()).add(re.sub(r'(href|src)="(\.\./)+', r'\1="', footer))
+        for lang, variants in footers.items():
+            self.assertEqual(len(variants), 1, msg=f"{lang}: every page has the same footer")
+        for path in (SITE / "savannakhet/index.html", SITE / "en/savannakhet/index.html", SITE / "lo/savannakhet/index.html"):
+            cb = re.search(r'id="callback".*?</section>', read(path), re.S).group(0)
+            self.assertNotIn('href="https://line.me/R/ti/p/@bknmuk"', cb, msg=path)   # the prefilled LINE button stays
+            self.assertEqual(cb.count("oaMessage/%40bknmuk"), 1, msg=path)
+            self.assertEqual(cb.count("https://wa.me/66962932888?text="), 1, msg=path)
+
+    def test_new_window_links_say_so(self):
+        words = {"th": "(เปิดหน้าต่างใหม่)", "en": "(opens in a new window)", "lo": "(ເປີດໜ້າຕ່າງໃໝ່)"}
+        for path in all_pages():
+            html = read(path)
+            lang = re.search(r'<html lang="(\w+)"', html).group(1)
+            for a in re.findall(r'<a [^>]*target="_blank"[^>]*>.*?</a>', html, re.S):
+                self.assertIn(words[lang], a, msg=f"{path}: {a[:80]}")
+
+    def test_link_arrows_use_the_icon(self):
+        self.assertNotIn("::after { content: \"→\"", read(SITE / "assets/css/components.css"))
+        for path in all_pages():
+            for a in re.findall(r'<a class="link-arrow[^"]*"[^>]*>.*?</a>', read(path), re.S):
+                self.assertIn("#i-arrow-right", a, msg=f"{path}: {a[:80]}")
+
+    def test_phone_bar_emergency_label_fits_80px(self):
+        css = read(SITE / "assets/css/components.css")
+        self.assertIn(".mobile-bar .mobile-bar__item--emergency > span:last-child:lang(en) { font-size: min(1rem, calc((25vw - .25rem) / 5.7));", css)
+        # Noto Sans Thai 700 "Emergency" is 5.55 px per px of font size (fontTools, see components.css): at 320 px the
+        # column is 80 px, minus .125rem padding each side = 76 px; the label is 13.33 px * 5.55 = 74 px.
+        self.assertLess((80 - 4) / 5.7 * 5.55, 80 - 4)
+        self.assertIn('--fw-heavy: 700;', read(SITE / "assets/css/tokens.css"))
+
+    def test_pages_workflow_pins_and_ships_no_markdown(self):
+        wf = read(ROOT / ".github/workflows/pages.yml")
+        pr = read(ROOT / ".github/workflows/pr-checks.yml")
+        pin = re.search(r"actions/checkout@([0-9a-f]{40})", pr).group(1)
+        self.assertIn(f"actions/checkout@{pin}", wf)
+        self.assertIn("--exclude '*.md'", wf)
+        self.assertIn("find _site -name '*.md' -delete", wf)
+        self.assertIn("test -z \"$(find _site -name '*.md')\"", wf)
+
+    def test_privacy_shows_its_date(self):
+        for lang, date in (("", "13 ธ.ค. 2569"), ("en/", "December 13, 2026"), ("lo/", "13 ທັນວາ 2026")):
+            html = read(SITE / f"{lang}privacy/index.html")
+            self.assertIn(f'<time datetime="2026-12-13">{date}</time><br>', html, msg=lang)
+            self.assertIn(NOTICE_ID, html, msg=lang)
+
+    def test_brand_lockup_reads_as_one_name(self):
+        for path in all_pages():
+            for name in re.findall(r'<span class="brand__name">(.*?)</span></span>', read(path)):
+                if "brand__name-main" in name:
+                    self.assertIn('<span class="visually-hidden">', name, msg=path)
 
 
 if __name__ == "__main__":

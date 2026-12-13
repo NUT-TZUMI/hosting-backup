@@ -44,10 +44,10 @@
 
 ## Claude handoff for the Rust work (13 Dec 2026)
 
-Delivered by Claude and merged on main (PR #13-#17). Owner checked the preview; reviewer score 10/10.
+Delivered by Claude and merged on main (PR #13-#17). Owner checked the preview. Latest strict review: round 4 scored 7/10; its findings are being fixed in T-219 (branch `claude/T-219-polish`, not merged yet).
 - Pages: home, booking, contact, privacy, 404 in Thai, English and Lao; colorectal risk quiz in Thai, English and Lao.
 - English checked against bangkokhospital.com English terms (105 fixes, two reviewer rounds).
-- Look: Bangkok Hospital Khon Kaen family (BKN logo, 1719 utility bar, navy curve, BDMS footer), real clinic photos (sources in `site/assets/img/SOURCES.md`), Font Awesome Free sprite, 38 animations listed in `site/DESIGN.md`.
+- Look: Bangkok Hospital Khon Kaen family (BKN logo, 1719 utility bar, navy curve, BDMS footer), real clinic photos (sources in `site/assets/img/SOURCES.md`), Font Awesome Free sprite, 31 distinct animations (T-219 round 4; library of 34 effects) listed in `site/DESIGN.md` section 6.
 - Booking and contact: hand off to LINE Official Account @bknmuk or a phone call when no API is set; API mode only with a real `bkn-api-base`.
 
 Keep these when moving parts to Rust (Claude reviews any PR that changes pages and comments in the PR):
@@ -86,7 +86,7 @@ Keep these when moving parts to Rust (Claude reviews any PR that changes pages a
 - 2026-12-13 12:10 UTC claude: T-206 merged (PR #12). Every board task is done. Nothing is online: GitHub Pages is off and no backend host is chosen.
 - 2026-12-13 11:45 UTC claude: claimed T-208 (real facts from the owner's sources, LINE OA @bknmuk).
 - 2026-12-13 11:49 UTC claude: T-208 done (PR #13 merged): LINE OA @bknmuk everywhere, real facts, staff push via env. Claimed T-209 redesign.
-- 2026-12-13 12:54 UTC claude: T-209 done (PR #15 merged): redesign, real photos, 38 animations, LINE/phone forms, quiz TH/EN/LO. Reviewer round 2: 9/10 pass, no P0. Open: native Lao check, real-phone screenshots.
+- 2026-12-13 12:54 UTC claude: T-209 done (PR #15 merged): redesign, real photos, 38 animations at the time (31 after T-219 round 4), LINE/phone forms, quiz TH/EN/LO. Reviewer round 2: 9/10 pass, no P0. Open: native Lao check, real-phone screenshots.
 - 2026-12-13 14:14 UTC claude: T-210 (PR #16) fixes from real Chrome screenshots at desktop and 320/360 px: duplicated headings, phone header name, language pills.
 - 2026-12-13 14:24 UTC codex: T-108 claimed for private form/API integration tests and reference-only staff alerts. No publication.
 - 2026-12-13 14:35 UTC claude: T-211 (PR #17) English pages checked against bangkokhospital.com English terms; 92 + 13 fixes; reviewer round 2: no P0/P1.

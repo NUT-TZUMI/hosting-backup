@@ -155,9 +155,9 @@ class ReviewFixes(unittest.TestCase):
             self.assertIn('href="tel:+6642674043"', block(check, '<div class="notice notice--warning', "</div>"), path)
 
     def test_visa_and_bus_rows(self):
-        visa = {"th": "หนังสือเดินทางธรรมดาของ สปป.ลาว: ไม่ต้องขอวีซ่า", "en": "Lao ordinary passport: no visa needed",
+        visa = {"th": "หนังสือเดินทางธรรมดาของ สปป.ลาว: ไม่ต้องขอวีซ่า", "en": "Lao ordinary passport holders don't need a visa (",
                 "lo": "ໜັງສືຜ່ານແດນທຳມະດາຂອງ ສປປ ລາວ: ບໍ່ຕ້ອງຂໍວີຊາ"}
-        bus = {"th": "(ข้อมูลปี 2564)</span>", "en": "(2021 data)</span>", "lo": "(ຂໍ້ມູນປີ 2021)</span>"}
+        bus = {"th": "(ข้อมูลปี 2564)</span>", "en": "(2021 data).</span>", "lo": "(ຂໍ້ມູນປີ 2021).</span>"}
         for code, path in GUIDES.items():
             html = path.read_text(encoding="utf-8")
             self.assertIn(visa[code], html, path)

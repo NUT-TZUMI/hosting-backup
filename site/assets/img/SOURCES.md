@@ -17,6 +17,7 @@ results for a referral (clinic Facebook post, 5 May 2026).
 | `team-first-aid-event.webp` | https://www.facebook.com/profile.php?id=61561921286725&sk=photos | https://www.facebook.com/photo/?fbid=122180039114397376 | Clinic first-aid team at a community event | เจ้าหน้าที่ 3 คน ไม่มีผู้ป่วย |
 | `hospital-building-khonkaen.webp` | https://www.bangkokhospital.com/th/khonkaen | https://static.bangkokhospital.com/uploads/2026/09/190208-04-06-optimized.webp | Bangkok Hospital Khon Kaen building | ไม่มีบุคคลที่จำหน้าได้ |
 | `logo-bkn.svg` | https://www.bangkokhospital.com/th/khonkaen | https://static.bangkokhospital.com/uploads/2025/04/bkn.svg | Bangkok Hospital Khon Kaen logo | - |
+| `favicon.svg` | https://www.bangkokhospital.com/th/khonkaen | cut from `logo-bkn.svg` (its B+ mark only, paths unchanged; T-219) | Favicon of every page (a copy sits in `colorectal-risk-quiz/assets/img/`) | - |
 | `logo-bdms.svg` | https://www.bangkokhospital.com/th/khonkaen | https://static.bangkokhospital.com/uploads/2020/03/bdms-logo.svg | BDMS logo | - |
 | `line-oa-qr.png` | this repository: `colorectal-risk-quiz/line-oa-qr.png` | same file, copied | QR code that opens https://line.me/R/ti/p/@bknmuk | - |
 

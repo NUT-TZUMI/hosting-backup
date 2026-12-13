@@ -65,7 +65,6 @@
 }
 .link-arrow .icon { width: 1em; height: 1em; transition: transform var(--dur) var(--ease-out); }
 .link-arrow:hover .icon { transform: translateX(3px); }
-.link-arrow:not(:has(svg))::after { content: "→"; }   /* old markup without the icon keeps its arrow */
 
 /* A phone number that reads like a heading */
 .link-phone {
@@ -92,7 +91,8 @@
 .utility-bar__hotline { display: inline-flex; align-items: center; gap: .4em; min-height: 44px; padding-inline: var(--space-2); font-weight: var(--fw-bold); }
 .utility-bar__hotline b { font-family: var(--font-heading); font-size: 1.0625rem; color: var(--c-white); }
 
-.open-dot { display: inline-block; flex: none; position: relative; width: .7em; height: .7em; border-radius: 50%; background: var(--c-sun-400); }
+/* T-219 round 4: a still clock icon beside the opening hours (a blinking dot read as "open now" at any hour) */
+.utility-bar__hours .icon, .hero__open .icon { color: var(--c-sun-400); }
 
 .site-header__row { min-height: var(--header-h); }
 .site-header__main { background: var(--c-white); }
@@ -286,7 +286,7 @@
 .field__error::before { content: "⚠ "; }   /* error is words + symbol, never colour alone */
 .field--invalid .field__error { display: block; }
 
-.input, .select, .textarea {
+.input, .select {
   width: 100%;
   min-height: var(--tap);
   padding: .65rem .9rem;
@@ -296,10 +296,9 @@
   font: inherit; font-size: var(--fs-body);
   transition: border-color var(--dur-fast) var(--ease-out);
 }
-.input:hover, .select:hover, .textarea:hover { border-color: var(--c-navy-500); }
-.input:focus-visible, .select:focus-visible, .textarea:focus-visible { border-color: var(--color-focus); }
-.field--invalid .input, .field--invalid .select, .field--invalid .textarea { border-color: var(--color-danger-text); }
-.textarea { min-height: 7.5rem; resize: vertical; }
+.input:hover, .select:hover { border-color: var(--c-navy-500); }
+.input:focus-visible, .select:focus-visible { border-color: var(--color-focus); }
+.field--invalid .input, .field--invalid .select { border-color: var(--color-danger-text); }
 .select {
   appearance: none;
   padding-right: 2.5rem;
@@ -406,12 +405,6 @@
   .has-emergency-bar .float-line { bottom: calc(4.25rem + var(--float-offset) + env(safe-area-inset-bottom)); }
   .float-line__btn { width: 60px; height: 60px; padding: 0; }
   .float-line__text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-}
-
-/* ---------- Reveal on scroll (old helper, kept). Only hides content when assets/js/reveal.js has run. ---------- */
-@media (prefers-reduced-motion: no-preference) {
-  .js .reveal { opacity: 0; transform: translateY(12px); transition: opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out); }
-  .js .reveal.is-visible { opacity: 1; transform: none; }
 }
 
 /* ---------- Added in T-202 ---------- */
@@ -549,6 +542,14 @@
   .nav-drawer__panel { padding-bottom: calc(var(--space-6) + var(--mbar-h) + env(safe-area-inset-bottom, 0px)); }
 }
 @media (max-width: 359px) { .mobile-bar .mobile-bar__item { font-size: .9375rem; } }
+/* T-219 round 4: "Emergency" is the longest label (Noto Sans Thai 700, measured with fontTools: 5.55 px wide per px of
+   font size, 88.8 px at 16 px). A column is 25vw wide, 80 px at 320 px, so the English label scales with the column:
+   (25vw - 4 px side padding) / 5.7 is 13.3 px and 74 px wide at 320 px, 15.1 px at 360 px, 16 px from 390 px.
+   Thai and Lao labels (under 58 px at 16 px) keep their size. */
+@media (max-width: 767px) {
+  .mobile-bar .mobile-bar__item--emergency { padding-inline: .125rem; }
+  .mobile-bar .mobile-bar__item--emergency > span:last-child:lang(en) { font-size: min(1rem, calc((25vw - .25rem) / 5.7)); white-space: nowrap; }
+}
 @media print { .mobile-bar { display: none !important; } }
 
 /* T-214 booking: route comparison and the "service selected" note */

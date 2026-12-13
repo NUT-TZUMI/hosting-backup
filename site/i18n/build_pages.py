@@ -25,12 +25,13 @@ TEL = f'<a href="tel:+66962932888">{PHONE_INTL}</a>'
 TEL_TH = f'<a href="tel:0962932888">{PHONE_TH}</a>'
 WA_A = '<a href="https://wa.me/66962932888" rel="noopener">'   # T-218: the clinic's WhatsApp (same number)
 POLICY = "https://www.bangkokhospital.com/th/khonkaen/page/privacy-policy-bkn"
+OG_LOCALE = {"en": "en_US", "lo": "lo_LA"}
 
 # Thai source text -> (English, Lao). Keys are matched exactly, longest first; they may hold inline HTML.
 STRINGS = {
     # ---------- head ----------
     f"นัดพบแพทย์ — {NAME}": (f"Book a doctor's appointment — {NAME_EN}", f"ນັດພົບທ່ານໝໍ — {NAME}"),
-    f"ติดต่อคลินิก — {NAME}": (f"Contact the clinic — {NAME_EN}", f"ຕິດຕໍ່ຄລີນິກ — {NAME}"),
+    f"ฝากให้คลินิกติดต่อกลับ — {NAME}": (f"Ask the clinic to contact you — {NAME_EN}", f"ຝາກໃຫ້ຄລີນິກຕິດຕໍ່ກັບ — {NAME}"),
     f"ประกาศความเป็นส่วนตัว — {NAME}": (f"Privacy notice — {NAME_EN}", f"ປະກາດຄວາມເປັນສ່ວນຕົວ — {NAME}"),
     f"ส่งคำขอนัดพบแพทย์ที่{NAME} เลือกบริการ วัน และเวลาที่สะดวก เจ้าหน้าที่จะติดต่อกลับเพื่อยืนยัน": (
         f"Request an appointment at {NAME_EN}, Thailand. Choose a service, day and time, and our staff will contact you to confirm.",
@@ -53,6 +54,8 @@ STRINGS = {
     f'<strong>เบราว์เซอร์ปิด JavaScript อยู่</strong> โทร {TEL_TH} <a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">ทัก LINE @bknmuk</a> หรือ {WA_A}แชท WhatsApp</a> แทนได้เลย': (
         f'<strong>JavaScript is turned off in your browser.</strong> Call {TEL}, <a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">message us on LINE @bknmuk</a> or {WA_A}chat on WhatsApp</a> instead.',
         f'<strong>ບຣາວເຊີປິດ JavaScript ຢູ່</strong> ໂທ {TEL} <a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">ທັກ LINE @bknmuk</a> ຫຼື {WA_A}ແຊັດ WhatsApp</a> ແທນໄດ້'),
+    '<span class="visually-hidden"> (เปิดหน้าต่างใหม่)</span>': (
+        '<span class="visually-hidden"> (opens in a new window)</span>', '<span class="visually-hidden"> (ເປີດໜ້າຕ່າງໃໝ່)</span>'),
     "ส่งคำขอนัดทาง LINE @bknmuk": ("Send the request on LINE @bknmuk", "ສົ່ງຄຳຂໍນັດທາງ LINE @bknmuk"),
     "ส่งข้อความทาง LINE @bknmuk": ("Send a message on LINE @bknmuk", "ສົ່ງຂໍ້ຄວາມທາງ LINE @bknmuk"),
     "ส่งคำขอทาง LINE @bknmuk": ("send the request on LINE @bknmuk", "ສົ່ງຄຳຂໍທາງ LINE @bknmuk"),
@@ -137,7 +140,7 @@ STRINGS = {
         "<strong>This appointment is not confirmed yet.</strong> Our staff will call or message you to confirm the time. If that time is not available, they will offer you another one.",
         "<strong>ນັດນີ້ຍັງລໍຖ້າຢືນຢັນ</strong> ພະນັກງານຈະໂທ ຫຼື ສົ່ງຂໍ້ຄວາມຢືນຢັນເວລາອີກຄັ້ງ ຖ້າເວລາບໍ່ວ່າງຈະສະເໜີເວລາໃໝ່ໃຫ້"),
     # ---------- contact ----------
-    "<h1>ติดต่อคลินิก</h1>": ("<h1>Contact the clinic</h1>", "<h1>ຕິດຕໍ່ຄລີນິກ</h1>"),
+    "<h1>ฝากให้คลินิกติดต่อกลับ</h1>": ("<h1>Ask the clinic to contact you</h1>", "<h1>ຝາກໃຫ້ຄລີນິກຕິດຕໍ່ກັບ</h1>"),
     f"เลือกเรื่องที่ต้องการ ใส่ชื่อและช่องทางติดต่อ แล้วส่งข้อความทาง LINE @bknmuk หรือ WhatsApp เจ้าหน้าที่จะตอบกลับ หรือโทร {TEL_TH} เปิดทุกวัน 08.00–20.00 น.": (
         f"Choose a topic, add your name and how to reach you, then send the message on LINE @bknmuk or WhatsApp and our staff will reply. Or call {TEL}. Open every day, 08:00–20:00.",
         f"ເລືອກເລື່ອງທີ່ຕ້ອງການ ໃສ່ຊື່ ແລະ ຊ່ອງທາງຕິດຕໍ່ ແລ້ວສົ່ງຂໍ້ຄວາມທາງ LINE @bknmuk ຫຼື WhatsApp ພະນັກງານຈະຕອບກັບ ຫຼື ໂທ {TEL} ເປີດທຸກມື້ 08:00–20:00 ໂມງ"),
@@ -146,9 +149,9 @@ STRINGS = {
     ">เลือกเรื่อง<": (">Choose a topic<", ">ເລືອກເລື່ອງ<"),
     ">นัดหมาย<": (">Appointment<", ">ນັດໝາຍ<"),
     ">สอบถามบริการ<": (">Questions about a service<", ">ສອບຖາມບໍລິການ<"),
-    ">วัคซีน<": (">Vaccines<", ">ວັກຊີນ<"),
+    ">วัคซีน<": (">Vaccination<", ">ວັກຊີນ<"),
     ">ตรวจสุขภาพ<": (">Health check-up<", ">ກວດສຸຂະພາບ<"),
-    ">ประกัน / แฟกซ์เคลม<": (">Direct billing to insurers (fax claim)<", ">ປະກັນໄພ / ແຟັກເຄລມ<"),
+    ">แฟกซ์เคลมประกัน<": (">Direct billing to insurers (fax claim)<", ">ແຟັກເຄລມປະກັນໄພ<"),
     ">ส่งต่อโรงพยาบาลกรุงเทพขอนแก่น<": (">Referral to Bangkok Hospital Khon Kaen<", ">ສົ່ງຕໍ່ໂຮງໝໍກຸງເທບຂອນແກ່ນ<"),
     ">เรื่องอื่น<": (">Something else<", ">ເລື່ອງອື່ນ<"),
     'ยินยอมให้คลินิกใช้ชื่อและช่องทางติดต่อนี้ เพื่อติดต่อกลับเรื่องที่สอบถาม ตาม <a href="../privacy/">ประกาศความเป็นส่วนตัว</a> และให้ส่งคำขอผ่าน LINE หรือ WhatsApp หากใช้ปุ่มเหล่านั้น': (
@@ -192,6 +195,8 @@ STRINGS = {
         "Nothing reaches the clinic until you press Send. If the app is not installed, the link opens LINE's or WhatsApp's website, which receives the filled-in text.",
         "ຂໍ້ມູນຈະຍັງບໍ່ເຖິງຄລີນິກຈົນກວ່າທ່ານຈະກົດສົ່ງ. ຖ້າເຄື່ອງບໍ່ມີແອັບ ລິ້ງຈະເປີດເວັບໄຊຂອງ LINE ຫຼື WhatsApp ເຊິ່ງຈະໄດ້ຮັບຂໍ້ຄວາມທີ່ໃສ່ໄວ້."),
     "ฉบับของประกาศ:": ("Version:", "ສະບັບຂອງປະກາດ:"),
+    'ปรับปรุงล่าสุด <time datetime="2026-12-13">13 ธ.ค. 2569</time>': (
+        'Updated <time datetime="2026-12-13">December 13, 2026</time>', 'ປັບປຸງລ່າສຸດ <time datetime="2026-12-13">13 ທັນວາ 2026</time>'),
     "เมื่อกดปุ่ม LINE เว็บไซต์จะเปิดแอป LINE พร้อมข้อมูลที่คุณเลือกไว้ เมื่อส่งแล้ว ข้อความจะไปถึงบัญชี LINE Official Account @bknmuk ของคลินิก และอยู่ภายใต้ข้อกำหนดการใช้งานและนโยบายความเป็นส่วนตัวของ LINE ด้วย": (
         "When you press a LINE button, the website opens the LINE app with your choices filled in. Once sent, the message goes to the clinic's LINE Official Account @bknmuk and is also covered by LINE's terms of use and privacy policy.",
         "ເມື່ອກົດປຸ່ມ LINE ເວັບໄຊຈະເປີດແອັບ LINE ພ້ອມຂໍ້ມູນທີ່ທ່ານເລືອກໄວ້. ເມື່ອສົ່ງແລ້ວ ຂໍ້ຄວາມຈະໄປເຖິງບັນຊີ LINE Official Account @bknmuk ຂອງຄລີນິກ ແລະ ຢູ່ພາຍໃຕ້ຂໍ້ກຳນົດການນຳໃຊ້ ແລະ ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວຂອງ LINE ນຳ"),
@@ -306,7 +311,12 @@ def build(page: str, lang: str) -> str:
     if lang in LANG_OPTIONS:
         main = re.sub(r'(<select class="select[^"]*" id="bk-lang"[^>]*>).*?(\s*</select>)',
                       lambda m: m.group(1) + "".join("\n                " + o for o in LANG_OPTIONS[lang]) + m.group(2), main, flags=re.S)
-    html = (translate(head, lang) + body_tag + "\n  " + parts["skip"] + "\n  " + parts["header"]
+    head = translate(head, lang)
+    # T-219 round 4: Open Graph. og:title and og:description were translated with the <title> and the description above.
+    head = head.replace('<meta property="og:locale" content="th_TH">', f'<meta property="og:locale" content="{OG_LOCALE[lang]}">', 1)
+    if lang == "en":
+        head = head.replace(f'<meta property="og:site_name" content="{NAME}">', f'<meta property="og:site_name" content="{NAME_EN}">', 1)
+    html = (head + body_tag + "\n  " + parts["skip"] + "\n  " + parts["header"]
             + translate(between, lang) + translate(main, lang) + "\n  " + parts["emergency"] + "\n\n  "
             + parts["footer"] + "\n" + scripts + "\n</body>\n</html>\n")
     html = set_switcher_and_alternates(html, lang, page)
