@@ -137,7 +137,7 @@ STRINGS = {
         'I agree that the clinic may use this name and these contact details to reply to my question, as described in the <a href="../privacy/">privacy notice</a>.',
         'ຂ້ອຍຍິນຍອມໃຫ້ຄລີນິກໃຊ້ຊື່ ແລະ ຊ່ອງທາງຕິດຕໍ່ນີ້ ເພື່ອຕິດຕໍ່ກັບເລື່ອງທີ່ສອບຖາມ ຕາມ <a href="../privacy/">ປະກາດຄວາມເປັນສ່ວນຕົວ</a>'),
     f"<strong>ส่งไม่สำเร็จ ระบบขัดข้องชั่วคราว</strong> ข้อมูลที่กรอกยังอยู่ กดส่งอีกครั้งได้ หรือโทร {TEL_TH} / ": (
-        f"<strong>Not sent: the system is not working right now.</strong> What you typed is still here. Press Send again, call {TEL}, or use LINE: ",
+        f"<strong>Not sent: the system is not working right now.</strong> What you typed is still here. Try again, call {TEL}, or use LINE: ",
         f"<strong>ສົ່ງບໍ່ສຳເລັດ ລະບົບຂັດຂ້ອງຊົ່ວຄາວ</strong> ຂໍ້ມູນທີ່ໃສ່ຍັງຢູ່ ກົດສົ່ງອີກຄັ້ງໄດ້ ຫຼື ໂທ {TEL} / "),
     "ส่งให้คลินิกติดต่อกลับ": ("Ask the clinic to contact me", "ສົ່ງໃຫ້ຄລີນິກຕິດຕໍ່ກັບ"),
     "กดส่งในแอป LINE เพื่อส่งข้อความ เจ้าหน้าที่จะตอบกลับทาง LINE": (

@@ -66,7 +66,7 @@
       at_time: "{date} at {time}",
       mode_clinic_telemedicine: "See a specialist by video at the Mukdahan clinic",
       mode_clinic_telemedicine_desc: "Come to the clinic and talk with a Bangkok Hospital Khon Kaen doctor on Microsoft Teams.",
-      mode_hospital_in_person: "See the doctor at Bangkok Hospital Khon Kaen",
+      mode_hospital_in_person: "See a doctor at Bangkok Hospital Khon Kaen",
       mode_hospital_in_person_desc: "You arrange your own travel to Khon Kaen."
     },
     lo: {
