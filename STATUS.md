@@ -24,7 +24,7 @@
 | T-203 | Booking UI (service → slot → details + consent → reference) against `site/mock/` | claude | done | claude | 2026-12-13 10:17 | T-101, T-201 | https://github.com/NUT-TZUMI/hosting-backup/pull/7 (merged, CI passed) |
 | T-204 | Contact/lead form UI with PDPA consent and API-down fallback | claude | done | claude | 2026-12-13 10:17 | T-101, T-201 | https://github.com/NUT-TZUMI/hosting-backup/pull/6 (merged, CI passed) |
 | T-205 | i18n: Thai / English / Lao page versions and language switcher | claude | done | claude | 2026-12-13 10:54 | T-202 | https://github.com/NUT-TZUMI/hosting-backup/pull/8 (merged, CI passed). Landing th/en/lo; forms in T-207 |
-| T-206 | Quiz page refresh: responsive at 360–1440 px, accessibility, move inline logo to an optimised image | claude | review | claude | 2026-12-13 12:05 | T-201 | Scoring script unchanged (sha256 pinned in tests/test_quiz.py; 39 answer patterns give the same result) · docs/handoff/T-206.md |
+| T-206 | Quiz page refresh: responsive at 360–1440 px, accessibility, move inline logo to an optimised image | claude | done | claude | 2026-12-13 12:10 | T-201 | https://github.com/NUT-TZUMI/hosting-backup/pull/12 (merged) · scoring unchanged (sha256 pinned) · docs/handoff/T-206.md |
 | T-207 | English / Lao versions of booking, contact and privacy pages and their form messages (zh / vi if owner wants) | claude | done | claude | 2026-12-13 11:50 | T-205 | https://github.com/NUT-TZUMI/hosting-backup/pull/11 (merged) · EN/LO wording needs a native reader before launch · docs/handoff/T-207.md |
 
 ## Log (append one line per event, newest last)
@@ -52,3 +52,4 @@
 - 2026-12-13 11:45 UTC claude: backend PR #10 merged (T-103..T-105 done for Codex). T-207 PR opened (inner pages in English and Lao).
 - 2026-12-13 11:50 UTC claude: T-207 merged (PR #11, CI green). All claimed tasks done. Waiting on the owner: Q-02 domain, Q-03 backend host, Q-04 services/hours, Q-05 staff channel, Q-06 retention, Q-08 contact facts, Q-09 logo, public launch, native check of EN/LO text.
 - 2026-12-13 11:52 UTC claude: claimed T-206 (quiz page refresh; scoring logic stays byte-for-byte the same).
+- 2026-12-13 12:10 UTC claude: T-206 merged (PR #12). Every board task is done. Nothing is online: GitHub Pages is off and no backend host is chosen.
