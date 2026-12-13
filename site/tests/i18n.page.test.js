@@ -190,3 +190,13 @@ test("Lao and English API mode: a service the API does not book is explained in 
     window.close();
   }
 });
+
+test("Booking: the ?service= note goes away once the person picks another service", { skip }, async () => {
+  const { document: d, window } = await H.load("booking/index.html", "?service=vaccine");
+  const note = d.getElementById("service-picked");
+  assert.equal(note.hidden, false);
+  const other = d.querySelector('input[name="service_id"][value="referral"]');
+  other.click();                                     // a real click (trusted), not the page's own preselect
+  assert.equal(note.hidden, true, "the note must not keep naming the old service");
+  window.close();
+});

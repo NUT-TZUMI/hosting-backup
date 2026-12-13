@@ -580,20 +580,20 @@
     box-shadow: 0 -8px 24px rgba(6, 26, 71, .14);
   }
   .mobile-bar__list li { margin: 0; max-width: none; }
-  .mobile-bar__item {
+  .mobile-bar .mobile-bar__item {
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .2rem;
     height: var(--mbar-h); padding: .35rem .25rem;
     color: var(--c-navy-900); text-decoration: none; text-align: center;
     font-family: var(--font-heading); font-weight: var(--fw-bold); font-size: 1rem; line-height: 1.2;
   }
-  .mobile-bar__item .icon { width: 1.5rem; height: 1.5rem; color: var(--c-navy-700); }
-  .mobile-bar__item:hover { background: var(--c-sky-050); color: var(--c-navy-900); }
-  .mobile-bar__item:focus-visible { box-shadow: inset 0 0 0 3px var(--color-focus); }
-  .mobile-bar__item[aria-current="page"] { box-shadow: inset 0 4px 0 var(--c-navy-900); background: var(--c-sky-050); }
-  .mobile-bar__item--line .icon { color: var(--c-line-600); }
-  .mobile-bar__item--emergency, .mobile-bar__item--emergency:hover { background: var(--c-red-600); color: var(--c-white); }
-  .mobile-bar__item--emergency:hover { background: var(--c-red-700); }
-  .mobile-bar__item--emergency:focus-visible { box-shadow: inset 0 0 0 3px var(--c-white), inset 0 0 0 6px var(--c-navy-900); }
+  .mobile-bar .mobile-bar__item .icon { width: 1.5rem; height: 1.5rem; color: var(--c-navy-700); }
+  .mobile-bar .mobile-bar__item:hover { background: var(--c-sky-050); color: var(--c-navy-900); }
+  .mobile-bar .mobile-bar__item:focus-visible { box-shadow: inset 0 0 0 3px var(--color-focus); }
+  .mobile-bar .mobile-bar__item[aria-current="page"] { box-shadow: inset 0 4px 0 var(--c-navy-900); background: var(--c-sky-050); }
+  .mobile-bar .mobile-bar__item--line .icon { color: var(--c-line-600); }
+  .mobile-bar .mobile-bar__item--emergency, .mobile-bar .mobile-bar__item--emergency:hover { background: var(--c-red-600); color: var(--c-white); }
+  .mobile-bar .mobile-bar__item--emergency:hover { background: var(--c-red-700); }
+  .mobile-bar .mobile-bar__item--emergency:focus-visible { box-shadow: inset 0 0 0 3px var(--c-white), inset 0 0 0 6px var(--c-navy-900); }
   .mobile-bar__num { font-weight: var(--fw-heavy); font-size: 1.375rem; line-height: 1.1; letter-spacing: .02em; }
 
   /* the floating LINE button would sit on top of service text; the bar already has LINE */
@@ -604,7 +604,7 @@
   /* open menu: its last link stays above the bar (the bar is under the menu's backdrop where :has works) */
   .nav-drawer__panel { padding-bottom: calc(var(--space-6) + var(--mbar-h) + env(safe-area-inset-bottom, 0px)); }
 }
-@media (max-width: 359px) { .mobile-bar__item { font-size: .9375rem; } }
+@media (max-width: 359px) { .mobile-bar .mobile-bar__item { font-size: .9375rem; } }
 @media print { .mobile-bar { display: none !important; } }
 
 /* T-214 booking: route comparison and the "service selected" note */
@@ -614,7 +614,9 @@
 .route-off.notice { grid-template-columns: 1fr; }
 #service-picked { scroll-margin-top: 6rem; }
 #service-picked a { display: inline-flex; align-items: center; min-height: 44px; }
-#step-mode[tabindex]:focus-visible, #step-time[tabindex]:focus-visible { outline: 3px solid var(--c-sky-300, #7cc4ff); outline-offset: 4px; border-radius: var(--radius-md, 12px); }
+/* the page moves focus to the next step: ring the step's heading, not the fieldset box (its border cuts through the legend) */
+#step-mode[tabindex]:focus, #step-time[tabindex]:focus { outline: none; }
+#step-mode[tabindex]:focus-visible > legend, #step-time[tabindex]:focus-visible > legend { outline: 3px solid var(--color-focus); outline-offset: 4px; border-radius: var(--radius-md, 12px); }
 p.notice:not(:has(> svg)) { grid-template-columns: 1fr; }
 
 /* T-216 Savannakhet guide */

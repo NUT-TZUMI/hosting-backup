@@ -137,6 +137,8 @@
     scrollTo(picked);
     target.focus({ preventScroll: true });
   }
+  /* once the person picks a service themselves, the "service selected" note from the address no longer applies */
+  serviceList.addEventListener("change", function (ev) { if (ev.isTrusted) picked.hidden = true; });
   function preselect(radio) {
     radio.checked = true;
     radio.dispatchEvent(new Event("change", { bubbles: true }));
