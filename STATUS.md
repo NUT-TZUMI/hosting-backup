@@ -27,7 +27,7 @@
 | T-206 | Quiz page refresh: responsive at 360–1440 px, accessibility, move inline logo to an optimised image | claude | done | claude | 2026-12-13 12:10 | T-201 | https://github.com/NUT-TZUMI/hosting-backup/pull/12 (merged) · scoring unchanged (sha256 pinned) · docs/handoff/T-206.md |
 | T-207 | English / Lao versions of booking, contact and privacy pages and their form messages (zh / vi if owner wants) | claude | done | claude | 2026-12-13 11:50 | T-205 | https://github.com/NUT-TZUMI/hosting-backup/pull/11 (merged) · EN/LO wording needs a native reader before launch · docs/handoff/T-207.md |
 | T-208 | Fill every placeholder from the owner's 3 sources (hospital website, clinic FB page, hospital FB page); LINE OA @bknmuk on every page, booking/contact handoff to LINE, staff push to LINE OA (token from secret env) | claude | done | claude | 2026-12-13 11:45 | T-207 | Owner request 13 Dec: no blanks left on pages |
-| T-209 | Redesign in the Bangkok Hospital Khon Kaen family: real photos, icons, 30-48 animations, honest LINE/phone forms, quiz TH/EN/LO | claude | claimed | claude | 2026-12-13 12:00 | T-208 | Owner request 13 Dec: site looked bland and AI-made |
+| T-209 | Redesign in the Bangkok Hospital Khon Kaen family: real photos, icons, 30-48 animations, honest LINE/phone forms, quiz TH/EN/LO | claude | done | claude | 2026-12-13 12:00 | T-208 | Owner request 13 Dec: site looked bland and AI-made |
 
 ## Log (append one line per event, newest last)
 
@@ -57,3 +57,4 @@
 - 2026-12-13 12:10 UTC claude: T-206 merged (PR #12). Every board task is done. Nothing is online: GitHub Pages is off and no backend host is chosen.
 - 2026-12-13 11:45 UTC claude: claimed T-208 (real facts from the owner's sources, LINE OA @bknmuk).
 - 2026-12-13 11:49 UTC claude: T-208 done (PR #13 merged): LINE OA @bknmuk everywhere, real facts, staff push via env. Claimed T-209 redesign.
+- 2026-12-13 12:54 UTC claude: T-209 done (PR #15 merged): redesign, real photos, 38 animations, LINE/phone forms, quiz TH/EN/LO. Reviewer round 2: 9/10 pass, no P0. Open: native Lao check, real-phone screenshots.
