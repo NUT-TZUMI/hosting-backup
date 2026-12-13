@@ -1,7 +1,7 @@
 [
   {
     "id": "mock-general",
-    "name": "General medical care by a doctor",
+    "name": "General medical care by doctors",
     "description": "See a doctor at the Mukdahan clinic, open every day 08:00–20:00",
     "duration_minutes": 15,
     "bookable_online": true
@@ -20,7 +20,7 @@
   {
     "id": "mock-phone-only",
     "name": "Health check-up",
-    "description": "Call to book so staff can tell you how to prepare",
+    "description": "Call to book and get advice on how to prepare",
     "duration_minutes": 60,
     "bookable_online": false
   }

@@ -134,6 +134,20 @@ class I18n(unittest.TestCase):
                     self.assertIn('id="line-main"', html, path)
                     self.assertRegex(html, r'href="tel:(0962932888|\+66962932888)"', path)
 
+    def test_english_wording(self):
+        """T-211: English pages use the clinic's English name, US spelling as on bangkokhospital.com, and no ad words."""
+        ad_words = re.compile(r"\b(free|best|special|comprehensive|one-stop|guarantee[sd]?|leading|cutting-edge|state-of-the-art)\b", re.I)
+        uk = re.compile(r"\b(ageing|anaemia|diarrhoea|organisation|centre|colour|programme)\b", re.I)
+        paths = sorted((SITE / "en").rglob("*.html")) + [SITE.parent / "colorectal-risk-quiz/en/index.html"]
+        for path in paths:
+            html = path.read_text(encoding="utf-8")
+            text = " ".join(t for lang, t in parse(path).text if lang != "th")
+            script = " ".join(re.findall(r"<script>(.*?)</script>", html, re.S))  # the quiz keeps its words in window.QUIZ
+            self.assertIn("Bangkok Khon Kaen Clinic, Mukdahan Branch", text, path)
+            for words in (text, script):
+                self.assertIsNone(ad_words.search(words), path)
+                self.assertIsNone(uk.search(words), path)
+
 
 if __name__ == "__main__":
     unittest.main()

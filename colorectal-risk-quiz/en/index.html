@@ -35,7 +35,7 @@
 </header>
 <div class="band">
   <div class="band__in">
-    <p class="kicker"><span class="m-heartbeat"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-heart-pulse"></use></svg></span>Basic health check questionnaire</p>
+    <p class="kicker"><span class="m-heartbeat"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-heart-pulse"></use></svg></span>Preliminary health assessment</p>
     <h1 data-m="title"><span>Colorectal cancer</span><br><span>risk questionnaire</span></h1>
     <p>From Bangkok Khon Kaen Clinic, Mukdahan Branch</p>
   </div>
@@ -46,13 +46,13 @@
   <section id="startScreen" class="screen active">
     <div class="card m-fade-up">
       <h2 tabindex="-1">Are you at risk of<br>colorectal cancer?</h2>
-      <p class="lead">Answer 8 yes-or-no questions to see whether you should talk to a doctor or have further checks.</p>
+      <p class="lead">Answer 8 yes-or-no questions to see whether you should talk to a doctor or have further tests.</p>
       <ul class="facts">
         <li><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-clock"></use></svg>Takes about 1 minute</li>
         <li><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-mobile-screen"></use></svg>Works on your phone</li>
       </ul>
-      <p class="notice notice--warn"><strong>Important:</strong> this questionnaire is not a diagnosis. If you are passing blood or black stools now, feel faint, have a racing heart, feel very weak or have severe belly pain, go to a hospital now or call 1669 (in Thailand).</p>
-      <p class="notice notice--ok"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-shield-heart"></use></svg><span>Your answers are worked out on your own device. They are not sent anywhere and not stored by any system.</span></p>
+      <p class="notice notice--warn"><strong>Important:</strong> this questionnaire is not a diagnosis. If you are passing bloody or black stools now, feel faint, have palpitations, feel very weak or have severe abdominal pain, go to a hospital immediately or call 1669 (in Thailand).</p>
+      <p class="notice notice--ok"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-shield-heart"></use></svg><span>Your answers are calculated on your own device. They are not sent or stored anywhere.</span></p>
       <div class="actions">
         <button type="button" id="startBtn" class="btn btn--primary m-ripple">Start the questionnaire<svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-arrow-right"></use></svg></button>
       </div>
@@ -92,32 +92,32 @@
         <ul id="selectedList" class="selected m-stagger"></ul>
       </div>
       <div class="actions two">
-        <button type="button" id="copyBtn" class="btn btn--ghost m-ripple"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-notes-medical"></use></svg>Copy my result for myself</button>
+        <button type="button" id="copyBtn" class="btn btn--ghost m-ripple"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-notes-medical"></use></svg>Copy my result</button>
         <button type="button" id="againBtn" class="btn btn--ghost m-ripple">Start again</button>
       </div>
       <p id="copyStatus" class="note" aria-live="polite"></p>
       <p class="note">This result is your own health information. You do not need to send it by chat; you can show it to the doctor when you visit the clinic.</p>
 
       <div class="contact">
-        <h3>Ask us or book a visit</h3>
+        <h3>Ask us or book an appointment</h3>
         <div class="contact-links">
-          <a class="btn btn--line m-hover-lift" href="https://line.me/R/ti/p/@bknmuk" target="_blank" rel="noopener" aria-label="Add the clinic on LINE @bknmuk (opens in a new window)"><span class="m-line-bubble"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-line"></use></svg></span>Add LINE @bknmuk</a>
+          <a class="btn btn--line m-hover-lift" href="https://line.me/R/ti/p/@bknmuk" target="_blank" rel="noopener" aria-label="Add the clinic, @bknmuk, on LINE (opens in a new window)"><span class="m-line-bubble"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-line"></use></svg></span>Add LINE @bknmuk</a>
           <a class="btn btn--call m-hover-lift" href="tel:0962932888"><span class="m-phone-ring"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-phone"></use></svg></span>Call 096-293-2888</a>
         </div>
         <p class="alt-call"><a href="tel:+66962932888">From outside Thailand: +66 96 293 2888</a></p>
         <div class="qr">
           <img src="../line-oa-qr.png" width="240" height="240" loading="lazy" alt="QR code to add the clinic's LINE Official Account @bknmuk">
-          <strong>Scan the QR code to add LINE @bknmuk</strong>
-          <p>Ask questions or book a visit through the clinic's LINE account.</p>
+          <strong>Scan the QR code to add @bknmuk on LINE</strong>
+          <p>Ask questions or book an appointment through the clinic's LINE account.</p>
         </div>
       </div>
-      <p class="note">This is a first check only. It cannot confirm or rule out disease. A doctor decides from your symptoms, history, an examination and any further tests that suit you.</p>
+      <p class="note">This is a preliminary assessment only. It cannot confirm or rule out disease. A doctor will decide based on your symptoms, medical history, a physical examination and any further tests you need.</p>
     </div>
   </section>
 </main>
 
 <footer class="foot">
-  <p>Open every day 08.00–20.00</p>
+  <p>Open every day, 08:00–20:00</p>
   <p lang="th">คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร</p>
   <p><a href="../../site/en/">Back to the clinic home page</a></p>
 </footer>
@@ -129,9 +129,9 @@ window.QUIZ = {
  "yesTitle": "You answered “yes” to:",
  "allNo": "You answered “no” to every question.",
  "copyHeader": "Colorectal cancer risk questionnaire result (Bangkok Khon Kaen Clinic, Mukdahan Branch)",
- "copyFooter": "This is a first check only, not a diagnosis.",
+ "copyFooter": "This is a preliminary assessment, not a diagnosis.",
  "copyDone": "Result copied. Keep it for yourself or show it to the doctor at your visit.",
- "copyFail": "This browser could not copy. You can note the result from this page.",
+ "copyFail": "This browser could not copy the result. Please write it down from this page.",
  "questions": [
   {
    "text": "Are you 45 years old or older?",
@@ -140,63 +140,63 @@ window.QUIZ = {
   },
   {
    "text": "Has your father, mother, brother or sister had polyps or colorectal cancer?",
-   "help": "This means close blood relatives.",
+   "help": "This means first-degree relatives.",
    "yes": "Father, mother, brother or sister had polyps or colorectal cancer"
   },
   {
-   "text": "Have you been told you have anaemia (low blood count)?",
-   "help": "Especially anaemia with no known cause.",
-   "yes": "Told you have anaemia"
+   "text": "Have you been told you have anemia (low blood count)?",
+   "help": "Especially anemia with no known cause.",
+   "yes": "Told you have anemia"
   },
   {
-   "text": "Do you have long-lasting belly pain, bloating or a full feeling?",
-   "help": "It goes on, or keeps coming back, and gets in the way of daily life.",
-   "yes": "Long-lasting belly pain, bloating or fullness"
+   "text": "Do you have long-lasting abdominal pain, bloating or a feeling of fullness?",
+   "help": "It is constant or keeps coming back, and interferes with daily life.",
+   "yes": "Long-lasting abdominal pain, bloating or fullness"
   },
   {
    "text": "Have you lost weight or appetite without trying?",
-   "help": "For example, weight going down although you have not changed your diet or exercise.",
+   "help": "For example, losing weight although you are not dieting or exercising more.",
    "yes": "Weight or appetite loss without trying"
   },
   {
    "text": "Have your bowel habits changed and stayed changed?",
-   "help": "For example, long-lasting constipation, long-lasting diarrhoea, or the two in turn.",
+   "help": "For example, long-lasting constipation, long-lasting diarrhea, or constipation alternating with diarrhea.",
    "yes": "Lasting change in bowel habits"
   },
   {
    "text": "Have you passed blood in your stools, or unusually black stools?",
-   "help": "If you are bleeding a lot now, feel faint, have a racing heart or feel very weak, go to a hospital now or call 1669 (in Thailand).",
+   "help": "If you are bleeding heavily now, feel faint, have palpitations or feel very weak, go to a hospital immediately or call 1669 (in Thailand).",
    "yes": "Blood in stools or unusually black stools"
   },
   {
    "text": "Has a stool test found hidden blood (FIT/FOBT)?",
-   "help": "This means a test result showing blood that cannot be seen by eye.",
+   "help": "This means a test result showing blood that cannot be seen with the naked eye.",
    "yes": "Stool test found hidden blood (FIT/FOBT)"
   }
  ],
  "levels": {
   "blood": {
    "level": "High",
-   "title": "See a doctor soon",
-   "heading": "A sign that should not wait",
-   "message": "Blood in or black stools should be checked by a doctor for the cause. If you are bleeding a lot now, feel faint, have a racing heart or feel very weak, go to a hospital now or call 1669 (in Thailand)."
+   "title": "See a doctor for assessment soon",
+   "heading": "A warning sign that should not wait",
+   "message": "Bloody or black stools should be checked by a doctor to find the cause. If you are bleeding heavily now, feel faint, have palpitations or feel very weak, go to a hospital immediately or call 1669 (in Thailand)."
   },
   "fit": {
    "level": "High",
-   "title": "See a doctor soon",
-   "heading": "A sign that should not wait",
+   "title": "See a doctor for assessment soon",
+   "heading": "A warning sign that should not wait",
    "message": "A positive stool test for hidden blood should be followed up with a doctor, who will plan further tests."
   },
   "medium": {
    "level": "Medium",
    "title": "We suggest talking to a doctor",
-   "heading": "Some answers need a doctor's assessment",
+   "heading": "Some answers need further assessment by a doctor",
    "message": "The doctor will ask about your symptoms and family history and decide which tests suit you."
   },
   "age": {
    "level": "Medium",
    "title": "Talk to a doctor about screening",
-   "heading": "Even without symptoms, you can ask a doctor",
+   "heading": "Even without symptoms, you can consult a doctor",
    "message": "Talk to a doctor about the screening that suits your age and your risk."
   },
   "low": {
