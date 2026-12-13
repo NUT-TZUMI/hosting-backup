@@ -11,10 +11,12 @@ try { ({ JSDOM } = require(process.env.JSDOM_PATH || "jsdom")); } catch (e) { JS
 
 const SITE = path.resolve(__dirname, "..");
 
-function load(page, query) {
+/* options.html: optional function(html) -> html, e.g. to set <meta name="bkn-api-base"> for an API-mode test (T-209) */
+function load(page, query, options) {
   const file = path.join(SITE, page);
   const url = pathToFileURL(file).href + (query || "");
-  const html = fs.readFileSync(file, "utf8");
+  let html = fs.readFileSync(file, "utf8");
+  if (options && typeof options.html === "function") html = options.html(html);
   const calls = [];
   const dom = new JSDOM(html, {
     url, runScripts: "dangerously", resources: "usable", pretendToBeVisual: true,

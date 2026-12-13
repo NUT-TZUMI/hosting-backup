@@ -73,7 +73,7 @@ class ApiTest(unittest.TestCase):
     def booking(self, **extra):
         slot = self.first_slot(extra.pop("service", "mock-general"))
         body = dict(service_id=slot["service_id"], slot_start=slot["start"], name=SECRET_NAME, phone=SECRET_PHONE,
-                    consent_pdpa=True, consent_version="privacy-draft-v0")
+                    consent_pdpa=True, consent_version="privacy-bkn-2026-12-13")
         body.update(extra)
         return body
 
@@ -200,7 +200,7 @@ class ApiTest(unittest.TestCase):
 
     # ---------- leads ----------
     def test_leads(self):
-        base = dict(name=SECRET_NAME, topic="booking", consent_pdpa=True, consent_version="privacy-draft-v0")
+        base = dict(name=SECRET_NAME, topic="booking", consent_pdpa=True, consent_version="privacy-bkn-2026-12-13")
         for extra in ({"phone": SECRET_PHONE}, {"line_id": "synthetic.line"},
                       {"phone": SECRET_PHONE, "line_id": "x", "message": "call me", "source_page": "/contact/?topic=booking&x=1"}):
             st, body, _ = self.call("POST", "/api/v1/leads", dict(base, **extra))
@@ -221,7 +221,7 @@ class ApiTest(unittest.TestCase):
     def test_rate_limit(self):
         app = App(Settings(db_path=self.settings.db_path, rate_limit=2, rate_window=60))
         self.app = app
-        lead = dict(name="SYNTHETIC", topic="other", line_id="x", consent_pdpa=True, consent_version="privacy-draft-v0")
+        lead = dict(name="SYNTHETIC", topic="other", line_id="x", consent_pdpa=True, consent_version="privacy-bkn-2026-12-13")
         codes = [self.call("POST", "/api/v1/leads", lead)[0] for _ in range(3)]
         self.assertEqual(codes, [201, 201, 429])
         st, body, hdrs = self.call("POST", "/api/v1/leads", lead, headers={"Accept-Language": "lo"})

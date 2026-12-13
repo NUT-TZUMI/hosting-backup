@@ -1,5 +1,5 @@
-/* Page tests for the English and Lao form pages (T-207) in jsdom against site/mock/.
-   Run: node --test site/tests/*.test.js */
+/* Page tests for the English and Lao form pages (T-207, T-209) in jsdom.
+   Default mode (LINE hand-off) and API mode (?mock=1, site/mock/ answers). Run: node --test site/tests/*.test.js */
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert");
@@ -9,7 +9,7 @@ const THAI = /[\u0E00-\u0E7F]/;
 const LAO = /[\u0E80-\u0EFF]/;
 
 async function openBooking(lang) {
-  const ctx = await H.load(lang + "/booking/index.html");
+  const ctx = await H.load(lang + "/booking/index.html", "?mock=1");
   await H.until(() => ctx.document.querySelectorAll('#service-list input[name="service_id"]').length > 0);
   return ctx;
 }
@@ -19,7 +19,55 @@ function pick(window, input) {
   input.dispatchEvent(new window.Event("change", { bubbles: true }));
 }
 
-test("English booking: services, routes, errors and the result are in English", { skip }, async () => {
+function pressLine(window, a) {
+  let out = null;
+  const catcher = (ev) => { out = { href: ev.target.closest("a").href, prevented: ev.defaultPrevented }; ev.preventDefault(); };
+  window.addEventListener("click", catcher);
+  a.dispatchEvent(new window.MouseEvent("click", { bubbles: true, cancelable: true }));
+  window.removeEventListener("click", catcher);
+  return out;
+}
+
+test("English booking (default): LINE message and note are in English, no Thai, no mock", { skip }, async () => {
+  const { document: d, window, calls } = await H.load("en/booking/index.html");
+  assert.strictEqual(calls.length, 0);
+  const titles = [...d.querySelectorAll("#service-list .choice__title")].map((n) => n.textContent);
+  assert.strictEqual(titles.length, 10);
+  assert.ok(titles.every((t) => !THAI.test(t)), titles.join(" | "));
+  const form = d.getElementById("booking-form");
+  assert.strictEqual(form.elements.preferred_language.value, "en", "reply language defaults to the page language");
+  pick(window, d.querySelector('input[value="telemedicine"]'));
+  pick(window, d.querySelector('input[value="morning"]'));
+  form.elements.name.value = "Test Person";
+  form.elements.phone.value = "+856 20 5555 0000";
+  form.elements.consent_pdpa.checked = true;
+  const out = pressLine(window, d.getElementById("line-main"));
+  assert.strictEqual(out.prevented, false);
+  const text = decodeURIComponent(out.href.split("?")[1]);
+  assert.ok(!THAI.test(text), text);
+  assert.match(text, /^Appointment request \(from the website\)\nService: Telemedicine \(see a doctor by video\)\nPreferred day: .+\nTime of day: Morning, 08:00–12:00\nName: Test Person\nPhone: \+856 20 5555 0000\nLanguage: English$/);
+  assert.match(d.getElementById("line-note").textContent, /Press Send in the LINE app/);
+  assert.doesNotMatch(d.body.textContent, /MOCK-|Test mode|sample data/);
+  window.close();
+});
+
+test("Lao booking (default): errors and LINE labels are in Lao", { skip }, async () => {
+  const { document: d, window } = await H.load("lo/booking/index.html");
+  const form = d.getElementById("booking-form");
+  pressLine(window, d.getElementById("line-main"));
+  const errors = [...d.querySelectorAll(".error-summary li")].map((n) => n.textContent);
+  assert.ok(errors.length >= 4 && errors.every((t) => LAO.test(t) && !THAI.test(t)), errors.join(" | "));
+  pick(window, d.querySelector('input[value="vaccine"]'));
+  pick(window, d.querySelector('input[value="evening"]'));
+  form.elements.name.value = "ທົດສອບ";
+  form.elements.phone.value = "+856 20 5555 0000";
+  form.elements.consent_pdpa.checked = true;
+  const text = decodeURIComponent(pressLine(window, d.getElementById("line-main")).href.split("?")[1]);
+  assert.ok(text.split("\n").every((r) => LAO.test(r) && !THAI.test(r)), text);
+  window.close();
+});
+
+test("English booking (API mode): services, routes, errors and the result are in English", { skip }, async () => {
   const ctx = await openBooking("en");
   const { document: d, window, calls } = ctx;
   assert.ok(calls.some((c) => c.url.endsWith("/mock/services.en.json")), "English sample services");
@@ -28,7 +76,6 @@ test("English booking: services, routes, errors and the result are in English", 
   const modes = [...d.querySelectorAll("#mode-list .choice__title")].map((n) => n.textContent);
   assert.ok(modes.length === 2 && modes.every((t) => !THAI.test(t)), modes.join(" | "));
   const form = d.getElementById("booking-form");
-  assert.strictEqual(form.elements.preferred_language.value, "en", "reply language defaults to the page language");
   H.submit(form);
   const errors = [...d.querySelectorAll(".error-summary li")].map((n) => n.textContent);
   assert.ok(errors.length >= 3 && errors.every((t) => !THAI.test(t)), errors.join(" | "));
@@ -65,4 +112,14 @@ test("Lao booking asks the API in Lao (Accept-Language) and Thai pages stay Thai
   assert.strictEqual(th.window.BKNText.lang, "th");
   assert.ok(th.calls.some((c) => c.url.endsWith("/mock/services.json")));
   th.window.close();
+});
+
+test("privacy pages: no draft text in any language", { skip }, async () => {
+  for (const page of ["privacy/index.html", "en/privacy/index.html", "lo/privacy/index.html"]) {
+    const { document: d, window } = await H.load(page);
+    assert.doesNotMatch(d.body.textContent, /ร่าง|ห้ามใช้จริง|ฉบับร่าง|privacy-draft|Draft|ຮ່າງ|ສະບັບຮ່າງ/, page);
+    assert.ok(d.querySelector('a[href="https://www.bangkokhospital.com/th/khonkaen/page/privacy-policy-bkn"]'), page);
+    assert.match(d.body.textContent, /LINE/, page);
+    window.close();
+  }
 });
