@@ -74,6 +74,9 @@ hr { border: 0; border-top: var(--border); margin: var(--space-7) 0; }
 
 ::selection { background: var(--c-navy-100); color: var(--c-navy-900); }
 
+/* The hidden attribute always wins over component display rules */
+[hidden] { display: none !important; }
+
 /* ---------- Layout helpers ---------- */
 .container {
   width: 100%;
