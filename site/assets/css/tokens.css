@@ -1,0 +1,144 @@
+/* ==========================================================================
+   tokens.css — design tokens for คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร
+   Owner: Claude (frontend). Spec: site/DESIGN.md. Task: T-201.
+   Colours come from the existing quiz page (colorectal-risk-quiz/) until the
+   owner confirms official brand assets (REQUIREMENTS.md Q-09).
+   Every text/background pair used below is checked by
+   site/design-system/tools/check_contrast.py (WCAG 2.1 AA).
+   ========================================================================== */
+
+/* ---------- Fonts (self-hosted, SIL OFL 1.1, see assets/fonts/OFL.txt) ---------- */
+@font-face {
+  font-family: "Noto Sans Thai Looped";
+  src: url("../fonts/NotoSansThaiLooped.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans Thai";
+  src: url("../fonts/NotoSansThai.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans Lao";
+  src: url("../fonts/NotoSansLao.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* ---------- Colour: brand ---------- */
+  --c-navy-900: #0B2A4A;   /* ink, headings, primary buttons (from quiz --navy) */
+  --c-navy-700: #164B7A;   /* links, secondary emphasis (from quiz --blue) */
+  --c-navy-500: #2F6A9E;   /* borders on focus, icons */
+  --c-navy-100: #EAF1F7;   /* tinted surface */
+  --c-navy-050: #F4F7FA;   /* alternating section background (quiz --soft) */
+  --c-red-700:  #B3202C;   /* emergency text on white (AA) */
+  --c-red-600:  #C82835;   /* emergency button fill (quiz --red) */
+  --c-red-050:  #FFF0F1;   /* emergency / error tint */
+
+  /* ---------- Colour: neutrals ---------- */
+  --c-white:    #FFFFFF;
+  --c-gray-900: #17212B;   /* body text (quiz --text) */
+  --c-gray-600: #55667A;   /* secondary text (darkened from quiz --muted for AA at 16 px) */
+  --c-gray-400: #7D8FA1;   /* input borders (>= 3:1 on white, WCAG 1.4.11) */
+  --c-gray-200: #DCE5ED;   /* dividers, card borders (quiz --line) */
+
+  /* ---------- Colour: status (text on its own tint passes AA) ---------- */
+  --c-green-700: #197548;  --c-green-050: #F2F8F5;
+  --c-amber-700: #8A5600;  --c-amber-050: #FFF7E8;
+  --c-blue-050:  #EEF5FB;
+
+  /* ---------- Semantic roles (use these in components, not raw colours) ---------- */
+  --color-bg:            var(--c-white);
+  --color-bg-alt:        var(--c-navy-050);
+  --color-bg-tint:       var(--c-navy-100);
+  --color-text:          var(--c-gray-900);
+  --color-text-muted:    var(--c-gray-600);
+  --color-heading:       var(--c-navy-900);
+  --color-link:          var(--c-navy-700);
+  --color-link-hover:    var(--c-navy-900);
+  --color-line:          var(--c-gray-200);
+  --color-line-strong:   var(--c-gray-400);
+  --color-primary:       var(--c-navy-900);
+  --color-primary-text:  var(--c-white);
+  --color-primary-hover: var(--c-navy-700);
+  --color-emergency:     var(--c-red-600);
+  --color-emergency-text:var(--c-white);
+  --color-danger-text:   var(--c-red-700);
+  --color-danger-bg:     var(--c-red-050);
+  --color-success-text:  var(--c-green-700);
+  --color-success-bg:    var(--c-green-050);
+  --color-warning-text:  var(--c-amber-700);
+  --color-warning-bg:    var(--c-amber-050);
+  --color-info-text:     var(--c-navy-700);
+  --color-info-bg:       var(--c-blue-050);
+  --color-focus:         #1D6FD1;
+
+  /* ---------- Typography ---------- */
+  --font-body:    "Noto Sans Thai Looped", "Noto Sans Thai", "Noto Sans Lao", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  --font-heading: "Noto Sans Thai", "Noto Sans Thai Looped", "Noto Sans Lao", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  --font-lao:     "Noto Sans Lao", "Noto Sans Thai", system-ui, sans-serif;
+
+  /* Fluid scale: mobile 360 px → desktop 1280 px. Body never below 18 px (older readers). */
+  --fs-small: 1rem;                                   /* 16 px: captions, legal text */
+  --fs-body:  1.125rem;                               /* 18 px */
+  --fs-lead:  clamp(1.1875rem, 1.12rem + .3vw, 1.375rem); /* 19 → 22 px */
+  --fs-h4:    clamp(1.25rem, 1.2rem + .25vw, 1.375rem);   /* 20 → 22 px */
+  --fs-h3:    clamp(1.375rem, 1.3rem + .35vw, 1.5rem);    /* 22 → 24 px */
+  --fs-h2:    clamp(1.75rem, 1.5rem + 1.1vw, 2.25rem);    /* 28 → 36 px */
+  --fs-h1:    clamp(2.125rem, 1.6rem + 2.3vw, 3.25rem);   /* 34 → 52 px */
+
+  --lh-body: 1.65;     /* Thai needs room for tone marks above and vowels below */
+  --lh-heading: 1.3;
+  --fw-regular: 400;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --measure: 38em;     /* max line length for reading text */
+
+  /* ---------- Spacing (8 px base) ---------- */
+  --space-1: .25rem;  /* 4 */
+  --space-2: .5rem;   /* 8 */
+  --space-3: .75rem;  /* 12 */
+  --space-4: 1rem;    /* 16 */
+  --space-5: 1.5rem;  /* 24 */
+  --space-6: 2rem;    /* 32 */
+  --space-7: 3rem;    /* 48 */
+  --space-8: 4rem;    /* 64 */
+  --space-9: 6rem;    /* 96 */
+  --space-10: 7.5rem; /* 120 */
+  --section-pad: clamp(var(--space-8), 4rem + 4vw, var(--space-10));
+
+  /* ---------- Layout ---------- */
+  --container: 75rem;          /* 1200 px */
+  --gutter: clamp(1rem, .6rem + 2vw, 2rem);
+  --header-h: 4.5rem;
+
+  /* ---------- Shape: one radius family ---------- */
+  --radius-sm: 6px;            /* inputs, badges */
+  --radius: 12px;              /* buttons, cards, notices */
+  --radius-lg: 20px;           /* large panels only */
+  --border: 1px solid var(--color-line);
+
+  /* ---------- Elevation (light; cards rely on borders) ---------- */
+  --shadow-1: 0 1px 2px rgba(11, 42, 74, .06), 0 2px 8px rgba(11, 42, 74, .05);
+  --shadow-2: 0 8px 28px rgba(11, 42, 74, .10);
+
+  /* ---------- Touch & focus ---------- */
+  --tap: 48px;                 /* min button / control height (>= 44 px) */
+  --focus-ring: 0 0 0 3px var(--c-white), 0 0 0 6px var(--color-focus);
+
+  /* ---------- Motion ---------- */
+  --dur-fast: 150ms;
+  --dur: 220ms;
+  --dur-reveal: 300ms;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur: 0ms; --dur-reveal: 0ms; }
+}
