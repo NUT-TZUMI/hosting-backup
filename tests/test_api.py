@@ -50,11 +50,13 @@ class ApiTest(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
-    def call(self, method, path, body=None, headers=None, raw=None):
+    def call(self, method, path, body=None, headers=None, raw=None, content_type="application/json"):
         data = raw if raw is not None else (json.dumps(body).encode() if body is not None else b"")
         path, _, query = path.partition("?")
         env = {"REQUEST_METHOD": method, "PATH_INFO": path, "QUERY_STRING": query,
                "CONTENT_LENGTH": str(len(data)), "wsgi.input": io.BytesIO(data), "REMOTE_ADDR": "203.0.113.1"}
+        if content_type is not None:
+            env["CONTENT_TYPE"] = content_type
         for k, v in (headers or {}).items():
             env["HTTP_" + k.upper().replace("-", "_")] = v
         out = {}
@@ -290,6 +292,66 @@ class ApiTest(unittest.TestCase):
                 self.assertEqual(sent.get(timeout=2), ("test-token", "test-to", f"คำขอติดต่อกลับใหม่ {ident}", ident))
             self.assertEqual([r.getMessage() for r in logs.records], [f"new booking {ref}", f"new lead {ident}"])
             self.assertEqual(push.call_count, 2)
+
+    def test_control_and_format_characters_are_refused(self):
+        """T-219 round 4: terminal escapes, line breaks, zero-width and bidi marks (Unicode Cc/Cf) are refused in
+        every text field with a 400 that names the field, and nothing is stored. Synthetic values only."""
+        self.app.limiter.limit = 0  # sixty refused writes in a row: this test is not about the rate limit
+        bad = ("\x1b[2J", "\n", "\r", "\t", "\x00", "\x7f", "\u0085", "\u200b", "\u200e", "\u202e", "\u2066", "\ufeff")
+        lead = dict(name=SECRET_NAME, phone=SECRET_PHONE, topic="other", consent_pdpa=True,
+                    consent_version="privacy-bkn-2026-12-13b")
+        for ch in bad:
+            for key in ("name", "service_id"):
+                body = self.booking()
+                body[key] = body[key][:4] + ch + body[key][4:]
+                st, out, _ = self.call("POST", "/api/v1/bookings", body)
+                self.assertEqual((st, out["error"]["code"], out["error"]["field"]), (400, "validation_error", key), (key, ch))
+                self.check("/bookings", "post", 400, out)
+            for key, value in (("name", "SYNTH" + ch + "ETIC"), ("line_id", "synthetic" + ch + ".line"),
+                               ("source_page", "/contact/" + ch)):
+                st, out, _ = self.call("POST", "/api/v1/leads", dict(lead, **{key: value}))
+                self.assertEqual((st, out["error"]["code"], out["error"]["field"]), (400, "validation_error", key), (key, ch))
+        conn = db.connect(self.settings.db_path)
+        self.assertEqual(conn.execute("SELECT (SELECT count(*) FROM bookings) + (SELECT count(*) FROM leads)").fetchone()[0], 0)
+        conn.close()
+        # Thai and Lao letters, including combining vowel and tone marks (category Mn), stay accepted.
+        st, _, _ = self.call("POST", "/api/v1/leads", dict(lead, name="ทดสอบ สังเคราะห์ ທົດສອບ"))
+        self.assertEqual(st, 201)
+
+    def test_staff_listing_escapes_stored_values(self):
+        """Rows written before the check, or by hand, still cannot drive the staff terminal or fake a line."""
+        import contextlib
+        from api.__main__ import main, shown
+        self.assertEqual(shown(None), "-")
+        self.assertEqual(shown("ทดสอบ ທົດສອບ"), "ทดสอบ ທົດສອບ")
+        self.assertEqual(shown("A\x1b[31mB\nLEAD | C\u202e\\"), "A\\x1b[31mB\\x0aLEAD \\| C\\u202e\\\\")
+        conn = db.connect(self.settings.db_path)
+        conn.execute("INSERT INTO leads (id, name, phone, line_id, topic, message, source_page, consent_version, created_at) "
+                     "VALUES ('L-SYNTH', ?, NULL, 'x', 'other', NULL, NULL, 'v', '2030-01-01T00:00:00+07:00')",
+                     ("SYNTHETIC\x1b[2J\nBOOKING | FAKE",))
+        conn.commit()
+        conn.close()
+        out = io.StringIO()
+        with patch.dict(os.environ, BKN_DB_PATH=self.settings.db_path), contextlib.redirect_stdout(out):
+            main(["list"])
+        text = out.getvalue()
+        self.assertNotIn("\x1b", text)
+        self.assertEqual(text.count("\n"), 1, text)
+        self.assertIn("SYNTHETIC\\x1b[2J\\x0aBOOKING \\| FAKE", text)
+
+    def test_json_content_type_is_required(self):
+        """Writes must say they are JSON: anything else (a plain HTML form post, no header) gets 415."""
+        for ctype in (None, "", "text/plain", "application/x-www-form-urlencoded", "multipart/form-data; boundary=x"):
+            for lang, words in (("th", "JSON"), ("en", "JSON"), ("lo", "JSON")):
+                st, body, _ = self.call("POST", "/api/v1/bookings", self.booking(), content_type=ctype,
+                                        headers={"Accept-Language": lang})
+                self.assertEqual((st, body["error"]["code"]), (415, "unsupported_media_type"), ctype)
+                self.assertIn(words, body["error"]["message"])
+        for ctype in ("application/json", "application/json; charset=utf-8", "Application/JSON"):
+            self.assertEqual(self.call("POST", "/api/v1/bookings", self.booking(), content_type=ctype)[0], 201, ctype)
+        conn = db.connect(self.settings.db_path)
+        self.assertEqual(conn.execute("SELECT count(*) FROM bookings").fetchone()[0], 3)
+        conn.close()
 
     def test_purge_and_migrate_twice(self):
         self.assertEqual(self.call("POST", "/api/v1/bookings", self.booking())[0], 201)

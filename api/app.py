@@ -17,6 +17,7 @@ import re
 import secrets
 import threading
 import time as _time
+import unicodedata
 from dataclasses import dataclass, field
 from datetime import date, datetime
 from urllib.parse import parse_qs
@@ -198,6 +199,9 @@ class App:
 
     @staticmethod
     def _body(environ) -> dict:
+        content_type = (environ.get("CONTENT_TYPE") or "").strip().lower()
+        if not content_type.startswith("application/json"):
+            raise ApiError("unsupported_media_type")
         try:
             length = int(environ.get("CONTENT_LENGTH") or 0)
         except ValueError:
@@ -336,7 +340,7 @@ class App:
         text = _no_free_text(body, "message", 1000)
         source = body.get("source_page")
         if source is not None:
-            if not isinstance(source, str) or len(source) > 300:
+            if not isinstance(source, str) or len(source) > 300 or _has_control(source):
                 raise ApiError("validation_error", "source_page")
             source = re.split(r"[?#]", source, maxsplit=1)[0][:200] or None  # path only, never the query
         consent_version = self._consent(body)
@@ -386,7 +390,7 @@ def _text(body, key, max_len, required=False):
         if required:
             raise ApiError("validation_error", key)
         return None
-    if not isinstance(value, str) or len(value) > max_len:
+    if not isinstance(value, str) or len(value) > max_len or _has_control(value):
         raise ApiError("validation_error", key)
     value = value.strip()
     if not value:
@@ -394,6 +398,12 @@ def _text(body, key, max_len, required=False):
             raise ApiError("validation_error", key)
         return None
     return value
+
+
+def _has_control(value: str) -> bool:
+    """Control (Cc) and format (Cf) characters: terminal escapes, line breaks, zero-width and bidi marks.
+    No name, LINE id or service id needs them, and they could fake lines or hide text on a staff screen."""
+    return any(unicodedata.category(ch) in ("Cc", "Cf") for ch in value)
 
 
 def _phone(body, required=False):
@@ -420,4 +430,4 @@ def _when(value) -> datetime:
 
 
 _REASON = {200: "OK", 201: "Created", 400: "Bad Request", 404: "Not Found", 409: "Conflict",
-           429: "Too Many Requests", 500: "Internal Server Error"}
+           415: "Unsupported Media Type", 429: "Too Many Requests", 500: "Internal Server Error"}

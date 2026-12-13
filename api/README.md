@@ -64,6 +64,11 @@ Services are added in code for now (`db.add_service`); real services and opening
 
 - No free text (PDPA, no symptoms): `note` (bookings) and `message` (leads) stay in the contract, but only an absent or
   blank value is accepted; anything else is a 400 `validation_error` for that field, and nothing is stored (T-219).
+- Text fields refuse Unicode control and format characters (categories Cc and Cf: terminal escapes, line breaks,
+  zero-width and bidi marks): 400 `validation_error` naming the field (T-219 round 4). `python -m api list` also prints
+  every stored value with such characters, `\` and `|` escaped, so a stored value cannot drive the staff terminal.
+- POST bodies must be sent with `Content-Type: application/json`; anything else is 415 `unsupported_media_type`
+  (th / en / lo message). This code is not in `docs/openapi.yaml` yet: the contract owner adds it there.
 - Rate limit key: with `BKN_TRUST_PROXY` on, the rightmost `X-Forwarded-For` entry (the one your own proxy adds);
   the entries before it come from the client and are never trusted.
 

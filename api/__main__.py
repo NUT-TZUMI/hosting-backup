@@ -18,6 +18,7 @@ import logging
 import mimetypes
 import ssl
 import sys
+import unicodedata
 from datetime import date, time
 from pathlib import Path
 from socketserver import ThreadingMixIn
@@ -25,6 +26,25 @@ from wsgiref.simple_server import WSGIRequestHandler, WSGIServer, make_server
 
 from . import db
 from .app import PREFIX, App, Settings
+
+
+def shown(value) -> str:
+    """One stored value for the staff listing, safe to print on a terminal. Control and format characters
+    (escape codes, line breaks, bidi marks), the backslash and the column separator are shown as escapes,
+    so a stored value cannot move the cursor, colour the screen, start a fake line or add a fake column.
+    Thai and Lao letters print as they are."""
+    if value is None:
+        return "-"
+    out = []
+    for ch in str(value):
+        if ch in "\\|":
+            out.append("\\" + ch)
+        elif unicodedata.category(ch)[0] in "CZ" and ch != " ":
+            code = ord(ch)
+            out.append(f"\\x{code:02x}" if code < 0x100 else f"\\u{code:04x}" if code < 0x10000 else f"\\U{code:08x}")
+        else:
+            out.append(ch)
+    return "".join(out)
 
 
 class _Server(ThreadingMixIn, WSGIServer):
@@ -152,10 +172,10 @@ def main(argv=None):
     elif args.cmd == "list":
         for r in conn.execute("SELECT reference, status, service_id, slot_start, visit_mode, name, phone, "
                               "preferred_language, note FROM bookings WHERE status = 'pending' ORDER BY slot_start"):
-            print("BOOKING", *[v if v is not None else "-" for v in r], sep=" | ")
+            print("BOOKING", *[shown(v) for v in r], sep=" | ")
         for r in conn.execute("SELECT id, topic, name, phone, line_id, message, created_at FROM leads "
                               "WHERE status = 'new' ORDER BY created_at"):
-            print("LEAD", *[v if v is not None else "-" for v in r], sep=" | ")
+            print("LEAD", *[shown(v) for v in r], sep=" | ")
     elif args.cmd == "set-status":
         n = conn.execute("UPDATE bookings SET status = ?, updated_at = ? WHERE reference = ?",
                          (args.status, db.iso(db.now()), args.reference)).rowcount
