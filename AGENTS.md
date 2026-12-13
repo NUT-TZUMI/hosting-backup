@@ -23,7 +23,7 @@ The human owner (Nut) approves and merges.
 
 ## 2. Branches
 
-- `main` — only reviewed code that passed its tests. Deployed to GitHub Pages on every push (`.github/workflows/pages.yml`).
+- `main` — only reviewed code that passed its tests. Publishing is separate from merging. Only the human owner may explicitly launch from main via the manual Pages workflow. Never dispatch it on the owner’s behalf without a new explicit instruction.
 - `claude/<task-id>-<short-name>` — Claude's work, e.g. `claude/T-201-design-tokens`.
 - `codex/<task-id>-<short-name>` — Codex's work, e.g. `codex/T-301-booking-api`.
 - Never push to the other agent's branches. Never rebase or rewrite a branch you did not create.
