@@ -606,3 +606,23 @@
 }
 @media (max-width: 359px) { .mobile-bar__item { font-size: .9375rem; } }
 @media print { .mobile-bar { display: none !important; } }
+
+/* T-214 booking: route comparison and the "service selected" note */
+.route-compare .choice { align-content: start; }
+.route-compare .choice__desc { line-height: 1.6; }
+.route-row b { color: var(--color-heading); }
+.route-off.notice { grid-template-columns: 1fr; }
+#service-picked { scroll-margin-top: 6rem; }
+#service-picked a { display: inline-flex; align-items: center; min-height: 44px; }
+#step-mode[tabindex]:focus-visible, #step-time[tabindex]:focus-visible { outline: 3px solid var(--c-sky-300, #7cc4ff); outline-offset: 4px; border-radius: var(--radius-md, 12px); }
+p.notice:not(:has(> svg)) { grid-template-columns: 1fr; }
+
+/* T-216 Savannakhet guide */
+.guide-row__more { display: block; color: var(--color-text); }
+:lang(lo) .guide-row__more { line-height: 1.75; }
+.checked { display: flex; gap: .4rem; align-items: center; }
+.route-sketch { width: 100%; max-width: 32rem; height: auto; }
+#map figure { margin: 0; }
+
+/* T-215 status page */
+[data-state="confirmed"] .m-check-draw { display: block; margin: 0 auto var(--space-3, 16px); }
