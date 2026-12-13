@@ -1,0 +1,208 @@
+/* ==========================================================================
+   tokens.css — design tokens, redesign "Same family as Bangkok Hospital Khon Kaen"
+   คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร
+   Spec: design/DESIGN.md (13 Dec 2026). Drop-in replacement for site/assets/css/tokens.css:
+   every custom property name used anywhere in site/ is kept, so nothing breaks;
+   values change and new tokens are added at the end of each group.
+   Contrast of every text/background pair: python3 design/tools/contrast.py (exit 1 on failure).
+   Brand anchors: navy #092C74 and red #B31C27 from the owner's locked
+   "BKN Mukdahan x BDMS" design system; sky blues follow the hospital site's
+   blue curved header and light-blue sections. Eyedrop the hospital site once
+   it can be opened in a browser and adjust only the hex values here.
+   ========================================================================== */
+
+/* ---------- Fonts (self-hosted, SIL OFL 1.1, see assets/fonts/OFL.txt) ----------
+   The current subsets are variable 400–700. Headings ask for 800 (--fw-heavy);
+   until NotoSansThai.woff2 is re-subset with wght 400–800 the browser draws 700.
+   When the new file lands, change the Noto Sans Thai range below to 400 800. */
+@font-face {
+  font-family: "Noto Sans Thai Looped";
+  src: url("../fonts/NotoSansThaiLooped.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans Thai";
+  src: url("../fonts/NotoSansThai.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans Lao";
+  src: url("../fonts/NotoSansLao.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* ---------- Colour: brand navy (BDMS) ---------- */
+  --c-navy-950: #061A47;   /* NEW footer, deepest band */
+  --c-navy-900: #092C74;   /* brand navy: curved header, headings, primary buttons */
+  --c-navy-700: #1F4FA3;   /* links, primary hover */
+  --c-navy-500: #3D7BD6;   /* icons, hover borders (UI 3:1 on white) */
+  --c-navy-200: #C5D6F2;   /* secondary text on navy bands and footer */
+  --c-navy-100: #E6F2FD;   /* tinted surface (= sky-100) */
+  --c-navy-050: #F3F8FE;   /* alternating section background (= sky-050) */
+
+  /* ---------- Colour: sky (the hospital site's light-blue world) — NEW ---------- */
+  --c-sky-400: #5AA9E6;    /* decorative only: curve highlight, doodles, progress dots */
+  --c-sky-300: #8CC4F0;    /* decorative: second curve layer, icon duo-tone */
+  --c-sky-200: #CFE6FA;    /* curve edge on white, card hover wash */
+  --c-sky-100: #E6F2FD;    /* tint cards, icon tiles */
+  --c-sky-050: #F3F8FE;    /* sky sections */
+
+  /* ---------- Colour: brand red (BDMS) ---------- */
+  --c-red-700:  #941621;   /* emergency hover, error text on tints */
+  --c-red-600:  #B31C27;   /* brand red: phone pill, emergency button, one accent per screen */
+  --c-red-050:  #FDEEEF;   /* emergency / error tint */
+
+  /* ---------- Colour: LINE green (LINE @bknmuk only) — NEW ---------- */
+  --c-line-500: #06C755;   /* LINE brand green: logo bubble only, never behind text */
+  --c-line-600: #00873C;   /* LINE button fill with white text (AA) */
+  --c-line-700: #006B30;   /* LINE button hover, green text on white */
+
+  /* ---------- Colour: sun (Mukdahan riverside warmth, decoration only) — NEW ---------- */
+  --c-sun-400: #FFC233;    /* sparkles, stickers, the dot on "เปิดอยู่" — never body text */
+
+  /* ---------- Colour: neutrals (navy-tinted, never pure black) ---------- */
+  --c-white:    #FFFFFF;
+  --c-gray-900: #14213D;   /* body text */
+  --c-gray-600: #4E5D78;   /* secondary text */
+  --c-gray-400: #7A879E;   /* input borders (>= 3:1 on white, WCAG 1.4.11) */
+  --c-gray-200: #DCE4F0;   /* dividers, card borders */
+
+  /* ---------- Colour: status (text on its own tint passes AA) ---------- */
+  --c-green-700: #197548;  --c-green-050: #F2F8F5;
+  --c-amber-700: #8A5600;  --c-amber-050: #FFF7E8;
+  --c-blue-050:  #EEF5FB;
+  --c-focus:     #1D6FD1;  /* NEW raw value behind --color-focus, checked by contrast.py */
+
+  /* ---------- Semantic roles (components use these, not raw colours) ---------- */
+  --color-bg:            var(--c-white);
+  --color-bg-alt:        var(--c-sky-050);
+  --color-bg-tint:       var(--c-sky-100);
+  --color-text:          var(--c-gray-900);
+  --color-text-muted:    var(--c-gray-600);
+  --color-heading:       var(--c-navy-900);
+  --color-link:          var(--c-navy-700);
+  --color-link-hover:    var(--c-navy-900);
+  --color-line:          var(--c-gray-200);
+  --color-line-strong:   var(--c-gray-400);
+  --color-primary:       var(--c-navy-900);
+  --color-primary-text:  var(--c-white);
+  --color-primary-hover: var(--c-navy-700);
+  --color-emergency:     var(--c-red-600);
+  --color-emergency-text:var(--c-white);
+  --color-danger-text:   var(--c-red-700);
+  --color-danger-bg:     var(--c-red-050);
+  --color-success-text:  var(--c-green-700);
+  --color-success-bg:    var(--c-green-050);
+  --color-warning-text:  var(--c-amber-700);
+  --color-warning-bg:    var(--c-amber-050);
+  --color-info-text:     var(--c-navy-700);
+  --color-info-bg:       var(--c-blue-050);
+  --color-focus:         var(--c-focus);
+  /* NEW roles */
+  --color-band:          var(--c-navy-900);   /* curved header band, referral band */
+  --color-band-text:     var(--c-white);
+  --color-band-muted:    var(--c-navy-200);
+  --color-footer:        var(--c-navy-950);
+  --color-accent:        var(--c-red-600);    /* one red thing per screen */
+  --color-line-cta:      var(--c-line-600);
+  --color-line-cta-hover:var(--c-line-700);
+  --color-icon:          var(--c-navy-900);
+  --color-icon-tile:     var(--c-sky-100);
+  --color-decor:         var(--c-sky-400);
+  --color-decor-warm:    var(--c-sun-400);
+
+  /* ---------- Typography ---------- */
+  --font-body:    "Noto Sans Thai Looped", "Noto Sans Thai", "Noto Sans Lao", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  --font-heading: "Noto Sans Thai", "Noto Sans Thai Looped", "Noto Sans Lao", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  --font-lao:     "Noto Sans Lao", "Noto Sans Thai", system-ui, sans-serif;
+
+  /* Fluid scale: mobile 360 px -> desktop 1280 px. Body never below 18 px (older readers).
+     Headings are larger and heavier than before: bold BDMS tone. */
+  --fs-small: 1rem;                                       /* 16 px: captions, legal text */
+  --fs-body:  1.125rem;                                   /* 18 px */
+  --fs-lead:  clamp(1.1875rem, 1.1rem + .4vw, 1.4375rem); /* 19 -> 23 px */
+  --fs-h4:    clamp(1.25rem, 1.18rem + .3vw, 1.5rem);     /* 20 -> 24 px */
+  --fs-h3:    clamp(1.375rem, 1.25rem + .55vw, 1.75rem);  /* 22 -> 28 px */
+  --fs-h2:    clamp(1.875rem, 1.45rem + 1.9vw, 2.875rem); /* 30 -> 46 px */
+  --fs-h1:    clamp(2.25rem, 1.6rem + 2.9vw, 3.75rem);    /* 36 -> 60 px */
+  --fs-display: clamp(2.5rem, 1.65rem + 3.8vw, 4.5rem);   /* NEW 40 -> 72 px: hero headline only */
+  --fs-kicker: clamp(1.0625rem, 1rem + .25vw, 1.25rem);   /* NEW 17 -> 20 px: short line above an h2 */
+
+  --lh-body: 1.65;      /* Thai needs room for tone marks above and vowels below */
+  --lh-heading: 1.3;    /* never tighter: stacked Thai marks clip below ~1.25 */
+  --lh-display: 1.22;   /* NEW hero only, short lines, checked for clipping */
+  --lh-lao: 1.75;       /* NEW Lao body text */
+  --fw-regular: 400;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-heavy: 800;      /* NEW headings (renders 700 until the 800 subset lands) */
+  --measure: 38em;
+  --tracking-heading: -0.005em;  /* NEW almost none: Thai never gets letter-spacing */
+
+  /* ---------- Spacing (8 px base) ---------- */
+  --space-1: .25rem;  /* 4 */
+  --space-2: .5rem;   /* 8 */
+  --space-3: .75rem;  /* 12 */
+  --space-4: 1rem;    /* 16 */
+  --space-5: 1.5rem;  /* 24 */
+  --space-6: 2rem;    /* 32 */
+  --space-7: 3rem;    /* 48 */
+  --space-8: 4rem;    /* 64 */
+  --space-9: 6rem;    /* 96 */
+  --space-10: 7.5rem; /* 120 */
+  --section-pad: clamp(var(--space-8), 3.2rem + 4vw, var(--space-10));
+
+  /* ---------- Layout ---------- */
+  --container: 76rem;          /* 1216 px */
+  --container-wide: 90rem;     /* NEW 1440 px: photo bands bleed wider than text */
+  --gutter: clamp(1rem, .6rem + 2vw, 2rem);
+  --header-h: 4.5rem;          /* 72 px utility row */
+  --header-h-compact: 3.75rem; /* NEW 60 px after scrolling */
+  --curve-h: clamp(1.75rem, 1rem + 4vw, 4.5rem);  /* NEW 28 -> 72 px: depth of the blue curve */
+  --float-offset: clamp(1rem, .6rem + 1.5vw, 1.75rem); /* NEW floating LINE button inset */
+
+  /* ---------- Shape: radius family by hierarchy ---------- */
+  --radius-sm: 8px;            /* inputs, small chips */
+  --radius: 16px;              /* buttons, cards, notices */
+  --radius-lg: 28px;           /* photo panels, bands, map card */
+  --radius-pill: 999px;        /* NEW only: floating LINE button, language chips, phone pill */
+  --border: 1px solid var(--color-line);
+
+  /* ---------- Elevation: navy-tinted, soft ---------- */
+  --shadow-1: 0 1px 2px rgba(9, 44, 116, .06), 0 4px 14px rgba(9, 44, 116, .06);
+  --shadow-2: 0 10px 32px rgba(9, 44, 116, .12);
+  --shadow-float: 0 8px 24px rgba(9, 44, 116, .22), 0 2px 6px rgba(9, 44, 116, .14); /* NEW floating button */
+  --shadow-lift: 0 16px 40px rgba(9, 44, 116, .16);  /* NEW card on hover */
+
+  /* ---------- Touch & focus ---------- */
+  --tap: 48px;
+  --focus-ring: 0 0 0 3px var(--c-white), 0 0 0 6px var(--color-focus);
+  --focus-ring-on-navy: 0 0 0 3px var(--c-navy-900), 0 0 0 6px var(--c-sun-400); /* NEW */
+
+  /* ---------- Motion (catalogue of named animations lives in DESIGN.md section 6) ---------- */
+  --dur-fast: 150ms;
+  --dur: 220ms;
+  --dur-reveal: 420ms;
+  --dur-slow: 640ms;           /* NEW hero entrance, curve draw */
+  --dur-wiggle: 560ms;         /* NEW one playful wiggle / bounce */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);     /* NEW */
+  --ease-spring: cubic-bezier(.34, 1.56, .64, 1);  /* NEW small overshoot for "pop" */
+  --ease-bounce: cubic-bezier(.68, -0.4, .32, 1.5);/* NEW "ดุ๊กดิ๊ก" wiggle */
+  --stagger: 70ms;             /* NEW delay step between siblings */
+  --lift: -4px;                /* NEW hover lift distance */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms; --dur: 0ms; --dur-reveal: 0ms;
+    --dur-slow: 0ms; --dur-wiggle: 0ms; --stagger: 0ms; --lift: 0px;
+  }
+}
