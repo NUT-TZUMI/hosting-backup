@@ -1,0 +1,27 @@
+[
+  {
+    "id": "mock-general",
+    "name": "[Sample] General consultation",
+    "description": "Test data. Waiting for the clinic's real list of services.",
+    "duration_minutes": 15,
+    "bookable_online": true
+  },
+  {
+    "id": "mock-specialist",
+    "name": "[Sample] Specialist consultation",
+    "description": "Test data. Go to the hospital, or see the doctor by video at the clinic.",
+    "duration_minutes": 30,
+    "bookable_online": true,
+    "visit_modes": [
+      "clinic_telemedicine",
+      "hospital_in_person"
+    ]
+  },
+  {
+    "id": "mock-phone-only",
+    "name": "[Sample] Booked by phone",
+    "description": "Test data. This service is not booked online.",
+    "duration_minutes": 60,
+    "bookable_online": false
+  }
+]

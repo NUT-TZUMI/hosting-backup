@@ -40,7 +40,7 @@
       if (API.isFallback(e)) { F.showFallback(form, true); return; }   // keeps what they typed
       if (e.status === 429) { if (rate) rate.hidden = false; F.pause(button, 60, label); return; }
       var errs = {};
-      errs[e.field || "name"] = e.message || "ข้อมูลไม่ถูกต้อง กรุณาตรวจอีกครั้ง";
+      errs[e.field || "name"] = e.message || (window.BKNText ? window.BKNText.t("invalid") : "ข้อมูลไม่ถูกต้อง กรุณาตรวจอีกครั้ง");
       F.showErrors(form, errs, true);
     });
   });

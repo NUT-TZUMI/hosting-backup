@@ -1,0 +1,27 @@
+[
+  {
+    "id": "mock-general",
+    "name": "[ຕົວຢ່າງ] ກວດປິ່ນປົວພະຍາດທົ່ວໄປ",
+    "description": "ຂໍ້ມູນທົດສອບ ລໍຖ້າລາຍການບໍລິການແທ້ຈາກຄລີນິກ",
+    "duration_minutes": 15,
+    "bookable_online": true
+  },
+  {
+    "id": "mock-specialist",
+    "name": "[ຕົວຢ່າງ] ປຶກສາແພດຊ່ຽວຊານ",
+    "description": "ຂໍ້ມູນທົດສອບ ເລືອກໄປໂຮງໝໍ ຫຼື ພົບແພດຜ່ານວິດີໂອທີ່ຄລີນິກ",
+    "duration_minutes": 30,
+    "bookable_online": true,
+    "visit_modes": [
+      "clinic_telemedicine",
+      "hospital_in_person"
+    ]
+  },
+  {
+    "id": "mock-phone-only",
+    "name": "[ຕົວຢ່າງ] ບໍລິການທີ່ນັດທາງໂທລະສັບ",
+    "description": "ຂໍ້ມູນທົດສອບ ບໍລິການນີ້ບໍ່ເປີດຈອງອອນລາຍ",
+    "duration_minutes": 60,
+    "bookable_online": false
+  }
+]

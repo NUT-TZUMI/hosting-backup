@@ -11,6 +11,7 @@
   var MOCK = !BASE;
   var scenario = MOCK ? new URLSearchParams(root.location.search).get("mock") : null;
   var TIMEOUT_MS = 15000;
+  var LANG = root.BKNText ? root.BKNText.lang : "th";   // i18n.js: page language, sent as Accept-Language (T-207)
 
   /* Every failure is an ApiError: status 0 = network / timeout (show phone + LINE fallback). */
   function ApiError(status, body) {
@@ -28,7 +29,7 @@
   }
 
   function getJSON(url) {
-    return fetch(url, { headers: { Accept: "application/json" } }).then(function (r) {
+    return fetch(url, { headers: { Accept: "application/json", "Accept-Language": LANG } }).then(function (r) {
       if (!r.ok) throw new ApiError(r.status, null);
       return r.json();
     });
@@ -39,7 +40,7 @@
     var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, TIMEOUT_MS) : null;
     return fetch(BASE + path, {
       method: method,
-      headers: { "Content-Type": "application/json", "Accept": "application/json", "Accept-Language": "th" },
+      headers: { "Content-Type": "application/json", "Accept": "application/json", "Accept-Language": LANG },
       body: body ? JSON.stringify(body) : undefined,
       signal: ctrl ? ctrl.signal : undefined,
       credentials: "omit"
@@ -79,7 +80,7 @@
     isFallback: isFallback,
 
     services: function () {
-      return MOCK ? getJSON(MOCK_BASE + "services.json") : call("GET", "/services");
+      return MOCK ? getJSON(MOCK_BASE + (LANG === "th" ? "services.json" : "services." + LANG + ".json")) : call("GET", "/services");
     },
 
     slots: function (serviceId, date) {
