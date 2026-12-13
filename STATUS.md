@@ -24,7 +24,7 @@
 | T-203 | Booking UI (service → slot → details + consent → reference) against `site/mock/` | claude | done | claude | 2026-12-13 10:17 | T-101, T-201 | https://github.com/NUT-TZUMI/hosting-backup/pull/7 (merged, CI passed) |
 | T-204 | Contact/lead form UI with PDPA consent and API-down fallback | claude | done | claude | 2026-12-13 10:17 | T-101, T-201 | https://github.com/NUT-TZUMI/hosting-backup/pull/6 (merged, CI passed) |
 | T-205 | i18n: Thai / English / Lao page versions and language switcher | claude | done | claude | 2026-12-13 10:54 | T-202 | https://github.com/NUT-TZUMI/hosting-backup/pull/8 (merged, CI passed). Landing th/en/lo; forms in T-207 |
-| T-206 | Quiz page refresh: responsive at 360–1440 px, accessibility, move inline logo to an optimised image | claude | claimed | claude | 2026-12-13 11:52 | T-201 | Must not change scoring logic |
+| T-206 | Quiz page refresh: responsive at 360–1440 px, accessibility, move inline logo to an optimised image | claude | review | claude | 2026-12-13 12:05 | T-201 | Scoring script unchanged (sha256 pinned in tests/test_quiz.py; 39 answer patterns give the same result) · docs/handoff/T-206.md |
 | T-207 | English / Lao versions of booking, contact and privacy pages and their form messages (zh / vi if owner wants) | claude | done | claude | 2026-12-13 11:50 | T-205 | https://github.com/NUT-TZUMI/hosting-backup/pull/11 (merged) · EN/LO wording needs a native reader before launch · docs/handoff/T-207.md |
 
 ## Log (append one line per event, newest last)
