@@ -20,6 +20,39 @@ paths:
                 type: object
                 properties:
                   status: { type: string, example: ok }
+  /slots/next:
+    get:
+      summary: First bookable time on each of the next three available dates
+      description: >
+        Search 14 clinic calendar days starting on the later of date or today in Asia/Bangkok.
+        Require an explicit visit_mode for a routed service. A suggestion never holds a place.
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - { name: service_id, in: query, required: true, schema: { type: string, minLength: 1, maxLength: 100 } }
+        - { name: date, in: query, required: true, schema: { type: string, format: date } }
+        - name: visit_mode
+          in: query
+          required: false
+          schema: { $ref: '#/components/schemas/VisitMode' }
+      responses:
+        '200':
+          description: Earliest available time on up to three distinct dates, sorted by start
+          content:
+            application/json:
+              schema:
+                type: array
+                maxItems: 3
+                uniqueItems: true
+                items:
+                  allOf:
+                    - $ref: '#/components/schemas/Slot'
+                    - type: object
+                      properties:
+                        available: { type: boolean, enum: [true] }
+        '400': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+        '500': { $ref: '#/components/responses/Error' }
   /services:
     get:
       summary: List services

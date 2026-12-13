@@ -28,6 +28,22 @@
 | `service_id` | string | |
 | `available` | boolean | |
 
+### Smart Appointment (T-112, additive)
+
+`GET /api/v1/slots/next?service_id=...&date=YYYY-MM-DD` is a read-only suggestion.
+Include exactly one `visit_mode` for services advertising routes and omit it otherwise.
+Reject invalid dates, unexpected parameters and missing or unsupported choices with 400.
+Unknown or inactive service → 404. Phone-only services and no openings → 200 with an empty list.
+Rate limiting and internal failures use the existing 429 and 500 error envelopes.
+
+Search 14 calendar days starting on the later of the selected date and today in Asia/Bangkok.
+Return the earliest future available Slot per date, up to three distinct days in order.
+Both specialist routes use the existing service capacity. No patient or contact fields are needed.
+Show the selected route, let the visitor open a suggested day via the existing daily slot list
+and explicitly choose a time. A suggestion neither reserves a slot nor submits a request.
+If another visitor books it, follow the existing 409 flow. On no results, offer a callback.
+Keep normal day selection usable if this optional extension is absent or offline.
+
 ### BookingRequest (frontend → backend)
 | field | type | required | notes |
 |---|---|---|---|
@@ -79,6 +95,7 @@ Codes: `validation_error` (400), `consent_required` (400), `not_found` (404), `s
 | Method | Path | Purpose | Success |
 |---|---|---|---|
 | GET | `/api/v1/health` | uptime check | 200 `{ "status": "ok" }` |
+| GET | `/api/v1/slots/next` | first openings on distinct dates | 200 `Slot[]` (0–3) |
 | GET | `/api/v1/services` | list services | 200 `Service[]` |
 | GET | `/api/v1/slots?service_id=&date=` | slots for one day | 200 `Slot[]` |
 | POST | `/api/v1/bookings` | create booking | 201 `Booking` |
