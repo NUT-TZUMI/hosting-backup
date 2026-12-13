@@ -19,25 +19,56 @@
   <link rel="stylesheet" href="../../assets/css/tokens.css">
   <link rel="stylesheet" href="../../assets/css/base.css">
   <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/motion.css">
+  <script src="../../assets/js/motion.js"></script>
+  <script src="../../assets/js/reveal.js" defer></script>
 </head>
 <body class="has-emergency-bar">
   <a class="skip-link" href="#main">Skip to main content</a>
   <header class="site-header">
-    <div class="container site-header__inner">
-      <a class="brand" href="../" aria-label="Home, Bangkok Khon Kaen Clinic, Mukdahan Branch">
-        <!-- neutral mark until the network approves logo files (REQUIREMENTS Q-09) -->
-        <span class="brand__mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-        </span>
-        <span class="brand__name">Bangkok Khon Kaen Clinic<span>Mukdahan Branch</span></span>
-      </a>
-      <div class="site-header__actions">
-        <ul class="lang-switch" aria-label="Choose language"><li><a href="../../booking/" lang="th" hreflang="th" title="ภาษาไทย">ไทย</a></li><li><a href="./" lang="en" hreflang="en" title="English" aria-current="true">EN</a></li><li><a href="../../lo/booking/" lang="lo" hreflang="lo" title="ພາສາລາວ">ລາວ</a></li></ul>
-        <a class="btn btn--primary" href="tel:+66962932888">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
-          Phone<span class="btn__label-long">&nbsp;+66 96 293 2888</span>
-        </a>
+    <div class="utility-bar">
+      <div class="container utility-bar__inner">
+        <p class="utility-bar__hours"><span class="open-dot m-blink-dot" aria-hidden="true"></span><span><span class="utility-bar__hours-long">Open every day </span>08:00–20:00</span></p>
+        <div class="utility-bar__end">
+          <a class="utility-bar__hotline" href="tel:1719" aria-label="Call the Bangkok Hospital hotline 1719 (from Thai phones)"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-phone"/></svg><span class="utility-bar__hours-long">Bangkok Hospital hotline</span> <b>1719</b></a>
+          <div class="m-lang-switch-flip">
+            <ul class="lang-switch" aria-label="Choose a language"><li><a href="../../booking/" lang="th" hreflang="th" title="ภาษาไทย">ไทย</a></li><li><a href="./" lang="en" hreflang="en" title="English" aria-current="true">EN</a></li><li><a href="../../lo/booking/" lang="lo" hreflang="lo" title="ພາສາລາວ">ລາວ</a></li></ul>
+          </div>
+        </div>
       </div>
+    </div>
+    <div class="site-header__row">
+      <div class="site-header__main">
+        <div class="container site-header__inner">
+          <a class="brand" href="../" aria-label="Home, Bangkok Khon Kaen Clinic, Mukdahan Branch">
+            <img class="brand__logo" src="../../assets/img/logo-bkn.svg" alt="" width="129" height="42">
+            <span class="brand__rule" aria-hidden="true"></span>
+            <span class="brand__name"><span class="brand__name-main">Bangkok Khon Kaen Clinic</span><span>Mukdahan Branch</span></span>
+          </a>
+          <div class="site-header__actions">
+            <a class="phone-pill m-jelly" href="tel:+66962932888" aria-label="Call the clinic, +66 96 293 2888"><span class="m-phone-ring"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-phone"/></svg></span>Call<span class="btn__label-long">&nbsp;+66 96 293 2888</span></a>
+            <details class="nav-drawer">
+              <summary aria-label="Menu"><svg class="icon nav-drawer__open" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-bars"/></svg><svg class="icon nav-drawer__close" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-xmark"/></svg></summary>
+              <div class="nav-drawer__panel">
+                <nav aria-label="Menu">
+                  <ul class="nav-drawer__list"><li><a href="../"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-house"/></svg><span>Home</span></a></li><li><a href="../booking/"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-calendar-check"/></svg><span>Book a visit</span></a></li><li><a href=".././#services"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-stethoscope"/></svg><span>Services</span></a></li><li><a href=".././#referral"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-hospital"/></svg><span>Hospital referral</span></a></li><li><a href=".././#lao"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-language"/></svg><span>Patients from Laos</span></a></li><li><a href=".././#visit"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-location-dot"/></svg><span>Getting here</span></a></li><li><a href="../contact/"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-comment-dots"/></svg><span>Ask the clinic to call you back</span></a></li></ul>
+                </nav>
+                <div class="nav-drawer__actions">
+                  <a class="btn btn--line btn--block" href="https://line.me/R/ti/p/@bknmuk" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-line"/></svg>Chat on LINE @bknmuk</a>
+                  <a class="btn btn--outline btn--block" href="tel:+66962932888"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-phone"/></svg>Call +66 96 293 2888</a>
+                  <a class="link-phone" href="tel:1719"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-hospital"/></svg>Bangkok Hospital hotline 1719</a>
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="header-band">
+      <nav class="container header-band__nav" aria-label="Main menu">
+        <ul class="m-stagger"><li><a class="m-underline-draw" href="../booking/"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-calendar-check"/></svg><span>Book a visit</span></a></li><li><a class="m-underline-draw" href=".././#services"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-stethoscope"/></svg><span>Services</span></a></li><li><a class="m-underline-draw" href=".././#referral"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-hospital"/></svg><span>Hospital referral</span></a></li><li><a class="m-underline-draw" href=".././#lao"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-language"/></svg><span>Patients from Laos</span></a></li><li><a class="m-underline-draw" href=".././#visit"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-location-dot"/></svg><span>Getting here</span></a></li></ul>
+      </nav>
+      <div class="curve-wrap"><svg class="curve m-curve-wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="curve__fill" d="M0 0H1440V24C1140 74 300 74 0 24Z"/><path class="curve__line" d="M0 24C300 74 1140 74 1440 24"/></svg></div>
     </div>
   </header>
   <main id="main">
@@ -182,21 +213,38 @@
       </div>
     </section>
   </main>
-  <div class="emergency-bar emergency-bar--fixed" role="region" aria-label="Emergency contact">
-    <p>Emergency in Thailand: call 1669</p>
-    <a class="btn btn--emergency" href="tel:1669">Call 1669</a>
+  <div class="emergency-bar emergency-bar--fixed m-fade-up" role="region" aria-label="Emergency contact">
+    <p><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-truck-medical"/></svg><span>Emergency in Thailand<span class="emergency-bar__more">: chest pain, trouble breathing, fainting</span></span></p>
+    <a class="btn btn--emergency m-jelly" href="tel:1669"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-phone"/></svg>Call 1669</a>
   </div>
 
   <footer class="site-footer">
-    <div class="container grid">
-      <div class="span-6">
+    <div class="site-footer__curve" aria-hidden="true"><svg class="curve" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="curve__fill" d="M0 80V56C300 6 1140 6 1440 56V80Z"/><path class="curve__line" d="M0 56C300 6 1140 6 1440 56"/></svg></div>
+    <div class="container grid site-footer__grid">
+      <div class="span-5">
+        <div class="site-footer__logos m-fade-up">
+          <img src="../../assets/img/logo-bkn.svg" alt="Bangkok Hospital Khon Kaen" width="129" height="42" loading="lazy" decoding="async">
+        </div>
         <h2>Bangkok Khon Kaen Clinic, Mukdahan Branch</h2>
-        <p>35 Phithak Phanom Khet Road, Mueang, Mukdahan 49000, Thailand</p>
+        <p>Part of Bangkok Hospital Khon Kaen · Member of BDMS</p>
+        <p>35 Phithak Phanom Khet Road, Mueang Mukdahan, Mukdahan 49000, Thailand<br>Open every day, 08:00–20:00</p>
+        <ul class="site-footer__icons"><li><a class="m-tooltip-pop" href="https://www.facebook.com/profile.php?id=61561921286725" rel="noopener" aria-label="Clinic Facebook page" data-tip="Clinic Facebook page"><span class="m-wiggle-hover"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-facebook"/></svg></span></a></li><li><a class="m-tooltip-pop" href="https://line.me/R/ti/p/@bknmuk" rel="noopener" aria-label="LINE @bknmuk" data-tip="LINE @bknmuk"><span class="m-wiggle-hover"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-line"/></svg></span></a></li><li><a class="m-tooltip-pop" href="https://maps.app.goo.gl/CEeWfKvtxEbkavT38" rel="noopener" aria-label="Google Maps" data-tip="Google Maps"><span class="m-wiggle-hover"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-map-location-dot"/></svg></span></a></li></ul>
       </div>
-      <div class="span-6">
-        <p>Phone <a href="tel:+66962932888">+66 96 293 2888</a> · <a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">LINE</a></p>
-        <p><a href="../contact/">ask the clinic to call you back</a> · <a href="../privacy/">Privacy notice</a></p>
+      <div class="span-4">
+        <h2>Contact</h2>
+        <ul class="site-footer__list m-stagger"><li><a href="tel:+66962932888"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-phone"/></svg><span>Phone +66 96 293 2888</span></a></li><li><a href="tel:1719"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-hospital"/></svg><span>Bangkok Hospital Khon Kaen hotline 1719</span></a></li><li><a href="https://line.me/R/ti/p/@bknmuk" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-line"/></svg><span>LINE @bknmuk</span></a></li><li><a href="tel:1669"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-truck-medical"/></svg><span>Emergency in Thailand 1669</span></a></li><li><a href="https://maps.app.goo.gl/CEeWfKvtxEbkavT38" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-map-location-dot"/></svg><span>Open in Google Maps</span></a></li></ul>
       </div>
+      <div class="span-3">
+        <h2>Links</h2>
+        <ul class="site-footer__list m-stagger"><li><a class="m-underline-draw" href="../booking/">Book a visit</a></li><li><a class="m-underline-draw" href="../contact/">Ask the clinic to call you back</a></li><li><a class="m-underline-draw" href="../privacy/">Privacy notice</a></li><li><a class="m-underline-draw" href="https://www.facebook.com/profile.php?id=61561921286725" rel="noopener">Clinic Facebook page</a></li></ul>
+      </div>
+    </div>
+    <div class="container site-footer__bottom">
+      <p class="site-footer__member">Member of <img src="../../assets/img/logo-bdms.svg" alt="BDMS" width="95" height="40" loading="lazy" decoding="async"></p>
+      <p>© 2026 Bangkok Khon Kaen Clinic, Mukdahan Branch</p>
+    </div>
+    <div class="float-line m-pop-in">
+      <a class="float-line__btn m-jelly" href="https://line.me/R/ti/p/@bknmuk" rel="noopener" aria-label="Chat with the clinic on LINE @bknmuk"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-line"/></svg><span class="float-line__text">Chat on LINE</span></a>
     </div>
   </footer>
   <script src="../../assets/js/i18n.js"></script>

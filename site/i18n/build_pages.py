@@ -273,7 +273,7 @@ def build(page: str, lang: str) -> str:
     body_tag = re.search(r"<body[^>]*>", src).group(0)
     between = src[src.index("</header>", src.index('<header class="site-header">')) + len("</header>"): src.index("<main")]
     main = src[src.index("<main"): src.index("</main>") + len("</main>")]
-    scripts = "\n".join(re.findall(r"  <script src=[^>]*></script>", src)).replace('src="../assets/', 'src="../../assets/')
+    scripts = "\n".join(re.findall(r"  <script src=[^>]*></script>", src.split("</main>", 1)[-1])).replace('src="../assets/', 'src="../../assets/')
     if lang in LANG_OPTIONS:
         main = re.sub(r'(<select class="select[^"]*" id="bk-lang"[^>]*>).*?(\s*</select>)',
                       lambda m: m.group(1) + "".join("\n                " + o for o in LANG_OPTIONS[lang]) + m.group(2), main, flags=re.S)
