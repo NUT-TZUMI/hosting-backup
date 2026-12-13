@@ -101,7 +101,7 @@ class HomePages(unittest.TestCase):
     def test_same_sections_in_every_language(self):
         def ids(path):
             return [a["id"] for t, a in parse(path).tags if t == "section" and "id" in a]
-        self.assertEqual(ids(HOMES["th"]), ["services", "referral", "lao", "line", "visit"])
+        self.assertEqual(ids(HOMES["th"]), ["services", "reviews", "referral", "lao", "line", "visit"])
         for code in ("en", "lo"):
             self.assertEqual(ids(HOMES[code]), ids(HOMES["th"]), code)
             for cls in ("info-row", "tile", "service-card", "m-count-up"):

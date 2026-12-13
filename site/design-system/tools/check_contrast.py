@@ -45,6 +45,10 @@ PAIRS = [
     ("--c-wa-600", "--c-white", 3.0, "WhatsApp glyph on the white WhatsApp button and chat sheet (UI graphic, T-218)"),
     ("--c-navy-900", "--c-white", 4.5, "WhatsApp button text (navy on white, T-218)"),
     ("--c-navy-900", "--c-navy-050", 4.5, "WhatsApp button text on hover (sky-050, T-218)"),
+    ("--c-amber-700", "--c-white", 3.0, "review rating stars, decorative glyphs beside the 5.0 text (T-217)"),
+    ("--c-navy-900", "--c-navy-100", 4.5, "reviewer initial in its sky circle (T-217)"),
+    ("--c-navy-500", "--c-white", 3.0, "review prev / next button border (UI, T-217)"),
+    ("--c-gray-600", "--c-white", 4.5, "review source line, note, and the dimmed prev / next icon at the row ends (T-217)"),
 ]
 
 
