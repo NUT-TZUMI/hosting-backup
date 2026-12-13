@@ -22,7 +22,7 @@
 | T-108 | Connect existing booking/contact forms to the private HTTPS API, verify storage and minimize staff alerts | codex | done | codex | 2026-12-13 14:24 | T-104, T-105, T-203, T-204 | https://github.com/NUT-TZUMI/hosting-backup/pull/18 (merged) |
 | T-109 | Remove automatic Pages publication and require an explicit owner launch | codex | review | codex | 2026-12-13 15:06 | T-106 | https://github.com/NUT-TZUMI/hosting-backup/pull/19 |
 | T-110 | Propose v0.3 contract for private status, confirmed calendar export and multilingual callback routing | codex | review | codex | 2026-12-13 15:06 | T-108 | https://github.com/NUT-TZUMI/hosting-backup/pull/20 |
-| T-111 | Build and test private booking progress, calendar and callback routing against the proposal | codex | claimed | codex | 2026-12-13 15:06 | T-108 | codex/T-111-journey |
+| T-111 | Build and test private booking progress, calendar and callback routing against the proposal | codex | review | codex | 2026-12-13 15:06 | T-108 | https://github.com/NUT-TZUMI/hosting-backup/pull/21 |
 | T-112 | Propose an additive next available times API for Smart Appointment | codex | claimed | codex | 2026-12-13 15:12 | T-108 | codex/T-112-next-slots-contract |
 | T-113 | Rust next available appointment search for supported services and routes, private integration and tests | codex | claimed | codex | 2026-12-13 15:12 | T-108 | codex/T-113-rust-next-slots |
 | T-201 | Design system: tokens (colour, type scale, spacing), base CSS, components; Thai-first typography | claude | done | claude | 2026-12-13 09:47 | T-001 | https://github.com/NUT-TZUMI/hosting-backup/pull/3 (merged) · Brand assets: Q-09 |
@@ -79,3 +79,4 @@
 - 2026-12-13 15:09 UTC codex: T-110 PR #20 opened for review. See docs/handoff/T-110.md. No deployment.
 - 2026-12-13 15:12 UTC codex: Owner requested Rust for new work only. Added T-112 and T-113 for T-214, preserving completed forms and intake.
 - 2026-12-13 15:12 UTC codex: Claimed T-112 and T-113 for the new Rust slot finder. No migration of completed features.
+- 2026-12-13 15:14 UTC codex: T-111 PR #21 opened for review. See docs/handoff/T-111.md. No deployment.
