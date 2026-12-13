@@ -12,7 +12,7 @@
   "use strict";
 
   var PHONE = /^\+?[0-9](?: ?[0-9]){8,14}$/;          // same pattern as components.schemas.Phone
-  var LANGS = ["th", "en", "lo", "zh", "vi"];
+  var LANGS = ["th", "en", "lo"];
   /* contact topics shown on the page; the API contract knows only booking / checkup-package / other */
   var TOPICS = ["booking", "service-info", "vaccine", "checkup-package", "insurance-claim", "referral", "other"];
   var API_TOPICS = ["booking", "checkup-package", "other"];

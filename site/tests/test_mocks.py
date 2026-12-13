@@ -69,3 +69,12 @@ class Mocks(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class MockOnlyLocal(unittest.TestCase):
+    def test_mock_mode_is_local_only_and_not_published(self):
+        root = Path(__file__).resolve().parents[2]
+        api = (root / "site/assets/js/api.js").read_text(encoding="utf-8")
+        self.assertIn('root.location.protocol === "file:"', api)
+        self.assertIn("!LOCAL ? null", api, "?mock= must do nothing on the published site")
+        self.assertIn("--exclude 'mock/'", (root / ".github/workflows/pages.yml").read_text(encoding="utf-8"))

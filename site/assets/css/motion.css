@@ -284,17 +284,17 @@
   .m-wave-hand.is-in:not(.m-done), .m-wave-hand:hover, .m-host:hover .m-wave-hand { animation: m-wave 700ms ease-in-out; }
 
   /* 09 float (decor only, never text) */
-  .m-float { animation: m-float 3.2s ease-in-out infinite; }
+  .m-float { animation: m-float 3.2s ease-in-out 3; }
 
   /* 10 scroll-cue */
-  .m-scroll-cue { animation: m-scroll-cue 1.8s var(--m-ease) infinite; }
+  .m-scroll-cue { animation: m-scroll-cue 1.8s var(--m-ease) 3; }
 
   /* 11 bounce-icon */
   .m-bounce-icon { transform-origin: 50% 100%; }
   .m-bounce-icon.is-in:not(.m-done), .m-bounce-icon:hover, .m-host:hover .m-bounce-icon { animation: m-bounce 560ms var(--m-ease); }
 
   /* 12 heartbeat */
-  .m-heartbeat { animation: m-heartbeat 1.4s ease-in-out infinite; }
+  .m-heartbeat { animation: m-heartbeat 1.4s ease-in-out 3; }
 
   /* 13 stethoscope-swing (pendulum from the top) */
   .m-stethoscope-swing { transform-origin: 50% 0; }
@@ -322,7 +322,7 @@
   .m-underline-draw::after { transition: transform 300ms var(--m-ease); }
 
   /* 19 arrow-nudge (on .link-arrow-style ::after arrows or a child .m-arrow) */
-  .m-arrow-nudge::after, .m-arrow-nudge .m-arrow { animation: m-nudge 3s var(--m-ease) infinite; }
+  .m-arrow-nudge::after, .m-arrow-nudge .m-arrow { animation: m-nudge 3s var(--m-ease) 3; }
   .m-arrow-nudge:hover::after, .m-arrow-nudge:hover .m-arrow { animation: none; }
 
   /* 20 shine */
@@ -346,7 +346,7 @@
 
   /* 25 phone-ring (+ .m-phone-ring--loop rings again every 4 s) */
   .m-phone-ring.is-in:not(.m-done), .m-phone-ring:is(:hover, :focus-visible), .m-host:hover .m-phone-ring { animation: m-ring 650ms ease-in-out; }
-  .m-phone-ring.m-phone-ring--loop { animation: m-ring-loop 4s ease-in-out 1s infinite; }
+  .m-phone-ring.m-phone-ring--loop { animation: m-ring-loop 4s ease-in-out 1s 3; }
 
   /* 26 map-pin-drop */
   html.m-js .m-map-pin-drop:not(.is-in) > *, html.m-js .m-map-pin-drop:not(.is-in)::after { opacity: 0; }
@@ -357,7 +357,7 @@
   .m-clock-tick.is-in:not(.m-done) .m-hand, .m-clock-tick:hover .m-hand, .m-host:hover .m-clock-tick .m-hand { animation: m-tick 700ms steps(12, end); }
 
   /* 28 blink-dot (a soft sonar ring, not a flash) */
-  .m-blink-dot::after { animation: m-sonar 1.8s var(--m-ease) infinite; }
+  .m-blink-dot::after { animation: m-sonar 1.8s var(--m-ease) 3; }
 
   /* 29 calendar-flip */
   html.m-js .m-calendar-flip:not(.is-in) { opacity: 0; }
@@ -401,7 +401,7 @@
   .m-count-up.is-counted { animation: m-count-settle 320ms var(--m-back); }
 
   /* 38 badge-pulse */
-  .m-badge-pulse { animation: m-swell 2.6s ease-in-out infinite; }
+  .m-badge-pulse { animation: m-swell 2.6s ease-in-out 3; }
 
   /* 39 tooltip-pop */
   .m-tooltip-pop:is(:hover, :focus-visible, :focus-within)::after { animation: m-tip-pop 260ms var(--m-back); }

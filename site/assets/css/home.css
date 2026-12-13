@@ -39,7 +39,7 @@ a.info-row__value { color: var(--color-link); }
 .hero { position: relative; padding-block: var(--space-5) var(--space-6); background: var(--c-white); }
 .hero__grid { display: grid; gap: var(--space-5); align-items: center; }
 .hero__media { order: -1; position: relative; border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 16 / 9; max-height: 36vh; width: 100%; }
-.hero__media.m-photo-kenburns img, .hero__media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; }
+.hero__media.m-photo-kenburns img, .hero__media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
 .hero__cut { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: var(--curve-h); fill: var(--c-white); }
 .hero__kicker {
   display: flex; align-items: center; gap: var(--space-3); margin: 0 0 var(--space-3);
@@ -260,3 +260,8 @@ a.info-row__value { color: var(--color-link); }
 .nf__curve .curve__line { stroke: var(--c-sky-400); stroke-width: 6; stroke-linecap: round; }
 .nf__actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--space-3) var(--space-5); margin-top: var(--space-4); }
 .m-back-to-top-hop .icon { width: 1.25rem; height: 1.25rem; }
+
+/* T-209 review round 1: on phones the headline and the call/LINE buttons come first, the photo follows. */
+@media (max-width: 639px) {
+  .hero__media { order: 1; max-height: 30vh; }
+}

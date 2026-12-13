@@ -19,7 +19,9 @@
     return /^https:\/\/[^\s]+$/i.test(value) ? value.replace(/\/$/, "") : "";
   }
   var BASE = configuredBase();
-  var scenario = BASE ? null : new URLSearchParams(root.location.search).get("mock");
+  /* Mock data only on a developer machine (file: or localhost), never on the published site (T-209 review). */
+  var LOCAL = root.location.protocol === "file:" || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(root.location.hostname);
+  var scenario = BASE || !LOCAL ? null : new URLSearchParams(root.location.search).get("mock");
   var MOCK = !BASE && !!scenario;
   var MODE = BASE ? "live" : (MOCK ? "mock" : "off");
   var TIMEOUT_MS = 15000;

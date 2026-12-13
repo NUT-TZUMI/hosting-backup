@@ -198,11 +198,9 @@ STRINGS = {
 
 LANG_OPTIONS = {  # the visitor's reply language: page language first and selected
     "en": ('<option value="en" selected>English</option>', '<option value="th" lang="th">ไทย (Thai)</option>',
-           '<option value="lo" lang="lo">ລາວ (Lao)</option>', '<option value="zh" lang="zh">中文 (Chinese)</option>',
-           '<option value="vi" lang="vi">Tiếng Việt (Vietnamese)</option>'),
+           '<option value="lo" lang="lo">ລາວ (Lao)</option>'),
     "lo": ('<option value="lo" selected>ລາວ</option>', '<option value="th" lang="th">ไทย</option>',
-           '<option value="en" lang="en">English</option>', '<option value="zh" lang="zh">中文</option>',
-           '<option value="vi" lang="vi">Tiếng Việt</option>'),
+           '<option value="en" lang="en">English</option>'),
 }
 THAI = re.compile("[฀-๿]")
 

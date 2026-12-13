@@ -208,7 +208,7 @@
 
 @media (max-width: 639px) {
   .site-header__actions .btn__label-long { display: none; }
-  .brand__name-main { display: none; }
+  .brand__name { font-size: .875rem; line-height: 1.25; }
   .brand__logo { height: 34px; }
   .brand__rule { height: 28px; }
   .phone-pill { padding: 0 .95rem; }
@@ -225,7 +225,8 @@
   .utility-bar__hours { display: none; }
 }
 @media (max-width: 379px) {
-  .brand__rule, .brand__name { display: none; }   /* the link keeps the clinic name in aria-label */
+  .brand__rule { display: none; }
+  .brand__name { font-size: .8125rem; }
   .site-header__actions { gap: var(--space-1); }
 }
 
@@ -487,7 +488,7 @@
 
 /* Page with a fixed emergency bar on mobile: keep the footer clear of it */
 @media (max-width: 1023px) {
-  .has-emergency-bar { padding-bottom: 4.25rem; }
+  .has-emergency-bar { padding-bottom: calc(4.25rem + env(safe-area-inset-bottom, 0px)); }
 }
 
 /* Simple page header for inner pages */
@@ -549,3 +550,6 @@
 /* LINE send button on the forms (T-208): the green .btn--line, with room above it */
 .line-send { margin-top: var(--space-3); }
 .line-hint { margin-top: var(--space-2); text-align: center; }
+
+/* T-209 review round 1: the LINE request button on booking/contact is the page's own LINE action, so the floating one stays out of its way. */
+.page--form .float-line { display: none; }

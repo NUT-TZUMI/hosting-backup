@@ -7,7 +7,7 @@ was left out so the site does not suggest an X-ray service.
 
 | File | Source page | Image / post | What it shows | People |
 |---|---|---|---|---|
-| `clinic-front.webp` | https://www.facebook.com/profile.php?id=61561921286725&sk=photos | https://www.facebook.com/photo/?fbid=122180749118397376 | Front of Bangkok Khon Kaen Clinic, Mukdahan Branch | ไม่มีบุคคล |
+| `clinic-front.webp` | https://www.facebook.com/profile.php?id=61561921286725&sk=photos | https://www.facebook.com/photo/?fbid=122180749118397376 | Front of Bangkok Khon Kaen Clinic, Mukdahan Branch: signboard, phone number and entrance (cropped 13 Dec 2026 to leave out the billboard above) | ไม่มีบุคคล |
 | `clinic-reception.webp` | https://www.facebook.com/profile.php?id=61561921286725&sk=photos | https://www.facebook.com/photo/?fbid=122179701134397376 | Reception counter inside the clinic | ไม่มีบุคคล |
 | `clinic-entrance-door.webp` | https://www.facebook.com/profile.php?id=61561921286725&sk=photos | https://www.facebook.com/photo/?fbid=122100314396397376 | Clinic entrance door with logo | ไม่มีบุคคล |
 | `team-first-aid-event.webp` | https://www.facebook.com/profile.php?id=61561921286725&sk=photos | https://www.facebook.com/photo/?fbid=122180039114397376 | Clinic first-aid team at a community event | เจ้าหน้าที่ 3 คน ไม่มีผู้ป่วย |
