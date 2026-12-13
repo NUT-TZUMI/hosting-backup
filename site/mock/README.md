@@ -1,7 +1,7 @@
 # site/mock — fake API answers (contract v0.2)
 
 Used by `site/assets/js/api.js` while `window.BKN_API_BASE` is not set. Every file follows the shapes in
-`docs/openapi.yaml`, checked by `site/tests/test_mocks.py`. All data is obviously fake (`[ตัวอย่าง]`, `MOCK-`).
+`docs/openapi.yaml`, checked by `site/tests/test_mocks.py`. Service names are the clinic's real services (T-208); bookings and leads are fake (`MOCK-`).
 
 | File | Shape |
 |---|---|
