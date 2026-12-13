@@ -332,3 +332,8 @@
 .summary-list dt { color: var(--color-text-muted); }
 .summary-list dd { margin: 0; font-weight: var(--fw-semibold); }
 .reference { font-family: var(--font-heading); font-size: var(--fs-h2); letter-spacing: .04em; color: var(--color-heading); }
+
+/* LINE Official Account button (T-208): white with LINE green border; text in a darker green for contrast */
+.btn--line { background: #fff; color: #0F6B36; border: 2px solid #06C755; margin-top: var(--space-3); }
+.btn--line:hover { background: #F1FBF4; }
+.line-hint { margin-top: var(--space-2); text-align: center; }

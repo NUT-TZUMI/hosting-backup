@@ -25,11 +25,13 @@ class Quiz(unittest.TestCase):
 
     def test_qr_is_a_small_file(self):
         self.assertNotIn("base64,", HTML)
-        self.assertIn('src="line-qr.png"', HTML)
-        png = (QUIZ / "line-qr.png").read_bytes()
+        self.assertIn('src="line-oa-qr.png"', HTML)
+        png = (QUIZ / "line-oa-qr.png").read_bytes()
         self.assertEqual(png[:8], b"\x89PNG\r\n\x1a\n")
         self.assertEqual(struct.unpack(">II", png[16:24]), (480, 480))
         self.assertLess(len(png), 40_000)
+        self.assertNotIn("personal-line-removed", HTML, "personal LINE link must not appear")
+        self.assertIn("https://line.me/R/ti/p/@bknmuk", HTML)
 
     def test_wording_and_accessibility(self):
         for word in BANNED:

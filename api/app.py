@@ -91,10 +91,30 @@ class RateLimiter:
             return True
 
 
-def notify(kind: str, ident: str, detail: str = "") -> None:
-    """Staff notification hook (F-05). The channel is owner question Q-05; until then, a log line
-    with no personal data. Replace this function to send to LINE OA, email or a dashboard."""
+def notify(kind: str, ident: str, detail: str = "", staff_text: str = "") -> None:
+    """Staff notification (F-05): a log line with no personal data, and, when the clinic's LINE Official
+    Account @bknmuk is set up, a LINE push to the staff chat. The token and the chat id come only from
+    environment variables (BKN_LINE_CHANNEL_TOKEN, BKN_LINE_STAFF_TO): never put them in the repo."""
     log.info("new %s %s %s", kind, ident, detail)
+    token, to = os.environ.get("BKN_LINE_CHANNEL_TOKEN"), os.environ.get("BKN_LINE_STAFF_TO")
+    if token and to and staff_text:
+        threading.Thread(target=_line_push, args=(token, to, staff_text, ident), daemon=True).start()
+
+
+def _line_push(token: str, to: str, text: str, ident: str) -> None:
+    """LINE Messaging API push. Failures are logged by reference only; the visitor's request is already saved."""
+    import urllib.request
+    body = json.dumps({"to": to, "messages": [{"type": "text", "text": text[:4900]}]}).encode("utf-8")
+    req = urllib.request.Request(LINE_PUSH_URL, data=body, method="POST",
+                                 headers={"Content-Type": "application/json", "Authorization": "Bearer " + token})
+    try:
+        with urllib.request.urlopen(req, timeout=10) as res:
+            log.info("LINE push for %s: HTTP %s", ident, res.status)
+    except Exception as e:  # noqa: BLE001
+        log.warning("LINE push for %s failed: %s", ident, type(e).__name__)
+
+
+LINE_PUSH_URL = "https://api.line.me/v2/bot/message/push"
 
 
 class App:
@@ -297,7 +317,10 @@ class App:
                 raise
         finally:
             conn.close()
-        notify("booking", reference, f"{service_id} {start_text}")
+        notify("booking", reference, f"{service_id} {start_text}", "\n".join(x for x in (
+            f"คำขอนัดใหม่จากเว็บไซต์ {reference} (รอยืนยัน)", f"บริการ: {service_id}", f"เวลา: {start_text}",
+            f"วิธีพบแพทย์: {mode}" if mode else "", f"ชื่อ: {name}", f"โทร: {phone}", f"ภาษา: {lang}",
+            f"หมายเหตุ: {note}" if note else "") if x))
         result = {"reference": reference, "status": "pending", "service_id": service_id, "slot_start": start_text}
         if mode is not None:
             result["visit_mode"] = mode
@@ -328,7 +351,10 @@ class App:
                 (lead_id, name, phone, line_id, topic, text, source, consent_version, db.iso(db.now())))
         finally:
             conn.close()
-        notify("lead", lead_id, topic)
+        notify("lead", lead_id, topic, "\n".join(x for x in (
+            f"ขอให้ติดต่อกลับจากเว็บไซต์ {lead_id}", f"เรื่อง: {topic}", f"ชื่อ: {name}",
+            f"โทร: {phone}" if phone else "", f"LINE ID: {line_id}" if line_id else "",
+            f"ข้อความ: {text}" if text else "") if x))
         return {"id": lead_id}
 
 

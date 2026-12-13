@@ -49,3 +49,17 @@ Services are added in code for now (`db.add_service`); real services and opening
 ## Before it goes online (owner decisions)
 Q-03 where it runs · Q-04 real services and hours · Q-05 where staff get new bookings · Q-06 how long data is kept.
 It must run behind HTTPS (the host's or a proxy's); the built-in server has no TLS.
+
+## LINE Official Account push to staff (T-208)
+
+When a visitor books or asks to be called back, the API can push the request to the clinic's
+LINE Official Account @bknmuk chat for staff. It is off until both settings exist on the server:
+
+| Environment variable | What it is |
+|---|---|
+| `BKN_LINE_CHANNEL_TOKEN` | Channel access token (long-lived) of the @bknmuk Messaging API channel |
+| `BKN_LINE_STAFF_TO` | The staff group ID or user ID that receives the push |
+
+Never write either value in this repository, a commit, an issue or a log. The push runs in the
+background, so a LINE failure never loses the visitor's request; failures are logged by reference only.
+Each push counts against the LINE OA monthly message quota.
