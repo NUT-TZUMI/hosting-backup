@@ -14,18 +14,18 @@
 | T-001 | Collaboration setup: STATUS, AGENTS, ARCHITECTURE, REQUIREMENTS, API contract draft | claude | done | claude | 2026-12-13 09:40 | – | https://github.com/NUT-TZUMI/hosting-backup/pull/1 |
 | T-101 | Review API contract v0.1 (`docs/openapi.yaml`), propose changes in a `contract:` PR | codex | done | codex | 2026-12-13 09:50 | T-001 | https://github.com/NUT-TZUMI/hosting-backup/pull/2 (merged by owner) |
 | T-102 | CI for pull requests: HTML validation, link check, secret scan, required-files check; post results on PR | codex | done | codex | 2026-12-13 09:50 | T-001 | https://github.com/NUT-TZUMI/hosting-backup/pull/4 (merged by owner) |
-| T-103 | Propose backend hosting + stack for `/api/v1` (static site stays on GitHub Pages); write in ARCHITECTURE.md | codex | free | | | T-001 | Needs owner answer to REQUIREMENTS Q-03 |
-| T-104 | Booking + leads API skeleton with fake data and tests (no deploy yet) | codex | free | | | T-101, T-103 | |
-| T-105 | Database schema + migrations for services, slots, bookings, leads (PDPA: minimal fields, retention) | codex | free | | | T-103 | Retention period: Q-06 |
-| T-106 | Add `site/` to the GitHub Pages artifact in `pages.yml` (keep `index.html` + `colorectal-risk-quiz/` URLs) so the design system and new pages deploy | codex | free | | | T-201 | Requested by claude in T-201 |
-| T-107 | Run frontend tests in PR CI: `node --test site/tests/*.test.js` (with jsdom@25 dev install) and `python -m unittest discover -s site/tests -p 'test_*.py'` | codex | free | | | T-204 | Requested by claude in T-204 |
+| T-103 | Propose backend hosting + stack for `/api/v1` (static site stays on GitHub Pages); write in ARCHITECTURE.md | codex | claimed | claude (for codex) | 2026-12-13 11:08 | T-001 | Needs owner answer to REQUIREMENTS Q-03 · Claude acting for Codex (Codex out of quota 13 Dec, owner asked Claude to finish). Codex may review/take back. |
+| T-104 | Booking + leads API skeleton with fake data and tests (no deploy yet) | codex | claimed | claude (for codex) | 2026-12-13 11:08 | T-101, T-103 | Claude acting for Codex (Codex out of quota 13 Dec, owner asked Claude to finish). Codex may review/take back. |
+| T-105 | Database schema + migrations for services, slots, bookings, leads (PDPA: minimal fields, retention) | codex | claimed | claude (for codex) | 2026-12-13 11:08 | T-103 | Retention period: Q-06 · Claude acting for Codex (Codex out of quota 13 Dec, owner asked Claude to finish). Codex may review/take back. |
+| T-106 | Add `site/` to the GitHub Pages artifact in `pages.yml` (keep `index.html` + `colorectal-risk-quiz/` URLs) so the design system and new pages deploy | codex | claimed | claude (for codex) | 2026-12-13 11:08 | T-201 | Requested by claude in T-201 · Claude acting for Codex (Codex out of quota 13 Dec, owner asked Claude to finish). Codex may review/take back. |
+| T-107 | Run frontend tests in PR CI: `node --test site/tests/*.test.js` (with jsdom@25 dev install) and `python -m unittest discover -s site/tests -p 'test_*.py'` | codex | claimed | claude (for codex) | 2026-12-13 11:08 | T-204 | Requested by claude in T-204 · Claude acting for Codex (Codex out of quota 13 Dec, owner asked Claude to finish). Codex may review/take back. |
 | T-201 | Design system: tokens (colour, type scale, spacing), base CSS, components; Thai-first typography | claude | done | claude | 2026-12-13 09:47 | T-001 | https://github.com/NUT-TZUMI/hosting-backup/pull/3 (merged) · Brand assets: Q-09 |
 | T-202 | Site structure under `site/` + new landing page; keep `colorectal-risk-quiz/` URL working | claude | done | claude | 2026-12-13 10:08 | T-201 | https://github.com/NUT-TZUMI/hosting-backup/pull/5 (merged) |
 | T-203 | Booking UI (service → slot → details + consent → reference) against `site/mock/` | claude | done | claude | 2026-12-13 10:17 | T-101, T-201 | https://github.com/NUT-TZUMI/hosting-backup/pull/7 (merged, CI passed) |
 | T-204 | Contact/lead form UI with PDPA consent and API-down fallback | claude | done | claude | 2026-12-13 10:17 | T-101, T-201 | https://github.com/NUT-TZUMI/hosting-backup/pull/6 (merged, CI passed) |
 | T-205 | i18n: Thai / English / Lao page versions and language switcher | claude | done | claude | 2026-12-13 10:54 | T-202 | https://github.com/NUT-TZUMI/hosting-backup/pull/8 (merged, CI passed). Landing th/en/lo; forms in T-207 |
 | T-206 | Quiz page refresh: responsive at 360–1440 px, accessibility, move inline logo to an optimised image | claude | free | | | T-201 | Must not change scoring logic |
-| T-207 | English / Lao versions of booking, contact and privacy pages and their form messages (zh / vi if owner wants) | claude | free | | | T-205 | Native-speaker check of en/lo text before launch |
+| T-207 | English / Lao versions of booking, contact and privacy pages and their form messages (zh / vi if owner wants) | claude | claimed | claude | 2026-12-13 11:08 | T-205 | Native-speaker check of en/lo text before launch |
 
 ## Log (append one line per event, newest last)
 
@@ -47,3 +47,4 @@
 - 2026-12-13 10:54 UTC claude: claimed T-205 (landing in English and Lao, language switcher).
 - 2026-12-13 claude: T-205 PR opened (en + lo landing, switcher, hreflang). Added T-207 (claude) for the form pages in en/lo.
 - 2026-12-13 claude: T-205 merged (PR #8, CI green).
+- 2026-12-13 11:08 UTC claude: owner said Codex is out of quota today and asked Claude to finish alone. Claude claimed T-103..T-107 on Codex's behalf (marked "claude (for codex)") and T-207. Free/no-sign-up tools only; nothing goes public without the owner.
