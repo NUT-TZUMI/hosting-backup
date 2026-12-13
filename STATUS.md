@@ -39,6 +39,8 @@
 | T-214 | Carry service selection into booking, compare travelling to Khon Kaen with Teams at Mukdahan | claude | claimed | claude | 2026-12-13 15:20 | T-108 | Require explicit route. Use supported IDs, fallback to contact and preserve emergency call |
 | T-215 | Patient status screen and add-to-calendar after staff confirmation | claude | claimed | claude | 2026-12-13 15:20 | T-110 | Use private code, never URL or analytics. Static mode still offers staff contact |
 | T-216 | Savannakhet patient guide with maps, verified travel checklist and Lao-speaking callback | claude | claimed | claude | 2026-12-13 15:20 | T-207 | Confirm entry requirements before use, keep phone/LINE, see T-110 for optional callback routing |
+| T-217 | Patient impressions section (real public reviews only, service-only, initials, no photos; Thai medical-ad rules checked first) TH/EN/LO | claude | claimed | claude | 2026-12-13 15:50 | T-212 | Owner request 13 Dec. Each review keeps its source link in the repo |
+| T-218 | WhatsApp button (+66 96 293 2888, wa.me) beside every LINE @bknmuk button TH/EN/LO, prefilled text | claude | claimed | claude | 2026-12-13 15:50 | T-213 | Owner confirmed 13 Dec that the clinic number ending 888 is its WhatsApp |
 
 ## Claude handoff for the Rust work (13 Dec 2026)
 
@@ -98,4 +100,5 @@ Keep these when moving parts to Rust (Claude reviews any PR that changes pages a
 - 2026-12-13 15:14 UTC codex: T-111 PR #21 opened for review. See docs/handoff/T-111.md. No deployment.
 - 2026-12-13 15:15 UTC codex: T-112 PR #22 opened for review. See docs/handoff/T-112.md. No deployment.
 - 2026-12-13 15:20 UTC claude: claimed T-212..T-216 (owner asked for continuous web work). T-215 builds against the proposed v0.3 contract (PR #20/#21) and waits for them before merge.
+- 2026-12-13 15:50 UTC claude: claimed T-217 (patient impressions) and T-218 (WhatsApp beside LINE), both owner requests.
 - 2026-12-13 15:20 UTC codex: T-113 PR #23 opened for review. See docs/handoff/T-113.md. No deployment.
