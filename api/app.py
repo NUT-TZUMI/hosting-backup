@@ -21,7 +21,7 @@ from dataclasses import dataclass, field
 from datetime import date, datetime
 from urllib.parse import parse_qs
 
-from . import db
+from . import db, journey
 from .messages import STATUS, message, pick_locale
 
 log = logging.getLogger("bkn.api")
@@ -30,6 +30,7 @@ PREFIX = "/api/v1"
 MAX_BODY = 16 * 1024
 VISIT_MODES = ("hospital_in_person", "clinic_telemedicine")
 LANGS = ("th", "en", "lo", "zh", "vi")
+ASSISTANCE = ("travel", "referral", "telemedicine", "vaccine", "insurance-claim", "service-info")
 TOPICS = ("booking", "checkup-package", "other")
 PHONE = re.compile(r"\+?[0-9](?: ?[0-9]){8,14}")
 DAY = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
@@ -145,9 +146,15 @@ class App:
             status, body = 500, self._error("server_error", locale)
         if status == 429:
             headers.append(("Retry-After", "60"))
-        data = json.dumps(body, ensure_ascii=False).encode("utf-8")
+        if isinstance(body, bytes):
+            data = body
+            content_type = "text/calendar; charset=utf-8"
+            headers.append(("Content-Disposition", 'attachment; filename="appointment.ics"'))
+        else:
+            data = json.dumps(body, ensure_ascii=False).encode("utf-8")
+            content_type = "application/json; charset=utf-8"
         start_response(f"{status} {_REASON.get(status, 'OK')}", headers + [
-            ("Content-Type", "application/json; charset=utf-8"),
+            ("Content-Type", content_type),
             ("Content-Length", str(len(data))),
             ("Cache-Control", "no-store"),
             ("X-Content-Type-Options", "nosniff"),
@@ -180,7 +187,9 @@ class App:
             ("GET", "/health"): lambda: (200, {"status": "ok"}),
             ("GET", "/services"): lambda: (200, self.services(locale)),
             ("GET", "/slots"): lambda: (200, self.slots(parse_qs(environ.get("QUERY_STRING", "")))),
-            ("POST", "/bookings"): lambda: (201, self.create_booking(self._body(environ))),
+            ("POST", "/bookings"): lambda: (201, self.create_booking(self._body(environ), environ)),
+            ("POST", "/bookings/status"): lambda: (200, self.progress(environ, locale)),
+            ("POST", "/bookings/calendar"): lambda: (200, self.progress(environ, locale, calendar=True)),
             ("POST", "/leads"): lambda: (201, self.create_lead(self._body(environ))),
         }
         handler = handlers.get((method, endpoint))
@@ -268,7 +277,39 @@ class App:
             raise ApiError("consent_required", "consent_version")
         return version
 
-    def create_booking(self, body):
+    @staticmethod
+    def _private_request(environ):
+        if environ.get("wsgi.url_scheme") != "https" or environ.get("QUERY_STRING"):
+            raise ApiError("validation_error")
+        if environ.get("CONTENT_TYPE", "").split(";")[0].strip().lower() != "application/json":
+            raise ApiError("validation_error")
+
+    def progress(self, environ, locale, calendar=False):
+        self._private_request(environ)
+        body = self._body(environ)
+        if set(body) != {"reference", "tracking_code"}:
+            raise ApiError("validation_error")
+        ref, code = body["reference"], body["tracking_code"]
+        if not isinstance(ref, str) or not re.fullmatch(rf"BKN-[{REF_ALPHABET}]{{5}}", ref):
+            raise ApiError("validation_error")
+        if not isinstance(code, str) or not re.fullmatch(r"[A-Z2-7]{26}", code):
+            raise ApiError("validation_error")
+        conn = self._conn()
+        try:
+            result = journey.lookup(conn, ref, code, calendar, locale)
+        finally:
+            conn.close()
+        if result is None:
+            raise ApiError("not_found")
+        return result
+
+    def create_booking(self, body, environ):
+        requested = body.get("tracking_requested", False)
+        if not isinstance(requested, bool):
+            raise ApiError("validation_error", "tracking_requested")
+        if requested:
+            self._private_request(environ)
+        code = journey.new_code() if requested else None
         service_id = _text(body, "service_id", 100, required=True)
         slot_start = _when(body.get("slot_start"))
         name = _text(body, "name", 100, required=True)
@@ -309,8 +350,10 @@ class App:
                     raise RuntimeError("could not make a unique reference")
                 conn.execute(
                     "INSERT INTO bookings (reference, slot_id, service_id, slot_start, visit_mode, name, phone, "
-                    "preferred_language, note, consent_version, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
-                    (reference, slot["id"], service_id, start_text, mode, name, phone, lang, note, consent_version, stamp, stamp))
+                    "preferred_language, note, consent_version, created_at, updated_at, tracking_digest) "
+                    "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                    (reference, slot["id"], service_id, start_text, mode, name, phone, lang, note, consent_version,
+                     stamp, stamp, journey.digest(code) if code else None))
                 conn.execute("COMMIT")
             except BaseException:
                 conn.execute("ROLLBACK")
@@ -319,12 +362,17 @@ class App:
             conn.close()
         notify("booking", reference)
         result = {"reference": reference, "status": "pending", "service_id": service_id, "slot_start": start_text}
+        if code:
+            result["tracking_code"] = code
         if mode is not None:
             result["visit_mode"] = mode
         return result
 
     def create_lead(self, body):
         name = _text(body, "name", 100, required=True)
+        for key, choices in (("preferred_language", LANGS), ("assistance", ASSISTANCE)):
+            if key in body and body[key] not in choices:
+                raise ApiError("validation_error", key)
         topic = body.get("topic")
         if topic not in TOPICS:
             raise ApiError("validation_error", "topic")
@@ -343,9 +391,10 @@ class App:
         conn = self._conn()
         try:
             conn.execute(
-                "INSERT INTO leads (id, name, phone, line_id, topic, message, source_page, consent_version, created_at) "
-                "VALUES (?,?,?,?,?,?,?,?,?)",
-                (lead_id, name, phone, line_id, topic, text, source, consent_version, db.iso(db.now())))
+                "INSERT INTO leads (id, name, phone, line_id, topic, message, source_page, consent_version, created_at, "
+                "preferred_language, assistance) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                (lead_id, name, phone, line_id, topic, text, source, consent_version, db.iso(db.now()),
+                 body.get("preferred_language"), body.get("assistance")))
         finally:
             conn.close()
         notify("lead", lead_id)

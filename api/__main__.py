@@ -153,13 +153,15 @@ def main(argv=None):
         for r in conn.execute("SELECT reference, status, service_id, slot_start, visit_mode, name, phone, "
                               "preferred_language, note FROM bookings WHERE status = 'pending' ORDER BY slot_start"):
             print("BOOKING", *[v if v is not None else "-" for v in r], sep=" | ")
-        for r in conn.execute("SELECT id, topic, name, phone, line_id, message, created_at FROM leads "
+        for r in conn.execute("SELECT id, topic, preferred_language, assistance, name, phone, line_id, message, created_at FROM leads "
                               "WHERE status = 'new' ORDER BY created_at"):
             print("LEAD", *[v if v is not None else "-" for v in r], sep=" | ")
     elif args.cmd == "set-status":
-        n = conn.execute("UPDATE bookings SET status = ?, updated_at = ? WHERE reference = ?",
-                         (args.status, db.iso(db.now()), args.reference)).rowcount
-        print("updated" if n else "no booking with that reference")
+        # A cancelled slot may have been booked by another visitor. Never reactivate it here.
+        n = conn.execute("UPDATE bookings SET status = ?, updated_at = ? WHERE reference = ? "
+                         "AND status != 'cancelled' AND status != ?",
+                         (args.status, db.iso(db.now()), args.reference, args.status)).rowcount
+        print("updated" if n else "unchanged, cancelled or unknown reference")
     elif args.cmd == "purge":
         b, l = db.purge_older_than(conn, args.days)
         print(f"deleted {b} bookings and {l} leads")
