@@ -1,6 +1,6 @@
 /* ==========================================================================
    base.css — reset, element defaults, layout helpers. Needs tokens.css first.
-   Owner: Claude (frontend). Spec: site/DESIGN.md. Task: T-201.
+   Owner: Claude (frontend). Spec: site/DESIGN.md. Tasks: T-201, T-209.
    ========================================================================== */
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -27,6 +27,7 @@ body {
   -webkit-font-smoothing: antialiased;
   line-break: strict;          /* keep Thai/Lao clusters together */
   overflow-wrap: break-word;
+  font-synthesis: none;        /* never a fake bold or italic */
 }
 
 /* Lao pages or blocks: set lang="lo" on the element */
@@ -36,14 +37,17 @@ h1, h2, h3, h4 {
   margin: 0 0 var(--space-4);
   color: var(--color-heading);
   font-family: var(--font-heading);
-  font-weight: var(--fw-semibold);
+  font-weight: var(--fw-bold);
   line-height: var(--lh-heading);
+  letter-spacing: var(--tracking-heading);
   text-wrap: balance;          /* short, even Thai headline lines */
   word-break: keep-all;        /* never split inside a Thai word where the browser can avoid it */
 }
 :lang(lo) :is(h1, h2, h3, h4), :is(h1, h2, h3, h4):lang(lo) { font-family: var(--font-lao); }
-h1 { font-size: var(--fs-h1); font-weight: var(--fw-bold); letter-spacing: -.01em; }
-h2 { font-size: var(--fs-h2); }
+h1 { font-size: var(--fs-h1); font-weight: var(--fw-heavy); }
+h2 { font-size: var(--fs-h2); font-weight: var(--fw-heavy); }
+:lang(th) :is(h1, h2, h3, h4), :is(h1, h2, h3, h4):lang(th),
+:lang(lo) :is(h1, h2, h3, h4), :is(h1, h2, h3, h4):lang(lo) { letter-spacing: 0; }   /* never letter-space Thai or Lao */
 h3 { font-size: var(--fs-h3); }
 h4 { font-size: var(--fs-h4); }
 
