@@ -5,7 +5,7 @@
    - The private code is typed or pasted into the form and sent only in the POST body. It never goes into the address,
      query string, fragment, page title, history, localStorage/sessionStorage, cookies or analytics. The inputs have no
      name attribute and the form is POST, so even a native submit cannot put it in a URL.
-   - Default ("off" in api.js, no backend): the form is removed and the page offers the staff routes (phone, LINE, 1669).
+   - Default ("off" in api.js, no backend): the form is removed and the page offers the staff routes (phone, LINE, WhatsApp, 1669).
      No fake status. Mock answers only on file:/localhost with ?mock=<scenario> (see site/mock/README.md).
    - "Add to calendar" only for status confirmed with calendar_available true. Every press asks the API again first
      (current confirmation and a future start), then builds a generic .ics in the browser: clinic name, address and the
@@ -32,7 +32,7 @@
       stamp: "{date} เวลา {time} น.",
       calendar_title: "นัดหมาย คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร",
       calendar_location: "คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร 35 ถนนพิทักษ์พนมเขต ต.เมืองมุกดาหาร อ.เมืองมุกดาหาร จ.มุกดาหาร 49000",
-      calendar_note: "สอบถามหรือเลื่อนนัด โทร 096-293-2888 หรือ LINE @bknmuk (เปิดทุกวัน 08.00–20.00 น.) ฉุกเฉินโทร 1669"
+      calendar_note: "สอบถามหรือเลื่อนนัด โทร 096-293-2888 LINE @bknmuk หรือ WhatsApp (เปิดทุกวัน 08.00–20.00 น.) ฉุกเฉินโทร 1669"
     },
     en: {
       reference_invalid: "The reference number starts with BKN- followed by 5 letters or digits, for example BKN-7Q4K2.",
@@ -43,7 +43,7 @@
       stamp: "{date} at {time}",
       calendar_title: "Appointment at Bangkok Khon Kaen Clinic, Mukdahan Branch",
       calendar_location: "Bangkok Khon Kaen Clinic, Mukdahan Branch, 35 Phithak Phanom Khet Road, Mueang Mukdahan, Mukdahan 49000, Thailand",
-      calendar_note: "To ask about or change the appointment, call +66 96 293 2888 or message LINE @bknmuk (open every day, 08:00–20:00). Emergency in Thailand: 1669."
+      calendar_note: "To ask about or change the appointment, call +66 96 293 2888, message LINE @bknmuk or WhatsApp (open every day, 08:00–20:00). Emergency in Thailand: 1669."
     },
     lo: {
       reference_invalid: "ເລກອ້າງອີງເລີ່ມດ້ວຍ BKN- ຕາມດ້ວຍຕົວອັກສອນ ຫຼື ຕົວເລກ 5 ໂຕ ເຊັ່ນ BKN-7Q4K2",
@@ -54,7 +54,7 @@
       stamp: "{date} ເວລາ {time} ໂມງ",
       calendar_title: "ນັດໝາຍ คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร",
       calendar_location: "คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร 35 ຖະໜົນພິທັກພະນົມເຂດ ເມືອງມຸກດາຫານ ແຂວງມຸກດາຫານ 49000 ປະເທດໄທ",
-      calendar_note: "ສອບຖາມ ຫຼື ເລື່ອນນັດ ໂທ +66 96 293 2888 ຫຼື LINE @bknmuk (ເປີດທຸກມື້ 08:00–20:00 ໂມງ) ສຸກເສີນໃນປະເທດໄທ ໂທ 1669"
+      calendar_note: "ສອບຖາມ ຫຼື ເລື່ອນນັດ ໂທ +66 96 293 2888 LINE @bknmuk ຫຼື WhatsApp (ເປີດທຸກມື້ 08:00–20:00 ໂມງ) ສຸກເສີນໃນປະເທດໄທ ໂທ 1669"
     }
   };
   var S = TEXT[LANG] || TEXT.th;
@@ -67,7 +67,7 @@
   doc.querySelectorAll("[data-mode]").forEach(function (node) {
     if (node.getAttribute("data-mode") !== (apiMode ? "api" : "off")) node.parentNode.removeChild(node);
   });
-  if (!apiMode) return;                       // static mode: the page shows phone, LINE and 1669 only
+  if (!apiMode) return;                       // static mode: the page shows phone, LINE, WhatsApp and 1669 only
   form.hidden = false;
 
   /* ---------- talking to the API (same rules as api.js: live only with a real https base, mock only locally) ---------- */
