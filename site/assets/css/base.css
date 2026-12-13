@@ -90,7 +90,6 @@ hr { border: 0; border-top: var(--border); margin: var(--space-7) 0; }
 }
 .section { padding-block: var(--section-pad); }
 .section--alt { background: var(--color-bg-alt); }
-.section--tint { background: var(--color-bg-tint); }
 
 /* 4 columns on mobile, 12 on desktop. Children use .span-* */
 .grid {
@@ -106,8 +105,6 @@ hr { border: 0; border-top: var(--border); margin: var(--space-7) 0; }
   .span-5  { grid-column: span 5; }
   .span-6  { grid-column: span 6; }
   .span-7  { grid-column: span 7; }
-  .span-8  { grid-column: span 8; }
-  .span-12 { grid-column: 1 / -1; }
 }
 
 .stack > * + * { margin-top: var(--space-4); }
@@ -134,12 +131,3 @@ hr { border: 0; border-top: var(--border); margin: var(--space-7) 0; }
   border-radius: var(--radius); text-decoration: none; font-weight: var(--fw-semibold);
 }
 .skip-link:focus-visible { top: var(--space-4); }
-
-/* Placeholder for facts the clinic has not confirmed yet. Must not ship to production. */
-.placeholder {
-  background: var(--color-warning-bg);
-  color: var(--color-warning-text);
-  outline: 1px dashed currentColor;
-  border-radius: 4px;
-  padding: 0 .3em;
-}

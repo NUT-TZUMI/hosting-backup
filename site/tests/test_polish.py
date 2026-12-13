@@ -158,5 +158,81 @@ class HomeFacts(unittest.TestCase):
         self.assertRegex(css, r"\.hero__contact \.link-phone \{[^}]*min-height: var\(--tap\)")
 
 
+def used_classes():
+    """Class names used by any site page (class attributes, inline scripts) or any site script (string literals)."""
+    used = set()
+    for path in [p for p in SITE.rglob("*.html") if "tests" not in p.parts]:
+        text = read(path)
+        for value in re.findall(r'class="([^"]*)"', text):
+            used.update(value.split())
+        for script in re.findall(r"<script\b[^>]*>(.*?)</script>", text, re.S):
+            used.update(re.findall(r"[\w-]+", script))
+    for path in (SITE / "assets/js").glob("*.js"):
+        for lit in re.findall(r'"([^"\n]*)"|\'([^\'\n]*)\'', read(path)):
+            for part in lit:
+                used.update(re.findall(r"[\w-]+", part))
+    return used
+
+
+class CleanUp(unittest.TestCase):
+    longMessage = False
+
+    def test_no_unused_class_selectors(self):
+        used = used_classes()
+        dead = {}
+        for css in sorted((SITE / "assets/css").glob("*.css")):
+            text = re.sub(r"/\*.*?\*/", "", read(css), flags=re.S)
+            text = re.sub(r"url\([^)]*\)", "", text)
+            for selector in re.findall(r"([^{}]+)\{", text):
+                if selector.strip().startswith("@"):
+                    continue
+                for cls in re.findall(r"\.([a-zA-Z][\w-]*)", selector):
+                    if cls not in used:
+                        dead.setdefault(cls, css.name)
+        self.assertEqual(dead, {}, msg=f"unused CSS classes: {dead}")
+        self.assertFalse((SITE / "assets/icons/icons.css").exists())
+
+    def test_line_band_is_plain(self):
+        for lang, path in HOMES.items():
+            html = read(path)
+            band = html[html.index('<section class="section section--alt line-band"'):]
+            band = band[:band.index("</section>")]
+            for gone in ("m-typing-dots", "m-card-tilt", "m-sticker-peel", "line-band__chat", "qr-card__sticker"):
+                self.assertNotIn(gone, band, msg=f"{lang}: {gone}")
+        motion = read(SITE / "assets/css/motion.css")
+        for gone in (".m-typing-dots", ".m-card-tilt", ".m-skeleton-shimmer", ".m-toggle-squish", ".m-check-draw", ".m-confetti-mini"):
+            self.assertNotIn(gone, motion, msg=gone)
+
+    def test_photo_band_never_upscales(self):
+        html = read(HOMES["th"])
+        img = re.search(r'<img src="assets/img/team-first-aid-event.webp"[^>]*>', html).group(0)
+        self.assertIn('width="1000" height="452"', img)
+        css = read(SITE / "assets/css/home.css")
+        rule = re.search(r"\.photo-band img \{([^}]*)\}", css).group(1)
+        self.assertIn("max-width: 1000px", rule)
+        self.assertIn("28.25rem", rule)   # 452 px: never taller than the photo
+        self.assertNotIn("30rem", rule)
+
+    def test_language_switcher_marks_the_page(self):
+        for path in [p for p in SITE.rglob("*.html") if "tests" not in p.parts]:
+            html = read(path)
+            self.assertNotIn('aria-current="true"', html, msg=str(path))
+            switch = re.search(r'<ul class="lang-switch"[^>]*>.*?</ul>', html, re.S)
+            if switch:
+                self.assertEqual(switch.group(0).count('aria-current="page"'), 1, msg=str(path))
+        for css in ("components.css", "motion.css"):
+            self.assertNotIn('aria-current="true"', read(SITE / "assets/css" / css), msg=css)
+
+    def test_validate_cites_real_sources(self):
+        js = read(SITE / "assets/js/validate.js")
+        self.assertNotIn("facts-ledger", js)
+        self.assertIn("1732869908-bkn", js)
+
+    def test_design_system_has_no_placeholders(self):
+        html = read(SITE / "design-system/index.html")
+        for gone in ('class="placeholder"', "doctor-card", "service-list"):
+            self.assertNotIn(gone, html, msg=gone)
+
+
 if __name__ == "__main__":
     unittest.main()

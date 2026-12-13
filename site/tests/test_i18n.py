@@ -29,7 +29,7 @@ class Page(HTMLParser):
             self.in_switch = True
         if tag == "a" and self.in_switch:
             self.switch.append(a.get("hreflang"))
-            if a.get("aria-current") == "true":
+            if a.get("aria-current") == "page":
                 self.current.append(a.get("hreflang"))
         if tag in ("script", "title"):      # <title> keeps the official Thai name; it cannot carry lang
             self.in_script = True

@@ -164,7 +164,7 @@ class HomePages(unittest.TestCase):
         for path in PAGES:
             for a in parse(path).find():
                 used |= {c for c in a.get("class", "").split() if c in known}
-        used -= {"m-sr", "m-w", "m-host", "m-arrow", "m-hand", "m-done", "m-play", "m-ripple__wave", "m-phone-ring--loop", "m-toggle-squish__track"}
+        used -= {"m-sr", "m-w", "m-host", "m-arrow", "m-hand", "m-done", "m-play", "m-ripple__wave", "m-phone-ring--loop"}
         self.assertGreaterEqual(len(used), 30, sorted(used))
         self.assertLessEqual(len(used), 48, sorted(used))
         self.assertIn("prefers-reduced-motion: reduce", css)

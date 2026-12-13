@@ -243,7 +243,7 @@ def page_href(from_lang: str, to_lang: str, page: str) -> str:
 def switcher(lang: str, page: str, label: str) -> str:
     items = []
     for code, title, text in (("th", "ภาษาไทย", "ไทย"), ("en", "English", "EN"), ("lo", "ພາສາລາວ", "ລາວ")):
-        current = ' aria-current="true"' if code == lang else ""
+        current = ' aria-current="page"' if code == lang else ""
         items.append(f'<li><a href="{page_href(lang, code, page)}" lang="{code}" hreflang="{code}" title="{title}"{current}>{text}</a></li>')
     return f'<ul class="lang-switch" aria-label="{label}">' + "".join(items) + "</ul>"
 

@@ -52,7 +52,6 @@
         <ul class="ds-hero__meta">
           <li>ไฟล์: <code>site/assets/css/tokens.css</code> · <code>base.css</code> · <code>components.css</code></li>
           <li>กติกาออกแบบ: <code>site/DESIGN.md</code></li>
-          <li>ข้อความในกรอบสีเหลือง <span class="placeholder">[ใส่ข้อมูลจริง]</span> คือข้อมูลที่คลินิกยังไม่ยืนยัน ห้ามขึ้นเว็บจริง</li>
         </ul>
         <ul class="ds-nav" aria-label="สารบัญ">
           <li><a href="#colour">สี</a></li>
@@ -157,11 +156,11 @@
               </a>
               <div class="site-header__actions">
                 <ul class="lang-switch" aria-label="เลือกภาษา">
-                  <li><a href="#header" aria-current="true" lang="th">ไทย</a></li>
+                  <li><a href="#header" aria-current="page" lang="th">ไทย</a></li>
                   <li><a href="#header" lang="en">EN</a></li>
                   <li><a href="#header" lang="lo">ລາວ</a></li>
                 </ul>
-                <a class="btn btn--primary" href="#header">โทร<span class="btn__label-long">&nbsp;<span class="placeholder">[เบอร์จริง]</span></span></a>
+                <a class="btn btn--primary" href="tel:0962932888">โทร<span class="btn__label-long">&nbsp;096-293-2888</span></a>
               </div>
             </div>
           </div>
@@ -174,35 +173,19 @@
     <section class="section section--alt" id="content" aria-labelledby="content-h">
       <div class="container">
         <p class="eyebrow-rule">ตัวอย่างการวางเนื้อหา</p>
-        <div class="grid">
-          <div class="span-5">
-            <h2 id="content-h">รายการแบบแถว<br>(ใช้ในหน้าเดิม)</h2>
-            <p class="lead">อ่านไล่ลงได้เร็ว กดได้ทั้งแถว แต่ละแถวบอกว่าเหมาะกับใคร</p>
-          </div>
-          <div class="span-7">
-            <ul class="service-list">
-              <li><a href="#content"><span class="service-list__name"><span class="placeholder">[ชื่อบริการ 1]</span></span><span class="service-list__desc">คำอธิบายหนึ่งประโยคว่าบริการนี้เหมาะกับใคร <span class="placeholder">[ใส่ข้อมูลจริง]</span></span></a></li>
-              <li><a href="#content"><span class="service-list__name"><span class="placeholder">[ชื่อบริการ 2]</span></span><span class="service-list__desc">คำอธิบายหนึ่งประโยค <span class="placeholder">[ใส่ข้อมูลจริง]</span></span></a></li>
-              <li><a href="../../colorectal-risk-quiz/"><span class="service-list__name">แบบประเมินความเสี่ยงมะเร็งลำไส้ใหญ่</span><span class="service-list__desc">ตอบคำถามบนมือถือ ประมวลผลในเครื่องของคุณ ไม่มีการส่งคำตอบออกไป</span></a></li>
-            </ul>
-          </div>
-        </div>
+        <h2 id="content-h">การ์ดข้อมูล</h2>
+        <p class="lead">ใช้กับข้อมูลที่เป็นชิ้นแยก อ่านไล่ลงได้เร็ว (T-219: ตัวอย่างรายการแบบแถวและการ์ดแพทย์ถูกนำออก เพราะไม่มีหน้าไหนใช้)</p>
 
-        <div class="grid" style="margin-top:var(--space-8)">
-          <article class="card span-4">
+        <div class="grid" style="margin-top:var(--space-6)">
+          <article class="card span-6">
             <span class="badge">การ์ด</span>
             <h3 class="card__title">ขอบบาง ไม่มีเงาหนา</h3>
             <p>มุมโค้งเท่ากับปุ่ม ใช้กับข้อมูลที่เป็นชิ้นแยก เช่น เวลาทำการ หรือเอกสารที่ต้องเตรียม</p>
           </article>
-          <article class="card span-4">
+          <article class="card span-6">
             <span class="badge">เวลาทำการ</span>
-            <h3 class="card__title">จันทร์ – ศุกร์</h3>
-            <p><span class="placeholder">[เวลาจริง]</span></p>
-          </article>
-          <article class="doctor-card span-4" aria-label="ตัวอย่างการ์ดแพทย์">
-            <div class="doctor-card__photo doctor-card__photo--empty" role="img" aria-label="ที่วางรูปแพทย์จริง สัดส่วน 4:5">รูปจริงของแพทย์ (ได้รับความยินยอม)</div>
-            <h3 class="doctor-card__name"><span class="placeholder">[นพ./พญ. ชื่อ นามสกุล]</span></h3>
-            <p class="doctor-card__meta">สาขาตามที่ขึ้นทะเบียนแพทยสภา · ภาษาที่พูดได้ · <a href="#content">ตารางออกตรวจ</a></p>
+            <h3 class="card__title">เปิดทุกวัน</h3>
+            <p>08.00–20.00 น.</p>
           </article>
         </div>
       </div>
@@ -224,7 +207,7 @@
           </div>
           <div class="notice notice--warning" role="note">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
-            <p><strong>ระบบนัดออนไลน์ใช้ไม่ได้ชั่วคราว:</strong> โทร <span class="placeholder">[เบอร์จริง]</span> หรือทัก LINE <span class="placeholder">[LINE จริง]</span></p>
+            <p><strong>ระบบนัดออนไลน์ใช้ไม่ได้ชั่วคราว:</strong> โทร <a href="tel:0962932888">096-293-2888</a> หรือทัก <a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">LINE @bknmuk</a> หรือ <a href="https://wa.me/66962932888" rel="noopener">WhatsApp</a></p>
           </div>
           <div class="notice notice--danger" role="alert">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
@@ -264,7 +247,7 @@
             </div>
             <label class="check check--consent">
               <input type="checkbox" name="consent" required>
-              <span>ข้าพเจ้ายินยอมให้คลินิกเก็บและใช้ชื่อและเบอร์โทรศัพท์นี้ เพื่อติดต่อยืนยันการนัดหมาย ตาม <a href="#forms">ประกาศความเป็นส่วนตัว</a> <span class="placeholder">[ร่าง รอฝ่ายกฎหมายตรวจ]</span></span>
+              <span>ข้าพเจ้ายินยอมให้คลินิกเก็บและใช้ชื่อและเบอร์โทรศัพท์นี้ เพื่อติดต่อยืนยันการนัดหมาย ตาม <a href="#forms">ประกาศความเป็นส่วนตัว</a></span>
             </label>
             <button class="btn btn--primary btn--block" type="submit" style="margin-top:var(--space-4)">ส่งคำขอนัด</button>
           </form>
@@ -337,7 +320,7 @@
   <footer class="site-footer">
     <div class="container">
       <h2>คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร</h2>
-      <p>ที่อยู่ <span class="placeholder">[ใส่ข้อมูลจริง]</span> · โทร <span class="placeholder">[ใส่ข้อมูลจริง]</span></p>
+      <p>35 ถนนพิทักษ์พนมเขต ต.เมืองมุกดาหาร อ.เมืองมุกดาหาร จ.มุกดาหาร 49000<br>โทร <a href="tel:0962932888">096-293-2888</a></p>
       <p>หน้านี้เป็นคู่มือสำหรับทีมพัฒนาเว็บ ไม่ใช่หน้าสำหรับผู้ป่วย</p>
     </div>
   </footer>

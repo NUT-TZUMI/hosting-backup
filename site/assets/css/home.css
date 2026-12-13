@@ -16,7 +16,7 @@
 /* idle loops play at most 3 times, then rest (DESIGN.md 6.5) */
 @media screen and (prefers-reduced-motion: no-preference) {
   .m-heartbeat, .m-float, .m-scroll-cue, .m-badge-pulse, .m-phone-ring.m-phone-ring--loop,
-  .m-blink-dot::after, .m-typing-dots > i,
+  .m-blink-dot::after,
   .m-arrow-nudge .m-arrow, .m-arrow-nudge::after { animation-iteration-count: 3; }
 }
 
@@ -33,8 +33,6 @@
 .info-row__label { font-size: var(--fs-small); color: var(--color-text-muted); }
 .info-row__value { font-family: var(--font-heading); font-weight: var(--fw-bold); color: var(--c-navy-900); font-size: 1.1875rem; line-height: 1.45; }
 a.info-row__value { display: inline-flex; align-items: center; min-height: var(--tap); color: var(--color-link); }   /* T-219: 48 px tap target */
-.info-row__extra { color: var(--color-text-muted); font-size: var(--fs-small); }
-.info-row__extra .m-count-up { font-family: var(--font-heading); font-weight: var(--fw-bold); color: var(--c-navy-900); font-size: 1.125rem; }
 
 /* ---------- Hero (T-212): a navy stage with the clinic team photo, ending in the white curve ----------
    Cinematic, not flashy: one navy gradient (no blobs, no glass), one large real photo, white type, the same
@@ -202,13 +200,26 @@ a.info-row__value { display: inline-flex; align-items: center; min-height: var(-
 .quiz-row__desc { color: var(--color-text-muted); font-size: var(--fs-small); }
 .quiz-row .link-arrow { color: var(--color-link); }
 
-/* ---------- Full-width photo ---------- */
-.photo-band { position: relative; margin: 0; max-width: var(--container-wide); margin-inline: auto; }
-/* T-212: navy fade at the bottom, so the photo runs into the referral band's arch like a film still */
-.photo-band::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, rgba(9, 44, 116, .92) 0%, rgba(9, 44, 116, .35) 30%, rgba(9, 44, 116, 0) 55%); }
-.photo-band figcaption { z-index: 1; }
-.photo-band img { display: block; width: 100%; height: clamp(15rem, 34vw, 30rem); object-fit: cover; object-position: 50% 40%; }
-.photo-band figcaption { position: absolute; left: 0; right: 0; bottom: calc(var(--curve-h) + var(--space-4)); }
+/* ---------- Photo band ---------- */
+/* T-219: the photo is 1000 x 452 px, so it is never drawn wider than 1000 px or taller than 452 px (no upscaling).
+   On wide screens it sits centred, with rounded top corners, on a band whose lower part is already referral navy, so the
+   photo looks set into the navy band rather than stretched; on phones and tablets it still runs edge to edge. */
+.photo-band {
+  position: relative; margin: 0;
+  background: linear-gradient(180deg, transparent 0 45%, var(--color-band) 45% 100%);
+}
+/* T-212: navy fade at the bottom of the photo, so it runs into the referral band's arch like a film still */
+.photo-band::after {
+  content: ""; position: absolute; inset: 0 max(0px, calc((100% - 1000px) / 2)); pointer-events: none;
+  background: linear-gradient(0deg, rgba(9, 44, 116, .92) 0%, rgba(9, 44, 116, .35) 30%, rgba(9, 44, 116, 0) 55%);
+}
+.photo-band img {
+  display: block; width: 100%; max-width: 1000px; margin-inline: auto;
+  height: clamp(15rem, 34vw, 28.25rem); object-fit: cover; object-position: 50% 40%;
+}
+@media (min-width: 1040px) { .photo-band img { border-radius: var(--radius-lg) var(--radius-lg) 0 0; } }
+.photo-band figcaption { position: absolute; left: 0; right: 0; bottom: calc(var(--curve-h) + var(--space-4)); z-index: 1; }
+.photo-band figcaption.container { max-width: 1000px; }
 .photo-band__caption {
   display: inline-grid; gap: .1rem; max-width: 30rem;
   padding: var(--space-3) var(--space-4); border-radius: var(--radius-sm);
@@ -275,15 +286,6 @@ a.info-row__value { display: inline-flex; align-items: center; min-height: var(-
 }
 .qr-card img { width: 200px; height: 200px; background: none; image-rendering: pixelated; }
 .qr-card figcaption { display: inline-flex; align-items: center; gap: .5em; font-weight: var(--fw-semibold); color: var(--c-navy-900); text-align: center; }
-.qr-card__sticker {
-  position: absolute; top: -.9rem; right: -.9rem;
-  padding: .35rem .8rem; border-radius: var(--radius-sm);
-  background: var(--c-sun-400); color: var(--c-navy-900);
-  font-family: var(--font-heading); font-weight: var(--fw-bold);
-}
-.line-band__chat { margin: 0 0 var(--space-4); }
-.line-band__chat .m-line-bubble { display: inline-flex; align-items: center; gap: .45em; color: var(--c-line-700); }
-.line-band__chat .icon { color: var(--c-line-500); }
 .check-list { list-style: none; margin: 0 0 var(--space-6); padding: 0; display: grid; gap: var(--space-3); }
 .check-list li { display: flex; align-items: flex-start; gap: var(--space-3); margin: 0; font-size: 1.1875rem; }
 .check-list .icon { color: var(--c-line-600); width: 1.35em; height: 1.35em; margin-top: .1em; }

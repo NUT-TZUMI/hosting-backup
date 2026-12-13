@@ -1,7 +1,8 @@
 /* ==========================================================================
    motion.css — playful micro-motion ("ดุ๊กดิ๊กน่ารัก") for
    คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร (Bangkok Khon Kaen Clinic, Mukdahan Branch).
-   42 effects. Catalogue: motion/catalogue.md. Live demo: motion/demo.html.
+   36 effects (T-219 removed the unused 17 card-tilt, 24 typing-dots, 31 skeleton-shimmer, 32 toggle-squish,
+   35 check-draw and 36 confetti-mini; the numbers of the others stay as in the catalogue). Catalogue: motion/catalogue.md.
 
    House rules kept here:
    - movement uses transform and opacity only (GPU friendly);
@@ -42,13 +43,12 @@
 :where(span, i, b, em, strong, small, time, abbr):where(.m-bounce-icon, .m-heartbeat, .m-stethoscope-swing,
   .m-syringe-tap, .m-wiggle-hover, .m-float, .m-wave-hand, .m-scroll-cue, .m-phone-ring, .m-map-pin-drop,
   .m-clock-tick, .m-calendar-flip, .m-badge-pulse, .m-sticker-peel, .m-count-up, .m-fade-up, .m-pop-in,
-  .m-jelly, .m-hover-lift, .m-card-tilt, .m-arrow) { display: inline-block; }
+  .m-jelly, .m-hover-lift, .m-arrow) { display: inline-block; }
 
 /* Effects that draw on ::before / ::after or hold a child layer */
 .m-shine, .m-ripple, .m-hover-lift, .m-focus-glow, .m-map-pin-drop, .m-photo-kenburns, .m-photo-reveal-mask,
-.m-skeleton-shimmer, .m-sticker-peel, .m-tooltip-pop, .m-blink-dot, .m-confetti-mini, .m-check-draw,
-.m-underline-draw { position: relative; }
-.m-shine, .m-ripple, .m-photo-kenburns, .m-photo-reveal-mask, .m-skeleton-shimmer { overflow: hidden; }
+.m-sticker-peel, .m-tooltip-pop, .m-blink-dot, .m-underline-draw { position: relative; }
+.m-shine, .m-ripple, .m-photo-kenburns, .m-photo-reveal-mask { overflow: hidden; }
 
 /* 06/07 photo wrappers */
 .m-photo-kenburns, .m-photo-reveal-mask { display: block; }
@@ -92,10 +92,6 @@
   background: #fff; color: #0F6B36; font-weight: 600; line-height: 1.4;
   transform-origin: 0 100%;
 }
-
-/* 24 typing dots: <span class="m-typing-dots" aria-hidden="true"><i></i><i></i><i></i></span> */
-.m-typing-dots { display: inline-flex; align-items: center; gap: .3em; vertical-align: middle; }
-.m-typing-dots > i { width: .45em; height: .45em; border-radius: 50%; background: currentColor; opacity: .55; }
 
 /* 26 map pin: animate the child, keep the ground shadow on the wrapper */
 .m-map-pin-drop > * { transform-origin: 50% 100%; }
@@ -142,65 +138,10 @@
 .m-progress-steps > li[aria-current="step"] { color: var(--m-navy); font-weight: 600; }
 .m-progress-steps > li[aria-current="step"] > b { border-color: var(--m-navy); box-shadow: 0 0 0 4px var(--m-tint); }
 
-/* 31 skeleton: keep aria-busy="true" on the list while it loads */
-.m-skeleton-shimmer {
-  display: block; min-height: 1.25em; border-radius: 6px;
-  background: var(--c-gray-200, #DCE5ED); color: transparent;
-}
-.m-skeleton-shimmer::after {
-  content: ""; position: absolute; inset: 0;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .75), transparent);
-  transform: translateX(-100%);
-}
-
-/* 32 toggle: <label class="m-toggle-squish"><input type="checkbox" role="switch"><span class="m-toggle-squish__track" aria-hidden="true"></span> text</label> */
-.m-toggle-squish { position: relative; display: inline-flex; align-items: center; gap: .75rem; min-height: 48px; cursor: pointer; }
-.m-toggle-squish input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
-.m-toggle-squish__track {
-  position: relative; flex: none; width: 3.25rem; height: 1.9rem; border-radius: 1rem;
-  background: var(--c-gray-400, #7D8FA1);
-}
-.m-toggle-squish__track::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--m-navy); opacity: 0; }
-.m-toggle-squish__track::after {
-  content: ""; position: absolute; top: .2rem; left: .2rem; width: 1.5rem; height: 1.5rem; border-radius: 50%;
-  background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .25); transform-origin: 0 50%;
-}
-.m-toggle-squish input:checked + .m-toggle-squish__track::before { opacity: 1; }
-.m-toggle-squish input:checked + .m-toggle-squish__track::after { transform: translateX(1.35rem); }
-.m-toggle-squish input:focus-visible + .m-toggle-squish__track { box-shadow: var(--focus-ring, 0 0 0 3px #fff, 0 0 0 6px #1D6FD1); }
-
 /* 33 focus glow ring (on the control, or on a .field wrapper around an input) */
 .m-focus-glow::after {
   content: ""; position: absolute; inset: -5px; border-radius: calc(var(--radius, 12px) + 5px); pointer-events: none;
   box-shadow: 0 0 0 4px rgba(29, 111, 209, .28), 0 0 18px rgba(29, 111, 209, .32); opacity: 0;
-}
-
-/* 35 success check, drawn from two strokes */
-.m-check-draw {
-  display: inline-grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 50%;
-  background: var(--color-success-bg, #F2F8F5); color: var(--m-green); box-shadow: inset 0 0 0 2px currentColor;
-}
-.m-check-draw::before, .m-check-draw::after {
-  content: ""; position: absolute; height: .3rem; border-radius: .3rem; background: currentColor;
-  transform-origin: 0 50%; transform: rotate(var(--m-r));
-}
-.m-check-draw::before { --m-r: 45deg; width: 1.05rem; left: .95rem; top: 1.65rem; }
-.m-check-draw::after  { --m-r: -50deg; width: 1.9rem; left: 1.6rem; top: 2.35rem; }
-
-/* 36 mini confetti: dots are box-shadows on two layers, hidden at rest */
-.m-confetti-mini::before, .m-confetti-mini::after {
-  content: ""; position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; margin: -3.5px;
-  border-radius: 2px; opacity: 0; pointer-events: none;
-}
-.m-confetti-mini::before {
-  --m-r: 0deg;
-  box-shadow: -30px -20px 0 var(--m-red), 28px -28px 0 var(--m-navy-500), -36px 10px 0 var(--m-amber),
-              34px 12px 0 var(--m-green), 2px -40px 0 var(--m-line);
-}
-.m-confetti-mini::after {
-  --m-r: 40deg;
-  box-shadow: -18px -36px 0 var(--m-amber), 18px -38px 0 var(--m-red), -40px -6px 0 var(--m-green),
-              40px -8px 0 var(--m-navy-500);
 }
 
 /* 37 numbers keep their width while counting */
@@ -312,12 +253,6 @@
   .m-hover-lift::before { transition: opacity 220ms var(--m-ease); }
   .m-hover-lift:is(:hover, :focus-within) { transform: translateY(-4px); }
 
-  /* 17 card-tilt (mouse/trackpad only; touch screens keep the card flat) */
-  @media (hover: hover) and (pointer: fine) {
-    .m-card-tilt { transition: transform 320ms var(--m-back); }
-    .m-card-tilt:hover { transform: perspective(900px) rotateX(3deg) rotateY(-4deg) translateY(-3px); }
-  }
-
   /* 18 underline-draw */
   .m-underline-draw::after { transition: transform 300ms var(--m-ease); }
 
@@ -338,11 +273,6 @@
   html.m-js .m-line-bubble:not(.is-in) { opacity: 0; }
   .m-line-bubble.is-in:not(.m-done) { animation: m-bubble-in 550ms var(--m-back) backwards; }
   .m-line-bubble.m-done:hover, .m-host:hover .m-line-bubble.m-done { animation: m-bubble-bob 450ms var(--m-ease); }
-
-  /* 24 typing-dots */
-  .m-typing-dots > i { animation: m-typing 1.2s ease-in-out infinite; }
-  .m-typing-dots > i:nth-child(2) { animation-delay: .15s; }
-  .m-typing-dots > i:nth-child(3) { animation-delay: .3s; }
 
   /* 25 phone-ring (+ .m-phone-ring--loop rings again every 4 s) */
   .m-phone-ring.is-in:not(.m-done), .m-phone-ring:is(:hover, :focus-visible), .m-host:hover .m-phone-ring { animation: m-ring 650ms ease-in-out; }
@@ -368,34 +298,14 @@
   .m-progress-steps::after { transition: transform 600ms var(--m-ease); }
   .m-progress-steps > li[aria-current="step"] > b { animation: m-step-pop 420ms var(--m-back); }
 
-  /* 31 skeleton-shimmer */
-  .m-skeleton-shimmer::after { animation: m-shimmer 1.4s linear infinite; }
-
-  /* 32 toggle-squish */
-  .m-toggle-squish__track::before { transition: opacity 200ms var(--m-ease); }
-  .m-toggle-squish__track::after { transition: transform 240ms var(--m-back); }
-  .m-toggle-squish:active input:not(:checked) + .m-toggle-squish__track::after { transform: scaleX(1.3); }
-  .m-toggle-squish:active input:checked + .m-toggle-squish__track::after { transform: translateX(.9rem) scaleX(1.3); }
-
   /* 33 focus-glow (two rules so browsers without :has() still get the first) */
   .m-focus-glow:focus-visible::after { animation: m-focus-glow 380ms var(--m-back) both; }
   .m-focus-glow:has(:focus-visible)::after { animation: m-focus-glow 380ms var(--m-back) both; }
 
   /* 34 shake-error (replay with MMotion.replay(el) on a second wrong submit) */
-  .m-shake-error:is(.is-error, [aria-invalid="true"]), .field--invalid.m-shake-error, .field--invalid .m-shake-error {
+  .m-shake-error[aria-invalid="true"], .field--invalid.m-shake-error, .field--invalid .m-shake-error {
     animation: m-shake 420ms var(--m-ease);
   }
-
-  /* 35 check-draw */
-  html.m-js .m-check-draw:not(.is-in) { opacity: 0; }
-  html.m-js .m-check-draw:not(.is-in)::before, html.m-js .m-check-draw:not(.is-in)::after { transform: rotate(var(--m-r)) scaleX(0); }
-  .m-check-draw.is-in { animation: m-check-pop 320ms var(--m-back) backwards; }
-  .m-check-draw.is-in::before { animation: m-stroke 200ms ease-in 220ms backwards; }
-  .m-check-draw.is-in::after { animation: m-stroke 260ms var(--m-ease) 400ms backwards; }
-
-  /* 36 confetti-mini (booking success only) */
-  .m-confetti-mini.is-in::before { animation: m-confetti 700ms var(--m-ease) backwards; }
-  .m-confetti-mini.is-in::after { animation: m-confetti 640ms var(--m-ease) 60ms backwards; }
 
   /* 37 count-up (numbers by motion.js; this is the little settle at the end) */
   .m-count-up.is-counted { animation: m-count-settle 320ms var(--m-back); }
@@ -415,7 +325,7 @@
 
   /* 41 lang-switch-flip (put the class on the language list) */
   .m-lang-switch-flip a { transform-origin: 50% 50%; }   /* keep the link's own grid layout (T-210: inline-block pushed the label to the top of the pill) */
-  .m-lang-switch-flip.is-in:not(.m-done) [aria-current="true"] { animation: m-flip-in 450ms var(--m-back) backwards; }
+  .m-lang-switch-flip.is-in:not(.m-done) [aria-current="page"] { animation: m-flip-in 450ms var(--m-back) backwards; }
   .m-lang-switch-flip a:is(:hover, :focus-visible) { animation: m-flip-x 520ms var(--m-ease); }
 
   /* 42 back-to-top-hop */
@@ -470,7 +380,6 @@
   70% { opacity: 1; transform: scale(1.06) rotate(2deg); } 100% { opacity: 1; transform: none; }
 }
 @keyframes m-bubble-bob { 0%, 100% { transform: none; } 40% { transform: translateY(-4px) rotate(-2deg); } }
-@keyframes m-typing { 0%, 60%, 100% { opacity: .45; transform: none; } 30% { opacity: 1; transform: translateY(-.3em); } }
 @keyframes m-ring {
   0%, 100% { transform: none; } 10%, 30%, 50% { transform: rotate(14deg); } 20%, 40%, 60% { transform: rotate(-14deg); }
   70% { transform: rotate(6deg); } 80% { transform: rotate(-3deg); }
@@ -492,17 +401,10 @@
 }
 @keyframes m-cal-peek { 0%, 100% { transform: perspective(500px) rotateX(0); } 45% { transform: perspective(500px) rotateX(-22deg); } }
 @keyframes m-step-pop { 0% { transform: scale(.6); } 60% { transform: scale(1.15); } 100% { transform: none; } }
-@keyframes m-shimmer { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
 @keyframes m-focus-glow { from { opacity: 0; transform: scale(1.12); } to { opacity: 1; transform: none; } }
 @keyframes m-shake {
   0%, 100% { transform: none; } 15% { transform: translateX(-7px); } 35% { transform: translateX(6px); }
   55% { transform: translateX(-4px); } 75% { transform: translateX(3px); }
-}
-@keyframes m-check-pop { 0% { opacity: 0; transform: scale(.5); } 70% { opacity: 1; transform: scale(1.08); } 100% { opacity: 1; transform: none; } }
-@keyframes m-stroke { from { transform: rotate(var(--m-r)) scaleX(0); } to { transform: rotate(var(--m-r)) scaleX(1); } }
-@keyframes m-confetti {
-  0% { opacity: 0; transform: rotate(var(--m-r, 0deg)) scale(.2); } 25% { opacity: 1; }
-  100% { opacity: 0; transform: rotate(calc(var(--m-r, 0deg) + 35deg)) translateY(-8px) scale(1.25); }
 }
 @keyframes m-count-settle { from { transform: scale(1.14); } to { transform: none; } }
 @keyframes m-swell { 0%, 40%, 100% { transform: none; } 20% { transform: scale(1.07); } }
@@ -523,10 +425,10 @@
   [class^="m-"]::before, [class*=" m-"]::before, [class^="m-"]::after, [class*=" m-"]::after {
     animation: none !important; transition: none !important;
   }
-  .m-confetti-mini::before, .m-confetti-mini::after, .m-ripple__wave { display: none; }
+  .m-ripple__wave { display: none; }
 }
 @media print {
-  .m-back-to-top-hop, .m-ripple__wave, .m-confetti-mini::before, .m-confetti-mini::after { display: none !important; }
+  .m-back-to-top-hop, .m-ripple__wave { display: none !important; }
 }
 
 /* T-213: on phones the back-to-top button sits above the action bar (components.css .mobile-bar), never on it */

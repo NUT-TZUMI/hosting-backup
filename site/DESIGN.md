@@ -6,7 +6,7 @@
 > (T-218) ทุกจุดที่มี LINE @bknmuk มี WhatsApp ของคลินิกอยู่ข้างกัน เบอร์เดียวกับโทรศัพท์ 096-293-2888 (wa.me/66962932888)
 > (T-217) หน้าแรกมีส่วน "ความประทับใจของผู้รับบริการ" รีวิวจริง 5 รายการจาก Google Maps คัดลอกตามต้นฉบับ แสดงคะแนน 5.0 จาก 12 รีวิว พร้อมวันที่และลิงก์ ไม่มีรูปภาพ
 > การ์ดเลื่อนด้านข้างพร้อมปุ่มก่อนหน้า/ถัดไป ไม่เลื่อนเอง ต้องผ่านการอนุมัติโฆษณาก่อนเปิดเว็บ (ข้อ 13)
-> หัวข้อตัวหนาใหญ่ ลูกเล่นเคลื่อนไหว 36 แบบ ปิดทั้งหมดเมื่อผู้ใช้ตั้งค่าลดการเคลื่อนไหว เนื้อหาอ่านได้แม้ไม่มี JavaScript
+> หัวข้อตัวหนาใหญ่ ลูกเล่นเคลื่อนไหว 33 แบบ (T-219) ปิดทั้งหมดเมื่อผู้ใช้ตั้งค่าลดการเคลื่อนไหว เนื้อหาอ่านได้แม้ไม่มี JavaScript
 > ค่าสี ตัวอักษร ระยะ ความโค้ง อยู่ใน `assets/css/tokens.css` เท่านั้น
 
 Strictly follow this file for every page and component. It started from the design helper's spec
@@ -19,7 +19,7 @@ Files:
 | `assets/css/tokens.css` | `@font-face`, colour, type, spacing, radius, shadow, motion tokens. The only place raw values live. |
 | `assets/css/base.css` | Reset, element defaults, `.container`, `.section`, `.grid` (4 to 12 columns), helpers, skip link. |
 | `assets/css/components.css` | Shared parts every page uses: icons, buttons (`.btn--line`, `.btn--on-navy`), phone pill, utility bar, header row, menu drawer, navy band and curve, language chips, cards, notices, emergency strip, forms, footer, floating LINE button. Works without motion.css and without JS. |
-| `assets/css/motion.css` | The animation library (42 `m-*` effects, see section 6). All off under `prefers-reduced-motion: reduce` and in print. |
+| `assets/css/motion.css` | The animation library (36 `m-*` effects since T-219, see section 6). All off under `prefers-reduced-motion: reduce` and in print. |
 | `assets/css/home.css` | Sections of the home page and the 404 pages; loaded last so it can tune motion.css (loop counts, back-to-top position). |
 | `assets/js/motion.js` | Runs the `m-*` entrances (IntersectionObserver), splits titles into words, count-up, ripple, back-to-top. Loaded in `<head>` without `defer` so hidden-before-entrance states apply before first paint; if it is missing nothing is hidden. |
 | `assets/js/reviews.js` | T-217: previous / next buttons of the reviews row on the home pages (hidden without JS; no autoplay; jumps without smooth scroll under reduced motion). |
@@ -185,7 +185,7 @@ Rules:
 ## 4. Spacing and layout grid
 
 - 8 px base: `--space-1` 4 ... `--space-10` 120 px. Section padding `--section-pad` 64 px mobile to 120 px desktop.
-- Text container `--container` 1216 px; photo bands may bleed to `--container-wide` 1440 px.
+- Text container `--container` 1216 px. (T-219: the one photo band shows its 1000 px photo at no more than its natural size, centred on the navy band; the old `--container-wide` token is gone.)
 - Grid: 4 columns under 768 px, 12 columns from 768 px; gutter 16 to 32 px (`--gutter`).
 - Rhythm by section type (so pages are not a stack of identical blocks):
   1. Navy curved band (header, referral band, footer): white text, curve edge `--curve-h` 28 to 72 px.
@@ -266,6 +266,8 @@ Rules:
 ### 5.6 LINE CTA band (`.line-band`)
 - Sky-050 section. Left: h2 "ทัก LINE @bknmuk", 3 short rows with check icons for what you can do in LINE (ask, book a time,
   ask prices), the green LINE button (LINE logo + "เพิ่มเพื่อน @bknmuk"). As built the QR card is on the left and the text on the right, so the band does not repeat the referral band's text-left split. QR card (768 px and up): QR code for `https://line.me/R/ti/p/@bknmuk` (as built: the repo's own `line-oa-qr.png`, self-hosted), 200 px, white card, caption "สแกนด้วยมือถือ".
+- T-219: no "@bknmuk" chat bubble with typing dots above the heading (it looked like a live chat that is not there), no
+  yellow sticker on the QR card and no tilt on hover; the card is still and plain.
 - Only @bknmuk. Never the old personal link.
 
 ### 5.7 Visit / map card (`.visit-card`)
@@ -315,7 +317,7 @@ Rules:
 ### 5.10 Kept components (restyle only)
 Buttons (`.btn--primary` navy, `.btn--line` new, `.btn--wa` white with navy text and WhatsApp glyph (T-218), `.btn--emergency` red, `.btn--outline` and `.btn--on-navy`), `.link-arrow`
 (arrow drawn as an icon, not a typed "→"), notices, emergency bar, forms, error summary, fallback, rate-limit notice,
-draft banner, badge, contact list, doctor card. Button radius `--radius` 16 px; only the floating button, phone pill and
+badge. (T-219: the unused draft banner, contact list, doctor card, service list, task index and ink panel were removed.) Button radius `--radius` 16 px; only the floating button, phone pill and
 language chips are pills.
 
 ### 5.11 Icons
@@ -390,8 +392,9 @@ Slots used in `page-plan.md` (the catalogue must cover at least these):
 
 ### Animations in use (T-209, checked again in T-212 / T-213)
 
-Still **36** distinct animations after T-212 / T-213 / T-217 (no class added or dropped; T-217 reuses four of them; the phone action bar has no motion so it is
-always there). 36 distinct classes from `motion.css` on the home pages (TH / EN / LO), the 404 pages and the shared header and footer
+**33** distinct animations after T-219 (T-212 / T-213 / T-217 added or dropped none; T-219 dropped `m-card-tilt`, `m-typing-dots` and,
+on these pages, `m-line-bubble`, which removed the LINE band's fake typing bubble, its sticker and the card tilt; the phone action bar has no motion so
+it is always there). 33 distinct classes from `motion.css` on the home pages (TH / EN / LO), the 404 pages and the shared header and footer
 (allowed: 30 to 48). Checked by `tests/test_home.py`. Every one is off under `prefers-reduced-motion: reduce` (motion.css block D,
 plus motion.js does not split titles, count, ripple or squish), and entrance states only hide content under `html.m-js`, which
 motion.js sets, so the page reads fully without JS. Idle loops are capped at 3 runs in `home.css`.
@@ -414,14 +417,14 @@ motion.js sets, so the page reads fully without JS. Idle loops are capped at 3 r
 | 14 | `m-syringe-tap` | Vaccine icon | Scroll, once + hover |
 | 15 | `m-wiggle-hover` | Map tile icon, footer icon links (Facebook, LINE, Maps) | Hover / focus |
 | 16 | `m-hover-lift` | Quick tiles, service cards, quiz row | Hover / focus inside |
-| 17 | `m-card-tilt` | LINE QR card (mouse only) | Hover |
+| 17 | ~~`m-card-tilt`~~ | Removed in T-219 (LINE QR card is still) | - |
 | 18 | `m-underline-draw` | Header band links (sun-yellow bar), footer links | Hover / focus |
 | 19 | `m-arrow-nudge` | "นัดบริการนี้" arrows on service cards (T-212; was "ทัก LINE"), quiz row | Loop, 3 runs |
 | 20 | `m-shine` | "เปิดใน Google Maps", hospital website button, 404 home button | Hover / focus |
 | 21 | `m-jelly` | Review previous / next buttons (T-217), header phone pill, LINE buttons, emergency call button, floating LINE | Tap |
 | 22 | `m-ripple` | Hero LINE button, LINE band button, 404 LINE button | Tap |
-| 23 | `m-line-bubble` | "@bknmuk" chat bubble above the LINE band heading | Scroll, once + hover |
-| 24 | `m-typing-dots` | Inside that bubble | Loop, 3 runs |
+| 23 | `m-line-bubble` | T-219: only the LINE send buttons of the booking and contact pages (not counted here); the LINE band bubble is gone | Scroll, once + hover |
+| 24 | ~~`m-typing-dots`~~ | Removed in T-219 with the bubble (it suggested someone was typing) | - |
 | 25 | `m-phone-ring` | Phone icons: header pill, hero "Call" link (`--loop`, 3 runs), call tile, visit card, 404 | Scroll, once + hover |
 | 26 | `m-map-pin-drop` | Address pin in the visit card | Scroll, once |
 | 27 | `m-clock-tick` | Opening-hours clock in the visit card | Scroll, once + hover |
@@ -431,13 +434,14 @@ motion.js sets, so the page reads fully without JS. Idle loops are capped at 3 r
 | 31 | `m-count-up` | 20 minutes from the bridge (never a phone number; T-219 removed the "12 hours a day, 7 days a week" line) | Scroll, once |
 | 32 | `m-badge-pulse` | Hotline 1719 card in the referral band | Loop, 3 runs |
 | 33 | `m-tooltip-pop` | Footer icon-only links | Hover / focus |
-| 34 | `m-sticker-peel` | "@bknmuk" sticker on the QR card; 404 sticker | Scroll, once + hover |
+| 34 | `m-sticker-peel` | 404 sticker (T-219: the QR card sticker is gone) | Scroll, once + hover |
 | 35 | `m-lang-switch-flip` | Wrapper of the language chips (ไทย / EN / ລາວ) | Load, once + hover |
 | 36 | `m-back-to-top-hop` | Back-to-top button, bottom-left on home pages (the floating LINE button owns bottom-right) | Scroll + hover |
 
-Total: **36** distinct animations (`m-ripple` is counted by hand: the test regex in `tests/test_home.py` sees 35 because
-`m-ripple` only appears inside selector lists). Not used here (kept for the form pages): `m-progress-steps`, `m-skeleton-shimmer`,
-`m-toggle-squish`, `m-shake-error`, `m-check-draw`, `m-confetti-mini`.
+Total: **33** distinct animations (allowed 30 to 48; `m-ripple` is counted by hand: the test regex in `tests/test_home.py` sees 32
+because `m-ripple` only appears inside selector lists). Used only on the form pages: `m-progress-steps`, `m-shake-error`,
+`m-line-bubble`. Removed from `motion.css` in T-219 because no page used them: `m-card-tilt`, `m-typing-dots`, `m-skeleton-shimmer`,
+`m-toggle-squish`, `m-check-draw`, `m-confetti-mini` (the library now has 36 effects).
 
 Own CSS motion outside the library (also off under reduced motion): header row drop-in when it sticks (`header-drop`), menu drawer
 slide (`drawer-in`), floating LINE hide/show transition, and (T-217) smooth scrolling of the reviews row (`scroll-behavior` /
@@ -542,7 +546,7 @@ no doctor list of its own; doctors' Mukdahan schedules stay on the hospital site
 ## 11. Languages (T-205, T-207, T-209)
 
 - Thai at `site/`, English at `site/en/`, Lao at `site/lo/`. Same markup and components; only text changes.
-- Every page header has `.lang-switch` (ไทย / EN / ລາວ) with `aria-current="true"` on the page language.
+- Every page header has `.lang-switch` (ไทย / EN / ລາວ) with `aria-current="page"` on the page language (T-219; was "true").
 - Lao pages: `lang="lo"` on `<html>`; the official clinic name stays in Thai script inside `lang="th"`.
 - Foreign-language pages show and dial the phone in international form (`+66 96 293 2888`, `tel:+66962932888`).
 - Link to a Thai-only page from another language with a short "(in Thai)" / "(ພາສາໄທ)". Today only the colorectal quiz is Thai-only.
@@ -626,7 +630,7 @@ Contact routes now (every page in TH / EN / LO):
 |---|---|---|
 | Menu drawer, footer list and footer icon row | yes | yes ("แชท WhatsApp" / "Chat on WhatsApp" / "ແຊັດ WhatsApp") |
 | Phone bar (under 768 px) | in the chat sheet | in the chat sheet (5.9b) |
-| Home: hero, Lao band, visit card | yes | white button beside LINE; visit card row with the number |
+| Home: hero, Lao band, visit card | yes | hero: "WhatsApp" link in the contact line under LINE (T-219); Lao band: white button beside LINE; visit card row with the number |
 | Booking and contact hand-off | `#line-main`, `a.line-send` | `#wa-main` and the API-down fallback link, `a.wa-send` |
 | Booking API mode, a route or service not bookable online | link | link beside it (`booking.js`) |
 | Savannakhet guide, call-back section | prefilled `oaMessage` | the same prefilled text, `wa.me/66962932888?text=` |
@@ -695,6 +699,28 @@ Copy (English wording from the review; Thai / Lao changed only where they had th
 - Savannakhet guide (EN): "The Thailand–Laos agreement on cross-border traffic covers Mukdahan and Savannakhet and requires a
   passport at permanent border crossings." and "Tell us your insurer and the service you need, and our staff will check what
   your policy covers." (the extra "As per your policy terms." line is gone).
+
+Clean-up:
+- LINE band: the typing-dots bubble, the QR sticker and the card tilt are gone (5.6, section 6: 33 animations).
+- Photo band (`team-first-aid-event.webp`, 1000 x 452): never drawn larger than its natural size. The image is capped at 1000 px
+  wide and 28.25 rem (452 px) tall and centred; from 1040 px it gets rounded top corners and sits on a band whose lower 55 % is
+  `--color-band` navy, so it reads as a photo set into the referral band, not a stretched banner. The navy fade covers only the
+  photo; the caption box is held to the photo's width. On phones and tablets it still runs edge to edge.
+- Dead CSS removed (no selector without a use in any page or script): `.doctor-card*`, `.draft-banner`, `.task-index*`,
+  `.service-list*`, `.contact-list`, `.placeholder`, `.panel-ink`, `.card--link` / `.card__cover`, `.icon--lg` / `.icon--xl`,
+  `.section--tint`, `.span-8` / `.span-12`, `.mobile-bar__item--line`, `.info-row__extra`, `.qr-card__sticker`,
+  `.line-band__chat`, the six unused motion effects, the unlinked `assets/icons/icons.css` and the unused `--container-wide` token.
+  The style guide (`design-system/`) no longer shows the row list or the doctor card, and its yellow "[ใส่ข้อมูลจริง]" samples
+  now show the clinic's real phone, hours and address. `site/tests/test_polish.py` keeps the CSS free of unused selectors.
+- Language switcher: `aria-current="page"` (was "true") on every page, in `build_pages.py`, `components.css` and `motion.css`.
+- `validate.js` cites the real sources of the service list instead of a "facts-ledger" that is not in the repo.
+
+Content Security Policy: not added. A `<meta http-equiv="Content-Security-Policy">` would have to allow (1) the inline `<base>`
+script of the 404 pages, which the Pages workflow rewrites with `sed` at deploy time, so a fixed hash would break the deployed
+404 page; (2) the inline `window.QUIZ` data of the three quiz pages (a hash per page, to be redone on every wording change);
+(3) the 15 `style` attributes of each Savannakhet guide page and the style guide's inline styles (`'unsafe-inline'`); and (4) the
+booking and contact API host in `connect-src`, which is only set at launch (`bkn-api-base`). Set the CSP at launch, when the
+API host is known, preferably as an HTTP header from the host rather than a meta tag. The referrer policy is set on every page.
 
 Tests: `site/tests/test_polish.py`, quiz checks in `tests/test_quiz.py` and `site/tests/test_whatsapp.py`.
 
