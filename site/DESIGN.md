@@ -1,4 +1,4 @@
-# DESIGN.md — คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร (final spec, as built in T-209, 13 Dec 2026)
+# DESIGN.md — คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร (final spec, as built in T-209, updated T-212 / T-213, 13 Dec 2026)
 
 > สรุปภาษาไทย: เว็บคลินิกต้องดูเป็น "ครอบครัวเดียวกัน" กับเว็บโรงพยาบาลกรุงเทพขอนแก่น คือแถบบนสีกรมท่าเข้ม (เวลาเปิด สายด่วน 1719 ภาษา)
 > แถวโลโก้สีขาวกับปุ่มโทรสีแดง แถบกรมท่าโค้งลงมา รูปจริงเป็นตัวนำ ไทล์ทางลัดซ้อนบนรอยต่อ การ์ดบริการมีไอคอน แถบส่งต่อโรงพยาบาล 1719
@@ -19,7 +19,7 @@ Files:
 | `assets/css/motion.css` | The animation library (42 `m-*` effects, see section 6). All off under `prefers-reduced-motion: reduce` and in print. |
 | `assets/css/home.css` | Sections of the home page and the 404 pages; loaded last so it can tune motion.css (loop counts, back-to-top position). |
 | `assets/js/motion.js` | Runs the `m-*` entrances (IntersectionObserver), splits titles into words, count-up, ripple, back-to-top. Loaded in `<head>` without `defer` so hidden-before-entrance states apply before first paint; if it is missing nothing is hidden. |
-| `assets/js/reveal.js` | Sticky logo row (`.site-header.is-stuck`), menu drawer (Escape / tap outside closes), floating LINE hides over the LINE band and footer, and the old `.reveal` fade. |
+| `assets/js/reveal.js` | Sticky logo row (`.site-header.is-stuck`), menu drawer (Escape / tap outside closes, Tab stays inside while open, closes past 1024 px), floating LINE hides over the LINE band and footer, `aria-current` on the phone action bar, and the old `.reveal` fade. |
 | `assets/icons/sprite.svg` | Font Awesome Free 6.7.2 symbols (CC BY 4.0, `assets/icons/LICENSE-icons.txt`). Use: `<svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-phone"/></svg>`. |
 | `assets/img/` | Real photos (WebP, each under 120 KB), BKN and BDMS logos, LINE QR. Sources in `assets/img/SOURCES.md`. |
 | `assets/fonts/` | Self-hosted WOFF2 (Noto Sans Thai, Noto Sans Thai Looped, Noto Sans Lao; SIL OFL 1.1). |
@@ -205,6 +205,10 @@ Rules:
 - Sticky: row 1 only. The band scrolls away.
 - Menu drawer (mobile): full-height sheet from the right, white, links 56 px tall with icons, the phone pill and LINE button
   at the bottom, close button 48 px. Focus is trapped and returned.
+- As built (T-213, `reveal.js`): `<details>` so it opens without JS; the menu button reports `aria-expanded`; while open, Tab and
+  Shift+Tab loop between the menu button and the panel links; Escape closes and puts focus back on the menu button; a tap
+  outside or on a link closes it; it also closes when the window grows past 1024 px (the button disappears there). On phones the
+  panel keeps its last link above the action bar (5.9b).
 
 ### 5.2 Hero with real photo (`.hero`)
 - Desktop: 12-col grid, text 6 cols left, photo 6 cols right bleeding to the container edge; photo panel `--radius-lg` with the
@@ -212,6 +216,14 @@ Rules:
 - Text: display headline (2 to 3 short lines), one lead sentence, an "open today" line with a sun dot
   ("เปิดทุกวัน 08.00–20.00 น."), then one primary action (LINE, green) and the phone as a text link with icon.
 - No pill tag above the headline, no stats row, no outline-pill twin button.
+- As built (T-212, "cinematic"): the hero is a navy stage (`.hero--cinema .hero__stage`): one linear gradient navy-950 -> navy-900
+  (-> a touch of navy-700 at the far bottom), no blobs, no glass, no blur. The header curve sits on navy-950 on the home page
+  (`body.page-home`), so the header band and the hero read as one stage. White display headline, sky-300 kicker with a sun rule,
+  navy-200 lead, white phone link, an open pill (white 10 % fill + 20 % border). Photo: the clinic team in front of
+  the clinic (`team-clinic-front.webp`, 60 KB, staff only), in a `figure` with a small caption "ทีมงานของคลินิก" and a navy fade
+  at its bottom (and at its left edge on desktop, where it bleeds to the container edge, 5 + 7 columns). The stage ends in the
+  signature curve, filled with the services sky and traced with a sky line; the 4 quick tiles rise 32 px (96 px on desktop)
+  onto the stage. Phones: headline, LINE button and phone link first, the photo after them (max 30 vh); 640-1023 px photo first.
 
 ### 5.3 Quick-action tiles (`.quick-tiles`)
 - 4 tiles that overlap the curve by half their height (negative margin = `--curve-h`), white, `--radius`, `--shadow-2`,
@@ -220,7 +232,12 @@ Rules:
 
 ### 5.4 Service cards with icon (`.service-card`)
 - White card, 1 px `--color-line`, `--radius`, padding 24 px; icon tile 56 px (`--color-icon-tile` circle, navy solid icon
-  28 px); h3 name; one line who it is for; whole card is one link (LINE or the service's info). Hover: lift `--lift`,
+  28 px); h3 name; one line who it is for; whole card is one link (LINE or the service's info). As built (T-212): each clinic
+  service card opens the booking page with that service chosen, `booking/?service=ID` (the en / lo home pages link their own
+  `en/booking/`, `lo/booking/`): general, checkup, vaccine, lab, consult, telemedicine, anti-ageing, insurance-claim (the same IDs
+  as the booking page's choices). Visible arrow "นัดบริการนี้" / "Book this service" / "ນັດບໍລິການນີ້", and the link name ends
+  with the same words for screen readers. The emergency card still calls 1669. LINE stays one tap away in the services lead,
+  hero, Lao band, LINE band, footer and the phone action bar. Hover: lift `--lift`,
   `--shadow-lift`, border navy-500, icon plays its slot animation.
 - Grid: 1 column under 480 px, 2 columns to 1024 px, 3 columns above. The first card (ตรวจรักษาโรคทั่วไป) spans 2 columns on
   desktop with a photo, so the grid is not identical cards.
@@ -258,6 +275,22 @@ Rules:
   Mobile: 60 px circle, logo only, `aria-label="แชทกับคลินิกทาง LINE @bknmuk"`.
 - Hidden while the LINE band or the footer is in view (no duplicate CTA on screen). Animation slots: `float-line-enter`,
   `float-line-nudge`.
+- T-213: hidden on phones (under 768 px) wherever the phone action bar exists (`.mobile-bar ~ .float-line`), because on a
+  390 px screen the circle sat on top of service text and the bar already has LINE. Still shown from 768 px up.
+
+### 5.9b Phone action bar (`.mobile-bar`, T-213)
+- Under 768 px, a white bar fixed to the bottom with 4 equal buttons, each 68 px tall (`--mbar-h`, plus the safe-area inset
+  under it): นัดหมาย (booking page), โทร (096-293-2888; +66 on en / lo), LINE (@bknmuk, green icon), and a red 1669 button
+  ("ฉุกเฉิน", white on red-600). Labels 16 px bold (15 px under 360 px); the phone number, "@bknmuk" and "โทร 1669" are in
+  visually-hidden text so every button has a full name. `aria-current="page"` marks the button of the page you are on.
+- It lives inside the shared footer (before the floating LINE button), so `build_pages.py` copies it into every en / lo inner
+  page; the `<nav>` stays in the footer's flow as a spacer and only its list is fixed, so nothing is covered at the end of the
+  page.
+- Emergency: 1669 is always one tap away in the bar. Where the bar exists the emergency strip stops being fixed on phones and
+  sits in the page above the footer, as on desktop (`body:has(.mobile-bar)`); browsers without `:has` keep the fixed strip
+  under the bar, which then covers it, and 1669 is still in the bar. Back-to-top sits above the bar
+  (`bottom: calc(var(--mbar-h) + ...)`). The open menu drawer lies above the bar.
+- 768-1023 px keep the T-209 behaviour: fixed emergency strip with the floating LINE circle above it.
 
 ### 5.10 Kept components (restyle only)
 Buttons (`.btn--primary` navy, `.btn--line` new, `.btn--emergency` red, `.btn--outline` and `.btn--on-navy`), `.link-arrow`
@@ -311,9 +344,10 @@ Slots used in `page-plan.md` (the catalogue must cover at least these):
 `form-check-tick`, `notice-pop`, `lao-doodle-wave` (sky doodle; no national flags as icons), `404-number-wobble`,
 `404-curve-sway`, `privacy-toc-highlight`.
 
-### Animations in use (T-209)
+### Animations in use (T-209, checked again in T-212 / T-213)
 
-36 distinct classes from `motion.css` on the home pages (TH / EN / LO), the 404 pages and the shared header and footer
+Still **36** distinct animations after T-212 / T-213 (no class added or dropped; the phone action bar has no motion so it is
+always there). 36 distinct classes from `motion.css` on the home pages (TH / EN / LO), the 404 pages and the shared header and footer
 (allowed: 30 to 48). Checked by `tests/test_home.py`. Every one is off under `prefers-reduced-motion: reduce` (motion.css block D,
 plus motion.js does not split titles, count, ripple or squish), and entrance states only hide content under `html.m-js`, which
 motion.js sets, so the page reads fully without JS. Idle loops are capped at 3 runs in `home.css`.
@@ -325,11 +359,11 @@ motion.js sets, so the page reads fully without JS. Idle loops are capped at 3 r
 | 3 | `m-title-rise` | Hero h1, h2 of services / referral / LINE band / visit, 404 h1 (word chunks, never inside a Thai word) | Scroll, once |
 | 4 | `m-stagger` | Header band links, quick tiles, referral list, Lao info rows, LINE check list, footer lists | Scroll, once |
 | 5 | `m-curve-wave` | The navy header curve; the sky line under 404 | Load, once |
-| 6 | `m-photo-kenburns` | Hero clinic photo, visit card door photo | Scroll, once + hover |
+| 6 | `m-photo-kenburns` | Hero team photo (T-212), visit card door photo | Scroll, once + hover |
 | 7 | `m-photo-reveal-mask` | Feature service card photo (reception), hospital photo in the referral band | Scroll, once |
 | 8 | `m-wave-hand` | Hand icon in the "patients from Laos" heading | Scroll, once + hover |
 | 9 | `m-float` | Mekong doodle in the Lao band; map icon on 404 | Loop, 3 runs |
-| 10 | `m-scroll-cue` | Chevron at the bottom of the hero (desktop) | Loop, 3 runs |
+| 10 | `m-scroll-cue` | White chevron at the bottom of the navy hero stage, above the tile row (desktop) | Loop, 3 runs |
 | 11 | `m-bounce-icon` | Service icons (lab, consult, telemedicine, anti-ageing, fax claim, emergency), language tile, ambulance icon in the referral band, quiz row | Scroll, once + hover |
 | 12 | `m-heartbeat` | Health check-up icon | Loop, 3 runs |
 | 13 | `m-stethoscope-swing` | General care icon (feature card) | Scroll, once + hover |
@@ -338,7 +372,7 @@ motion.js sets, so the page reads fully without JS. Idle loops are capped at 3 r
 | 16 | `m-hover-lift` | Quick tiles, service cards, quiz row | Hover / focus inside |
 | 17 | `m-card-tilt` | LINE QR card (mouse only) | Hover |
 | 18 | `m-underline-draw` | Header band links (sun-yellow bar), footer links | Hover / focus |
-| 19 | `m-arrow-nudge` | "ทัก LINE" arrows on service cards, quiz row | Loop, 3 runs |
+| 19 | `m-arrow-nudge` | "นัดบริการนี้" arrows on service cards (T-212; was "ทัก LINE"), quiz row | Loop, 3 runs |
 | 20 | `m-shine` | "เปิดใน Google Maps", hospital website button, 404 home button | Hover / focus |
 | 21 | `m-jelly` | Header phone pill, LINE buttons, emergency call button, floating LINE | Tap |
 | 22 | `m-ripple` | Hero LINE button, LINE band button, 404 LINE button | Tap |
@@ -357,7 +391,8 @@ motion.js sets, so the page reads fully without JS. Idle loops are capped at 3 r
 | 35 | `m-lang-switch-flip` | Wrapper of the language chips (ไทย / EN / ລາວ) | Load, once + hover |
 | 36 | `m-back-to-top-hop` | Back-to-top button, bottom-left on home pages (the floating LINE button owns bottom-right) | Scroll + hover |
 
-Total: **36** distinct animations. Not used here (kept for the form pages): `m-progress-steps`, `m-skeleton-shimmer`,
+Total: **36** distinct animations (`m-ripple` is counted by hand: the test regex in `tests/test_home.py` sees 35 because
+`m-ripple` only appears inside selector lists). Not used here (kept for the form pages): `m-progress-steps`, `m-skeleton-shimmer`,
 `m-toggle-squish`, `m-shake-error`, `m-check-draw`, `m-confetti-mini`.
 
 Own CSS motion outside the library (also off under reduced motion): header row drop-in when it sticks (`header-drop`), menu drawer
@@ -501,7 +536,8 @@ Decisions taken while building (safe option each time):
 - The X-ray room photo, the opening-day photos with guests and the waiting-room photo with a guest are not used.
 - The kicker rule is sky blue, not red, so red stays for call / emergency (one red pill per screen).
 - Mobile: the emergency strip is one slim line (about 62 px) with "โทร 1669"; the floating LINE circle sits above it; the
-  phone pill is in the sticky logo row, the LINE button is the first thing under the headline.
+  phone pill is in the sticky logo row, the LINE button is the first thing under the headline. (T-213: under 768 px the phone
+  action bar replaces the fixed strip and the floating circle, see 5.9b.)
 - Sticky header: only the white logo row returns (fixed) once the whole header has scrolled away; the band scrolls away.
 - 404 pages (`404.html`, `en/404.html`, `lo/404.html`): a tiny inline script in `<head>` sets `<base>` to the folder of that
   404 file (path up to `/site/`), so CSS, images and links work at any depth. The skip link points to `404.html#main` because of
@@ -514,6 +550,21 @@ Page weight, Thai home page (bytes on disk; gzip in brackets): HTML 45 KB (8 KB)
 93 KB (24 KB); JS motion + reveal 9 KB (4 KB); icon sprite 39 KB (11 KB); BKN logo 19 KB; hero photo 106 KB; fonts preloaded
 66 KB (Lao page +32 KB). First screen about 377 KB raw, about 240 KB over the wire. Below the fold, lazy: reception 34 KB, first-aid
 team 57 KB, hospital 101 KB, door 24 KB, QR 1 KB, BDMS logo 28 KB. Whole home page about 620 KB.
+
+### T-212 / T-213 (13 Dec 2026)
+
+- Hero: navy stage + team photo (5.2). The photo band of the first-aid team now fades into navy at its bottom, so it runs into
+  the referral band's arch; the referral band is a navy-900 -> navy-950 linear gradient. No other section changed colour.
+- Service cards open booking with the service chosen (5.4). The Lao band links the Savannakhet travel guide built in T-216
+  (`savannakhet/` in each language: "คู่มือเดินทางสำหรับผู้ป่วยจากสะหวันนะเขต" / "Travel guide for patients from Savannakhet" /
+  "ຄູ່ມືການເດີນທາງສຳລັບຄົນເຈັບຈາກສະຫວັນນະເຂດ"); `tests/check_repo.py` reports those 3 links missing until T-216 merges.
+- Phone action bar on home, 404, booking, contact and privacy in TH / EN / LO (5.9b); floating LINE hidden on phones, back-to-top
+  above the bar, drawer focus loop (5.1).
+- Page weight after T-212 (bytes on disk; first screen = HTML, 5 CSS, 2 JS, icon sprite, BKN logo, preloaded fonts, hero photo):
+  TH 344 KB, EN 337 KB, LO 376 KB raw, about 180 KB over the wire (gzip on text). The hero photo is 60 KB (was 106 KB).
+  Whole home page (every asset it can load) TH 590 KB, EN 583 KB, LO 622 KB raw. `tests/test_home.py` keeps the first screen
+  under 450 KB.
+- `clinic-front.webp` is no longer used by any page (kept in `assets/img/`).
 
 Still to do by someone with a normal browser: screenshots at 360 / 390 / 768 / 1024 / 1440 px (no browser could run in this
 sandbox), eyedrop the hospital navy, and a native Lao and English read.
