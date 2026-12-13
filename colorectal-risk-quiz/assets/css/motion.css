@@ -414,7 +414,7 @@
   .m-sticker-peel:is(:hover, :focus-visible) { transform: rotate(-7deg) translateY(-2px); }
 
   /* 41 lang-switch-flip (put the class on the language list) */
-  .m-lang-switch-flip a { display: inline-block; }
+  .m-lang-switch-flip a { transform-origin: 50% 50%; }   /* keep the link's own grid layout (T-210: inline-block pushed the label to the top of the pill) */
   .m-lang-switch-flip.is-in:not(.m-done) [aria-current="true"] { animation: m-flip-in 450ms var(--m-back) backwards; }
   .m-lang-switch-flip a:is(:hover, :focus-visible) { animation: m-flip-x 520ms var(--m-ease); }
 

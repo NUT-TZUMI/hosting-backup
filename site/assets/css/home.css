@@ -265,3 +265,5 @@ a.info-row__value { color: var(--color-link); }
 @media (max-width: 639px) {
   .hero__media { order: 1; max-height: 30vh; }
 }
+/* T-210: on phones the navy band already names the clinic, so the hero does not repeat it right below */
+@media (max-width: 639px) { .hero__kicker { display: none; } }

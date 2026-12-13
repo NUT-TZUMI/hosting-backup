@@ -551,3 +551,15 @@
 
 /* T-209 review round 1: the LINE request button on booking/contact is the page's own LINE action, so the floating one stays out of its way. */
 .page--form .float-line { display: none; }
+
+/* T-210 (seen on a 390px screenshot): on phones the clinic name squeezed into a narrow column of 6 lines
+   beside the logo. Phones show the full name as one clear line in the navy band instead. */
+.header-band__name { display: none; }
+@media (max-width: 639px) {
+  .brand__rule, .brand__name { display: none; }
+  .header-band__name {
+    display: block; margin: 0; padding: var(--space-2) var(--space-4) 0;
+    font-family: var(--font-heading); font-weight: var(--fw-bold); font-size: 1rem; line-height: 1.4;
+    color: var(--c-white); text-align: left;
+  }
+}
