@@ -1,15 +1,15 @@
 [
   {
     "id": "mock-general",
-    "name": "[Sample] General consultation",
-    "description": "Test data. Waiting for the clinic's real list of services.",
+    "name": "General medical care by a doctor",
+    "description": "See a doctor at the Mukdahan clinic, open every day 08:00–20:00",
     "duration_minutes": 15,
     "bookable_online": true
   },
   {
     "id": "mock-specialist",
-    "name": "[Sample] Specialist consultation",
-    "description": "Test data. Go to the hospital, or see the doctor by video at the clinic.",
+    "name": "Specialist consultation, Bangkok Hospital Khon Kaen",
+    "description": "See a specialist by video at the clinic, or be referred to Bangkok Hospital Khon Kaen",
     "duration_minutes": 30,
     "bookable_online": true,
     "visit_modes": [
@@ -19,8 +19,8 @@
   },
   {
     "id": "mock-phone-only",
-    "name": "[Sample] Booked by phone",
-    "description": "Test data. This service is not booked online.",
+    "name": "Health check-up",
+    "description": "Call to book so staff can tell you how to prepare",
     "duration_minutes": 60,
     "bookable_online": false
   }

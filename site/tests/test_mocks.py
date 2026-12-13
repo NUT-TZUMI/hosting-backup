@@ -34,12 +34,13 @@ class Mocks(unittest.TestCase):
     def test_services(self):
         data = check(self, response("/services", "get", "200"), "services.json")
         self.assertTrue(any(s.get("visit_modes") for s in data), "one service shows the route choice")
-        self.assertTrue(all(s["name"].startswith("[ตัวอย่าง]") for s in data), "mock names are clearly fake")
-        for lang, mark in (("en", "[Sample]"), ("lo", "[ຕົວຢ່າງ]")):   # T-207: same services, translated names
+        # T-208: the preview shows the clinic's real services (hospital site, owner's knowledge base), no "[ตัวอย่าง]"
+        self.assertEqual([s["name"] for s in data][0], "ตรวจรักษาโรคทั่วไปโดยแพทย์")
+        for lang, mark in (("en", ""), ("lo", "")):   # T-207: same services, translated names
             other = check(self, response("/services", "get", "200"), f"services.{lang}.json")
             self.assertEqual([(s["id"], s.get("visit_modes"), s["bookable_online"]) for s in other],
                              [(s["id"], s.get("visit_modes"), s["bookable_online"]) for s in data])
-            self.assertTrue(all(s["name"].startswith(mark) for s in other), lang)
+            self.assertTrue(all(s["name"] and "[" not in s["name"] for s in other), lang)
 
     def test_slots(self):
         data = check(self, response("/slots", "get", "200"), "slots.json")

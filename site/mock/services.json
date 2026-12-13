@@ -1,23 +1,26 @@
 [
   {
     "id": "mock-general",
-    "name": "[ตัวอย่าง] ตรวจรักษาโรคทั่วไป",
-    "description": "ข้อมูลทดสอบ รอรายการบริการจริงจากคลินิก",
+    "name": "ตรวจรักษาโรคทั่วไปโดยแพทย์",
+    "description": "พบแพทย์ที่คลินิกมุกดาหาร เปิดทุกวัน 08.00–20.00 น.",
     "duration_minutes": 15,
     "bookable_online": true
   },
   {
     "id": "mock-specialist",
-    "name": "[ตัวอย่าง] ปรึกษาแพทย์เฉพาะทาง",
-    "description": "ข้อมูลทดสอบ เลือกได้ว่าจะไปโรงพยาบาลหรือพบแพทย์ผ่านวิดีโอที่คลินิก",
+    "name": "ปรึกษาแพทย์เฉพาะทาง โรงพยาบาลกรุงเทพขอนแก่น",
+    "description": "พบแพทย์เฉพาะทางผ่านวิดีโอที่คลินิก หรือส่งต่อไปพบที่โรงพยาบาลกรุงเทพขอนแก่น",
     "duration_minutes": 30,
     "bookable_online": true,
-    "visit_modes": ["clinic_telemedicine", "hospital_in_person"]
+    "visit_modes": [
+      "clinic_telemedicine",
+      "hospital_in_person"
+    ]
   },
   {
     "id": "mock-phone-only",
-    "name": "[ตัวอย่าง] บริการที่นัดทางโทรศัพท์",
-    "description": "ข้อมูลทดสอบ บริการนี้ไม่เปิดจองออนไลน์",
+    "name": "ตรวจสุขภาพ",
+    "description": "โทรนัดเพื่อให้เจ้าหน้าที่แจ้งการเตรียมตัวก่อนตรวจ",
     "duration_minutes": 60,
     "bookable_online": false
   }
