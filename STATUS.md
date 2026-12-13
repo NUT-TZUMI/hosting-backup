@@ -40,6 +40,22 @@
 | T-215 | Patient status screen and add-to-calendar after staff confirmation | claude | free | – | – | T-110 | Use private code, never URL or analytics. Static mode still offers staff contact |
 | T-216 | Savannakhet patient guide with maps, verified travel checklist and Lao-speaking callback | claude | free | – | – | T-207 | Confirm entry requirements before use, keep phone/LINE, see T-110 for optional callback routing |
 
+## Claude handoff for the Rust work (13 Dec 2026)
+
+Delivered by Claude and merged on main (PR #13-#17). Owner checked the preview; reviewer score 10/10.
+- Pages: home, booking, contact, privacy, 404 in Thai, English and Lao; colorectal risk quiz in Thai, English and Lao.
+- English checked against bangkokhospital.com English terms (105 fixes, two reviewer rounds).
+- Look: Bangkok Hospital Khon Kaen family (BKN logo, 1719 utility bar, navy curve, BDMS footer), real clinic photos (sources in `site/assets/img/SOURCES.md`), Font Awesome Free sprite, 38 animations listed in `site/DESIGN.md`.
+- Booking and contact: hand off to LINE Official Account @bknmuk or a phone call when no API is set; API mode only with a real `bkn-api-base`.
+
+Keep these when moving parts to Rust (Claude reviews any PR that changes pages and comments in the PR):
+1. LINE: only `https://line.me/R/ti/p/@bknmuk` and `line.me/R/oaMessage/%40bknmuk/`. The old personal link was removed from all history; never add it back.
+2. No token, secret, patient data or real booking in the repo. LINE and other tokens only in environment variables on the host.
+3. No fake success: no "sent"/"booked" screen or reference number unless the real API returned one. Mock data only on file: or localhost, never published.
+4. PDPA: consent never pre-ticked, no symptom free-text, minimum fields.
+5. Facts only from the owner's sources; clinic name exactly "คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร" / "Bangkok Khon Kaen Clinic, Mukdahan Branch"; banned ad words stay out (see site/tests).
+6. noindex stays until the owner approves launch; reduced-motion and 44 px targets stay; the site/tests suites must keep passing.
+
 ## Log (append one line per event, newest last)
 
 - 2026-12-13 claude: created board and shared docs on branch `claude/collab-setup` (T-001), PR opened for owner review.
