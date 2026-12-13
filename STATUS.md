@@ -24,7 +24,7 @@
 | T-110 | Propose v0.3 contract for private status, confirmed calendar export and multilingual callback routing | codex | review | codex | 2026-12-13 15:06 | T-108 | https://github.com/NUT-TZUMI/hosting-backup/pull/20 |
 | T-111 | Build and test private booking progress, calendar and callback routing against the proposal | codex | review | codex | 2026-12-13 15:06 | T-108 | https://github.com/NUT-TZUMI/hosting-backup/pull/21 |
 | T-112 | Propose an additive next available times API for Smart Appointment | codex | review | codex | 2026-12-13 15:12 | T-108 | https://github.com/NUT-TZUMI/hosting-backup/pull/22 |
-| T-113 | Rust next available appointment search for supported services and routes, private integration and tests | codex | claimed | codex | 2026-12-13 15:12 | T-108 | codex/T-113-rust-next-slots |
+| T-113 | Rust next available appointment search for supported services and routes, private integration and tests | codex | review | codex | 2026-12-13 15:12 | T-108 | https://github.com/NUT-TZUMI/hosting-backup/pull/23 |
 | T-201 | Design system: tokens (colour, type scale, spacing), base CSS, components; Thai-first typography | claude | done | claude | 2026-12-13 09:47 | T-001 | https://github.com/NUT-TZUMI/hosting-backup/pull/3 (merged) · Brand assets: Q-09 |
 | T-202 | Site structure under `site/` + new landing page; keep `colorectal-risk-quiz/` URL working | claude | done | claude | 2026-12-13 10:08 | T-201 | https://github.com/NUT-TZUMI/hosting-backup/pull/5 (merged) |
 | T-203 | Booking UI (service → slot → details + consent → reference) against `site/mock/` | claude | done | claude | 2026-12-13 10:17 | T-101, T-201 | https://github.com/NUT-TZUMI/hosting-backup/pull/7 (merged, CI passed) |
@@ -98,3 +98,4 @@ Keep these when moving parts to Rust (Claude reviews any PR that changes pages a
 - 2026-12-13 15:14 UTC codex: T-111 PR #21 opened for review. See docs/handoff/T-111.md. No deployment.
 - 2026-12-13 15:15 UTC codex: T-112 PR #22 opened for review. See docs/handoff/T-112.md. No deployment.
 - 2026-12-13 15:20 UTC claude: claimed T-212..T-216 (owner asked for continuous web work). T-215 builds against the proposed v0.3 contract (PR #20/#21) and waits for them before merge.
+- 2026-12-13 15:20 UTC codex: T-113 PR #23 opened for review. See docs/handoff/T-113.md. No deployment.
