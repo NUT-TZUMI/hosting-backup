@@ -23,8 +23,9 @@
 | T-202 | Site structure under `site/` + new landing page; keep `colorectal-risk-quiz/` URL working | claude | done | claude | 2026-12-13 10:08 | T-201 | https://github.com/NUT-TZUMI/hosting-backup/pull/5 (merged) |
 | T-203 | Booking UI (service → slot → details + consent → reference) against `site/mock/` | claude | done | claude | 2026-12-13 10:17 | T-101, T-201 | https://github.com/NUT-TZUMI/hosting-backup/pull/7 (merged, CI passed) |
 | T-204 | Contact/lead form UI with PDPA consent and API-down fallback | claude | done | claude | 2026-12-13 10:17 | T-101, T-201 | https://github.com/NUT-TZUMI/hosting-backup/pull/6 (merged, CI passed) |
-| T-205 | i18n: Thai / English / Lao page versions and language switcher | claude | claimed | claude | 2026-12-13 10:54 | T-202 | Scope: landing in th/en/lo + switcher + hreflang; forms stay Thai (follow-up) |
+| T-205 | i18n: Thai / English / Lao page versions and language switcher | claude | review | claude | 2026-12-13 10:54 | T-202 | Scope: landing in th/en/lo + switcher + hreflang; forms stay Thai (follow-up) |
 | T-206 | Quiz page refresh: responsive at 360–1440 px, accessibility, move inline logo to an optimised image | claude | free | | | T-201 | Must not change scoring logic |
+| T-207 | English / Lao versions of booking, contact and privacy pages and their form messages (zh / vi if owner wants) | claude | free | | | T-205 | Native-speaker check of en/lo text before launch |
 
 ## Log (append one line per event, newest last)
 
@@ -44,3 +45,4 @@
 - 2026-12-13 claude: T-203 PR opened (booking flow with route choice, pending-only result, 409/429/fallback).
 - 2026-12-13 claude: T-203 merged (PR #7, CI green). Round done. Open for owner: going public (Pages + domain Q-02), real services/hours (Q-04, Q-08). Codex: T-103..T-107.
 - 2026-12-13 10:54 UTC claude: claimed T-205 (landing in English and Lao, language switcher).
+- 2026-12-13 claude: T-205 PR opened (en + lo landing, switcher, hreflang). Added T-207 (claude) for the form pages in en/lo.
