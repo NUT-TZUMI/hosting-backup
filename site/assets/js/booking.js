@@ -1,6 +1,6 @@
 /* booking.js — the booking page (T-203, T-209).
    Default ("off" in api.js, no backend): service → day + time window (08.00–20.00) → name, phone, consent, then the
-   visitor sends the request themselves in LINE @bknmuk (or calls). The page never says it was sent or booked.
+   visitor sends the request themselves in LINE @bknmuk or WhatsApp (T-218), or calls. The page never says it was sent or booked.
    API mode (real API base set, or ?mock= in tests): service → route (if any) → slot from GET /slots → POST /bookings,
    always shown as pending ("รอยืนยัน").
    T-214: ?service=<id> (whitelist only) pre-selects a service and moves to the next step with a short note.
@@ -113,6 +113,10 @@
         line.href = L.ADD; line.rel = "noopener"; line.textContent = "LINE @bknmuk";
         p.appendChild(line);
         p.appendChild(document.createTextNode(" / "));
+        var wa = document.createElement("a");                // T-218: WhatsApp beside LINE
+        wa.href = L.WA; wa.rel = "noopener"; wa.textContent = "WhatsApp";
+        p.appendChild(wa);
+        p.appendChild(document.createTextNode(" / "));
         var back = document.createElement("a");
         back.href = "../contact/?topic=referral"; back.textContent = T.t("contact_back");
         p.appendChild(back);
@@ -186,7 +190,7 @@
         F.clearErrors(form);
         return true;
       },
-      after: function () { note.hidden = false; }      // honest: nothing is sent until they press Send in LINE
+      after: function () { note.hidden = false; }      // honest: nothing is sent until they press Send in LINE / WhatsApp
     });
     /* Enter in a field = press the LINE button (same checks) */
     form.addEventListener("submit", function (ev) {

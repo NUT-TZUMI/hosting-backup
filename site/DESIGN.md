@@ -1,8 +1,9 @@
-# DESIGN.md — คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร (final spec, as built in T-209, updated T-212 / T-213, 13 Dec 2026)
+# DESIGN.md — คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร (final spec, as built in T-209, updated T-212 / T-213 / T-218, 13 Dec 2026)
 
 > สรุปภาษาไทย: เว็บคลินิกต้องดูเป็น "ครอบครัวเดียวกัน" กับเว็บโรงพยาบาลกรุงเทพขอนแก่น คือแถบบนสีกรมท่าเข้ม (เวลาเปิด สายด่วน 1719 ภาษา)
 > แถวโลโก้สีขาวกับปุ่มโทรสีแดง แถบกรมท่าโค้งลงมา รูปจริงเป็นตัวนำ ไทล์ทางลัดซ้อนบนรอยต่อ การ์ดบริการมีไอคอน แถบส่งต่อโรงพยาบาล 1719
 > แถบผู้ป่วยลาว แถบ LINE @bknmuk พร้อม QR การ์ดแผนที่ ส่วนท้ายกรมท่าพร้อมโลโก้ BKN และ BDMS ปุ่ม LINE ลอยมุมขวาล่าง
+> (T-218) ทุกจุดที่มี LINE @bknmuk มี WhatsApp ของคลินิกอยู่ข้างกัน เบอร์เดียวกับโทรศัพท์ 096-293-2888 (wa.me/66962932888)
 > หัวข้อตัวหนาใหญ่ ลูกเล่นเคลื่อนไหว 36 แบบ ปิดทั้งหมดเมื่อผู้ใช้ตั้งค่าลดการเคลื่อนไหว เนื้อหาอ่านได้แม้ไม่มี JavaScript
 > ค่าสี ตัวอักษร ระยะ ความโค้ง อยู่ใน `assets/css/tokens.css` เท่านั้น
 
@@ -20,7 +21,7 @@ Files:
 | `assets/css/home.css` | Sections of the home page and the 404 pages; loaded last so it can tune motion.css (loop counts, back-to-top position). |
 | `assets/js/motion.js` | Runs the `m-*` entrances (IntersectionObserver), splits titles into words, count-up, ripple, back-to-top. Loaded in `<head>` without `defer` so hidden-before-entrance states apply before first paint; if it is missing nothing is hidden. |
 | `assets/js/reveal.js` | Sticky logo row (`.site-header.is-stuck`), menu drawer (Escape / tap outside closes, Tab stays inside while open, closes past 1024 px), floating LINE hides over the LINE band and footer, `aria-current` on the phone action bar, and the old `.reveal` fade. |
-| `assets/icons/sprite.svg` | Font Awesome Free 6.7.2 symbols (CC BY 4.0, `assets/icons/LICENSE-icons.txt`). Use: `<svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-phone"/></svg>`. |
+| `assets/icons/sprite.svg` | Font Awesome Free 6.7.2 symbols (CC BY 4.0, `assets/icons/LICENSE-icons.txt`; brands `line` and, since T-218, `whatsapp`). Use: `<svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-phone"/></svg>`. |
 | `assets/img/` | Real photos (WebP, each under 120 KB), BKN and BDMS logos, LINE QR. Sources in `assets/img/SOURCES.md`. |
 | `assets/fonts/` | Self-hosted WOFF2 (Noto Sans Thai, Noto Sans Thai Looped, Noto Sans Lao; SIL OFL 1.1). |
 | `design-system/index.html` | Living style guide, now with the T-209 parts. |
@@ -101,6 +102,7 @@ Base palette (5 named colours): **BDMS navy** `#092C74`, **BDMS red** `#B31C27`,
 | `--c-line-600` | `#00873C` | LINE button fill (white text) |
 | `--c-line-700` | `#006B30` | LINE hover, green text |
 | `--c-line-500` | `#06C755` | LINE logo bubble only, never behind text |
+| `--c-wa-600` (= `--color-wa-icon`) | `#128C7E` | T-218: WhatsApp glyph only (on white, 4.14:1 as a UI graphic); never behind text, never a button fill |
 | `--c-sun-400` | `#FFC233` | sparkles, the "open now" dot, focus ring on navy; never text |
 | `--c-gray-900` | `#14213D` | body text (navy-tinted, never pure black) |
 | `--c-gray-600` | `#4E5D78` | secondary text |
@@ -127,6 +129,8 @@ Contrast (WCAG 2.1, computed by `tools/contrast.py`, all pass):
 | red-600 text on white | 6.75 | 4.5 |
 | red-700 on red-050 (emergency bar) | 7.79 | 4.5 |
 | white on LINE green `#00873C` | 4.63 | 4.5 |
+| WhatsApp button: navy-900 text on white / on sky-050 (hover) | 12.93 / 12.11 | 4.5 |
+| WhatsApp glyph `#128C7E` on white | 4.14 | 3.0 |
 | LINE text `#006B30` on white | 6.68 | 4.5 |
 | navy on sun sticker | 8.01 | 4.5 |
 | navy-500 icon/border on white | 4.20 | 3.0 |
@@ -137,6 +141,8 @@ Contrast (WCAG 2.1, computed by `tools/contrast.py`, all pass):
 Rules:
 - Red is for "call" and "emergency" and errors only. One red element per screen (header phone pill counts).
 - LINE green appears only on things that open LINE @bknmuk.
+- WhatsApp (T-218): the button `.btn--wa` is white with navy text and a navy-500 border; the WhatsApp colour is on the glyph
+  only. The only WhatsApp address anywhere is `https://wa.me/66962932888` (the clinic phone 096-293-2888).
 - Sky colours are backgrounds and decoration, never text.
 - No gradient behind text. The one allowed gradient: a 2-stop navy-900 to navy-700 inside the header band, top to bottom,
   under white text (both stops pass 4.5:1).
@@ -203,8 +209,8 @@ Rules:
   `fill: var(--color-band)`, with a 2 px `--c-sky-300` highlight stroke following the same path. Path (viewBox 0 0 1440 80):
   `M0 0H1440V24C1140 74 300 74 0 24Z` (shallow downward smile). Redraw it; do not hotlink the hospital's SVG.
 - Sticky: row 1 only. The band scrolls away.
-- Menu drawer (mobile): full-height sheet from the right, white, links 56 px tall with icons, the phone pill and LINE button
-  at the bottom, close button 48 px. Focus is trapped and returned.
+- Menu drawer (mobile): full-height sheet from the right, white, links 56 px tall with icons, the phone pill, LINE button and
+  (T-218) the white WhatsApp button at the bottom, close button 48 px. Focus is trapped and returned.
 - As built (T-213, `reveal.js`): `<details>` so it opens without JS; the menu button reports `aria-expanded`; while open, Tab and
   Shift+Tab loop between the menu button and the panel links; Escape closes and puts focus back on the menu button; a tap
   outside or on a link closes it; it also closes when the window grows past 1024 px (the button disappears there). On phones the
@@ -219,7 +225,7 @@ Rules:
 - As built (T-212, "cinematic"): the hero is a navy stage (`.hero--cinema .hero__stage`): one linear gradient navy-950 -> navy-900
   (-> a touch of navy-700 at the far bottom), no blobs, no glass, no blur. The header curve sits on navy-950 on the home page
   (`body.page-home`), so the header band and the hero read as one stage. White display headline, sky-300 kicker with a sun rule,
-  navy-200 lead, white phone link, an open pill (white 10 % fill + 20 % border). Photo: the clinic team in front of
+  navy-200 lead, white phone link, (T-218) a white "แชท WhatsApp" button beside the green LINE button, an open pill (white 10 % fill + 20 % border). Photo: the clinic team in front of
   the clinic (`team-clinic-front.webp`, 60 KB, staff only), in a `figure` with a small caption "ทีมงานของคลินิก" and a navy fade
   at its bottom (and at its left edge on desktop, where it bleeds to the container edge, 5 + 7 columns). The stage ends in the
   signature curve, filled with the services sky and traced with a sky line; the 4 quick tiles rise 32 px (96 px on desktop)
@@ -258,14 +264,15 @@ Rules:
 
 ### 5.7 Visit / map card (`.visit-card`)
 - White card `--radius-lg`, split: photo left (as built: the clinic's entrance door with its logo, because the clinic front is the hero photo) (from the clinic Facebook page or the hospital clinic page), info
-  right as hospital-style info rows (icon + label + value): location-dot ที่อยู่, clock เวลาทำการ, phone โทร, LINE.
+  right as hospital-style info rows (icon + label + value): location-dot ที่อยู่, clock เวลาทำการ, phone โทร, LINE, and (T-218)
+  WhatsApp (096-293-2888 on the Thai page, +66 96 293 2888 on EN / LO).
   Button "เปิดใน Google Maps" (opens https://maps.app.goo.gl/CEeWfKvtxEbkavT38). No embedded Google Map iframe (no
   third-party load at runtime).
 - As built: the what-to-bring list is left out (no source). A booking notice (นัดก่อนมา ช่วยลดเวลารอ) sits under the card.
 
 ### 5.8 Footer with BKN + BDMS logos (`.site-footer`)
 - Navy-950, curve on top. Column 1: logo pair in white versions, clinic name, address. Column 2: ติดต่อ (phone, 1719, LINE,
-  map). Column 3: links (นัดหมาย, ฝากให้คลินิกติดต่อกลับ, ประกาศความเป็นส่วนตัว). Bottom row: "Member of" + BDMS logo
+  WhatsApp (T-218), map); the icon row is Facebook, LINE, WhatsApp, Maps. Column 3: links (นัดหมาย, ฝากให้คลินิกติดต่อกลับ, ประกาศความเป็นส่วนตัว). Bottom row: "Member of" + BDMS logo
   (white), copyright line. Text white / navy-200.
 
 ### 5.9 Floating LINE button (`.float-line`)
@@ -278,11 +285,18 @@ Rules:
 - T-213: hidden on phones (under 768 px) wherever the phone action bar exists (`.mobile-bar ~ .float-line`), because on a
   390 px screen the circle sat on top of service text and the bar already has LINE. Still shown from 768 px up.
 
-### 5.9b Phone action bar (`.mobile-bar`, T-213)
+### 5.9b Phone action bar (`.mobile-bar`, T-213, chat sheet T-218)
 - Under 768 px, a white bar fixed to the bottom with 4 equal buttons, each 68 px tall (`--mbar-h`, plus the safe-area inset
-  under it): นัดหมาย (booking page), โทร (096-293-2888; +66 on en / lo), LINE (@bknmuk, green icon), and a red 1669 button
-  ("ฉุกเฉิน", white on red-600). Labels 16 px bold (15 px under 360 px); the phone number, "@bknmuk" and "โทร 1669" are in
-  visually-hidden text so every button has a full name. `aria-current="page"` marks the button of the page you are on.
+  under it): นัดหมาย (booking page), โทร (096-293-2888; +66 on en / lo), แชท / Chat / ແຊັດ (LINE + WhatsApp, see below), and a
+  red 1669 button ("ฉุกเฉิน", white on red-600). Labels 16 px bold (15 px under 360 px); the phone number, "LINE หรือ WhatsApp"
+  and "โทร 1669" are in visually-hidden text so every button has a full name.
+- T-218 chat button: five buttons do not fit a 320 px phone with visible labels ("WhatsApp" and "Emergency" need about 80 px
+  each; five columns give 64 px), so LINE and WhatsApp share one button. It is a `<details class="mobile-bar__chat">`: the
+  `summary` is the bar button (comment-dots icon), and a small white sheet opens above the bar with two full-width 48 px
+  buttons, "แชท LINE @bknmuk" (green) and "แชท WhatsApp" (white, navy text, WhatsApp glyph). It opens without JavaScript and
+  with Enter / Space; `reveal.js` adds `aria-expanded`, Escape (focus back on the chat button) and closing on a tap outside or
+  on one of its links. 4 columns stay at 80 px or more at 320 px. The sheet's button colours are set with two classes
+  (`.mobile-bar__sheet .btn--wa`) so the footer's `.site-footer a { color: white }` cannot turn them white. `aria-current="page"` marks the button of the page you are on.
 - It lives inside the shared footer (before the floating LINE button), so `build_pages.py` copies it into every en / lo inner
   page; the `<nav>` stays in the footer's flow as a spacer and only its list is fixed, so nothing is covered at the end of the
   page.
@@ -293,7 +307,7 @@ Rules:
 - 768-1023 px keep the T-209 behaviour: fixed emergency strip with the floating LINE circle above it.
 
 ### 5.10 Kept components (restyle only)
-Buttons (`.btn--primary` navy, `.btn--line` new, `.btn--emergency` red, `.btn--outline` and `.btn--on-navy`), `.link-arrow`
+Buttons (`.btn--primary` navy, `.btn--line` new, `.btn--wa` white with navy text and WhatsApp glyph (T-218), `.btn--emergency` red, `.btn--outline` and `.btn--on-navy`), `.link-arrow`
 (arrow drawn as an icon, not a typed "→"), notices, emergency bar, forms, error summary, fallback, rate-limit notice,
 draft banner, badge, contact list, doctor card. Button radius `--radius` 16 px; only the floating button, phone pill and
 language chips are pills.
@@ -301,7 +315,8 @@ language chips are pills.
 ### 5.11 Icons
 - Font Awesome **Free** 6 (solid style, matching the hospital's solid FA Pro set), as an SVG sprite in
   `assets/icons/sprite.svg` (self-hosted, no icon font, no CDN). Licence: CC BY 4.0 for icons, keep the attribution
-  comment in the sprite file. LINE logo from FA Free brands (`line`).
+  comment in the sprite file. LINE logo from FA Free brands (`line`); WhatsApp glyph from FA Free brands (`whatsapp`, T-218),
+  noted in `LICENSE-icons.txt`; brand logos only mark links to that service.
 - Sizes: 20 px in buttons, 24 px in info rows, 28 px in tiles. `fill: currentColor`, `aria-hidden="true"`; the label carries
   the meaning.
 - Mapping from the hospital set: `phone-solid-red` -> `phone` in red; `magnifying-glass-solid` -> `magnifying-glass`;
@@ -460,10 +475,10 @@ unless approved wording. No made-up numbers, ratings, reviews or patient counts.
 10. No auto-rotating carousel, no autoplay video, no motion on text being read, no infinite loops.
 11. No pure black `#000`; ink is `#14213D`. No cream backgrounds; the world is white and sky blue.
 12. No third-party runtime loads (fonts, icons, maps, analytics) and no Google Maps iframe.
-13. Red only for call / emergency / errors; LINE green only for LINE.
+13. Red only for call / emergency / errors; LINE green only for LINE; WhatsApp colour only on the WhatsApp glyph.
 14. No pill-shaped everything: pills only for the floating LINE button, phone pill and language chips.
 15. No break inside a Thai word; no letter-spacing or italics on Thai.
-16. Never the old personal LINE link; only @bknmuk.
+16. Never the old personal LINE link; only @bknmuk. WhatsApp only `https://wa.me/66962932888`, never another number.
 17. Hospital-only services never appear as clinic services; they live in the referral band.
 
 ---
@@ -568,3 +583,31 @@ team 57 KB, hospital 101 KB, door 24 KB, QR 1 KB, BDMS logo 28 KB. Whole home pa
 
 Still to do by someone with a normal browser: screenshots at 360 / 390 / 768 / 1024 / 1440 px (no browser could run in this
 sandbox), eyedrop the hospital navy, and a native Lao and English read.
+
+### T-218 (13 Dec 2026): WhatsApp beside LINE
+
+Source: the clinic owner. The clinic's WhatsApp is its phone 096-293-2888, so every WhatsApp link is `https://wa.me/66962932888`
+(with `?text=` only where a message is prefilled). Lao patients commonly use WhatsApp.
+
+Contact routes now (every page in TH / EN / LO):
+
+| Place | LINE @bknmuk | WhatsApp |
+|---|---|---|
+| Menu drawer, footer list and footer icon row | yes | yes ("แชท WhatsApp" / "Chat on WhatsApp" / "ແຊັດ WhatsApp") |
+| Phone bar (under 768 px) | in the chat sheet | in the chat sheet (5.9b) |
+| Home: hero, Lao band, visit card | yes | white button beside LINE; visit card row with the number |
+| Booking and contact hand-off | `#line-main`, `a.line-send` | `#wa-main` and the API-down fallback link, `a.wa-send` |
+| Booking API mode, a route or service not bookable online | link | link beside it (`booking.js`) |
+| Savannakhet guide, call-back section | prefilled `oaMessage` | the same prefilled text, `wa.me/66962932888?text=` |
+| Privacy notice | paragraph | paragraph on WhatsApp added (TH source, EN / LO in `build_pages.py`) |
+| Style guide | sample | sample |
+
+Not added, to keep the page calm: the quick tile "นัดหมายทาง LINE", the services lead line, the referral band button, the LINE QR
+band (a LINE-only band) and the floating LINE button (desktop only; one floating button).
+
+Hand-off (`line.js`): `a.wa-send` goes through the same `check()` as `a.line-send` (same errors, same consent), builds the same
+message (`message(form)`) and puts it in `?text=` with `encodeURIComponent`; when the check fails or JS is off the link is the
+plain `https://wa.me/66962932888` with nothing personal in it. `after()` shows the same note, which now says "กดส่งในแอป LINE
+หรือ WhatsApp ..." (nothing is sent until the visitor presses Send). No "sent" screen.
+`build_pages.py` now also moves `../assets/` to `../../assets/` inside the page body, for the WhatsApp icon on generated pages.
+Tests: `tests/test_whatsapp.py`, `tests/whatsapp.page.test.js`. A native reader should still check the new EN / LO lines.

@@ -46,7 +46,7 @@ test("English booking (default): LINE message and note are in English, no Thai, 
   const text = decodeURIComponent(out.href.split("?")[1]);
   assert.ok(!THAI.test(text), text);
   assert.match(text, /^Appointment request \(from the website\)\nService: Telemedicine \(see a doctor by video\)\nPreferred day: .+\nTime of day: Morning, 08:00–12:00\nName: Test Person\nPhone: \+856 20 5555 0000\nLanguage: English$/);
-  assert.match(d.getElementById("line-note").textContent, /Press Send in the LINE app/);
+  assert.match(d.getElementById("line-note").textContent, /Press Send in LINE or WhatsApp/);
   assert.doesNotMatch(d.body.textContent, /MOCK-|Test mode|sample data/);
   window.close();
 });

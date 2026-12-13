@@ -5,6 +5,8 @@
    3. Mobile menu (<details class="nav-drawer">): Escape or a tap outside closes it, a tap on a link closes it.
    4. Floating LINE button hides while the LINE band (#line) or the footer is on screen, so the same action is not shown twice.
    5. Phone action bar (T-213): the button for the page you are on gets aria-current="page".
+   6. Chat sheet in the phone bar (T-218, <details class="mobile-bar__chat">: LINE @bknmuk and WhatsApp): aria-expanded on its
+      button, Escape closes it and puts focus back on the button, a tap outside or on one of its links closes it.
    Owner: Claude (frontend). */
 (function (w, d) {
   var root = d.documentElement;
@@ -72,6 +74,22 @@
     d.querySelectorAll(".mobile-bar a[href]").forEach(function (a) {
       if (a.protocol !== w.location.protocol || a.host !== w.location.host) return;
       if (a.pathname.replace(/index\.html$/, "") === here) a.setAttribute("aria-current", "page");
+    });
+
+    // 6. chat sheet (LINE + WhatsApp) in the phone bar
+    d.querySelectorAll(".mobile-bar__chat").forEach(function (chat) {
+      var button = chat.querySelector("summary");
+      if (!button) return;
+      button.setAttribute("aria-expanded", chat.open ? "true" : "false");
+      chat.addEventListener("toggle", function () { button.setAttribute("aria-expanded", chat.open ? "true" : "false"); });
+      d.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && chat.open) { chat.open = false; button.focus(); }
+      });
+      d.addEventListener("click", function (e) {
+        if (!chat.open) return;
+        var t = e.target;
+        if (!chat.contains(t) || (t.closest && t.closest(".mobile-bar__sheet a"))) chat.open = false;
+      });
     });
 
     // 4. floating LINE button

@@ -56,6 +56,7 @@
                 </nav>
                 <div class="nav-drawer__actions">
                   <a class="btn btn--line btn--block" href="https://line.me/R/ti/p/@bknmuk" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-line"/></svg>ແຊັດ LINE @bknmuk</a>
+                  <a class="btn btn--wa btn--block" href="https://wa.me/66962932888" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-whatsapp"/></svg>ແຊັດ WhatsApp</a>
                   <a class="btn btn--outline btn--block" href="tel:+66962932888"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-phone"/></svg>ໂທ +66 96 293 2888</a>
                   <a class="link-phone" href="tel:1719"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-hospital"/></svg>ສາຍດ່ວນໂຮງໝໍກຸງເທບ 1719</a>
                 </div>
@@ -77,16 +78,16 @@
     <header class="page-head">
       <div class="container">
         <h1>ຕິດຕໍ່ຄລີນິກ</h1>
-        <p class="lead">ເລືອກເລື່ອງທີ່ຕ້ອງການ ໃສ່ຊື່ ແລະ ຊ່ອງທາງຕິດຕໍ່ ແລ້ວສົ່ງຂໍ້ຄວາມທາງ LINE @bknmuk ພະນັກງານຈະຕອບກັບ ຫຼື ໂທ <a href="tel:+66962932888">+66 96 293 2888</a> ເປີດທຸກມື້ 08:00–20:00 ໂມງ</p>
+        <p class="lead">ເລືອກເລື່ອງທີ່ຕ້ອງການ ໃສ່ຊື່ ແລະ ຊ່ອງທາງຕິດຕໍ່ ແລ້ວສົ່ງຂໍ້ຄວາມທາງ LINE @bknmuk ຫຼື WhatsApp ພະນັກງານຈະຕອບກັບ ຫຼື ໂທ <a href="tel:+66962932888">+66 96 293 2888</a> ເປີດທຸກມື້ 08:00–20:00 ໂມງ</p>
       </div>
     </header>
     <section class="section">
       <div class="container form-wrap">
         <noscript>
-          <div class="notice notice--warning"><p><strong>ບຣາວເຊີປິດ JavaScript ຢູ່</strong> ໂທ <a href="tel:+66962932888">+66 96 293 2888</a> ຫຼື <a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">ທັກ LINE @bknmuk</a> ແທນໄດ້</p></div>
+          <div class="notice notice--warning"><p><strong>ບຣາວເຊີປິດ JavaScript ຢູ່</strong> ໂທ <a href="tel:+66962932888">+66 96 293 2888</a> <a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">ທັກ LINE @bknmuk</a> ຫຼື <a href="https://wa.me/66962932888" rel="noopener">ແຊັດ WhatsApp</a> ແທນໄດ້</p></div>
         </noscript>
 
-        <!-- T-209: shown by contact.js. Default: the message goes to LINE @bknmuk or the phone (nothing is sent by the site).
+        <!-- T-209: shown by contact.js. Default: the message goes to LINE @bknmuk, WhatsApp (T-218) or the phone (nothing is sent by the site).
              API mode (POST /leads) only when <meta name="bkn-api-base"> or window.BKN_API_BASE is set. -->
         <form id="lead-form" class="card" novalidate hidden>
           <div class="notice notice--danger error-summary" role="alert" tabindex="-1" hidden>
@@ -139,14 +140,15 @@
 
           <div class="notice notice--warning fallback" data-mode="api" role="alert" tabindex="-1" hidden>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
-            <p><strong>ສົ່ງບໍ່ສຳເລັດ ລະບົບຂັດຂ້ອງຊົ່ວຄາວ</strong> ຂໍ້ມູນທີ່ໃສ່ຍັງຢູ່ ກົດສົ່ງອີກຄັ້ງໄດ້ ຫຼື ໂທ <a href="tel:+66962932888">+66 96 293 2888</a> / <a class="line-send" data-form="lead-form" href="https://line.me/R/ti/p/@bknmuk" rel="noopener">ສົ່ງຂໍ້ຄວາມທາງ LINE @bknmuk</a></p>
+            <p><strong>ສົ່ງບໍ່ສຳເລັດ ລະບົບຂັດຂ້ອງຊົ່ວຄາວ</strong> ຂໍ້ມູນທີ່ໃສ່ຍັງຢູ່ ກົດສົ່ງອີກຄັ້ງໄດ້ ຫຼື ໂທ <a href="tel:+66962932888">+66 96 293 2888</a> / <a class="line-send" data-form="lead-form" href="https://line.me/R/ti/p/@bknmuk" rel="noopener">ສົ່ງຂໍ້ຄວາມທາງ LINE @bknmuk</a> / <a class="wa-send" data-form="lead-form" href="https://wa.me/66962932888" rel="noopener">WhatsApp</a></p>
           </div>
           <p class="notice notice--info rate-limit" data-mode="api" role="status" hidden>ສົ່ງເລື້ອຍເກີນໄປ ກະລຸນາລອງໃໝ່ໃນອີກ 1 ນາທີ</p>
 
           <button class="btn btn--primary btn--block m-ripple m-jelly" type="submit" data-mode="api">ສົ່ງໃຫ້ຄລີນິກຕິດຕໍ່ກັບ</button>
           <a class="btn btn--line btn--block line-send m-ripple m-jelly" id="line-main" data-form="lead-form" href="https://line.me/R/ti/p/@bknmuk" target="_blank" rel="noopener"><svg class="m-line-bubble" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.6-.7L3 21l1.6-4.4A8 8 0 0 1 3 11.5 8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></svg>ສົ່ງຂໍ້ຄວາມທາງ LINE @bknmuk</a>
-          <p class="field__hint line-hint">ເປີດແອັບ LINE ພ້ອມຂໍ້ມູນທີ່ເລືອກໄວ້ ຂໍ້ມູນຈະເຖິງຄລີນິກເມື່ອທ່ານກົດສົ່ງໃນແອັບ LINE</p>
-          <p class="notice notice--info" id="line-note" role="status" tabindex="-1" hidden>ກົດສົ່ງໃນແອັບ LINE ເພື່ອສົ່ງຂໍ້ຄວາມ ພະນັກງານຈະຕອບກັບທາງ LINE</p>
+          <a class="btn btn--wa btn--block wa-send m-ripple m-jelly" id="wa-main" data-form="lead-form" href="https://wa.me/66962932888" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-whatsapp"/></svg>ສົ່ງຂໍ້ຄວາມທາງ WhatsApp</a>
+          <p class="field__hint line-hint">ເປີດແອັບ LINE ຫຼື WhatsApp ພ້ອມຂໍ້ມູນທີ່ເລືອກໄວ້ ຂໍ້ມູນຈະເຖິງຄລີນິກເມື່ອທ່ານກົດສົ່ງໃນແອັບນັ້ນ</p>
+          <p class="notice notice--info" id="line-note" role="status" tabindex="-1" hidden>ກົດສົ່ງໃນແອັບ LINE ຫຼື WhatsApp ເພື່ອສົ່ງຂໍ້ຄວາມ ພະນັກງານຈະຕອບກັບທາງແອັບດຽວກັນ</p>
           <a class="btn btn--outline btn--block m-ripple m-jelly" id="call-main" href="tel:+66962932888"><svg class="m-phone-ring" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>ໂທ +66 96 293 2888</a>
         </form>
 
@@ -178,11 +180,11 @@
         <h2 lang="th">คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร</h2>
         <p>ໃນເຄືອໂຮງໝໍກຸງເທບຂອນແກ່ນ · Member of BDMS</p>
         <p>35 ຖະໜົນພິທັກພະນົມເຂດ ເມືອງມຸກດາຫານ ແຂວງມຸກດາຫານ 49000 ປະເທດໄທ<br>ເປີດທຸກມື້ 08:00–20:00 ໂມງ</p>
-        <ul class="site-footer__icons"><li><a class="m-tooltip-pop" href="https://www.facebook.com/profile.php?id=61561921286725" rel="noopener" aria-label="Facebook ຄລີນິກ" data-tip="Facebook ຄລີນິກ"><span class="m-wiggle-hover"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-facebook"/></svg></span></a></li><li><a class="m-tooltip-pop" href="https://line.me/R/ti/p/@bknmuk" rel="noopener" aria-label="LINE @bknmuk" data-tip="LINE @bknmuk"><span class="m-wiggle-hover"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-line"/></svg></span></a></li><li><a class="m-tooltip-pop" href="https://maps.app.goo.gl/CEeWfKvtxEbkavT38" rel="noopener" aria-label="Google Maps" data-tip="Google Maps"><span class="m-wiggle-hover"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-map-location-dot"/></svg></span></a></li></ul>
+        <ul class="site-footer__icons"><li><a class="m-tooltip-pop" href="https://www.facebook.com/profile.php?id=61561921286725" rel="noopener" aria-label="Facebook ຄລີນິກ" data-tip="Facebook ຄລີນິກ"><span class="m-wiggle-hover"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-facebook"/></svg></span></a></li><li><a class="m-tooltip-pop" href="https://line.me/R/ti/p/@bknmuk" rel="noopener" aria-label="LINE @bknmuk" data-tip="LINE @bknmuk"><span class="m-wiggle-hover"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-line"/></svg></span></a></li><li><a class="m-tooltip-pop" href="https://wa.me/66962932888" rel="noopener" aria-label="WhatsApp" data-tip="WhatsApp"><span class="m-wiggle-hover"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-whatsapp"/></svg></span></a></li><li><a class="m-tooltip-pop" href="https://maps.app.goo.gl/CEeWfKvtxEbkavT38" rel="noopener" aria-label="Google Maps" data-tip="Google Maps"><span class="m-wiggle-hover"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-map-location-dot"/></svg></span></a></li></ul>
       </div>
       <div class="span-4">
         <h2>ຕິດຕໍ່</h2>
-        <ul class="site-footer__list m-stagger"><li><a href="tel:+66962932888"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-phone"/></svg><span>ໂທ +66 96 293 2888</span></a></li><li><a href="tel:1719"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-hospital"/></svg><span>ສາຍດ່ວນໂຮງໝໍກຸງເທບຂອນແກ່ນ 1719</span></a></li><li><a href="https://line.me/R/ti/p/@bknmuk" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-line"/></svg><span>LINE @bknmuk</span></a></li><li><a href="tel:1669"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-truck-medical"/></svg><span>ສຸກເສີນໃນປະເທດໄທ 1669</span></a></li><li><a href="https://maps.app.goo.gl/CEeWfKvtxEbkavT38" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-map-location-dot"/></svg><span>ເປີດໃນ Google Maps</span></a></li></ul>
+        <ul class="site-footer__list m-stagger"><li><a href="tel:+66962932888"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-phone"/></svg><span>ໂທ +66 96 293 2888</span></a></li><li><a href="tel:1719"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-hospital"/></svg><span>ສາຍດ່ວນໂຮງໝໍກຸງເທບຂອນແກ່ນ 1719</span></a></li><li><a href="https://line.me/R/ti/p/@bknmuk" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-line"/></svg><span>LINE @bknmuk</span></a></li><li><a href="https://wa.me/66962932888" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-whatsapp"/></svg><span>ແຊັດ WhatsApp</span></a></li><li><a href="tel:1669"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-truck-medical"/></svg><span>ສຸກເສີນໃນປະເທດໄທ 1669</span></a></li><li><a href="https://maps.app.goo.gl/CEeWfKvtxEbkavT38" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-map-location-dot"/></svg><span>ເປີດໃນ Google Maps</span></a></li></ul>
       </div>
       <div class="span-3">
         <h2>ລິ້ງ</h2>
@@ -194,7 +196,7 @@
       <p>© 2026 <span lang="th">คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร</span></p>
     </div>
     <nav class="mobile-bar" aria-label="ທາງລັດນັດໝາຍ ແລະ ຕິດຕໍ່ຄລີນິກ">
-      <ul class="mobile-bar__list"><li><a class="mobile-bar__item" href="../booking/"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-calendar-check"/></svg><span>ນັດໝາຍ</span></a></li><li><a class="mobile-bar__item" href="tel:+66962932888"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-phone"/></svg><span>ໂທ<span class="visually-hidden"> ຄລີນິກ +66 96 293 2888</span></span></a></li><li><a class="mobile-bar__item mobile-bar__item--line" href="https://line.me/R/ti/p/@bknmuk" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-line"/></svg><span>LINE<span class="visually-hidden"> @bknmuk</span></span></a></li><li><a class="mobile-bar__item mobile-bar__item--emergency" href="tel:1669"><span class="mobile-bar__num" aria-hidden="true">1669</span><span>ສຸກເສີນ<span class="visually-hidden"> ໂທ 1669</span></span></a></li></ul>
+      <ul class="mobile-bar__list"><li><a class="mobile-bar__item" href="../booking/"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-calendar-check"/></svg><span>ນັດໝາຍ</span></a></li><li><a class="mobile-bar__item" href="tel:+66962932888"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-phone"/></svg><span>ໂທ<span class="visually-hidden"> ຄລີນິກ +66 96 293 2888</span></span></a></li><li><details class="mobile-bar__chat"><summary><span class="mobile-bar__item mobile-bar__item--chat"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-comment-dots"/></svg><span>ແຊັດ<span class="visually-hidden"> LINE ຫຼື WhatsApp</span></span></span></summary><div class="mobile-bar__sheet"><a class="btn btn--line" href="https://line.me/R/ti/p/@bknmuk" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-line"/></svg>ແຊັດ LINE @bknmuk</a><a class="btn btn--wa" href="https://wa.me/66962932888" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-whatsapp"/></svg>ແຊັດ WhatsApp</a></div></details></li><li><a class="mobile-bar__item mobile-bar__item--emergency" href="tel:1669"><span class="mobile-bar__num" aria-hidden="true">1669</span><span>ສຸກເສີນ<span class="visually-hidden"> ໂທ 1669</span></span></a></li></ul>
     </nav>
     <div class="float-line m-pop-in">
       <a class="float-line__btn m-jelly" href="https://line.me/R/ti/p/@bknmuk" rel="noopener" aria-label="ແຊັດກັບຄລີນິກທາງ LINE @bknmuk"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-line"/></svg><span class="float-line__text">ແຊັດ LINE</span></a>

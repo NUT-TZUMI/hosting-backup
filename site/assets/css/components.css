@@ -51,6 +51,10 @@
 /* LINE @bknmuk only: green fill, white text (4.63:1) */
 .btn--line { background: var(--color-line-cta); color: var(--c-white); }
 .btn--line:hover { background: var(--color-line-cta-hover); color: var(--c-white); }
+/* T-218: WhatsApp (+66 96 293 2888). White button with navy text (12.9:1); the brand colour is on the glyph only. */
+.btn--wa { background: var(--c-white); color: var(--c-navy-900); border-color: var(--c-navy-500); }
+.btn--wa:hover { background: var(--c-sky-050); color: var(--c-navy-900); border-color: var(--c-navy-700); }
+.btn--wa .icon, .icon--wa { color: var(--color-wa-icon); }
 .btn--lg { min-height: 56px; padding: .8rem 1.75rem; font-size: 1.1875rem; }
 
 .btn--block { width: 100%; }
@@ -546,7 +550,7 @@
 .reference { font-family: var(--font-heading); font-size: var(--fs-h2); letter-spacing: .04em; color: var(--color-heading); }
 
 /* LINE send button on the forms (T-208): the green .btn--line, with room above it */
-.line-send { margin-top: var(--space-3); }
+.line-send, .wa-send { margin-top: var(--space-3); }  /* T-218: WhatsApp button under the LINE button */
 .line-hint { margin-top: var(--space-2); text-align: center; }
 
 /* T-209 review round 1: the LINE request button on booking/contact is the page's own LINE action, so the floating one stays out of its way. */
@@ -564,7 +568,7 @@
   }
 }
 
-/* ---------- T-213: phone action bar (book, call, LINE, emergency 1669) ----------
+/* ---------- T-213: phone action bar (book, call, chat = LINE + WhatsApp since T-218, emergency 1669) ----------
    Lives inside the shared footer, so build_pages.py copies it to every inner page in EN / LO.
    The <nav> stays in the footer's flow as a spacer; its list is fixed to the bottom of the screen.
    On phones it replaces the fixed emergency strip (the strip goes back into the page above the footer,
@@ -595,6 +599,27 @@
   .mobile-bar .mobile-bar__item--emergency:hover { background: var(--c-red-700); }
   .mobile-bar .mobile-bar__item--emergency:focus-visible { box-shadow: inset 0 0 0 3px var(--c-white), inset 0 0 0 6px var(--c-navy-900); }
   .mobile-bar__num { font-weight: var(--fw-heavy); font-size: 1.375rem; line-height: 1.1; letter-spacing: .02em; }
+  /* T-218: "แชท / Chat / ແຊັດ" = a <details> sheet with LINE @bknmuk and WhatsApp. Five buttons do not fit 320 px with
+     visible labels ("WhatsApp", "Emergency" need about 80 px each), so the bar keeps 4 columns of 80 px or more. Opens
+     without JS; reveal.js adds aria-expanded, Escape and tap-outside. */
+  .mobile-bar__chat > summary { display: block; list-style: none; cursor: pointer; }
+  .mobile-bar__chat > summary::-webkit-details-marker { display: none; }
+  .mobile-bar__chat > summary:focus-visible { outline: none; }
+  .mobile-bar__chat > summary:focus-visible .mobile-bar__item { box-shadow: inset 0 0 0 3px var(--color-focus); }
+  .mobile-bar__chat > summary:hover .mobile-bar__item, .mobile-bar__chat[open] .mobile-bar__item { background: var(--c-sky-050); }
+  .mobile-bar__chat[open] .mobile-bar__item { box-shadow: inset 0 4px 0 var(--c-navy-900); }
+  .mobile-bar .mobile-bar__item--chat .icon { color: var(--c-navy-700); }
+  .mobile-bar__sheet {
+    position: absolute; left: var(--space-2); right: var(--space-2); bottom: calc(100% + var(--space-2)); z-index: 1;
+    display: grid; gap: var(--space-2); padding: var(--space-3);
+    background: var(--c-white); border: 1px solid var(--color-line); border-radius: var(--radius);
+    box-shadow: 0 -8px 24px rgba(6, 26, 71, .18);
+  }
+  .mobile-bar__sheet .btn { min-height: var(--tap); width: 100%; }
+  /* two classes beat `.site-footer a` (the bar lives in the footer), so the white button keeps navy text */
+  .mobile-bar__sheet .btn--wa, .mobile-bar__sheet .btn--wa:hover { color: var(--c-navy-900); }
+  .mobile-bar__sheet .btn--line, .mobile-bar__sheet .btn--line:hover { color: var(--c-white); }
+  .mobile-bar__sheet .btn:focus-visible { box-shadow: var(--focus-ring); }
 
   /* the floating LINE button would sit on top of service text; the bar already has LINE */
   .mobile-bar ~ .float-line { display: none; }

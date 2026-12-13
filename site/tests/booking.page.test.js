@@ -91,7 +91,7 @@ test("default: LINE button opens @bknmuk with service, day, time window, name an
   ]);
   const note = d.getElementById("line-note");
   assert.strictEqual(note.hidden, false);
-  assert.match(note.textContent, /กดส่งในแอป LINE เพื่อส่งคำขอ เจ้าหน้าที่จะตอบกลับเพื่อยืนยันเวลา/);
+  assert.match(note.textContent, /กดส่งในแอป LINE หรือ WhatsApp เพื่อส่งคำขอ เจ้าหน้าที่จะตอบกลับเพื่อยืนยันเวลา/);
   assert.doesNotMatch(d.body.textContent, FALSE_CLAIMS, "never claims it was sent or booked");
   assert.strictEqual(d.getElementById("booking-form").hidden, false, "the form stays; nothing was sent by the site");
   const steps = [...d.querySelectorAll("#booking-steps li")];

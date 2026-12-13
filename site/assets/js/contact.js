@@ -1,6 +1,6 @@
 /* contact.js — contact page (T-204, T-209).
    Default (no backend): topic, name, phone or LINE ID, consent, then the visitor sends the message themselves in
-   LINE @bknmuk (or calls). The page never says it was sent. No free-text box (PDPA: no symptoms in forms).
+   LINE @bknmuk or WhatsApp (T-218), or calls. The page never says it was sent. No free-text box (PDPA: no symptoms in forms).
    API mode (real API base set, or ?mock= in tests): POST /leads via api.js; topics outside the contract go as "other".
    Owner: Claude (frontend). */
 (function () {
@@ -37,7 +37,7 @@
       F.clearErrors(form);
       return true;
     },
-    after: function () { note.hidden = false; }          // honest: nothing is sent until they press Send in LINE
+    after: function () { note.hidden = false; }          // honest: nothing is sent until they press Send in LINE / WhatsApp
   });
 
   if (!apiMode) {

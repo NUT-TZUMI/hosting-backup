@@ -63,6 +63,7 @@
   --c-line-500: #06C755;   /* LINE brand green: logo bubble only, never behind text */
   --c-line-600: #00873C;   /* LINE button fill with white text (AA) */
   --c-line-700: #006B30;   /* LINE button hover, green text on white */
+  --c-wa-600: #128C7E;     /* T-218: WhatsApp glyph only (on white, 4.1:1 as a UI graphic); never behind text, never a button fill */
 
   /* ---------- Colour: sun (Mukdahan riverside warmth, decoration only) — NEW ---------- */
   --c-sun-400: #FFC233;    /* sparkles, stickers, the dot on "เปิดอยู่" — never body text */
@@ -113,6 +114,7 @@
   --color-accent:        var(--c-red-600);    /* one red thing per screen */
   --color-line-cta:      var(--c-line-600);
   --color-line-cta-hover:var(--c-line-700);
+  --color-wa-icon:       var(--c-wa-600);   /* T-218 */
   --color-icon:          var(--c-navy-900);
   --color-icon-tile:     var(--c-sky-100);
   --color-decor:         var(--c-sky-400);

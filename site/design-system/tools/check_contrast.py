@@ -41,6 +41,10 @@ PAIRS = [
     ("--c-navy-200", "--c-navy-900", 4.5, "secondary text on navy panel / footer"),
     ("--c-navy-500", "--c-white", 3.0, "hover border on inputs/cards (UI)"),
     ("--c-gray-400", "--c-white", 3.0, "input / select / checkbox border (UI)"),
+    ("--c-white", "--c-line-600", 4.5, "LINE button (white text on LINE green)"),
+    ("--c-wa-600", "--c-white", 3.0, "WhatsApp glyph on the white WhatsApp button and chat sheet (UI graphic, T-218)"),
+    ("--c-navy-900", "--c-white", 4.5, "WhatsApp button text (navy on white, T-218)"),
+    ("--c-navy-900", "--c-navy-050", 4.5, "WhatsApp button text on hover (sky-050, T-218)"),
 ]
 
 

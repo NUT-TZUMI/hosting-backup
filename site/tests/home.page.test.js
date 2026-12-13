@@ -136,7 +136,7 @@ test("menu drawer keeps keyboard focus inside while open (T-213)", { skip }, asy
 });
 
 for (const [page, bookHref] of [["index.html", "booking/"], ["en/index.html", "booking/"], ["lo/index.html", "booking/"], ["booking/index.html", "../booking/"]]) {
-  test(`${page}: phone action bar has booking, call, LINE and 1669; floating LINE comes after it (T-213)`, { skip }, async () => {
+  test(`${page}: phone action bar has booking, call, chat (LINE + WhatsApp) and 1669; floating LINE comes after it (T-213, T-218)`, { skip }, async () => {
     const { window, document: d } = await open(page);
     const bar = d.querySelector("footer .mobile-bar");
     assert.ok(bar && bar.getAttribute("aria-label"), "bar is a labelled nav");
@@ -144,7 +144,9 @@ for (const [page, bookHref] of [["index.html", "booking/"], ["en/index.html", "b
     assert.strictEqual(hrefs[0], bookHref);
     assert.ok(/^tel:(0962932888|\+66962932888)$/.test(hrefs[1]), hrefs[1]);
     assert.strictEqual(hrefs[2], "https://line.me/R/ti/p/@bknmuk");
-    assert.strictEqual(hrefs[3], "tel:1669");
+    assert.strictEqual(hrefs[3], "https://wa.me/66962932888");
+    assert.strictEqual(hrefs[4], "tel:1669");
+    assert.strictEqual(bar.querySelectorAll(".mobile-bar__list > li").length, 4, "4 columns: LINE and WhatsApp share the chat button");
     // every button has a readable name
     bar.querySelectorAll("a").forEach((a) => assert.ok(a.textContent.trim().length >= 3, a.outerHTML));
     // `.mobile-bar ~ .float-line` hides the floating button on phones: it must be a later sibling

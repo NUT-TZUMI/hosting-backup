@@ -5,11 +5,16 @@
    name, phone, LINE ID and reply language.
    A page registers its form with BKNLine.register(formId, { check, after }): check() validates (errors shown, consent
    ticked) and returns true to go on; after() runs once the link is opened (an honest "press Send in LINE" note).
-   Without JavaScript the same links simply open the add-friend page. Owner: Claude (frontend). */
+   Without JavaScript the same links simply open the add-friend page.
+   T-218: links with class "wa-send" do the same for the clinic's WhatsApp, +66 96 293 2888 (https://wa.me/66962932888):
+   the same check() gate, the same message text (encodeURIComponent), the same after() note. Without JavaScript, or when
+   the check fails, they point at the plain chat https://wa.me/66962932888 with nothing personal in it.
+   Owner: Claude (frontend). */
 (function (root) {
   "use strict";
   var OA = "%40bknmuk";                                   // @bknmuk, URL-encoded as LINE's docs show
   var ADD = "https://line.me/R/ti/p/@bknmuk";
+  var WA = "https://wa.me/66962932888";                  // T-218: the clinic phone 096-293-2888 in international form, no + or 0
   var T = root.BKNText || { t: function (k) { return k; } };
   var hooks = {};
 
@@ -62,22 +67,28 @@
     return text ? "https://line.me/R/oaMessage/" + OA + "/?" + encodeURIComponent(text) : ADD;
   }
 
+  function waLink(text) {
+    return text ? WA + "?text=" + encodeURIComponent(text) : WA;
+  }
+
   function register(formId, hook) { hooks[formId] = hook || {}; }
 
   document.addEventListener("click", function (ev) {
-    var a = ev.target.closest && ev.target.closest("a.line-send");
+    var a = ev.target.closest && ev.target.closest("a.line-send, a.wa-send");
     if (!a) return;
+    var wa = a.classList.contains("wa-send");
     var id = a.getAttribute("data-form") || "";
     var form = document.getElementById(id);
     var hook = hooks[id] || {};
     if (form && hook.check && !hook.check()) {            // not valid or no consent: stay on the page
       ev.preventDefault();
-      a.href = ADD;
+      a.href = wa ? WA : ADD;
       return;
     }
-    a.href = link(form ? message(form) : "");
-    if (hook.after) hook.after();
+    var text = form ? message(form) : "";
+    a.href = wa ? waLink(text) : link(text);
+    if (hook.after) hook.after(wa ? "whatsapp" : "line");
   });
 
-  root.BKNLine = { message: message, link: link, register: register, ADD: ADD };
+  root.BKNLine = { message: message, link: link, waLink: waLink, register: register, ADD: ADD, WA: WA };
 })(window);

@@ -23,6 +23,7 @@ NAME = "คลินิกเวชกรรมกรุงเทพขอนแ
 NAME_EN = "Bangkok Khon Kaen Clinic, Mukdahan Branch"
 TEL = f'<a href="tel:+66962932888">{PHONE_INTL}</a>'
 TEL_TH = f'<a href="tel:0962932888">{PHONE_TH}</a>'
+WA_A = '<a href="https://wa.me/66962932888" rel="noopener">'   # T-218: the clinic's WhatsApp (same number)
 POLICY = "https://www.bangkokhospital.com/th/khonkaen/page/privacy-policy-bkn"
 
 # Thai source text -> (English, Lao). Keys are matched exactly, longest first; they may hold inline HTML.
@@ -46,18 +47,20 @@ STRINGS = {
     ">เบอร์โทรศัพท์</label>": (">Phone number</label>", ">ເບີໂທລະສັບ</label>"),
     "ส่งถี่เกินไป กรุณาลองใหม่ในอีก 1 นาที": ("Too many attempts. Please try again in 1 minute.", "ສົ່ງເລື້ອຍເກີນໄປ ກະລຸນາລອງໃໝ່ໃນອີກ 1 ນາທີ"),
     "กลับหน้าแรก": ("Back to the home page", "ກັບໜ້າຫຼັກ"),
-    f'<strong>เบราว์เซอร์ปิด JavaScript อยู่</strong> โทร {TEL_TH} หรือ <a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">ทัก LINE @bknmuk</a> เพื่อนัดหมายแทนได้เลย': (
-        f'<strong>JavaScript is turned off in your browser.</strong> Call {TEL} or <a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">message us on LINE @bknmuk</a> to book instead.',
-        f'<strong>ບຣາວເຊີປິດ JavaScript ຢູ່</strong> ໂທ {TEL} ຫຼື <a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">ທັກ LINE @bknmuk</a> ເພື່ອນັດໝາຍແທນໄດ້'),
-    f'<strong>เบราว์เซอร์ปิด JavaScript อยู่</strong> โทร {TEL_TH} หรือ <a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">ทัก LINE @bknmuk</a> แทนได้เลย': (
-        f'<strong>JavaScript is turned off in your browser.</strong> Call {TEL} or <a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">message us on LINE @bknmuk</a> instead.',
-        f'<strong>ບຣາວເຊີປິດ JavaScript ຢູ່</strong> ໂທ {TEL} ຫຼື <a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">ທັກ LINE @bknmuk</a> ແທນໄດ້'),
+    f'<strong>เบราว์เซอร์ปิด JavaScript อยู่</strong> โทร {TEL_TH} <a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">ทัก LINE @bknmuk</a> หรือ {WA_A}แชท WhatsApp</a> เพื่อนัดหมายแทนได้เลย': (
+        f'<strong>JavaScript is turned off in your browser.</strong> Call {TEL}, <a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">message us on LINE @bknmuk</a> or {WA_A}chat on WhatsApp</a> to book instead.',
+        f'<strong>ບຣາວເຊີປິດ JavaScript ຢູ່</strong> ໂທ {TEL} <a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">ທັກ LINE @bknmuk</a> ຫຼື {WA_A}ແຊັດ WhatsApp</a> ເພື່ອນັດໝາຍແທນໄດ້'),
+    f'<strong>เบราว์เซอร์ปิด JavaScript อยู่</strong> โทร {TEL_TH} <a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">ทัก LINE @bknmuk</a> หรือ {WA_A}แชท WhatsApp</a> แทนได้เลย': (
+        f'<strong>JavaScript is turned off in your browser.</strong> Call {TEL}, <a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">message us on LINE @bknmuk</a> or {WA_A}chat on WhatsApp</a> instead.',
+        f'<strong>ບຣາວເຊີປິດ JavaScript ຢູ່</strong> ໂທ {TEL} <a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">ທັກ LINE @bknmuk</a> ຫຼື {WA_A}ແຊັດ WhatsApp</a> ແທນໄດ້'),
     "ส่งคำขอนัดทาง LINE @bknmuk": ("Send the request on LINE @bknmuk", "ສົ່ງຄຳຂໍນັດທາງ LINE @bknmuk"),
     "ส่งข้อความทาง LINE @bknmuk": ("Send a message on LINE @bknmuk", "ສົ່ງຂໍ້ຄວາມທາງ LINE @bknmuk"),
     "ส่งคำขอทาง LINE @bknmuk": ("send the request on LINE @bknmuk", "ສົ່ງຄຳຂໍທາງ LINE @bknmuk"),
-    "เปิดแอป LINE พร้อมข้อมูลที่เลือกไว้ ข้อมูลจะถึงคลินิกเมื่อคุณกดส่งในแอป LINE": (
-        "Opens LINE with your choices filled in. The clinic receives them only when you press Send in LINE.",
-        "ເປີດແອັບ LINE ພ້ອມຂໍ້ມູນທີ່ເລືອກໄວ້ ຂໍ້ມູນຈະເຖິງຄລີນິກເມື່ອທ່ານກົດສົ່ງໃນແອັບ LINE"),
+    "ส่งคำขอนัดทาง WhatsApp": ("Send the request on WhatsApp", "ສົ່ງຄຳຂໍນັດທາງ WhatsApp"),
+    "ส่งข้อความทาง WhatsApp": ("Send a message on WhatsApp", "ສົ່ງຂໍ້ຄວາມທາງ WhatsApp"),
+    "เปิดแอป LINE หรือ WhatsApp พร้อมข้อมูลที่เลือกไว้ ข้อมูลจะถึงคลินิกเมื่อคุณกดส่งในแอปนั้น": (
+        "Opens LINE or WhatsApp with your choices filled in. The clinic receives them only when you press Send in that app.",
+        "ເປີດແອັບ LINE ຫຼື WhatsApp ພ້ອມຂໍ້ມູນທີ່ເລືອກໄວ້ ຂໍ້ມູນຈະເຖິງຄລີນິກເມື່ອທ່ານກົດສົ່ງໃນແອັບນັ້ນ"),
     f"โทร {PHONE_TH}</a>": (f"Call {PHONE_INTL}</a>", f"ໂທ {PHONE_INTL}</a>"),
     # ---------- booking ----------
     "<h1>นัดพบแพทย์</h1>": ("<h1>Book a doctor's appointment</h1>", "<h1>ນັດພົບທ່ານໝໍ</h1>"),
@@ -118,9 +121,9 @@ STRINGS = {
         f"<strong>Online booking is not working right now.</strong> What you typed is still here. Try again, or call {TEL} / ",
         f"<strong>ລະບົບນັດອອນລາຍຂັດຂ້ອງຊົ່ວຄາວ</strong> ຂໍ້ມູນທີ່ໃສ່ຍັງຢູ່ ລອງອີກຄັ້ງໄດ້ ຫຼື ໂທ {TEL} / "),
     "ส่งคำขอนัด</button>": ("Send appointment request</button>", "ສົ່ງຄຳຂໍນັດ</button>"),
-    "กดส่งในแอป LINE เพื่อส่งคำขอ เจ้าหน้าที่จะตอบกลับเพื่อยืนยันเวลา": (
-        "Press Send in the LINE app to send your request. Our staff will reply to confirm the time.",
-        "ກົດສົ່ງໃນແອັບ LINE ເພື່ອສົ່ງຄຳຂໍ ພະນັກງານຈະຕອບກັບເພື່ອຢືນຢັນເວລາ"),
+    "กดส่งในแอป LINE หรือ WhatsApp เพื่อส่งคำขอ เจ้าหน้าที่จะตอบกลับเพื่อยืนยันเวลา": (
+        "Press Send in LINE or WhatsApp to send your request. Our staff will reply to confirm the time.",
+        "ກົດສົ່ງໃນແອັບ LINE ຫຼື WhatsApp ເພື່ອສົ່ງຄຳຂໍ ພະນັກງານຈະຕອບກັບເພື່ອຢືນຢັນເວລາ"),
     "รับคำขอนัดแล้ว รอเจ้าหน้าที่ยืนยัน</h2>": ("Request received: waiting for our staff to confirm</h2>", "ຮັບຄຳຂໍນັດແລ້ວ ລໍຖ້າພະນັກງານຢືນຢັນ</h2>"),
     ">เลขอ้างอิง<": (">Reference number<", ">ເລກອ້າງອີງ<"),
     "<dt>บริการ</dt>": ("<dt>Service</dt>", "<dt>ບໍລິການ</dt>"),
@@ -131,9 +134,9 @@ STRINGS = {
         "<strong>ນັດນີ້ຍັງລໍຖ້າຢືນຢັນ</strong> ພະນັກງານຈະໂທ ຫຼື ສົ່ງຂໍ້ຄວາມຢືນຢັນເວລາອີກຄັ້ງ ຖ້າເວລາບໍ່ວ່າງຈະສະເໜີເວລາໃໝ່ໃຫ້"),
     # ---------- contact ----------
     "<h1>ติดต่อคลินิก</h1>": ("<h1>Contact the clinic</h1>", "<h1>ຕິດຕໍ່ຄລີນິກ</h1>"),
-    f"เลือกเรื่องที่ต้องการ ใส่ชื่อและช่องทางติดต่อ แล้วส่งข้อความทาง LINE @bknmuk เจ้าหน้าที่จะตอบกลับ หรือโทร {TEL_TH} เปิดทุกวัน 08.00–20.00 น.": (
-        f"Choose a topic, add your name and how to reach you, then send the message on LINE @bknmuk and our staff will reply. Or call {TEL}. Open every day, 08:00–20:00.",
-        f"ເລືອກເລື່ອງທີ່ຕ້ອງການ ໃສ່ຊື່ ແລະ ຊ່ອງທາງຕິດຕໍ່ ແລ້ວສົ່ງຂໍ້ຄວາມທາງ LINE @bknmuk ພະນັກງານຈະຕອບກັບ ຫຼື ໂທ {TEL} ເປີດທຸກມື້ 08:00–20:00 ໂມງ"),
+    f"เลือกเรื่องที่ต้องการ ใส่ชื่อและช่องทางติดต่อ แล้วส่งข้อความทาง LINE @bknmuk หรือ WhatsApp เจ้าหน้าที่จะตอบกลับ หรือโทร {TEL_TH} เปิดทุกวัน 08.00–20.00 น.": (
+        f"Choose a topic, add your name and how to reach you, then send the message on LINE @bknmuk or WhatsApp and our staff will reply. Or call {TEL}. Open every day, 08:00–20:00.",
+        f"ເລືອກເລື່ອງທີ່ຕ້ອງການ ໃສ່ຊື່ ແລະ ຊ່ອງທາງຕິດຕໍ່ ແລ້ວສົ່ງຂໍ້ຄວາມທາງ LINE @bknmuk ຫຼື WhatsApp ພະນັກງານຈະຕອບກັບ ຫຼື ໂທ {TEL} ເປີດທຸກມື້ 08:00–20:00 ໂມງ"),
     "กรอกเบอร์โทรหรือ LINE ID อย่างน้อยหนึ่งช่อง": ("Fill in a phone number, a LINE ID, or both.", "ໃສ່ເບີໂທ ຫຼື LINE ID ຢ່າງໜ້ອຍໜຶ່ງຊ່ອງ"),
     "เรื่องที่ต้องการติดต่อ": ("What is it about?", "ເລື່ອງທີ່ຕ້ອງການຕິດຕໍ່"),
     ">เลือกเรื่อง<": (">Choose a topic<", ">ເລືອກເລື່ອງ<"),
@@ -151,9 +154,9 @@ STRINGS = {
         f"<strong>Not sent: the system is not working right now.</strong> What you typed is still here. Try again, call {TEL}, or use LINE: ",
         f"<strong>ສົ່ງບໍ່ສຳເລັດ ລະບົບຂັດຂ້ອງຊົ່ວຄາວ</strong> ຂໍ້ມູນທີ່ໃສ່ຍັງຢູ່ ກົດສົ່ງອີກຄັ້ງໄດ້ ຫຼື ໂທ {TEL} / "),
     "ส่งให้คลินิกติดต่อกลับ": ("Ask the clinic to contact me", "ສົ່ງໃຫ້ຄລີນິກຕິດຕໍ່ກັບ"),
-    "กดส่งในแอป LINE เพื่อส่งข้อความ เจ้าหน้าที่จะตอบกลับทาง LINE": (
-        "Press Send in the LINE app to send your message. Our staff will reply on LINE.",
-        "ກົດສົ່ງໃນແອັບ LINE ເພື່ອສົ່ງຂໍ້ຄວາມ ພະນັກງານຈະຕອບກັບທາງ LINE"),
+    "กดส่งในแอป LINE หรือ WhatsApp เพื่อส่งข้อความ เจ้าหน้าที่จะตอบกลับทางแอปเดียวกัน": (
+        "Press Send in LINE or WhatsApp to send your message. Our staff will reply in the same app.",
+        "ກົດສົ່ງໃນແອັບ LINE ຫຼື WhatsApp ເພື່ອສົ່ງຂໍ້ຄວາມ ພະນັກງານຈະຕອບກັບທາງແອັບດຽວກັນ"),
     "ได้รับข้อมูลแล้ว": ("We have your details", "ໄດ້ຮັບຂໍ້ມູນແລ້ວ"),
     f"เจ้าหน้าที่จะติดต่อกลับตามช่องทางที่ให้ไว้ ถ้าต้องการคุยทันที โทร {TEL_TH}": (
         f"Our staff will contact you through the channel you gave. To talk now, call {TEL}.",
@@ -175,7 +178,10 @@ STRINGS = {
     "แบบประเมินความเสี่ยงมะเร็งลำไส้ใหญ่ประมวลผลในเครื่องของคุณ คำตอบไม่ถูกส่งออกไปที่ใด": (
         "The colorectal cancer risk questionnaire runs on your own device. Your answers are not sent anywhere.",
         "ແບບປະເມີນຄວາມສ່ຽງມະເຮັງລຳໄສ້ໃຫຍ່ ເຮັດວຽກໃນເຄື່ອງຂອງທ່ານ ຄຳຕອບບໍ່ຖືກສົ່ງອອກໄປໃສ"),
-    "<h2>คำขอที่ส่งทาง LINE</h2>": ("<h2>Requests sent on LINE</h2>", "<h2>ຄຳຂໍທີ່ສົ່ງທາງ LINE</h2>"),
+    "<h2>คำขอที่ส่งทาง LINE หรือ WhatsApp</h2>": ("<h2>Requests sent on LINE or WhatsApp</h2>", "<h2>ຄຳຂໍທີ່ສົ່ງທາງ LINE ຫຼື WhatsApp</h2>"),
+    f"ปุ่ม WhatsApp ทำงานแบบเดียวกัน เว็บไซต์จะเปิด WhatsApp พร้อมข้อมูลที่คุณเลือกไว้ ข้อมูลยังไม่ถูกส่งจนกว่าคุณจะกดส่งในแอป เมื่อส่งแล้ว ข้อความจะไปถึง WhatsApp ของคลินิกที่หมายเลข {PHONE_TH} และอยู่ภายใต้ข้อกำหนดการใช้งานและนโยบายความเป็นส่วนตัวของ WhatsApp ด้วย": (
+        f"The WhatsApp buttons work the same way: the website opens WhatsApp with your choices filled in, and nothing is sent until you press Send. Once sent, the message goes to the clinic's WhatsApp at {PHONE_INTL} and is also covered by WhatsApp's terms of service and privacy policy.",
+        f"ປຸ່ມ WhatsApp ເຮັດວຽກແບບດຽວກັນ: ເວັບໄຊຈະເປີດ WhatsApp ພ້ອມຂໍ້ມູນທີ່ທ່ານເລືອກໄວ້. ຂໍ້ມູນຍັງບໍ່ຖືກສົ່ງຈົນກວ່າທ່ານຈະກົດສົ່ງໃນແອັບ. ເມື່ອສົ່ງແລ້ວ ຂໍ້ຄວາມຈະໄປເຖິງ WhatsApp ຂອງຄລີນິກທີ່ເບີ {PHONE_INTL} ແລະ ຢູ່ພາຍໃຕ້ຂໍ້ກຳນົດການນຳໃຊ້ ແລະ ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວຂອງ WhatsApp ນຳ"),
     "เมื่อกดปุ่ม LINE เว็บไซต์จะเปิดแอป LINE พร้อมข้อมูลที่คุณเลือกไว้ ข้อมูลยังไม่ถูกส่งจนกว่าคุณจะกดส่งในแอป เมื่อส่งแล้ว ข้อความจะไปถึงบัญชี LINE Official Account @bknmuk ของคลินิก และอยู่ภายใต้ข้อกำหนดการใช้งานและนโยบายความเป็นส่วนตัวของ LINE ด้วย": (
         "When you press a LINE button, the website opens the LINE app with your choices filled in. Nothing is sent until you press Send in LINE. Once sent, the message goes to the clinic's LINE Official Account @bknmuk and is also covered by LINE's terms of use and privacy policy.",
         "ເມື່ອກົດປຸ່ມ LINE ເວັບໄຊຈະເປີດແອັບ LINE ພ້ອມຂໍ້ມູນທີ່ທ່ານເລືອກໄວ້. ຂໍ້ມູນຍັງບໍ່ຖືກສົ່ງຈົນກວ່າທ່ານຈະກົດສົ່ງໃນແອັບ. ເມື່ອສົ່ງແລ້ວ ຂໍ້ຄວາມຈະໄປເຖິງບັນຊີ LINE Official Account @bknmuk ຂອງຄລີນິກ ແລະ ຢູ່ພາຍໃຕ້ຂໍ້ກຳນົດການນຳໃຊ້ ແລະ ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວຂອງ LINE ນຳ"),
@@ -183,9 +189,9 @@ STRINGS = {
     "เพื่อติดต่อกลับ ยืนยัน หรือเปลี่ยนแปลงนัดหมายตามที่คุณขอ": (
         "To contact you, and to confirm or change the appointment you asked for.", "ເພື່ອຕິດຕໍ່ກັບ ຢືນຢັນ ຫຼື ປ່ຽນແປງນັດໝາຍຕາມທີ່ທ່ານຂໍ"),
     "<h2>ผู้ที่เข้าถึงข้อมูล</h2>": ("<h2>Who can see it</h2>", "<h2>ຜູ້ທີ່ເຂົ້າເຖິງຂໍ້ມູນ</h2>"),
-    "เฉพาะเจ้าหน้าที่ของคลินิกและโรงพยาบาลกรุงเทพขอนแก่นที่ต้องใช้ข้อมูลเพื่อติดต่อเรื่องนัดหมาย ถ้าคุณส่งข้อความทาง LINE ข้อมูลนั้นจะผ่านบริการของ LINE ด้วย": (
-        "Only staff of the clinic and Bangkok Hospital Khon Kaen who need it to contact you about your appointment. If you send a message on LINE, it also passes through LINE's service.",
-        "ສະເພາະພະນັກງານຂອງຄລີນິກ ແລະ ໂຮງໝໍກຸງເທບຂອນແກ່ນທີ່ຕ້ອງໃຊ້ຂໍ້ມູນເພື່ອຕິດຕໍ່ເລື່ອງນັດໝາຍ. ຖ້າທ່ານສົ່ງຂໍ້ຄວາມທາງ LINE ຂໍ້ມູນນັ້ນຈະຜ່ານບໍລິການຂອງ LINE ນຳ"),
+    "เฉพาะเจ้าหน้าที่ของคลินิกและโรงพยาบาลกรุงเทพขอนแก่นที่ต้องใช้ข้อมูลเพื่อติดต่อเรื่องนัดหมาย ถ้าคุณส่งข้อความทาง LINE หรือ WhatsApp ข้อมูลนั้นจะผ่านบริการของแอปนั้นด้วย": (
+        "Only staff of the clinic and Bangkok Hospital Khon Kaen who need it to contact you about your appointment. If you send a message on LINE or WhatsApp, it also passes through that app's service.",
+        "ສະເພາະພະນັກງານຂອງຄລີນິກ ແລະ ໂຮງໝໍກຸງເທບຂອນແກ່ນທີ່ຕ້ອງໃຊ້ຂໍ້ມູນເພື່ອຕິດຕໍ່ເລື່ອງນັດໝາຍ. ຖ້າທ່ານສົ່ງຂໍ້ຄວາມທາງ LINE ຫຼື WhatsApp ຂໍ້ມູນນັ້ນຈະຜ່ານບໍລິການຂອງແອັບນັ້ນນຳ"),
     "<h2>ระยะเวลาเก็บข้อมูล</h2>": ("<h2>How long we keep it</h2>", "<h2>ໄລຍະເວລາເກັບຂໍ້ມູນ</h2>"),
     f'เป็นไปตาม<a href="{POLICY}" rel="noopener">นโยบายความเป็นส่วนตัวของโรงพยาบาลกรุงเทพขอนแก่น</a> ซึ่งใช้มาตรฐานระยะเวลาการเก็บเวชระเบียนตามพระราชบัญญัติสถานพยาบาล พ.ศ. 2541 และฉบับแก้ไขล่าสุด': (
         f'As set in the <a href="{POLICY}" rel="noopener">Bangkok Hospital Khon Kaen privacy policy</a> (in Thai), which follows the medical-record retention periods of Thailand\'s Medical Facilities Act B.E. 2541 (1998) and its latest amendments.',
@@ -285,6 +291,7 @@ def build(page: str, lang: str) -> str:
     body_tag = re.search(r"<body[^>]*>", src).group(0)
     between = src[src.index("</header>", src.index('<header class="site-header">')) + len("</header>"): src.index("<main")]
     main = src[src.index("<main"): src.index("</main>") + len("</main>")]
+    main = re.sub(r'(href|src)="\.\./assets/', r'\1="../../assets/', main)   # T-218: icons in the page body (WhatsApp button)
     scripts = "\n".join(re.findall(r"  <script src=[^>]*></script>", src.split("</main>", 1)[-1])).replace('src="../assets/', 'src="../../assets/')
     if lang in LANG_OPTIONS:
         main = re.sub(r'(<select class="select[^"]*" id="bk-lang"[^>]*>).*?(\s*</select>)',
