@@ -2,15 +2,16 @@
    home.css — sections of the home page (TH / EN / LO) and the 404 pages. T-209.
    Load order: tokens, base, components, motion, home (this file last, so it can
    tune motion.css: loop counts, the back-to-top position, photo crops).
-   Spec: site/DESIGN.md. Rhythm: navy band -> white hero -> tiles -> sky -> photo
-   -> navy -> white -> sky -> white -> footer. Never two sky or two navy in a row.
+   Spec: site/DESIGN.md. Rhythm (T-212): navy band + navy hero stage (one stage) -> tiles -> sky -> photo
+   -> navy -> white -> sky -> white -> footer.
+   T-217: the white reviews section sits between the services sky and the photo band (sky -> white -> photo). Never two sky or two navy sections in a row.
    ========================================================================== */
 
 /* ---------- motion.css tuning ---------- */
 .open-dot.m-blink-dot { background: var(--c-sun-400); }
 .m-back-to-top-hop { right: auto; left: var(--float-offset); }
 @media (max-width: 1023px) {
-  .has-emergency-bar .m-back-to-top-hop { bottom: calc(4.25rem + var(--float-offset) + env(safe-area-inset-bottom)); }
+  .has-emergency-bar .m-back-to-top-hop { bottom: calc(var(--mbar-h) + var(--float-offset) + env(safe-area-inset-bottom)); }
 }
 /* idle loops play at most 3 times, then rest (DESIGN.md 6.5) */
 @media screen and (prefers-reduced-motion: no-preference) {
@@ -35,46 +36,97 @@ a.info-row__value { color: var(--color-link); }
 .info-row__extra { color: var(--color-text-muted); font-size: var(--fs-small); }
 .info-row__extra .m-count-up { font-family: var(--font-heading); font-weight: var(--fw-bold); color: var(--c-navy-900); font-size: 1.125rem; }
 
-/* ---------- Hero ---------- */
-.hero { position: relative; padding-block: var(--space-5) var(--space-6); background: var(--c-white); }
+/* ---------- Hero (T-212): a navy stage with the clinic team photo, ending in the white curve ----------
+   Cinematic, not flashy: one navy gradient (no blobs, no glass), one large real photo, white type, the same
+   curve as the header and footer. The header curve sits on navy-950 here, so the band reads as one stage. */
+.page-home .header-band .curve-wrap { background: var(--c-navy-950); }
+.hero { position: relative; background: var(--c-white); }
+.hero__stage {
+  position: relative; isolation: isolate;
+  padding-block: var(--space-5) calc(var(--curve-h) + var(--space-6));
+  background: linear-gradient(168deg, var(--c-navy-950) 0%, var(--c-navy-900) 62%, var(--c-navy-700) 140%);
+  color: var(--c-white);
+}
 .hero__grid { display: grid; gap: var(--space-5); align-items: center; }
-.hero__media { order: -1; position: relative; border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 16 / 9; max-height: 36vh; width: 100%; }
-.hero__media.m-photo-kenburns img, .hero__media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
-.hero__cut { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: var(--curve-h); fill: var(--c-white); }
+.hero__media {
+  order: -1; position: relative; margin: 0; width: 100%;
+  aspect-ratio: 16 / 10; max-height: 36vh; overflow: hidden;
+  border-radius: var(--radius-lg); background: var(--c-navy-700);
+  box-shadow: 0 24px 60px rgba(2, 10, 30, .45);
+}
+.hero__media.m-photo-kenburns img, .hero__media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
+.hero__media::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(0deg, rgba(6, 26, 71, .62) 0%, rgba(6, 26, 71, 0) 40%);
+}
+.hero__credit {
+  position: absolute; left: var(--space-4); bottom: var(--space-3); z-index: 1; margin: 0;
+  color: var(--c-white); font-family: var(--font-heading); font-weight: var(--fw-semibold); font-size: var(--fs-small);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .5);
+}
+.hero__cut { position: absolute; left: 0; right: 0; bottom: -1px; z-index: 1; width: 100%; height: var(--curve-h); fill: var(--c-white); }
+.hero__cut-line { fill: none; stroke: var(--c-sky-300); stroke-width: 2; vector-effect: non-scaling-stroke; }
 .hero__kicker {
   display: flex; align-items: center; gap: var(--space-3); margin: 0 0 var(--space-3);
-  font-family: var(--font-heading); font-weight: var(--fw-bold); font-size: var(--fs-kicker); color: var(--c-navy-700);
+  font-family: var(--font-heading); font-weight: var(--fw-bold); font-size: var(--fs-kicker); color: var(--c-sky-300);
 }
-.hero__kicker::before { content: ""; width: 2.25rem; height: 4px; border-radius: 4px; background: var(--c-sky-400); flex: none; }
+.hero__kicker::before { content: ""; width: 2.25rem; height: 4px; border-radius: 4px; background: var(--c-sun-400); flex: none; }
 .hero__title {
   margin: 0 0 var(--space-5);
   font-size: var(--fs-display); line-height: var(--lh-display); font-weight: var(--fw-heavy);
-  color: var(--c-navy-900); text-wrap: initial;
+  color: var(--c-white); text-wrap: initial;
 }
 .hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); margin-bottom: var(--space-5); }
-.hero__lead { margin-bottom: var(--space-4); }
+.hero .hero__lead { margin-bottom: var(--space-4); color: var(--c-navy-200); }
+.hero .link-phone, .hero .link-phone:hover { color: var(--c-white); }
+.hero .link-phone .icon { color: var(--c-sky-300); }
+/* T-218 review: WhatsApp is a text link beside the phone, so LINE stays the one primary action */
+.hero .link-wa { min-height: var(--tap); }
+.hero__stage a:focus-visible { box-shadow: var(--focus-ring-on-navy); }
 .hero__open {
   display: inline-flex; align-items: center; gap: .65em; margin: 0;
-  padding: .5rem 1rem; border-radius: var(--radius-sm); background: var(--c-sky-100);
-  font-family: var(--font-heading); font-weight: var(--fw-bold); color: var(--c-navy-900);
+  padding: .5rem 1rem; border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .2);
+  font-family: var(--font-heading); font-weight: var(--fw-bold); color: var(--c-white);
 }
 .hero__cue {
-  position: absolute; left: 50%; bottom: var(--space-2); margin-left: calc(var(--tap) / -2);
+  position: absolute; left: 50%; bottom: calc(var(--curve-h) + var(--space-2)); z-index: 2; margin-left: calc(var(--tap) / -2);
   display: none; place-items: center; width: var(--tap); height: var(--tap); border-radius: 50%;
-  color: var(--c-navy-700);
+  color: var(--c-white);
 }
 @media (max-width: 767px) {
   .hero__actions .btn { width: 100%; }
 }
 @media (min-width: 1024px) {
-  .hero { padding-block: var(--space-7) var(--space-9); }
-  .hero__grid { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--space-8); }
-  .hero__media { order: 0; aspect-ratio: 4 / 3.4; max-height: none; margin-right: calc(-1 * var(--gutter)); border-radius: var(--radius-lg) 0 0 var(--radius-lg); }
-  .hero__cue { display: grid; }
+  /* bottom room: the scroll cue sits above the tile row, which rises 96 px onto the stage */
+  .hero__stage { padding-block: var(--space-8) calc(var(--curve-h) + var(--space-9) + var(--tap)); }
+  .hero__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-8); }
+  .hero__media {
+    order: 0; aspect-ratio: 3 / 2.2; max-height: 38rem;
+    margin-right: calc(-1 * var(--gutter)); border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+  }
+  .hero__media::after {
+    background:
+      linear-gradient(90deg, rgba(6, 26, 71, .55) 0%, rgba(6, 26, 71, 0) 26%),
+      linear-gradient(0deg, rgba(6, 26, 71, .6) 0%, rgba(6, 26, 71, 0) 36%);
+  }
+  .hero__credit { left: var(--space-6); bottom: var(--space-5); }
+  .hero__cue { display: grid; bottom: calc(var(--curve-h) + var(--space-9)); }
 }
 
 /* ---------- Quick-action tiles, pulled up over the hero's curve ---------- */
 .quick-tiles { position: relative; z-index: 2; background: linear-gradient(to bottom, var(--c-white) 50%, var(--color-bg-alt) 50%); }
+/* T-212: on the home page the tiles rise onto the navy stage, like cards in front of a screen.
+   The part of the tile row that lies over the stage stays transparent; below it the services sky begins,
+   and the stage's curve is filled with that same sky, so navy flows into sky with no white seam. */
+.hero--cinema .hero__cut { fill: var(--color-bg-alt); }
+.hero--cinema + .quick-tiles {
+  margin-top: calc(-1 * var(--space-6));
+  background: linear-gradient(to bottom, transparent var(--space-6), var(--color-bg-alt) var(--space-6));
+}
+@media (min-width: 1024px) {
+  .hero--cinema + .quick-tiles { margin-top: calc(-1 * var(--space-9)); background: linear-gradient(to bottom, transparent var(--space-9), var(--color-bg-alt) var(--space-9)); }
+}
 .page-404 .quick-tiles { background: var(--c-white); padding-bottom: var(--space-8); }
 .quick-tiles__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); list-style: none; margin-block: 0; }
 .quick-tiles__list li { margin: 0; max-width: none; }
@@ -146,6 +198,9 @@ a.info-row__value { color: var(--color-link); }
 
 /* ---------- Full-width photo ---------- */
 .photo-band { position: relative; margin: 0; max-width: var(--container-wide); margin-inline: auto; }
+/* T-212: navy fade at the bottom, so the photo runs into the referral band's arch like a film still */
+.photo-band::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, rgba(9, 44, 116, .92) 0%, rgba(9, 44, 116, .35) 30%, rgba(9, 44, 116, 0) 55%); }
+.photo-band figcaption { z-index: 1; }
 .photo-band img { display: block; width: 100%; height: clamp(15rem, 34vw, 30rem); object-fit: cover; object-position: 50% 40%; }
 .photo-band figcaption { position: absolute; left: 0; right: 0; bottom: calc(var(--curve-h) + var(--space-4)); }
 .photo-band__caption {
@@ -157,7 +212,7 @@ a.info-row__value { color: var(--color-link); }
 .photo-band__caption small { font-family: var(--font-body); font-weight: var(--fw-regular); font-size: var(--fs-small); color: var(--c-navy-200); }
 
 /* ---------- Referral band (navy, arch on top) ---------- */
-.referral { position: relative; padding-block: var(--space-7) var(--section-pad); background: var(--color-band); color: var(--c-white); }
+.referral { position: relative; padding-block: var(--space-7) var(--section-pad); background: linear-gradient(180deg, var(--color-band) 0%, var(--c-navy-950) 100%); color: var(--c-white); }
 .referral__curve { position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); line-height: 0; pointer-events: none; }
 .referral h2, .referral h3 { color: var(--c-white); }
 .referral h2 { margin-top: var(--space-4); }
@@ -195,6 +250,10 @@ a.info-row__value { color: var(--color-link); }
 .lao__wave .icon { width: .9em; height: .9em; }
 .lao__lo { padding: var(--space-3) var(--space-4); border-left: 4px solid var(--c-sky-400); background: var(--c-sky-050); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; line-height: var(--lh-lao); font-size: 1.1875rem; color: var(--c-navy-900); }
 .lao__lo a { font-weight: var(--fw-bold); white-space: nowrap; }
+.lao__guide { margin: 0 0 var(--space-5); }
+.lao__guide .link-arrow { color: var(--color-link); font-size: 1.125rem; }
+.lao__guide .link-arrow:hover { text-decoration: underline; text-underline-offset: .2em; }
+.lao__guide .link-arrow:hover .icon:first-child { transform: none; }
 .info-rows { display: grid; gap: var(--space-4); list-style: none; margin: 0; padding: 0; }
 .info-rows > li { margin: 0; max-width: none; padding: var(--space-5); border: 1px solid var(--color-line); border-radius: var(--radius); background: var(--c-white); box-shadow: var(--shadow-1); }
 @media (min-width: 640px) { .info-rows { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -267,3 +326,56 @@ a.info-row__value { color: var(--color-link); }
 }
 /* T-210: on phones the navy band already names the clinic, so the hero does not repeat it right below */
 @media (max-width: 639px) { .hero__kicker { display: none; } }
+
+/* ---------- Patient impressions (T-217) ----------
+   White section after the services sky. A sideways row of 5 review cards with CSS scroll snap: 1 card and a bit of the
+   next on phones, 2 from 640 px, 3 from 1024 px. Without JS it is a plain scrolling row; reviews.js shows the prev / next
+   buttons. No autoplay. Cards enter with m-stagger (off under reduced motion). No images in this section. */
+.reviews__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-4) var(--space-6); margin-bottom: var(--space-6); }
+.reviews__intro { margin-bottom: 0; min-width: 0; }
+.reviews__rating { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-3); margin: 0 0 var(--space-3); }
+.reviews__score { font-family: var(--font-heading); font-weight: var(--fw-bold); font-size: var(--fs-h4); color: var(--c-navy-900); white-space: nowrap; }
+.reviews__stars { color: var(--c-amber-700); letter-spacing: .08em; }
+.reviews__count { color: var(--color-text-muted); }
+.reviews__link { margin: 0; }
+.reviews__controls { display: flex; gap: var(--space-3); justify-content: flex-end; }  /* right side: the back-to-top button floats bottom-left on phones */
+.reviews__controls[hidden] { display: none; }
+.reviews__btn {
+  display: grid; place-items: center; width: var(--tap); height: var(--tap); padding: 0;
+  border: 2px solid var(--c-navy-500); border-radius: 50%; background: var(--c-white); color: var(--c-navy-900); cursor: pointer;
+}
+.reviews__btn .icon { width: 1.25rem; height: 1.25rem; }
+.reviews__btn:hover { background: var(--c-navy-050); border-color: var(--c-navy-900); }
+.reviews__btn[aria-disabled="true"] { border-color: var(--c-gray-200); color: var(--c-gray-600); cursor: default; }
+.reviews__viewport {
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--space-2); scrollbar-width: thin;
+  margin-inline: calc(var(--space-2) * -1); padding: var(--space-2); border-radius: var(--radius);
+}
+.reviews__track {
+  display: flex; gap: var(--space-4); margin: 0; padding: 0 0 var(--space-3); list-style: none;
+}
+.review-card {
+  flex: 0 0 85%; min-width: 0; max-width: none; margin: 0; scroll-snap-align: start;
+  display: flex; background: var(--c-white); border: var(--border); border-radius: var(--radius); box-shadow: var(--shadow-1);
+}
+.review-card__fig { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-5); margin: 0; padding: var(--space-5); width: 100%; }
+.review-card__quote { position: relative; margin: 0; padding-top: var(--space-5); }
+.review-card__quote::before {
+  content: "\201C"; position: absolute; top: -.35em; left: -.05em; font-family: var(--font-heading); font-weight: var(--fw-bold);
+  font-size: 3.5rem; line-height: 1; color: var(--c-sky-300);
+}
+.review-card__quote p { margin: 0; font-size: var(--fs-lead); line-height: 1.55; color: var(--color-text); }
+.review-card__by { display: flex; align-items: center; gap: var(--space-3); }
+.review-card__avatar {
+  flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%;
+  background: var(--c-navy-100); color: var(--c-navy-900); font-family: var(--font-heading); font-weight: var(--fw-bold); font-size: 1.25rem;
+}
+.review-card__meta { display: grid; min-width: 0; }
+.review-card__name { font-family: var(--font-heading); font-weight: var(--fw-bold); color: var(--c-navy-900); }
+.review-card__src, .review-card__tr { font-size: var(--fs-small); color: var(--color-text-muted); }
+.reviews__note { margin: var(--space-4) 0 0; color: var(--color-text-muted); }
+@media (min-width: 640px) { .review-card { flex-basis: calc((100% - var(--space-4)) / 2); } }
+@media (min-width: 1024px) { .review-card { flex-basis: calc((100% - 2 * var(--space-4)) / 3); } }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .reviews__viewport { scroll-behavior: smooth; }
+}
