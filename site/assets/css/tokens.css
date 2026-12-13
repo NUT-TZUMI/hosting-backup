@@ -35,6 +35,7 @@
   --c-navy-900: #0B2A4A;   /* ink, headings, primary buttons (from quiz --navy) */
   --c-navy-700: #164B7A;   /* links, secondary emphasis (from quiz --blue) */
   --c-navy-500: #2F6A9E;   /* borders on focus, icons */
+  --c-navy-200: #C9D7E6;   /* secondary text on navy-900 panels */
   --c-navy-100: #EAF1F7;   /* tinted surface */
   --c-navy-050: #F4F7FA;   /* alternating section background (quiz --soft) */
   --c-red-700:  #B3202C;   /* emergency text on white (AA) */

@@ -220,7 +220,7 @@
 /* ---------- Footer ---------- */
 .site-footer {
   padding-block: var(--space-8) var(--space-7);
-  background: var(--c-navy-900); color: #DCE6F0;
+  background: var(--c-navy-900); color: var(--c-navy-200);
   font-size: var(--fs-small);
 }
 .site-footer a { color: var(--c-white); }
@@ -230,4 +230,56 @@
 @media (prefers-reduced-motion: no-preference) {
   .js .reveal { opacity: 0; transform: translateY(12px); transition: opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out); }
   .js .reveal.is-visible { opacity: 1; transform: none; }
+}
+
+/* ---------- Added in T-202 ---------- */
+
+/* Deep navy panel: one flat field of brand colour per page, white text (14.5:1) */
+.panel-ink {
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  background: var(--color-primary);
+  color: var(--c-white);
+}
+.panel-ink :is(h2, h3) { color: var(--c-white); }
+.panel-ink a { color: var(--c-white); }
+.panel-ink .muted { color: var(--c-navy-200); }
+
+/* "What do you need today?" index: big rows, whole row clickable */
+.task-index { list-style: none; margin: 0; padding: 0; }
+.task-index li { margin: 0; max-width: none; border-top: 1px solid rgba(255, 255, 255, .22); }
+.task-index li:last-child { border-bottom: 1px solid rgba(255, 255, 255, .22); }
+.task-index a {
+  display: grid; grid-template-columns: 1fr auto; gap: var(--space-1) var(--space-4); align-items: center;
+  min-height: 4rem; padding: var(--space-4) 0;
+  text-decoration: none;
+}
+.task-index__label { font-family: var(--font-heading); font-size: var(--fs-h4); font-weight: var(--fw-semibold); line-height: 1.35; }
+.task-index__hint { grid-column: 1; font-size: var(--fs-small); color: var(--c-navy-200); }
+.task-index a::after { content: "→"; grid-column: 2; grid-row: 1 / span 2; font-size: var(--fs-h4); transition: transform var(--dur) var(--ease-out); }
+.task-index a:hover .task-index__label { text-decoration: underline; text-underline-offset: .2em; }
+.task-index a:hover::after { transform: translateX(4px); }
+.task-index a:focus-visible { box-shadow: 0 0 0 3px var(--c-navy-900), 0 0 0 6px var(--c-white); }
+
+/* Contact facts: label / value rows */
+.contact-list { display: grid; grid-template-columns: minmax(6.5rem, max-content) 1fr; gap: var(--space-3) var(--space-5); margin: 0; }
+.contact-list dt { color: var(--color-text-muted); font-size: var(--fs-small); padding-top: .15em; }
+.contact-list dd { margin: 0; font-weight: var(--fw-semibold); }
+.contact-list a { font-weight: var(--fw-semibold); }
+
+/* Page with a fixed emergency bar on mobile: keep the footer clear of it */
+@media (max-width: 1023px) {
+  .has-emergency-bar { padding-bottom: 5.5rem; }
+}
+
+/* Simple page header for inner pages */
+.page-head { padding-block: var(--space-8) var(--space-6); border-bottom: var(--border); }
+.page-head h1 { margin-bottom: var(--space-3); }
+
+/* Draft banner for pages that are not approved for publishing yet */
+.draft-banner {
+  padding: var(--space-3) var(--gutter);
+  background: var(--color-warning-bg); color: var(--color-warning-text);
+  border-bottom: 1px solid currentColor;
+  font-size: var(--fs-small); font-weight: var(--fw-semibold); text-align: center;
 }
