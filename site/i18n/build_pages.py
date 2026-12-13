@@ -18,7 +18,7 @@ SITE = Path(__file__).resolve().parents[1]
 PAGES = ("booking", "contact", "privacy")
 LANGS = ("en", "lo")
 PHONE_TH, PHONE_INTL = "096-293-2888", "+66 96 293 2888"
-LINE = '<a href="https://line.me/ti/p/Sssqv7DXV_" rel="noopener">LINE</a>'
+LINE = '<a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">LINE</a>'
 NAME = "คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร"
 NAME_EN = "Bangkok Khon Kaen Clinic, Mukdahan Branch"
 TEL = f'<a href="tel:+66962932888">{PHONE_INTL}</a>'
@@ -26,6 +26,21 @@ TEL_TH = f'<a href="tel:0962932888">{PHONE_TH}</a>'
 
 # Thai source text -> (English, Lao). Keys are matched exactly, longest first; they may hold inline HTML.
 STRINGS = {
+    # ---------- T-208: LINE OA and privacy facts ----------
+    "ส่งคำขอนัดทาง LINE @bknmuk": ("Send the request on LINE @bknmuk", "ສົ່ງຄຳຂໍນັດທາງ LINE @bknmuk"),
+    "ส่งข้อความทาง LINE @bknmuk": ("Send a message on LINE @bknmuk", "ສົ່ງຂໍ້ຄວາມທາງ LINE @bknmuk"),
+    "ส่งคำขอทาง LINE @bknmuk": ("send the request on LINE @bknmuk", "ສົ່ງຄຳຂໍທາງ LINE @bknmuk"),
+    "เปิดแอป LINE พร้อมข้อความที่กรอกไว้ แล้วกดส่งในแอป": ("Opens LINE with your details filled in. Press send in LINE.", "ເປີດແອັບ LINE ພ້ອມຂໍ້ຄວາມທີ່ໃສ່ໄວ້ ແລ້ວກົດສົ່ງໃນແອັບ"),
+    'ตามมาตรฐานระยะเวลาการเก็บเวชระเบียนตามพระราชบัญญัติสถานพยาบาล พ.ศ. 2541 ตาม<a href="https://www.bangkokhospital.com/th/khonkaen/page/privacy-policy-bkn" rel="noopener">นโยบายความเป็นส่วนตัวของโรงพยาบาลกรุงเทพขอนแก่น</a>': (
+        'As long as Thailand\'s Medical Facilities Act B.E. 2541 (1998) sets for medical records, under the <a href="https://www.bangkokhospital.com/th/khonkaen/page/privacy-policy-bkn" rel="noopener">Bangkok Hospital Khon Kaen privacy policy</a> (in Thai).',
+        'ຕາມມາດຕະຖານໄລຍະເວລາເກັບເວດລະບຽນຕາມກົດໝາຍສະຖານພະຍາບານຂອງໄທ ພ.ສ. 2541 ຕາມ<a href="https://www.bangkokhospital.com/th/khonkaen/page/privacy-policy-bkn" rel="noopener">ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວຂອງໂຮງໝໍກຸງເທບຂອນແກ່ນ</a> (ພາສາໄທ)'),
+    "เฉพาะเจ้าหน้าที่ของคลินิกและโรงพยาบาลกรุงเทพขอนแก่นที่ต้องใช้ข้อมูลเพื่อติดต่อเรื่องนัดหมาย ถ้าคุณส่งข้อความทาง LINE ข้อมูลนั้นจะผ่านบริการของ LINE ด้วย": (
+        "Only staff of the clinic and Bangkok Hospital Khon Kaen who need it to contact you about your appointment. If you send a message on LINE, it also passes through LINE's service.",
+        "ສະເພາະພະນັກງານຂອງຄລີນິກ ແລະ ໂຮງໝໍກຸງເທບຂອນແກ່ນທີ່ຕ້ອງໃຊ້ຂໍ້ມູນເພື່ອຕິດຕໍ່ເລື່ອງນັດໝາຍ. ຖ້າທ່ານສົ່ງຂໍ້ຄວາມທາງ LINE ຂໍ້ມູນນັ້ນຈະຜ່ານບໍລິການຂອງ LINE ນຳ"),
+    'บริษัท โรงพยาบาลกรุงเทพขอนแก่น จำกัด เลขที่ 888 หมู่ 16 ถนนมะลิวัลย์ ตำบลในเมือง อำเภอเมือง จังหวัดขอนแก่น 40000 · เจ้าหน้าที่คุ้มครองข้อมูลส่วนบุคคล (DPO) โทร <a href="tel:043042873">043-042-873</a>': (
+        'Bangkok Hospital Khon Kaen Co., Ltd., 888 Moo 16, Maliwan Road, Nai Mueang, Mueang, Khon Kaen 40000, Thailand · Data Protection Officer (DPO): <a href="tel:+6643042873">+66 43 042 873</a>',
+        '<span lang="th">บริษัท โรงพยาบาลกรุงเทพขอนแก่น จำกัด</span> ເລກທີ 888 ໝູ່ 16 ຖະໜົນມະລິວັນ ຕາແສງໃນເມືອງ ເມືອງຂອນແກ່ນ ແຂວງຂອນແກ່ນ 40000 ປະເທດໄທ · ເຈົ້າໜ້າທີ່ຄຸ້ມຄອງຂໍ້ມູນສ່ວນບຸກຄົນ (DPO) ໂທ <a href="tel:+6643042873">+66 43 042 873</a>'),
+    "ฉบับร่าง v0 (รหัส privacy-draft-v0 ที่ฟอร์มส่งไปพร้อมความยินยอม)": ("Draft v0 (code privacy-draft-v0, sent by the forms with your consent)", "ສະບັບຮ່າງ v0 (ລະຫັດ privacy-draft-v0 ທີ່ແບບຟອມສົ່ງໄປພ້ອມຄວາມຍິນຍອມ)"),
     # ---------- head ----------
     f"นัดพบแพทย์ — {NAME}": (f"Book a doctor's appointment — {NAME_EN}", f"ນັດພົບທ່ານໝໍ — {NAME}"),
     f"ติดต่อคลินิก — {NAME}": (f"Contact the clinic — {NAME_EN}", f"ຕິດຕໍ່ຄລີນິກ — {NAME}"),
@@ -88,9 +103,9 @@ STRINGS = {
     'ยินยอมให้คลินิกใช้ชื่อและเบอร์โทรนี้ เพื่อติดต่อยืนยันหรือเปลี่ยนแปลงนัดหมาย ตาม <a href="../privacy/">ประกาศความเป็นส่วนตัว</a>': (
         'I agree that the clinic may use this name and phone number to confirm or change my appointment, as described in the <a href="../privacy/">privacy notice</a>.',
         'ຂ້ອຍຍິນຍອມໃຫ້ຄລີນິກໃຊ້ຊື່ ແລະ ເບີໂທນີ້ ເພື່ອຕິດຕໍ່ຢືນຢັນ ຫຼື ປ່ຽນແປງນັດໝາຍ ຕາມ <a href="../privacy/">ປະກາດຄວາມເປັນສ່ວນຕົວ</a>'),
-    f"<strong>ระบบนัดออนไลน์ขัดข้องชั่วคราว</strong> ข้อมูลที่กรอกยังอยู่ ลองอีกครั้งได้ หรือโทร {TEL_TH} / ทัก {LINE}": (
-        f"<strong>Online booking is not working right now.</strong> What you typed is still here. Try again, or call {TEL} / message us on {LINE}.",
-        f"<strong>ລະບົບນັດອອນລາຍຂັດຂ້ອງຊົ່ວຄາວ</strong> ຂໍ້ມູນທີ່ໃສ່ຍັງຢູ່ ລອງອີກຄັ້ງໄດ້ ຫຼື ໂທ {TEL} / ທັກ {LINE}"),
+    f"<strong>ระบบนัดออนไลน์ขัดข้องชั่วคราว</strong> ข้อมูลที่กรอกยังอยู่ ลองอีกครั้งได้ หรือโทร {TEL_TH} / ": (
+        f"<strong>Online booking is not working right now.</strong> What you typed is still here. Try again, or call {TEL} / ",
+        f"<strong>ລະບົບນັດອອນລາຍຂັດຂ້ອງຊົ່ວຄາວ</strong> ຂໍ້ມູນທີ່ໃສ່ຍັງຢູ່ ລອງອີກຄັ້ງໄດ້ ຫຼື ໂທ {TEL} / "),
     "ส่งคำขอนัด</button>": ("Send appointment request</button>", "ສົ່ງຄຳຂໍນັດ</button>"),
     "ส่งคำขอนัดแล้ว</h2>": ("Appointment request sent</h2>", "ສົ່ງຄຳຂໍນັດແລ້ວ</h2>"),
     ">เลขอ้างอิง<": (">Reference number<", ">ເລກອ້າງອີງ<"),
@@ -118,9 +133,9 @@ STRINGS = {
     'ยินยอมให้คลินิกใช้ชื่อและช่องทางติดต่อนี้ เพื่อติดต่อกลับเรื่องที่สอบถาม ตาม <a href="../privacy/">ประกาศความเป็นส่วนตัว</a>': (
         'I agree that the clinic may use this name and contact detail to reply to my question, as described in the <a href="../privacy/">privacy notice</a>.',
         'ຂ້ອຍຍິນຍອມໃຫ້ຄລີນິກໃຊ້ຊື່ ແລະ ຊ່ອງທາງຕິດຕໍ່ນີ້ ເພື່ອຕິດຕໍ່ກັບເລື່ອງທີ່ສອບຖາມ ຕາມ <a href="../privacy/">ປະກາດຄວາມເປັນສ່ວນຕົວ</a>'),
-    f"<strong>ส่งไม่สำเร็จ ระบบขัดข้องชั่วคราว</strong> ข้อมูลที่กรอกยังอยู่ กดส่งอีกครั้งได้ หรือโทร {TEL_TH} / ทัก {LINE}": (
-        f"<strong>Not sent: the system is not working right now.</strong> What you typed is still here. Press send again, or call {TEL} / message us on {LINE}.",
-        f"<strong>ສົ່ງບໍ່ສຳເລັດ ລະບົບຂັດຂ້ອງຊົ່ວຄາວ</strong> ຂໍ້ມູນທີ່ໃສ່ຍັງຢູ່ ກົດສົ່ງອີກຄັ້ງໄດ້ ຫຼື ໂທ {TEL} / ທັກ {LINE}"),
+    f"<strong>ส่งไม่สำเร็จ ระบบขัดข้องชั่วคราว</strong> ข้อมูลที่กรอกยังอยู่ กดส่งอีกครั้งได้ หรือโทร {TEL_TH} / ": (
+        f"<strong>Not sent: the system is not working right now.</strong> What you typed is still here. Press send again, or call {TEL} / ",
+        f"<strong>ສົ່ງບໍ່ສຳເລັດ ລະບົບຂັດຂ້ອງຊົ່ວຄາວ</strong> ຂໍ້ມູນທີ່ໃສ່ຍັງຢູ່ ກົດສົ່ງອີກຄັ້ງໄດ້ ຫຼື ໂທ {TEL} / "),
     "ส่งให้คลินิกติดต่อกลับ": ("Ask the clinic to contact me", "ສົ່ງໃຫ້ຄລີນິກຕິດຕໍ່ກັບ"),
     "ได้รับข้อมูลแล้ว": ("We have your details", "ໄດ້ຮັບຂໍ້ມູນແລ້ວ"),
     f"เจ้าหน้าที่จะติดต่อกลับตามช่องทางที่ให้ไว้ ถ้าต้องการคุยทันที โทร {TEL_TH}": (

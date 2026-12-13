@@ -6,6 +6,10 @@
   "use strict";
   var TEXT = {
     th: {
+      line_booking_title: "ขอนัดพบแพทย์ (ส่งจากเว็บไซต์)",
+      line_contact_title: "ขอให้คลินิกติดต่อกลับ (ส่งจากเว็บไซต์)",
+      line_service: "บริการ", line_mode: "วิธีพบแพทย์", line_time: "วันเวลาที่สะดวก", line_name: "ชื่อ",
+      line_phone: "โทร", line_id: "LINE ID", line_topic: "เรื่อง", line_note: "ข้อความ",
       name_required: "กรุณากรอกชื่อ",
       name_too_long: "ชื่อยาวเกิน 100 ตัวอักษร",
       phone_invalid: "เบอร์โทรต้องเป็นตัวเลข 9–15 หลัก เช่น 0812345678",
@@ -31,6 +35,10 @@
       mode_hospital_in_person_desc: "เดินทางไปจังหวัดขอนแก่นด้วยตนเอง"
     },
     en: {
+      line_booking_title: "Appointment request (from the website)",
+      line_contact_title: "Please contact me (from the website)",
+      line_service: "Service", line_mode: "How to see the doctor", line_time: "Preferred time", line_name: "Name",
+      line_phone: "Phone", line_id: "LINE ID", line_topic: "Topic", line_note: "Message",
       name_required: "Please enter your name.",
       name_too_long: "The name is longer than 100 characters.",
       phone_invalid: "The phone number must have 9 to 15 digits, for example +856 20 1234 5678.",
@@ -56,6 +64,10 @@
       mode_hospital_in_person_desc: "You travel to Khon Kaen yourself."
     },
     lo: {
+      line_booking_title: "ຂໍນັດພົບທ່ານໝໍ (ສົ່ງຈາກເວັບໄຊ)",
+      line_contact_title: "ຂໍໃຫ້ຄລີນິກຕິດຕໍ່ກັບ (ສົ່ງຈາກເວັບໄຊ)",
+      line_service: "ບໍລິການ", line_mode: "ວິທີພົບທ່ານໝໍ", line_time: "ມື້ ແລະ ເວລາທີ່ສະດວກ", line_name: "ຊື່",
+      line_phone: "ໂທ", line_id: "LINE ID", line_topic: "ເລື່ອງ", line_note: "ຂໍ້ຄວາມ",
       name_required: "ກະລຸນາໃສ່ຊື່",
       name_too_long: "ຊື່ຍາວເກີນ 100 ຕົວອັກສອນ",
       phone_invalid: "ເບີໂທຕ້ອງເປັນຕົວເລກ 9–15 ໂຕ ເຊັ່ນ +856 20 1234 5678",
