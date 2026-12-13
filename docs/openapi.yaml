@@ -1,0 +1,163 @@
+openapi: 3.0.3
+info:
+  title: BKN Clinic Mukdahan website API
+  version: 0.1.0-draft
+  description: >
+    Shared contract between the frontend (Claude) and the backend (ChatGPT Codex).
+    Change only through a PR titled "contract: ...". See docs/API_CONTRACT.md.
+servers:
+  - url: /api/v1
+paths:
+  /health:
+    get:
+      summary: Uptime check
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, example: ok }
+  /services:
+    get:
+      summary: List services
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+      responses:
+        '200':
+          description: Services
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Service' }
+  /slots:
+    get:
+      summary: Slots for one service on one day
+      parameters:
+        - { name: service_id, in: query, required: true, schema: { type: string } }
+        - { name: date, in: query, required: true, schema: { type: string, format: date } }
+      responses:
+        '200':
+          description: Slots
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Slot' }
+        '400': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+  /bookings:
+    post:
+      summary: Create a booking
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/BookingRequest' }
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Booking' }
+        '400': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+  /leads:
+    post:
+      summary: Contact form to CRM
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/LeadRequest' }
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id: { type: string }
+        '400': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+components:
+  parameters:
+    AcceptLanguage:
+      name: Accept-Language
+      in: header
+      required: false
+      schema: { type: string, enum: [th, en, lo], default: th }
+  responses:
+    Error:
+      description: Error
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+  schemas:
+    Service:
+      type: object
+      required: [id, name, duration_minutes, bookable_online]
+      properties:
+        id: { type: string, example: general-checkup }
+        name: { type: string }
+        description: { type: string }
+        duration_minutes: { type: integer, minimum: 5 }
+        bookable_online: { type: boolean }
+    Slot:
+      type: object
+      required: [start, end, service_id, available]
+      properties:
+        start: { type: string, format: date-time }
+        end: { type: string, format: date-time }
+        service_id: { type: string }
+        available: { type: boolean }
+    BookingRequest:
+      type: object
+      required: [service_id, slot_start, name, phone, consent_pdpa, consent_version]
+      properties:
+        service_id: { type: string }
+        slot_start: { type: string, format: date-time }
+        name: { type: string, minLength: 1, maxLength: 100 }
+        phone: { type: string, pattern: '^[+0-9 ]{9,20}$' }
+        preferred_language: { type: string, enum: [th, en, lo], default: th }
+        note: { type: string, maxLength: 500 }
+        consent_pdpa: { type: boolean, enum: [true] }
+        consent_version: { type: string }
+    Booking:
+      type: object
+      required: [reference, status, service_id, slot_start]
+      properties:
+        reference: { type: string, example: BKN-7Q4K2 }
+        status: { type: string, enum: [pending, confirmed, cancelled] }
+        service_id: { type: string }
+        slot_start: { type: string, format: date-time }
+    LeadRequest:
+      type: object
+      required: [name, topic, consent_pdpa, consent_version]
+      properties:
+        name: { type: string, minLength: 1, maxLength: 100 }
+        phone: { type: string, pattern: '^[+0-9 ]{9,20}$' }
+        line_id: { type: string, maxLength: 50 }
+        topic: { type: string, enum: [booking, checkup-package, other] }
+        message: { type: string, maxLength: 1000 }
+        source_page: { type: string }
+        consent_pdpa: { type: boolean, enum: [true] }
+        consent_version: { type: string }
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code:
+              type: string
+              enum: [validation_error, consent_required, not_found, slot_unavailable, rate_limited, server_error]
+            message: { type: string }
+            field: { type: string }
