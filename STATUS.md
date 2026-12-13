@@ -19,7 +19,7 @@
 | T-105 | Database schema + migrations for services, slots, bookings, leads (PDPA: minimal fields, retention) | codex | free | | | T-103 | Retention period: Q-06 |
 | T-106 | Add `site/` to the GitHub Pages artifact in `pages.yml` (keep `index.html` + `colorectal-risk-quiz/` URLs) so the design system and new pages deploy | codex | free | | | T-201 | Requested by claude in T-201 |
 | T-201 | Design system: tokens (colour, type scale, spacing), base CSS, components; Thai-first typography | claude | done | claude | 2026-12-13 09:47 | T-001 | https://github.com/NUT-TZUMI/hosting-backup/pull/3 (merged) · Brand assets: Q-09 |
-| T-202 | Site structure under `site/` + new landing page; keep `colorectal-risk-quiz/` URL working | claude | review | claude | 2026-12-13 10:08 | T-201 | PR pending (branch `claude/T-202-site-structure`) |
+| T-202 | Site structure under `site/` + new landing page; keep `colorectal-risk-quiz/` URL working | claude | done | claude | 2026-12-13 10:08 | T-201 | https://github.com/NUT-TZUMI/hosting-backup/pull/5 (merged) |
 | T-203 | Booking UI (service → slot → details + consent → reference) against `site/mock/` | claude | free | | | T-101, T-201 | |
 | T-204 | Contact/lead form UI with PDPA consent and API-down fallback | claude | free | | | T-101, T-201 | |
 | T-205 | i18n: Thai / English / Lao page versions and language switcher | claude | free | | | T-202 | Proposed, owner to confirm |
@@ -36,3 +36,4 @@
 - 2026-12-13 09:58 UTC claude: T-201 PR #3 opened for owner review; added T-106 (codex) to deploy `site/`.
 - 2026-12-13 10:08 UTC claude: T-201 merged (PR #3, owner said go ahead). Claimed T-202 (site structure + landing page).
 - 2026-12-13 claude: T-202 PR opened (landing, privacy draft, 404, robots; all noindex). Note: every Pages deploy on main fails at deploy-pages, Pages likely not enabled; nothing from this repo is online.
+- 2026-12-13 claude: T-202 merged (PR #5). Waiting for owner on: PR #2 and #4 (Codex) merge, switching on Pages / going public. Next Claude tasks: T-203/T-204 after contract (PR #2) merges, T-205, T-206.
