@@ -108,3 +108,33 @@ test("every error code has a Thai message", () => {
     assert.notStrictEqual(V.message(code), "ข้อมูลไม่ถูกต้อง", code);
   }
 });
+
+/* ---------------- T-214: ?service= whitelist and the referral route ---------------- */
+
+test("serviceFromQuery: only an exact known id comes back, anything else is ignored", () => {
+  assert.strictEqual(V.serviceFromQuery("?service=vaccine"), "vaccine");
+  assert.strictEqual(V.serviceFromQuery("service=referral&x=1"), "referral");
+  for (const q of ["", "?", "?service=", "?service=VACCINE", "?service=vaccine%20", "?service=%3Cscript%3E",
+                   "?service=mock-general", "?service=__proto__", "?service=toString", "?srv=vaccine", null, undefined]) {
+    assert.strictEqual(V.serviceFromQuery(q), "", String(q));
+  }
+  assert.strictEqual(V.serviceFromQuery("?service=mock-general", ["mock-general"]), "mock-general", "API list can be given");
+});
+
+test("handoff: referral needs an explicit route; other services ignore it", () => {
+  const now = new Date(2026, 11, 13, 9, 0);
+  const base = { date: "2026-12-14", window: "morning", name: "ก", phone: "0812345678", consent_pdpa: true };
+  assert.deepStrictEqual(V.ROUTED_SERVICES, ["referral"]);
+  const none = V.handoff(Object.assign({ service: "referral" }, base), now);
+  assert.deepStrictEqual(Object.keys(none.errors), ["visit_mode"]);
+  assert.strictEqual(none.errors.visit_mode, "visit_mode_required");
+  assert.strictEqual(V.handoff(Object.assign({ service: "referral", visit_mode: "teams" }, base), now).errors.visit_mode, "visit_mode_required");
+  for (const m of V.VISIT_MODES) {
+    const ok = V.handoff(Object.assign({ service: "referral", visit_mode: m }, base), now);
+    assert.deepStrictEqual(ok.errors, {}, m);
+    assert.strictEqual(ok.payload.visit_mode, m);
+  }
+  const plain = V.handoff(Object.assign({ service: "vaccine", visit_mode: "hospital_in_person" }, base), now);
+  assert.deepStrictEqual(plain.errors, {});
+  assert.ok(!("visit_mode" in plain.payload), "a route is only kept for the referral path");
+});

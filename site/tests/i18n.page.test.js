@@ -123,3 +123,70 @@ test("privacy pages: no draft text in any language", { skip }, async () => {
     window.close();
   }
 });
+
+/* ---------------- T-214: ?service= and the route comparison in English and Lao ---------------- */
+
+test("English booking: ?service=vaccine is pre-selected with an English note", { skip }, async () => {
+  const { document: d, window } = await H.load("en/booking/index.html", "?service=vaccine");
+  assert.strictEqual(d.querySelector('#service-list input[value="vaccine"]').checked, true);
+  const note = d.getElementById("service-picked");
+  assert.strictEqual(note.hidden, false);
+  assert.match(note.textContent, /^Service selected: Vaccination Change service$/);
+  assert.strictEqual(d.activeElement, d.getElementById("step-time"));
+  window.close();
+});
+
+test("English booking: referral routes compared in English and the route goes into the LINE message", { skip }, async () => {
+  const { document: d, window } = await H.load("en/booking/index.html", "?service=referral");
+  const mode = d.getElementById("step-mode");
+  assert.strictEqual(mode.hidden, false);
+  const text = mode.textContent.replace(/\s+/g, " ");
+  assert.ok(!THAI.test(text), text);
+  assert.match(text, /See a doctor at Bangkok Hospital Khon Kaen Where: Bangkok Hospital Khon Kaen, Maliwan Road, Khon Kaen Travel to Khon Kaen: Yes\./);
+  assert.match(text, /See a doctor by video \(Telemedicine\) at the Mukdahan clinic Where: Bangkok Khon Kaen Clinic, Mukdahan Branch/);
+  assert.doesNotMatch(text, /\b(ageing|centre|organisation|free|guarantee)\b|Teams/i);
+  const form = d.getElementById("booking-form");
+  pick(window, d.querySelector('input[value="morning"]'));
+  form.elements.name.value = "Test Person";
+  form.elements.phone.value = "+856 20 5555 0000";
+  form.elements.consent_pdpa.checked = true;
+  assert.strictEqual(pressLine(window, d.getElementById("line-main")).prevented, true, "route required");
+  assert.ok(!THAI.test(mode.querySelector(".field__error").textContent));
+  pick(window, d.querySelector('#mode-list input[value="clinic_telemedicine"]'));
+  const msg = decodeURIComponent(pressLine(window, d.getElementById("line-main")).href.split("?")[1]);
+  assert.match(msg, /\nHow to see the doctor: See a doctor by video \(Telemedicine\) at the Mukdahan clinic\n/);
+  assert.ok(!THAI.test(msg), msg);
+  window.close();
+});
+
+test("Lao booking: ?service=referral is pre-selected; note, routes and LINE message are in Lao", { skip }, async () => {
+  const { document: d, window } = await H.load("lo/booking/index.html", "?service=referral");
+  assert.strictEqual(d.querySelector('#service-list input[value="referral"]').checked, true);
+  const note = d.getElementById("service-picked").textContent;
+  assert.match(note, /^ເລືອກບໍລິການ: ສົ່ງຕໍ່ໂຮງໝໍກຸງເທບຂອນແກ່ນ/);
+  const mode = d.getElementById("step-mode");
+  assert.strictEqual(d.activeElement, mode);
+  const text = mode.textContent.replace(/\s+/g, " ");
+  assert.ok(LAO.test(text) && !THAI.test(text), text);
+  const form = d.getElementById("booking-form");
+  pick(window, d.querySelector('#mode-list input[value="hospital_in_person"]'));
+  pick(window, d.querySelector('input[value="afternoon"]'));
+  form.elements.name.value = "ທົດສອບ";
+  form.elements.phone.value = "+856 20 5555 0000";
+  form.elements.consent_pdpa.checked = true;
+  const msg = decodeURIComponent(pressLine(window, d.getElementById("line-main")).href.split("?")[1]);
+  assert.ok(msg.split("\n").includes("ວິທີພົບທ່ານໝໍ: ໄປພົບທ່ານໝໍທີ່ໂຮງໝໍກຸງເທບຂອນແກ່ນ"), msg);
+  assert.ok(msg.split("\n").every((r) => LAO.test(r) && !THAI.test(r)), msg);
+  window.close();
+});
+
+test("Lao and English API mode: a service the API does not book is explained in the page language", { skip }, async () => {
+  for (const [lang, re] of [["en", /cannot be booked on the website yet/], ["lo", /ຍັງນັດຜ່ານເວັບໄຊບໍ່ໄດ້/]]) {
+    const { document: d, window } = await H.load(lang + "/booking/index.html", "?mock=1&service=telemedicine");
+    await H.until(() => !d.getElementById("service-offline").hidden);
+    const t = d.getElementById("service-offline").textContent;
+    assert.match(t, re);
+    assert.ok(!THAI.test(t), t);
+    window.close();
+  }
+});
