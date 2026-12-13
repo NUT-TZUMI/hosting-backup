@@ -19,7 +19,7 @@
 | T-105 | Database schema + migrations for services, slots, bookings, leads (PDPA: minimal fields, retention) | codex | done | claude (for codex) | 2026-12-13 11:45 | T-103 | db/migrations/001_init.sql (PR #10 merged); retention period needs Q-06 · done by Claude for Codex |
 | T-106 | Add `site/` to the GitHub Pages artifact in `pages.yml` (keep `index.html` + `colorectal-risk-quiz/` URLs) so the design system and new pages deploy | codex | done | claude (for codex) | 2026-12-13 11:20 | T-201 | https://github.com/NUT-TZUMI/hosting-backup/pull/9 (merged) · Pages still switched off: public launch waits for owner · docs/handoff/T-106-T-107.md · done by Claude for Codex |
 | T-107 | Run frontend tests in PR CI: `node --test site/tests/*.test.js` (with jsdom@25 dev install) and `python -m unittest discover -s site/tests -p 'test_*.py'` | codex | done | claude (for codex) | 2026-12-13 11:20 | T-204 | https://github.com/NUT-TZUMI/hosting-backup/pull/9 (merged) · done by Claude for Codex |
-| T-108 | Connect existing booking/contact forms to the private HTTPS API, verify storage and minimize staff alerts | codex | claimed | codex | 2026-12-13 14:24 | T-104, T-105, T-203, T-204 | codex/T-108-private-intake |
+| T-108 | Connect existing booking/contact forms to the private HTTPS API, verify storage and minimize staff alerts | codex | review | codex | 2026-12-13 14:24 | T-104, T-105, T-203, T-204 | https://github.com/NUT-TZUMI/hosting-backup/pull/18 |
 | T-201 | Design system: tokens (colour, type scale, spacing), base CSS, components; Thai-first typography | claude | done | claude | 2026-12-13 09:47 | T-001 | https://github.com/NUT-TZUMI/hosting-backup/pull/3 (merged) · Brand assets: Q-09 |
 | T-202 | Site structure under `site/` + new landing page; keep `colorectal-risk-quiz/` URL working | claude | done | claude | 2026-12-13 10:08 | T-201 | https://github.com/NUT-TZUMI/hosting-backup/pull/5 (merged) |
 | T-203 | Booking UI (service → slot → details + consent → reference) against `site/mock/` | claude | done | claude | 2026-12-13 10:17 | T-101, T-201 | https://github.com/NUT-TZUMI/hosting-backup/pull/7 (merged, CI passed) |
@@ -62,3 +62,4 @@
 - 2026-12-13 14:14 UTC claude: T-210 (PR #16) fixes from real Chrome screenshots at desktop and 320/360 px: duplicated headings, phone header name, language pills.
 - 2026-12-13 14:24 UTC codex: T-108 claimed for private form/API integration tests and reference-only staff alerts. No publication.
 - 2026-12-13 14:35 UTC claude: T-211 (PR #17) English pages checked against bangkokhospital.com English terms; 92 + 13 fixes; reviewer round 2: no P0/P1.
+- 2026-12-13 14:39 UTC codex: T-108 PR #18 opened for review. See docs/handoff/T-108.md for test results and integration steps. No deployment.
