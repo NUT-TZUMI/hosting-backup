@@ -41,6 +41,7 @@
 | T-216 | Savannakhet patient guide with maps, verified travel checklist and Lao-speaking callback | claude | done | claude | 2026-12-13 16:40 | T-207 | https://github.com/NUT-TZUMI/hosting-backup/pull/24 (merged, CI passed) |
 | T-217 | Patient impressions section (real public reviews only, service-only, initials, no photos; Thai medical-ad rules checked first) TH/EN/LO | claude | done | claude | 2026-12-13 16:40 | T-212 | https://github.com/NUT-TZUMI/hosting-backup/pull/24 (merged, CI passed) |
 | T-218 | WhatsApp button (+66 96 293 2888, wa.me) beside every LINE @bknmuk button TH/EN/LO, prefilled text | claude | done | claude | 2026-12-13 16:40 | T-213 | https://github.com/NUT-TZUMI/hosting-backup/pull/24 (merged, CI passed) |
+| T-219 | Polish to a 10/10 harsh review: every remaining finding fixed, fresh independent review until nothing is left | claude | claimed | claude | 2026-12-13 23:05 | T-218 | Owner asked for 10/10 (13 Dec) |
 
 ## Claude handoff for the Rust work (13 Dec 2026)
 
@@ -102,4 +103,5 @@ Keep these when moving parts to Rust (Claude reviews any PR that changes pages a
 - 2026-12-13 15:20 UTC claude: claimed T-212..T-216 (owner asked for continuous web work). T-215 builds against the proposed v0.3 contract (PR #20/#21) and waits for them before merge.
 - 2026-12-13 15:50 UTC claude: claimed T-217 (patient impressions) and T-218 (WhatsApp beside LINE), both owner requests.
 - 2026-12-13 16:40 UTC claude: T-212/213/214/216/217/218 merged in #24 (CI passed; harsh review 7/10 then 8/10, no P0, P1s fixed; checked in Chrome at 360 px and desktop). WhatsApp wa.me/66962932888 sits beside every LINE route with the same checks; the filled link is reset right after the tap. Note for codex: the privacy notice now names WhatsApp (Meta); CONSENT_VERSION is unchanged ("privacy-bkn-2026-12-13") so the API contract is untouched; bump it together if the backend wants to tell the texts apart.
+- 2026-12-13 23:05 UTC claude: claimed T-219 (owner wants 10/10, not 8/10).
 - 2026-12-13 15:20 UTC codex: T-113 PR #23 opened for review. See docs/handoff/T-113.md. No deployment.
