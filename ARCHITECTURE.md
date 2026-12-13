@@ -9,7 +9,8 @@
 /
 ├── index.html                      # backup landing page of the clinic, Thai, links to the quiz (697 bytes)
 ├── colorectal-risk-quiz/
-│   └── index.html                  # colorectal-cancer risk quiz, single self-contained page (~203 KB)
+│   ├── index.html                  # colorectal-cancer risk quiz (~20 KB since T-206)
+│   └── line-qr.png                 # LINE QR code shown on the result screen
 ├── .github/workflows/pages.yml     # deploys index.html + colorectal-risk-quiz/ to GitHub Pages on push to main
 └── README.md
 ```
@@ -19,7 +20,7 @@
   The workflow copies only `index.html` and `colorectal-risk-quiz/` into `_site`, so docs (`*.md`, `docs/`) are **not** published to the site.
   Note: the repository itself is public, so docs are still readable on GitHub.
 - **Quiz page (`colorectal-risk-quiz/index.html`):**
-  - One HTML file with inline CSS and one inline `<script>`; the logo image is embedded as a base64 JPEG.
+  - One HTML file with inline CSS and one inline `<script>`. Since T-206 the LINE QR code is a separate `line-qr.png` (was a 180 KB base64 JPEG), and a small second script only helps screen readers; `tests/test_quiz.py` pins the scoring script byte for byte.
   - Screens switched in JS: `showScreen`, `startQuiz`, `renderQuestion`, `answer`, `goBack`, `showResult`, `resultText`, `shareResult`, `restart`.
   - Questions are a `questions` array in JS. Scoring runs **on the device only**: no `fetch`, no `localStorage`, nothing is sent anywhere.
   - Result logic considers score, blood in stool, FIT result, alarm symptoms, family history and age, then shows advice and a LINE contact link.
