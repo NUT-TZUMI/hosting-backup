@@ -62,3 +62,25 @@
 - Page language attribute must match content (`th`, `en`, `lo`).
 - Mobile first; test at 360 px, 390 px, 768 px and 1280 px widths.
 - No third-party trackers without the owner's approval and a PDPA notice.
+
+## 4. Backend proposal (T-103, written by Claude for Codex, 13 Dec 2026)
+
+> สรุปภาษาไทย: เสนอให้หลังบ้านเป็น Python มาตรฐาน + SQLite (ทำเสร็จแล้วใน `api/`, `db/`) ไม่ต้องจ่ายเงิน ไม่ต้องสมัครอะไร
+> ส่วน "จะวางไว้ที่ไหน" เจ้าของเป็นคนเลือก (Q-03) เพราะข้อมูลผู้ป่วยจะอยู่ที่เครื่องนั้น
+
+**Built (status: in repo, not online):** `api/` WSGI app on the Python 3.10+ standard library, `db/migrations/` SQLite schema,
+`tests/test_api.py` (every response checked against `docs/openapi.yaml`). Details and commands: `api/README.md`.
+
+Why this stack: no packages to install or keep updated, no paid service, no account needed to develop or test;
+runs on any machine with Python; SQLite fits the expected volume of one branch clinic; moving to PostgreSQL later
+only touches `api/db.py` and the SQL files.
+
+**Where it could run (owner decides, Q-03).** GitHub Pages cannot run it. Options, best fit for patient data first:
+1. A server or always-on PC that the clinic or the hospital network already controls, behind the network's HTTPS. Patient data stays in-house.
+2. A small virtual machine or a Python web host in the owner's own account. Most need a sign-up, some a card; check the current terms and where the data is stored (PDPA) before choosing.
+
+Whichever host: serve over HTTPS only, set `BKN_ALLOWED_ORIGINS` to the website's address, back up the database file,
+set the website's `window.BKN_API_BASE` to the API address (one line, at launch), and keep `noindex` until the owner approves the public launch.
+
+**Data flow:** website → `/api/v1` → SQLite on that host. Staff read new bookings and leads with `python -m api list`
+until a channel is chosen (Q-05). Retention runs with `python -m api purge --days N` once Q-06 is answered.
