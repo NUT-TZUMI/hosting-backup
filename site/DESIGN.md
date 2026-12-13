@@ -131,6 +131,14 @@ Rules:
   no superlatives, guarantees, cure claims or result promises. Prices, discounts and packages only in approved wording.
 - Treat every public page as advertising: final Thai copy goes to the licensing office for approval before launch.
 
+## 8b. Languages (T-205)
+
+- Thai at `site/`, English at `site/en/`, Lao at `site/lo/`. Same markup and components; only text changes.
+- Every page header has `.lang-switch` (ไทย / EN / ລາວ) with `aria-current="true"` on the page language.
+- Lao pages: `lang="lo"` on `<html>`; the official clinic name stays in Thai script inside `lang="th"`.
+- Foreign-language pages show and dial the phone in international form (`+66 96 293 2888`, `tel:+66962932888`).
+- Link to a Thai-only page from another language with a short "(in Thai)" / "(ພາສາໄທ)".
+
 ## 9. Don't
 
 1. No AI-template hero: pill tag + two-line headline with one coloured word + filled and outline pill buttons + stats row.
