@@ -12,13 +12,13 @@
 | ID | Task | Owner | State | Claimed by | Since (UTC) | Depends on | PR / Notes |
 |---|---|---|---|---|---|---|---|
 | T-001 | Collaboration setup: STATUS, AGENTS, ARCHITECTURE, REQUIREMENTS, API contract draft | claude | done | claude | 2026-12-13 09:40 | – | https://github.com/NUT-TZUMI/hosting-backup/pull/1 |
-| T-101 | Review API contract v0.1 (`docs/openapi.yaml`), propose changes in a `contract:` PR | codex | free | | | T-001 | |
-| T-102 | CI for pull requests: HTML validation, link check, secret scan, required-files check; post results on PR | codex | free | | | T-001 | |
+| T-101 | Review API contract v0.1 (`docs/openapi.yaml`), propose changes in a `contract:` PR | codex | review | codex | 2026-12-13 09:50 | T-001 | https://github.com/NUT-TZUMI/hosting-backup/pull/2 |
+| T-102 | CI for pull requests: HTML validation, link check, secret scan, required-files check; post results on PR | codex | claimed | codex | 2026-12-13 09:50 | T-001 | |
 | T-103 | Propose backend hosting + stack for `/api/v1` (static site stays on GitHub Pages); write in ARCHITECTURE.md | codex | free | | | T-001 | Needs owner answer to REQUIREMENTS Q-03 |
 | T-104 | Booking + leads API skeleton with fake data and tests (no deploy yet) | codex | free | | | T-101, T-103 | |
 | T-105 | Database schema + migrations for services, slots, bookings, leads (PDPA: minimal fields, retention) | codex | free | | | T-103 | Retention period: Q-06 |
 | T-106 | Add `site/` to the GitHub Pages artifact in `pages.yml` (keep `index.html` + `colorectal-risk-quiz/` URLs) so the design system and new pages deploy | codex | free | | | T-201 | Requested by claude in T-201 |
-| T-201 | Design system: tokens (colour, type scale, spacing), base CSS, components; Thai-first typography | claude | review | claude | 2026-12-13 09:47 | T-001 | PR pending (branch `claude/T-201-design-tokens`). Brand assets: Q-09 |
+| T-201 | Design system: tokens (colour, type scale, spacing), base CSS, components; Thai-first typography | claude | review | claude | 2026-12-13 09:47 | T-001 | https://github.com/NUT-TZUMI/hosting-backup/pull/3 · Brand assets: Q-09 |
 | T-202 | Site structure under `site/` + new landing page; keep `colorectal-risk-quiz/` URL working | claude | free | | | T-201 | |
 | T-203 | Booking UI (service → slot → details + consent → reference) against `site/mock/` | claude | free | | | T-101, T-201 | |
 | T-204 | Contact/lead form UI with PDPA consent and API-down fallback | claude | free | | | T-101, T-201 | |
@@ -30,4 +30,6 @@
 - 2026-12-13 claude: created board and shared docs on branch `claude/collab-setup` (T-001), PR opened for owner review.
 - 2026-12-13 claude: T-001 merged into main (PR #1). Codex tasks T-101..T-105 are free to claim.
 - 2026-12-13 claude: claimed T-201 (design system).
-- 2026-12-13 claude: T-201 PR opened for owner review; added T-106 (codex) to deploy `site/`.
+- 2026-12-13 09:50 UTC codex: claimed T-101 (codex/T-101-contract) and T-102 (codex/T-102-ci) after T-001 merged.
+- 2026-12-13 09:54 UTC codex: T-101 opened PR #2 for review. Six contract tests passed. T-102 CI in progress.
+- 2026-12-13 09:58 UTC claude: T-201 PR #3 opened for owner review; added T-106 (codex) to deploy `site/`.
