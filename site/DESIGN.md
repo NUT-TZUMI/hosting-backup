@@ -637,9 +637,39 @@ band (a LINE-only band) and the floating LINE button (desktop only; one floating
 Hand-off (`line.js`): `a.wa-send` goes through the same `check()` as `a.line-send` (same errors, same consent), builds the same
 message (`message(form)`) and puts it in `?text=` with `encodeURIComponent`; when the check fails or JS is off the link is the
 plain `https://wa.me/66962932888` with nothing personal in it. `after()` shows the same note, which now says "กดส่งในแอป LINE
-หรือ WhatsApp ..." (nothing is sent until the visitor presses Send). No "sent" screen.
+หรือ WhatsApp ..." (nothing reaches the clinic until the visitor presses Send; T-219: without the app installed, the link opens
+LINE's or WhatsApp's website, which receives the filled-in text). No "sent" screen.
 `build_pages.py` now also moves `../assets/` to `../../assets/` inside the page body, for the WhatsApp icon on generated pages.
 Tests: `tests/test_whatsapp.py`, `tests/whatsapp.page.test.js`. A native reader should still check the new EN / LO lines.
+
+### T-219 (13 Dec 2026): fixes from the strict review
+
+Launch hygiene:
+- Root `index.html` (backup page): title "เว็บสำรอง · คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร"; link colour navy-900 `#092C74`
+  (12.93:1 on white; the old `#0a6` green failed AA).
+- `.github/workflows/pages.yml` runs only by hand (`workflow_dispatch`, no push trigger): publishing needs the owner's launch
+  decision (section 13). The job copies the repo-root `robots.txt` (`Disallow: /`) to the artifact root and checks it is there;
+  `site/robots.txt` stays too.
+- Every HTML page (site, quiz, root) has `<meta name="referrer" content="strict-origin-when-cross-origin">`.
+
+WhatsApp on the colorectal quiz (TH / EN / LO): a white "แชท WhatsApp" / "Chat on WhatsApp" / "ແຊັດ WhatsApp" button
+(`.btn--wa`, navy text, navy-500 border, glyph `--c-wa-600`) beside "เพิ่มเพื่อน LINE @bknmuk" in the result screen; the quiz
+sprite got the same `i-whatsapp` symbol (FA Free 6.7.2 brands, noted in its `LICENSE-icons.txt`). The quiz English page calls
+"+66 96 293 2888" like the English site, its footer also shows "Bangkok Khon Kaen Clinic, Mukdahan Branch", and its privacy line
+reads "Your answers are scored on your own device and are not sent or stored anywhere." The 404 pages also got the WhatsApp
+button beside their LINE button.
+
+Privacy and consent:
+- The privacy notice no longer says "nothing is sent until you press Send". It says the message reaches the clinic only when you
+  press Send, and that without the app the link opens LINE's or WhatsApp's website, which receives the filled-in text. Each
+  privacy page prints its id in a small last line: "ฉบับของประกาศ: privacy-bkn-2026-12-13b" / "Version: ..." / "ສະບັບຂອງປະກາດ: ...".
+- The consent box on booking and contact (still unticked) also covers sending the request through LINE or WhatsApp when the
+  visitor uses those buttons ("... and that my request is sent through LINE or WhatsApp if I use those buttons.").
+
+Tap targets: the visit card's linked values (`a.info-row__value`: phone, LINE, WhatsApp) are `inline-flex` with
+`min-height: var(--tap)`; the source list of the Savannakhet guide gives each item a 44 px row (its links sit inside sentences).
+
+Tests: `site/tests/test_polish.py`, quiz checks in `tests/test_quiz.py` and `site/tests/test_whatsapp.py`.
 
 ### T-217 (13 Dec 2026): patient impressions
 

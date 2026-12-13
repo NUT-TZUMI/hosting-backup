@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /
+# Site not launched yet (owner approval pending). Replace at launch with Allow + Sitemap.

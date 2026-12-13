@@ -645,6 +645,8 @@
 p.notice:not(:has(> svg)) { grid-template-columns: 1fr; }
 
 /* T-216 Savannakhet guide */
+/* T-219: the source list's links sit inside sentences; each item gets room above and below so every link has a 44 px row of its own. */
+#sources ol > li { padding-block: .5rem; min-height: 44px; }
 .guide-row__more { display: block; color: var(--color-text); }
 :lang(lo) .guide-row__more { line-height: 1.75; }
 .checked { display: flex; gap: .4rem; align-items: center; }

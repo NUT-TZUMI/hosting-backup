@@ -133,11 +133,35 @@ class Quiz(unittest.TestCase):
             self.assertEqual(set(line), {LINE_OA}, path)
             self.assertEqual(re.findall(r"line\.me[^\s\"'<]*", html), ["line.me/R/ti/p/@bknmuk"] * len(line))
 
+    def test_whatsapp_beside_line(self):
+        # T-219: every quiz page has the clinic WhatsApp beside LINE @bknmuk, and no other WhatsApp address.
+        labels = {"th": "แชท WhatsApp", "en": "Chat on WhatsApp", "lo": "ແຊັດ WhatsApp"}
+        sprite = read(QUIZ / "assets" / "icons" / "sprite.svg")
+        self.assertIn('<symbol id="i-whatsapp"', sprite)
+        for lang, path in PAGES.items():
+            html = read(path)
+            hrefs = re.findall(r'href\s*=\s*["\']([^"\']*)["\']', html)
+            line = [h for h in hrefs if "line.me" in h]
+            wa = [h for h in hrefs if "wa.me" in h or h.lower().startswith(("whatsapp:", "https://api.whatsapp"))]
+            self.assertEqual(len(wa), len(line), path)
+            self.assertEqual(set(wa), {"https://wa.me/66962932888"}, path)
+            self.assertIn(labels[lang] + "</a>", html)
+            self.assertIn("#i-whatsapp", html)
+            self.assertEqual(re.findall(r"wa\.me/[^\s\"'<]*", html), ["wa.me/66962932888"] * len(wa))
+
+    def test_english_wording(self):
+        html = read(PAGES["en"])
+        self.assertIn("Your answers are scored on your own device and are not sent or stored anywhere.", html)
+        self.assertIn("Call +66 96 293 2888", html)
+        foot = html[html.index('<footer class="foot">'):html.index("</footer>")]
+        self.assertIn("Bangkok Khon Kaen Clinic, Mukdahan Branch", foot)
+
     def test_call_and_home_links(self):
         homes = {"th": "../site/", "en": "../../site/en/", "lo": "../../site/lo/"}
         for lang, path in PAGES.items():
             html = read(path)
-            self.assertIn('href="tel:0962932888"', html)
+            # English uses the international number like the English site (T-219); Thai and Lao keep the Thai number.
+            self.assertIn('href="tel:+66962932888"' if lang == "en" else 'href="tel:0962932888"', html)
             self.assertIn(f'href="{homes[lang]}"', html)
             self.assertTrue((path.parent / homes[lang] / "index.html").resolve().is_file())
 

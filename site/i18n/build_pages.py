@@ -114,9 +114,9 @@ STRINGS = {
         'ມື້ນີ້ບໍ່ມີເວລາວ່າງ ເລືອກມື້ອື່ນ ຫຼື <a href="../contact/?topic=booking">ຝາກໃຫ້ພະນັກງານຕິດຕໍ່ກັບເພື່ອຫາເວລານັດ</a>'),
     "ข้อมูลสำหรับติดต่อ</legend>": ("Your contact details</legend>", "ຂໍ້ມູນສຳລັບຕິດຕໍ່</legend>"),
     "ภาษาที่สะดวกให้ติดต่อกลับ": ("Language for our reply", "ພາສາທີ່ສະດວກໃຫ້ຕິດຕໍ່ກັບ"),
-    'ยินยอมให้คลินิกใช้ชื่อและเบอร์โทรนี้ เพื่อติดต่อยืนยันหรือเปลี่ยนแปลงนัดหมาย ตาม <a href="../privacy/">ประกาศความเป็นส่วนตัว</a>': (
-        'I agree that the clinic may use this name and phone number to confirm or change my appointment, as described in the <a href="../privacy/">privacy notice</a>.',
-        'ຂ້ອຍຍິນຍອມໃຫ້ຄລີນິກໃຊ້ຊື່ ແລະ ເບີໂທນີ້ ເພື່ອຕິດຕໍ່ຢືນຢັນ ຫຼື ປ່ຽນແປງນັດໝາຍ ຕາມ <a href="../privacy/">ປະກາດຄວາມເປັນສ່ວນຕົວ</a>'),
+    'ยินยอมให้คลินิกใช้ชื่อและเบอร์โทรนี้ เพื่อติดต่อยืนยันหรือเปลี่ยนแปลงนัดหมาย ตาม <a href="../privacy/">ประกาศความเป็นส่วนตัว</a> และให้ส่งคำขอผ่าน LINE หรือ WhatsApp หากใช้ปุ่มเหล่านั้น': (
+        'I agree that the clinic may use this name and phone number to confirm or change my appointment, as described in the <a href="../privacy/">privacy notice</a>, and that my request is sent through LINE or WhatsApp if I use those buttons.',
+        'ຂ້ອຍຍິນຍອມໃຫ້ຄລີນິກໃຊ້ຊື່ ແລະ ເບີໂທນີ້ ເພື່ອຕິດຕໍ່ຢືນຢັນ ຫຼື ປ່ຽນແປງນັດໝາຍ ຕາມ <a href="../privacy/">ປະກາດຄວາມເປັນສ່ວນຕົວ</a> ແລະ ໃຫ້ສົ່ງຄຳຂໍຜ່ານ LINE ຫຼື WhatsApp ຖ້າໃຊ້ປຸ່ມເຫຼົ່ານັ້ນ'),
     f"<strong>ระบบนัดออนไลน์ขัดข้องชั่วคราว</strong> ข้อมูลที่กรอกยังอยู่ ลองอีกครั้งได้ หรือโทร {TEL_TH} / ": (
         f"<strong>Online booking is not working right now.</strong> What you typed is still here. Try again, or call {TEL} / ",
         f"<strong>ລະບົບນັດອອນລາຍຂັດຂ້ອງຊົ່ວຄາວ</strong> ຂໍ້ມູນທີ່ໃສ່ຍັງຢູ່ ລອງອີກຄັ້ງໄດ້ ຫຼື ໂທ {TEL} / "),
@@ -147,9 +147,9 @@ STRINGS = {
     ">ประกัน / แฟกซ์เคลม<": (">Insurance / fax claim (direct billing)<", ">ປະກັນໄພ / ແຟັກເຄລມ<"),
     ">ส่งต่อโรงพยาบาลกรุงเทพขอนแก่น<": (">Referral to Bangkok Hospital Khon Kaen<", ">ສົ່ງຕໍ່ໂຮງໝໍກຸງເທບຂອນແກ່ນ<"),
     ">เรื่องอื่น<": (">Something else<", ">ເລື່ອງອື່ນ<"),
-    'ยินยอมให้คลินิกใช้ชื่อและช่องทางติดต่อนี้ เพื่อติดต่อกลับเรื่องที่สอบถาม ตาม <a href="../privacy/">ประกาศความเป็นส่วนตัว</a>': (
-        'I agree that the clinic may use this name and these contact details to reply to my question, as described in the <a href="../privacy/">privacy notice</a>.',
-        'ຂ້ອຍຍິນຍອມໃຫ້ຄລີນິກໃຊ້ຊື່ ແລະ ຊ່ອງທາງຕິດຕໍ່ນີ້ ເພື່ອຕິດຕໍ່ກັບເລື່ອງທີ່ສອບຖາມ ຕາມ <a href="../privacy/">ປະກາດຄວາມເປັນສ່ວນຕົວ</a>'),
+    'ยินยอมให้คลินิกใช้ชื่อและช่องทางติดต่อนี้ เพื่อติดต่อกลับเรื่องที่สอบถาม ตาม <a href="../privacy/">ประกาศความเป็นส่วนตัว</a> และให้ส่งคำขอผ่าน LINE หรือ WhatsApp หากใช้ปุ่มเหล่านั้น': (
+        'I agree that the clinic may use this name and these contact details to reply to my question, as described in the <a href="../privacy/">privacy notice</a>, and that my request is sent through LINE or WhatsApp if I use those buttons.',
+        'ຂ້ອຍຍິນຍອມໃຫ້ຄລີນິກໃຊ້ຊື່ ແລະ ຊ່ອງທາງຕິດຕໍ່ນີ້ ເພື່ອຕິດຕໍ່ກັບເລື່ອງທີ່ສອບຖາມ ຕາມ <a href="../privacy/">ປະກາດຄວາມເປັນສ່ວນຕົວ</a> ແລະ ໃຫ້ສົ່ງຄຳຂໍຜ່ານ LINE ຫຼື WhatsApp ຖ້າໃຊ້ປຸ່ມເຫຼົ່ານັ້ນ'),
     f"<strong>ส่งไม่สำเร็จ ระบบขัดข้องชั่วคราว</strong> ข้อมูลที่กรอกยังอยู่ กดส่งอีกครั้งได้ หรือโทร {TEL_TH} / ": (
         f"<strong>Not sent: the system is not working right now.</strong> What you typed is still here. Try again, call {TEL}, or use LINE: ",
         f"<strong>ສົ່ງບໍ່ສຳເລັດ ລະບົບຂັດຂ້ອງຊົ່ວຄາວ</strong> ຂໍ້ມູນທີ່ໃສ່ຍັງຢູ່ ກົດສົ່ງອີກຄັ້ງໄດ້ ຫຼື ໂທ {TEL} / "),
@@ -179,12 +179,16 @@ STRINGS = {
         "The colorectal cancer risk questionnaire runs on your own device. Your answers are not sent anywhere.",
         "ແບບປະເມີນຄວາມສ່ຽງມະເຮັງລຳໄສ້ໃຫຍ່ ເຮັດວຽກໃນເຄື່ອງຂອງທ່ານ ຄຳຕອບບໍ່ຖືກສົ່ງອອກໄປໃສ"),
     "<h2>คำขอที่ส่งทาง LINE หรือ WhatsApp</h2>": ("<h2>Requests sent on LINE or WhatsApp</h2>", "<h2>ຄຳຂໍທີ່ສົ່ງທາງ LINE ຫຼື WhatsApp</h2>"),
-    f"ปุ่ม WhatsApp ทำงานแบบเดียวกัน เว็บไซต์จะเปิด WhatsApp พร้อมข้อมูลที่คุณเลือกไว้ ข้อมูลยังไม่ถูกส่งจนกว่าคุณจะกดส่งในแอป เมื่อส่งแล้ว ข้อความจะไปถึง WhatsApp ของคลินิกที่หมายเลข {PHONE_TH} และอยู่ภายใต้ข้อกำหนดการใช้งานและนโยบายความเป็นส่วนตัวของ WhatsApp ด้วย": (
-        f"The WhatsApp buttons work the same way: the website opens WhatsApp with your choices filled in, and nothing is sent until you press Send. Once sent, the message goes to the clinic's WhatsApp at {PHONE_INTL} and is also covered by WhatsApp's terms of service and privacy policy.",
-        f"ປຸ່ມ WhatsApp ເຮັດວຽກແບບດຽວກັນ: ເວັບໄຊຈະເປີດ WhatsApp ພ້ອມຂໍ້ມູນທີ່ທ່ານເລືອກໄວ້. ຂໍ້ມູນຍັງບໍ່ຖືກສົ່ງຈົນກວ່າທ່ານຈະກົດສົ່ງໃນແອັບ. ເມື່ອສົ່ງແລ້ວ ຂໍ້ຄວາມຈະໄປເຖິງ WhatsApp ຂອງຄລີນິກທີ່ເບີ {PHONE_INTL} ແລະ ຢູ່ພາຍໃຕ້ຂໍ້ກຳນົດການນຳໃຊ້ ແລະ ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວຂອງ WhatsApp ນຳ"),
-    "เมื่อกดปุ่ม LINE เว็บไซต์จะเปิดแอป LINE พร้อมข้อมูลที่คุณเลือกไว้ ข้อมูลยังไม่ถูกส่งจนกว่าคุณจะกดส่งในแอป เมื่อส่งแล้ว ข้อความจะไปถึงบัญชี LINE Official Account @bknmuk ของคลินิก และอยู่ภายใต้ข้อกำหนดการใช้งานและนโยบายความเป็นส่วนตัวของ LINE ด้วย": (
-        "When you press a LINE button, the website opens the LINE app with your choices filled in. Nothing is sent until you press Send in LINE. Once sent, the message goes to the clinic's LINE Official Account @bknmuk and is also covered by LINE's terms of use and privacy policy.",
-        "ເມື່ອກົດປຸ່ມ LINE ເວັບໄຊຈະເປີດແອັບ LINE ພ້ອມຂໍ້ມູນທີ່ທ່ານເລືອກໄວ້. ຂໍ້ມູນຍັງບໍ່ຖືກສົ່ງຈົນກວ່າທ່ານຈະກົດສົ່ງໃນແອັບ. ເມື່ອສົ່ງແລ້ວ ຂໍ້ຄວາມຈະໄປເຖິງບັນຊີ LINE Official Account @bknmuk ຂອງຄລີນິກ ແລະ ຢູ່ພາຍໃຕ້ຂໍ້ກຳນົດການນຳໃຊ້ ແລະ ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວຂອງ LINE ນຳ"),
+    f"ปุ่ม WhatsApp ทำงานแบบเดียวกัน เว็บไซต์จะเปิด WhatsApp พร้อมข้อมูลที่คุณเลือกไว้ เมื่อส่งแล้ว ข้อความจะไปถึง WhatsApp ของคลินิกที่หมายเลข {PHONE_TH} และอยู่ภายใต้ข้อกำหนดการใช้งานและนโยบายความเป็นส่วนตัวของ WhatsApp ด้วย": (
+        f"The WhatsApp buttons work the same way: the website opens WhatsApp with your choices filled in. Once sent, the message goes to the clinic's WhatsApp at {PHONE_INTL} and is also covered by WhatsApp's terms of service and privacy policy.",
+        f"ປຸ່ມ WhatsApp ເຮັດວຽກແບບດຽວກັນ: ເວັບໄຊຈະເປີດ WhatsApp ພ້ອມຂໍ້ມູນທີ່ທ່ານເລືອກໄວ້. ເມື່ອສົ່ງແລ້ວ ຂໍ້ຄວາມຈະໄປເຖິງ WhatsApp ຂອງຄລີນິກທີ່ເບີ {PHONE_INTL} ແລະ ຢູ່ພາຍໃຕ້ຂໍ້ກຳນົດການນຳໃຊ້ ແລະ ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວຂອງ WhatsApp ນຳ"),
+    "ข้อมูลจะยังไม่ถึงคลินิกจนกว่าคุณจะกดส่ง ถ้าเครื่องไม่มีแอป ลิงก์จะเปิดเว็บไซต์ของ LINE หรือ WhatsApp ซึ่งจะได้รับข้อความที่กรอกไว้": (
+        "Nothing reaches the clinic until you press Send. If the app is not installed, the link opens LINE's or WhatsApp's website, which receives the filled-in text.",
+        "ຂໍ້ມູນຈະຍັງບໍ່ເຖິງຄລີນິກຈົນກວ່າທ່ານຈະກົດສົ່ງ. ຖ້າເຄື່ອງບໍ່ມີແອັບ ລິ້ງຈະເປີດເວັບໄຊຂອງ LINE ຫຼື WhatsApp ເຊິ່ງຈະໄດ້ຮັບຂໍ້ຄວາມທີ່ໃສ່ໄວ້."),
+    "ฉบับของประกาศ:": ("Version:", "ສະບັບຂອງປະກາດ:"),
+    "เมื่อกดปุ่ม LINE เว็บไซต์จะเปิดแอป LINE พร้อมข้อมูลที่คุณเลือกไว้ เมื่อส่งแล้ว ข้อความจะไปถึงบัญชี LINE Official Account @bknmuk ของคลินิก และอยู่ภายใต้ข้อกำหนดการใช้งานและนโยบายความเป็นส่วนตัวของ LINE ด้วย": (
+        "When you press a LINE button, the website opens the LINE app with your choices filled in. Once sent, the message goes to the clinic's LINE Official Account @bknmuk and is also covered by LINE's terms of use and privacy policy.",
+        "ເມື່ອກົດປຸ່ມ LINE ເວັບໄຊຈະເປີດແອັບ LINE ພ້ອມຂໍ້ມູນທີ່ທ່ານເລືອກໄວ້. ເມື່ອສົ່ງແລ້ວ ຂໍ້ຄວາມຈະໄປເຖິງບັນຊີ LINE Official Account @bknmuk ຂອງຄລີນິກ ແລະ ຢູ່ພາຍໃຕ້ຂໍ້ກຳນົດການນຳໃຊ້ ແລະ ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວຂອງ LINE ນຳ"),
     "<h2>เราใช้ข้อมูลเพื่ออะไร</h2>": ("<h2>What we use it for</h2>", "<h2>ພວກເຮົາໃຊ້ຂໍ້ມູນເພື່ອຫຍັງ</h2>"),
     "เพื่อติดต่อกลับ ยืนยัน หรือเปลี่ยนแปลงนัดหมายตามที่คุณขอ": (
         "To contact you, and to confirm or change the appointment you asked for.", "ເພື່ອຕິດຕໍ່ກັບ ຢືນຢັນ ຫຼື ປ່ຽນແປງນັດໝາຍຕາມທີ່ທ່ານຂໍ"),

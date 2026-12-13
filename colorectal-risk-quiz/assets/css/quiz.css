@@ -81,6 +81,10 @@ html[lang="lo"] .btn { font-family: var(--font-lao); }
 .btn--call:hover { background: var(--c-red-700); color: var(--color-emergency-text); }
 .btn--line { background: var(--color-line-cta); color: var(--c-white); }
 .btn--line:hover { background: var(--color-line-cta-hover); color: var(--c-white); }
+/* WhatsApp: white button, navy text, navy-500 border; the WhatsApp colour is on the glyph only (as on the clinic site). */
+.btn--wa { background: var(--c-white); color: var(--c-navy-900); border: 2px solid var(--c-navy-500); }
+.btn--wa:hover { background: var(--c-sky-050); color: var(--c-navy-900); border-color: var(--c-navy-700); }
+.btn--wa .icon { color: var(--color-wa-icon); }
 .actions { display: grid; gap: 12px; margin-top: 24px; }
 
 /* ---------- Question screen ---------- */
@@ -135,6 +139,7 @@ html[lang="lo"] .choice { font-family: var(--font-lao); }
   .card { padding: 36px 40px; }
   .actions.two { grid-template-columns: 1fr 1fr; }
   .contact-links { grid-template-columns: 1fr 1fr; }
+  .contact-links .btn--call { grid-column: 1 / -1; }
 }
 @media (max-width: 380px) {
   .brand img { width: 92px; }

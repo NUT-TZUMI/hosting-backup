@@ -32,7 +32,7 @@
 .info-row__text { display: grid; gap: .1rem; padding-top: .35rem; }
 .info-row__label { font-size: var(--fs-small); color: var(--color-text-muted); }
 .info-row__value { font-family: var(--font-heading); font-weight: var(--fw-bold); color: var(--c-navy-900); font-size: 1.1875rem; line-height: 1.45; }
-a.info-row__value { color: var(--color-link); }
+a.info-row__value { display: inline-flex; align-items: center; min-height: var(--tap); color: var(--color-link); }   /* T-219: 48 px tap target */
 .info-row__extra { color: var(--color-text-muted); font-size: var(--fs-small); }
 .info-row__extra .m-count-up { font-family: var(--font-heading); font-weight: var(--fw-bold); color: var(--c-navy-900); font-size: 1.125rem; }
 
