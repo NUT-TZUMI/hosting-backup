@@ -22,7 +22,7 @@
 | T-201 | Design system: tokens (colour, type scale, spacing), base CSS, components; Thai-first typography | claude | done | claude | 2026-12-13 09:47 | T-001 | https://github.com/NUT-TZUMI/hosting-backup/pull/3 (merged) · Brand assets: Q-09 |
 | T-202 | Site structure under `site/` + new landing page; keep `colorectal-risk-quiz/` URL working | claude | done | claude | 2026-12-13 10:08 | T-201 | https://github.com/NUT-TZUMI/hosting-backup/pull/5 (merged) |
 | T-203 | Booking UI (service → slot → details + consent → reference) against `site/mock/` | claude | claimed | claude | 2026-12-13 10:17 | T-101, T-201 | |
-| T-204 | Contact/lead form UI with PDPA consent and API-down fallback | claude | review | claude | 2026-12-13 10:17 | T-101, T-201 | PR pending (branch `claude/T-204-contact-form`) |
+| T-204 | Contact/lead form UI with PDPA consent and API-down fallback | claude | done | claude | 2026-12-13 10:17 | T-101, T-201 | https://github.com/NUT-TZUMI/hosting-backup/pull/6 (merged, CI passed) |
 | T-205 | i18n: Thai / English / Lao page versions and language switcher | claude | free | | | T-202 | Proposed, owner to confirm |
 | T-206 | Quiz page refresh: responsive at 360–1440 px, accessibility, move inline logo to an optimised image | claude | free | | | T-201 | Must not change scoring logic |
 
@@ -40,3 +40,4 @@
 - 2026-12-13 claude: T-202 merged (PR #5). Waiting for owner on: PR #2 and #4 (Codex) merge, switching on Pages / going public. Next Claude tasks: T-203/T-204 after contract (PR #2) merges, T-205, T-206.
 - 2026-12-13 10:17 UTC claude: PR #2 and #4 merged by owner, marked T-101/T-102 done. Claimed T-204 (contact form) and T-203 (booking UI), built against contract v0.2 with `site/mock/`.
 - 2026-12-13 claude: T-204 PR opened (contact form + shared api/validate/forms JS + site/mock). Added T-107 (codex) to run site tests in CI.
+- 2026-12-13 claude: T-204 merged (PR #6, CI green). Working on T-203.
