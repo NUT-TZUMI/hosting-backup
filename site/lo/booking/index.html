@@ -8,6 +8,8 @@
   <meta name="theme-color" content="#0B2A4A">
   <title>ນັດພົບທ່ານໝໍ — คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร</title>
   <meta name="description" content="ສົ່ງຄຳຂໍນັດພົບທ່ານໝໍທີ່ຄລີນິກໃນຕົວເມືອງມຸກດາຫານ ປະເທດໄທ. ເລືອກບໍລິການ ມື້ ແລະ ເວລາທີ່ສະດວກ ພະນັກງານຈະຕິດຕໍ່ກັບເພື່ອຢືນຢັນ">
+  <!-- T-209: set content to the real API base (https://…/api/v1) to switch the form from LINE hand-off to online booking -->
+  <meta name="bkn-api-base" content="">
   <link rel="preload" href="../../assets/fonts/NotoSansThaiLooped.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/fonts/NotoSansThai.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="alternate" hreflang="th" href="../../booking/">
@@ -38,67 +40,100 @@
       </div>
     </div>
   </header>
-  <div class="draft-banner" id="mock-banner" role="note" hidden>ໂໝດທົດລອງ: ລະບົບຍັງບໍ່ເປີດ ບໍລິການ ແລະ ເວລາເປັນຂໍ້ມູນຕົວຢ່າງ ບໍ່ມີການຈອງແທ້</div>
   <main id="main">
     <header class="page-head">
       <div class="container">
         <h1>ນັດພົບທ່ານໝໍ</h1>
-        <p class="lead">ເລືອກບໍລິການ ແລະ ເວລາທີ່ສະດວກ ພະນັກງານຈະຕິດຕໍ່ກັບເພື່ອຢືນຢັນນັດ ຫຼື ໂທ <a href="tel:+66962932888">+66 96 293 2888</a> ແລະ ທັກ <a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">LINE</a> ໄດ້ທັນທີ</p>
+        <p class="lead">ເລືອກບໍລິການ ມື້ ແລະ ເວລາທີ່ສະດວກ ພະນັກງານຈະຕອບກັບເພື່ອຢືນຢັນເວລານັດ ຫຼື ໂທ <a href="tel:+66962932888">+66 96 293 2888</a> ເປີດທຸກມື້ 08:00–20:00 ໂມງ</p>
       </div>
     </header>
     <section class="section">
       <div class="container form-wrap">
         <noscript>
-          <div class="notice notice--warning"><p><strong>ບຣາວເຊີປິດ JavaScript ຢູ່</strong> ໂທ +66 96 293 2888 ຫຼື ທັກ LINE ເພື່ອນັດໝາຍແທນໄດ້</p></div>
+          <div class="notice notice--warning"><p><strong>ບຣາວເຊີປິດ JavaScript ຢູ່</strong> ໂທ <a href="tel:+66962932888">+66 96 293 2888</a> ຫຼື <a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">ທັກ LINE @bknmuk</a> ເພື່ອນັດໝາຍແທນໄດ້</p></div>
         </noscript>
 
-        <form id="booking-form" class="card" novalidate>
+        <!-- T-209: shown by booking.js. Default: the request goes to LINE @bknmuk or the phone (nothing is sent by the site).
+             API mode only when <meta name="bkn-api-base"> or window.BKN_API_BASE is set (see assets/js/api.js). -->
+        <form id="booking-form" class="card" novalidate hidden>
           <div class="notice notice--danger error-summary" role="alert" tabindex="-1" hidden>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
             <div><p><strong>ກະລຸນາແກ້ຂໍ້ມູນຕໍ່ໄປນີ້</strong></p><ul></ul></div>
           </div>
 
-          <fieldset class="fieldset field" data-field="service_id">
+          <ol class="m-progress-steps" id="booking-steps" aria-label="ຂັ້ນຕອນການນັດ">
+            <li aria-current="step"><b>1</b>ບໍລິການ</li>
+            <li><b>2</b>ມື້ ແລະ ເວລາ</li>
+            <li><b>3</b>ຂໍ້ມູນຕິດຕໍ່</li>
+            <li><b>4</b>ສົ່ງຄຳຂໍ</li>
+          </ol>
+          <input type="hidden" name="consent_version" value="privacy-bkn-2026-12-13">
+
+          <fieldset class="fieldset field m-shake-error" data-field="service_id" data-step="1">
             <legend><span class="step-num" aria-hidden="true">1</span>ເລືອກບໍລິການ</legend>
-            <div class="choices" id="service-list"><p class="muted">ກຳລັງໂຫຼດລາຍການບໍລິການ…</p></div>
-            <p class="field__hint" id="phone-only" hidden>ບໍລິການທີ່ນັດທາງໂທລະສັບ +66 96 293 2888: <span></span></p>
-            <p class="notice notice--info" id="no-online" hidden>ຕອນນີ້ຍັງບໍ່ມີບໍລິການທີ່ຈອງອອນລາຍໄດ້ ກະລຸນາໂທ +66 96 293 2888</p>
+            <div class="choices" id="service-list">
+              <label class="choice m-ripple"><input type="radio" name="service_id" value="general" id="svc-general"><span class="choice__title">ກວດປິ່ນປົວພະຍາດທົ່ວໄປໂດຍທ່ານໝໍ</span></label>
+              <label class="choice m-ripple"><input type="radio" name="service_id" value="checkup" id="svc-checkup"><span class="choice__title">ກວດສຸຂະພາບ</span></label>
+              <label class="choice m-ripple"><input type="radio" name="service_id" value="vaccine" id="svc-vaccine"><span class="choice__title">ວັກຊີນປ້ອງກັນພະຍາດ</span></label>
+              <label class="choice m-ripple"><input type="radio" name="service_id" value="lab" id="svc-lab"><span class="choice__title">ກວດວິເຄາະທາງຫ້ອງທົດລອງ</span></label>
+              <label class="choice m-ripple"><input type="radio" name="service_id" value="consult" id="svc-consult"><span class="choice__title">ບໍລິການໃຫ້ຄຳປຶກສາ</span></label>
+              <label class="choice m-ripple"><input type="radio" name="service_id" value="anti-ageing" id="svc-anti-ageing"><span class="choice__title">ເວດສາດຊະລໍຄວາມແກ່</span></label>
+              <label class="choice m-ripple"><input type="radio" name="service_id" value="telemedicine" id="svc-telemedicine"><span class="choice__title">ບໍລິການ Telemedicine (ພົບທ່ານໝໍຜ່ານວິດີໂອ)</span></label>
+              <label class="choice m-ripple"><input type="radio" name="service_id" value="insurance-claim" id="svc-insurance-claim"><span class="choice__title">ແຟັກເຄລມປະກັນໄພ</span></label>
+              <label class="choice m-ripple"><input type="radio" name="service_id" value="referral" id="svc-referral"><span class="choice__title">ສົ່ງຕໍ່ໂຮງໝໍກຸງເທບຂອນແກ່ນ</span></label>
+              <label class="choice m-ripple"><input type="radio" name="service_id" value="other" id="svc-other"><span class="choice__title">ເລື່ອງອື່ນ ຫຼື ຍັງບໍ່ແນ່ໃຈ</span></label>
+            </div>
+            <p class="field__hint">ອາການສຸກເສີນ ເຊັ່ນ ເຈັບໜ້າເອິກ ຫາຍໃຈຍາກ ສະຫຼົບ ບໍ່ຕ້ອງນັດ ໂທ <a href="tel:1669">1669</a> ທັນທີ (ໃນປະເທດໄທ)</p>
+            <p class="field__hint" id="phone-only" data-mode="api" hidden>ບໍລິການທີ່ນັດທາງໂທລະສັບ +66 96 293 2888: <span></span></p>
+            <p class="notice notice--info" id="no-online" data-mode="api" hidden>ຕອນນີ້ຍັງບໍ່ມີບໍລິການທີ່ຈອງອອນລາຍໄດ້ ກະລຸນາໂທ +66 96 293 2888</p>
             <p class="field__error"></p>
           </fieldset>
 
-          <fieldset class="fieldset field" data-field="visit_mode" id="step-mode" hidden>
+          <fieldset class="fieldset field m-shake-error" data-field="visit_mode" id="step-mode" data-mode="api" data-step="1" hidden>
             <legend><span class="step-num" aria-hidden="true">2</span>ເລືອກວິທີພົບທ່ານໝໍ</legend>
             <div class="choices" id="mode-list"></div>
             <p class="field__error"></p>
           </fieldset>
 
-          <fieldset class="fieldset field" data-field="slot_start" id="step-time" hidden>
-            <legend><span class="step-num" aria-hidden="true">3</span>ເລືອກມື້ ແລະ ເວລາ</legend>
-            <div class="field">
+          <fieldset class="fieldset" id="step-time" data-step="2">
+            <legend><span class="step-num" aria-hidden="true">2</span>ເລືອກມື້ ແລະ ເວລາ</legend>
+            <div class="field m-shake-error m-calendar-flip" data-field="date">
               <label class="field__label" for="booking-date">ວັນທີ</label>
-              <input class="input" id="booking-date" name="date" type="date">
+              <input class="input m-focus-glow" id="booking-date" name="date" type="date" aria-describedby="booking-date-err">
+              <p class="field__error" id="booking-date-err"></p>
             </div>
-            <p class="muted" id="slot-loading" role="status" hidden>ກຳລັງໂຫຼດເວລາວ່າງ…</p>
-            <ul class="slots" id="slot-list" aria-label="ເວລາທີ່ຈອງໄດ້"></ul>
-            <p class="notice notice--info" id="slot-note" hidden>ມື້ນີ້ບໍ່ມີເວລາວ່າງ ເລືອກມື້ອື່ນ ຫຼື <a href="../contact/?topic=booking">ຝາກໃຫ້ພະນັກງານຕິດຕໍ່ກັບເພື່ອຫາເວລານັດ</a></p>
-            <p class="field__error"></p>
+            <fieldset class="fieldset field m-shake-error" data-field="window" id="window-field" data-mode="line">
+              <legend><svg class="m-clock-tick" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path class="m-hand" d="M12 12V6"/><path d="M12 12h4"/></svg> ຊ່ວງເວລາທີ່ສະດວກ (ຄລີນິກເປີດ 08:00–20:00 ໂມງ)</legend>
+              <div class="choices" id="window-list">
+                <label class="choice m-ripple"><input type="radio" name="window" value="morning" id="win-morning"><span class="choice__title">ຕອນເຊົ້າ 08:00–12:00 ໂມງ</span></label>
+                <label class="choice m-ripple"><input type="radio" name="window" value="afternoon" id="win-afternoon"><span class="choice__title">ຕອນບ່າຍ 12:00–16:00 ໂມງ</span></label>
+                <label class="choice m-ripple"><input type="radio" name="window" value="evening" id="win-evening"><span class="choice__title">ຕອນແລງ 16:00–20:00 ໂມງ</span></label>
+              </div>
+              <p class="field__error"></p>
+            </fieldset>
+            <div class="field m-shake-error" data-field="slot_start" data-mode="api">
+              <p class="muted" id="slot-loading" role="status" hidden>ກຳລັງໂຫຼດເວລາວ່າງ…</p>
+              <ul class="slots" id="slot-list" aria-label="ເວລາທີ່ຈອງໄດ້"></ul>
+              <p class="notice notice--info" id="slot-note" hidden>ມື້ນີ້ບໍ່ມີເວລາວ່າງ ເລືອກມື້ອື່ນ ຫຼື <a href="../contact/?topic=booking">ຝາກໃຫ້ພະນັກງານຕິດຕໍ່ກັບເພື່ອຫາເວລານັດ</a></p>
+              <p class="field__error"></p>
+            </div>
           </fieldset>
 
-          <fieldset class="fieldset" id="step-details" hidden>
-            <legend><span class="step-num" aria-hidden="true">4</span>ຂໍ້ມູນສຳລັບຕິດຕໍ່</legend>
-            <div class="field" data-field="name">
+          <fieldset class="fieldset" id="step-details" data-step="3">
+            <legend><span class="step-num" aria-hidden="true">3</span>ຂໍ້ມູນສຳລັບຕິດຕໍ່</legend>
+            <div class="field m-shake-error" data-field="name">
               <label class="field__label" for="bk-name">ຊື່ ແລະ ນາມສະກຸນ</label>
-              <input class="input" id="bk-name" name="name" type="text" autocomplete="name" maxlength="100" aria-describedby="bk-name-err">
+              <input class="input m-focus-glow" id="bk-name" name="name" type="text" autocomplete="name" maxlength="100" aria-describedby="bk-name-err">
               <p class="field__error" id="bk-name-err"></p>
             </div>
-            <div class="field" data-field="phone">
+            <div class="field m-shake-error" data-field="phone">
               <label class="field__label" for="bk-phone">ເບີໂທລະສັບ</label>
-              <input class="input" id="bk-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" aria-describedby="bk-phone-err">
+              <input class="input m-focus-glow" id="bk-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" aria-describedby="bk-phone-err">
               <p class="field__error" id="bk-phone-err"></p>
             </div>
-            <div class="field" data-field="preferred_language">
+            <div class="field m-shake-error" data-field="preferred_language">
               <label class="field__label" for="bk-lang">ພາສາທີ່ສະດວກໃຫ້ຕິດຕໍ່ກັບ</label>
-              <select class="select" id="bk-lang" name="preferred_language" aria-describedby="bk-lang-err">
+              <select class="select m-focus-glow" id="bk-lang" name="preferred_language" aria-describedby="bk-lang-err">
                 <option value="lo" selected>ລາວ</option>
                 <option value="th" lang="th">ไทย</option>
                 <option value="en" lang="en">English</option>
@@ -107,13 +142,7 @@
               </select>
               <p class="field__error" id="bk-lang-err"></p>
             </div>
-            <div class="field" data-field="note">
-              <label class="field__label" for="bk-note">ໝາຍເຫດ (ບໍ່ບັງຄັບ)</label>
-              <p class="field__hint" id="bk-note-hint">ກະລຸນາຢ່າໃສ່ອາການ ຫຼື ປະຫວັດການປິ່ນປົວ ທ່ານໝໍຈະຖາມເອງໃນມື້ນັດ</p>
-              <textarea class="textarea" id="bk-note" name="note" maxlength="500" aria-describedby="bk-note-hint bk-note-err"></textarea>
-              <p class="field__error" id="bk-note-err"></p>
-            </div>
-            <div class="field" data-field="consent_pdpa">
+            <div class="field m-shake-error" data-field="consent_pdpa">
               <label class="check check--consent">
                 <input type="checkbox" name="consent_pdpa" id="bk-consent" aria-describedby="bk-consent-err">
                 <span>ຂ້ອຍຍິນຍອມໃຫ້ຄລີນິກໃຊ້ຊື່ ແລະ ເບີໂທນີ້ ເພື່ອຕິດຕໍ່ຢືນຢັນ ຫຼື ປ່ຽນແປງນັດໝາຍ ຕາມ <a href="../privacy/">ປະກາດຄວາມເປັນສ່ວນຕົວ</a></span>
@@ -122,19 +151,21 @@
             </div>
           </fieldset>
 
-          <div class="notice notice--warning fallback" role="alert" tabindex="-1" hidden>
+          <div class="notice notice--warning fallback" data-mode="api" role="alert" tabindex="-1" hidden>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
             <p><strong>ລະບົບນັດອອນລາຍຂັດຂ້ອງຊົ່ວຄາວ</strong> ຂໍ້ມູນທີ່ໃສ່ຍັງຢູ່ ລອງອີກຄັ້ງໄດ້ ຫຼື ໂທ <a href="tel:+66962932888">+66 96 293 2888</a> / <a class="line-send" data-form="booking-form" href="https://line.me/R/ti/p/@bknmuk" rel="noopener">ສົ່ງຄຳຂໍທາງ LINE @bknmuk</a></p>
           </div>
-          <p class="notice notice--info rate-limit" role="status" hidden>ສົ່ງເລື້ອຍເກີນໄປ ກະລຸນາລອງໃໝ່ໃນອີກ 1 ນາທີ</p>
+          <p class="notice notice--info rate-limit" data-mode="api" role="status" hidden>ສົ່ງເລື້ອຍເກີນໄປ ກະລຸນາລອງໃໝ່ໃນອີກ 1 ນາທີ</p>
 
-          <button class="btn btn--primary btn--block" type="submit">ສົ່ງຄຳຂໍນັດ</button>
-          <a class="btn btn--line btn--block line-send" data-form="booking-form" href="https://line.me/R/ti/p/@bknmuk" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.6-.7L3 21l1.6-4.4A8 8 0 0 1 3 11.5 8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></svg>ສົ່ງຄຳຂໍນັດທາງ LINE @bknmuk</a>
-          <p class="field__hint line-hint">ເປີດແອັບ LINE ພ້ອມຂໍ້ຄວາມທີ່ໃສ່ໄວ້ ແລ້ວກົດສົ່ງໃນແອັບ</p>
+          <button class="btn btn--primary btn--block m-ripple m-jelly" type="submit" data-mode="api">ສົ່ງຄຳຂໍນັດ</button>
+          <a class="btn btn--line btn--block line-send m-ripple m-jelly" id="line-main" data-form="booking-form" href="https://line.me/R/ti/p/@bknmuk" target="_blank" rel="noopener"><svg class="m-line-bubble" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.6-.7L3 21l1.6-4.4A8 8 0 0 1 3 11.5 8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></svg>ສົ່ງຄຳຂໍນັດທາງ LINE @bknmuk</a>
+          <p class="field__hint line-hint">ເປີດແອັບ LINE ພ້ອມຂໍ້ມູນທີ່ເລືອກໄວ້ ຂໍ້ມູນຈະເຖິງຄລີນິກເມື່ອທ່ານກົດສົ່ງໃນແອັບ LINE</p>
+          <p class="notice notice--info" id="line-note" role="status" tabindex="-1" hidden>ກົດສົ່ງໃນແອັບ LINE ເພື່ອສົ່ງຄຳຂໍ ພະນັກງານຈະຕອບກັບເພື່ອຢືນຢັນເວລາ</p>
+          <a class="btn btn--outline btn--block m-ripple m-jelly" id="call-main" href="tel:+66962932888"><svg class="m-phone-ring" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>ໂທ +66 96 293 2888</a>
         </form>
 
-        <div id="booking-done" class="card form-done" hidden>
-          <h2 class="card__title" tabindex="-1">ສົ່ງຄຳຂໍນັດແລ້ວ</h2>
+        <div id="booking-done" class="card form-done" data-mode="api" hidden>
+          <h2 class="card__title" tabindex="-1">ຮັບຄຳຂໍນັດແລ້ວ ລໍຖ້າພະນັກງານຢືນຢັນ</h2>
           <p class="muted">ເລກອ້າງອີງ</p>
           <p class="reference" id="done-ref"></p>
           <dl class="summary-list">

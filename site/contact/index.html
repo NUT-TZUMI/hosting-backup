@@ -8,6 +8,8 @@
   <meta name="theme-color" content="#0B2A4A">
   <title>ติดต่อคลินิก — คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร</title>
   <meta name="description" content="ฝากชื่อและเบอร์โทรหรือ LINE ID ให้คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร ติดต่อกลับ หรือโทร 096-293-2888">
+  <!-- T-209: set content to the real API base (https://…/api/v1) to switch the form from LINE hand-off to POST /leads -->
+  <meta name="bkn-api-base" content="">
   <link rel="preload" href="../assets/fonts/NotoSansThaiLooped.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/NotoSansThai.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="alternate" hreflang="th" href="./">
@@ -38,64 +40,63 @@
       </div>
     </div>
   </header>
-  <div class="draft-banner" id="mock-banner" role="note" hidden>โหมดทดลอง: ระบบหลังบ้านยังไม่เปิด ข้อมูลที่กรอกจะไม่ถูกส่งไปที่ใด</div>
   <main id="main">
     <header class="page-head">
       <div class="container">
         <h1>ติดต่อคลินิก</h1>
-        <p class="lead">ฝากชื่อและช่องทางติดต่อไว้ เจ้าหน้าที่จะติดต่อกลับ หรือโทร <a href="tel:0962932888">096-293-2888</a> และทัก <a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">LINE</a> ได้ทันที</p>
+        <p class="lead">เลือกเรื่องที่ต้องการ ใส่ชื่อและช่องทางติดต่อ แล้วส่งข้อความทาง LINE @bknmuk เจ้าหน้าที่จะตอบกลับ หรือโทร <a href="tel:0962932888">096-293-2888</a> เปิดทุกวัน 08.00–20.00 น.</p>
       </div>
     </header>
     <section class="section">
       <div class="container form-wrap">
         <noscript>
-          <div class="notice notice--warning"><p><strong>เบราว์เซอร์ปิด JavaScript อยู่</strong> โทร 096-293-2888 หรือทัก LINE แทนได้เลย</p></div>
+          <div class="notice notice--warning"><p><strong>เบราว์เซอร์ปิด JavaScript อยู่</strong> โทร <a href="tel:0962932888">096-293-2888</a> หรือ <a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">ทัก LINE @bknmuk</a> แทนได้เลย</p></div>
         </noscript>
 
-        <form id="lead-form" class="card" novalidate>
+        <!-- T-209: shown by contact.js. Default: the message goes to LINE @bknmuk or the phone (nothing is sent by the site).
+             API mode (POST /leads) only when <meta name="bkn-api-base"> or window.BKN_API_BASE is set. -->
+        <form id="lead-form" class="card" novalidate hidden>
           <div class="notice notice--danger error-summary" role="alert" tabindex="-1" hidden>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
             <div><p><strong>กรุณาแก้ข้อมูลต่อไปนี้</strong></p><ul></ul></div>
           </div>
+          <input type="hidden" name="consent_version" value="privacy-bkn-2026-12-13">
 
-          <div class="field" data-field="name">
-            <label class="field__label" for="lead-name">ชื่อ – นามสกุล</label>
-            <input class="input" id="lead-name" name="name" type="text" autocomplete="name" maxlength="100" aria-describedby="lead-name-err">
-            <p class="field__error" id="lead-name-err"></p>
-          </div>
-
-          <div class="field" data-field="phone">
-            <label class="field__label" for="lead-phone">เบอร์โทรศัพท์</label>
-            <p class="field__hint" id="lead-phone-hint">กรอกเบอร์โทรหรือ LINE ID อย่างน้อยหนึ่งช่อง</p>
-            <input class="input" id="lead-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" aria-describedby="lead-phone-hint lead-phone-err">
-            <p class="field__error" id="lead-phone-err"></p>
-          </div>
-
-          <div class="field" data-field="line_id">
-            <label class="field__label" for="lead-line">LINE ID</label>
-            <input class="input" id="lead-line" name="line_id" type="text" autocomplete="off" maxlength="50" aria-describedby="lead-line-err">
-            <p class="field__error" id="lead-line-err"></p>
-          </div>
-
-          <div class="field" data-field="topic">
+          <div class="field m-shake-error" data-field="topic">
             <label class="field__label" for="lead-topic">เรื่องที่ต้องการติดต่อ</label>
-            <select class="select" id="lead-topic" name="topic" aria-describedby="lead-topic-err">
+            <select class="select m-focus-glow" id="lead-topic" name="topic" aria-describedby="lead-topic-err">
               <option value="">เลือกเรื่อง</option>
               <option value="booking">นัดหมาย</option>
+              <option value="service-info">สอบถามบริการ</option>
+              <option value="vaccine">วัคซีน</option>
               <option value="checkup-package">ตรวจสุขภาพ</option>
+              <option value="insurance-claim">ประกัน / แฟกซ์เคลม</option>
+              <option value="referral">ส่งต่อโรงพยาบาลกรุงเทพขอนแก่น</option>
               <option value="other">เรื่องอื่น</option>
             </select>
             <p class="field__error" id="lead-topic-err"></p>
           </div>
 
-          <div class="field" data-field="message">
-            <label class="field__label" for="lead-message">ข้อความ (ไม่บังคับ)</label>
-            <p class="field__hint" id="lead-message-hint">กรุณาอย่าใส่อาการหรือประวัติการรักษา เจ้าหน้าที่จะสอบถามเองเมื่อติดต่อกลับ</p>
-            <textarea class="textarea" id="lead-message" name="message" maxlength="1000" aria-describedby="lead-message-hint lead-message-err"></textarea>
-            <p class="field__error" id="lead-message-err"></p>
+          <div class="field m-shake-error" data-field="name">
+            <label class="field__label" for="lead-name">ชื่อ – นามสกุล</label>
+            <input class="input m-focus-glow" id="lead-name" name="name" type="text" autocomplete="name" maxlength="100" aria-describedby="lead-name-err">
+            <p class="field__error" id="lead-name-err"></p>
           </div>
 
-          <div class="field" data-field="consent_pdpa">
+          <div class="field m-shake-error" data-field="phone">
+            <label class="field__label" for="lead-phone">เบอร์โทรศัพท์</label>
+            <p class="field__hint" id="lead-phone-hint">กรอกเบอร์โทรหรือ LINE ID อย่างน้อยหนึ่งช่อง</p>
+            <input class="input m-focus-glow" id="lead-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" aria-describedby="lead-phone-hint lead-phone-err">
+            <p class="field__error" id="lead-phone-err"></p>
+          </div>
+
+          <div class="field m-shake-error" data-field="line_id">
+            <label class="field__label" for="lead-line">LINE ID</label>
+            <input class="input m-focus-glow" id="lead-line" name="line_id" type="text" autocomplete="off" maxlength="50" aria-describedby="lead-line-err">
+            <p class="field__error" id="lead-line-err"></p>
+          </div>
+
+          <div class="field m-shake-error" data-field="consent_pdpa">
             <label class="check check--consent">
               <input type="checkbox" name="consent_pdpa" id="lead-consent" aria-describedby="lead-consent-err">
               <span>ยินยอมให้คลินิกใช้ชื่อและช่องทางติดต่อนี้ เพื่อติดต่อกลับเรื่องที่สอบถาม ตาม <a href="../privacy/">ประกาศความเป็นส่วนตัว</a></span>
@@ -103,18 +104,20 @@
             <p class="field__error" id="lead-consent-err"></p>
           </div>
 
-          <div class="notice notice--warning fallback" role="alert" tabindex="-1" hidden>
+          <div class="notice notice--warning fallback" data-mode="api" role="alert" tabindex="-1" hidden>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
             <p><strong>ส่งไม่สำเร็จ ระบบขัดข้องชั่วคราว</strong> ข้อมูลที่กรอกยังอยู่ กดส่งอีกครั้งได้ หรือโทร <a href="tel:0962932888">096-293-2888</a> / <a class="line-send" data-form="lead-form" href="https://line.me/R/ti/p/@bknmuk" rel="noopener">ส่งข้อความทาง LINE @bknmuk</a></p>
           </div>
-          <p class="notice notice--info rate-limit" role="status" hidden>ส่งถี่เกินไป กรุณาลองใหม่ในอีก 1 นาที</p>
+          <p class="notice notice--info rate-limit" data-mode="api" role="status" hidden>ส่งถี่เกินไป กรุณาลองใหม่ในอีก 1 นาที</p>
 
-          <button class="btn btn--primary btn--block" type="submit">ส่งให้คลินิกติดต่อกลับ</button>
-          <a class="btn btn--line btn--block line-send" data-form="lead-form" href="https://line.me/R/ti/p/@bknmuk" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.6-.7L3 21l1.6-4.4A8 8 0 0 1 3 11.5 8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></svg>ส่งข้อความทาง LINE @bknmuk</a>
-          <p class="field__hint line-hint">เปิดแอป LINE พร้อมข้อความที่กรอกไว้ แล้วกดส่งในแอป</p>
+          <button class="btn btn--primary btn--block m-ripple m-jelly" type="submit" data-mode="api">ส่งให้คลินิกติดต่อกลับ</button>
+          <a class="btn btn--line btn--block line-send m-ripple m-jelly" id="line-main" data-form="lead-form" href="https://line.me/R/ti/p/@bknmuk" target="_blank" rel="noopener"><svg class="m-line-bubble" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.6-.7L3 21l1.6-4.4A8 8 0 0 1 3 11.5 8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></svg>ส่งข้อความทาง LINE @bknmuk</a>
+          <p class="field__hint line-hint">เปิดแอป LINE พร้อมข้อมูลที่เลือกไว้ ข้อมูลจะถึงคลินิกเมื่อคุณกดส่งในแอป LINE</p>
+          <p class="notice notice--info" id="line-note" role="status" tabindex="-1" hidden>กดส่งในแอป LINE เพื่อส่งข้อความ เจ้าหน้าที่จะตอบกลับทาง LINE</p>
+          <a class="btn btn--outline btn--block m-ripple m-jelly" id="call-main" href="tel:0962932888"><svg class="m-phone-ring" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>โทร 096-293-2888</a>
         </form>
 
-        <div id="lead-done" class="card form-done" hidden>
+        <div id="lead-done" class="card form-done" data-mode="api" hidden>
           <div class="notice notice--success" role="status">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>
             <div>

@@ -1,7 +1,7 @@
 /* forms.js — shared form behaviour for the contact and booking pages.
    Field errors in words (never colour alone), an error summary that takes focus,
    the phone + LINE fallback block when the API is down, and the 60 s pause after a 429.
-   Needs validate.js. Owner: Claude (frontend). Tasks: T-203, T-204. */
+   Needs validate.js. Owner: Claude (frontend). Tasks: T-203, T-204, T-209 (LINE hand-off pages use showErrors too). */
 (function (root) {
   "use strict";
   var V = root.BKNValidate;
@@ -22,6 +22,7 @@
   /* errors: { fieldName: code } from validate.js, or { field: textMessage } with text=true */
   function showErrors(form, errors, text) {
     clearErrors(form);
+    void form.offsetWidth;                                 // restart the m-shake-error animation on every try
     var names = Object.keys(errors);
     if (!names.length) return false;
     var summary = form.querySelector(".error-summary");

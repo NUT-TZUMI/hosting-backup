@@ -1,15 +1,27 @@
 /* api.js — the only place the site talks to the backend (/api/v1, docs/openapi.yaml v0.2).
-   Until Codex's API exists (T-104), it answers from site/mock/*.json, which follow the contract shapes.
-   Real mode: set window.BKN_API_BASE = "https://<api host>/api/v1" before this script (deploy config, Codex).
-   Test scenarios in mock mode: add ?mock=offline | 409 | 429 | 500 | empty to the page address.
-   Owner: Claude (frontend). Tasks: T-203, T-204. */
+   Three modes (T-209):
+     "off"  (default) no backend is configured: the booking and contact pages hand the request to LINE @bknmuk
+            and the phone, and nothing here is called.
+     "live" a real API base is set, either <meta name="bkn-api-base" content="https://<api host>/api/v1">
+            or window.BKN_API_BASE before this script (deploy config).
+     "mock" tests only: no real base and ?mock=<scenario> in the page address. Answers come from site/mock/*.json.
+            Scenarios: 1 (normal) | offline | 409 | 429 | 500 | empty. Never active on a normal visit.
+   Owner: Claude (frontend). Tasks: T-203, T-204, T-209. */
 (function (root) {
   "use strict";
   var script = document.currentScript;
   var MOCK_BASE = new URL("../../mock/", script ? script.src : root.location.href).href;
-  var BASE = typeof root.BKN_API_BASE === "string" && root.BKN_API_BASE ? root.BKN_API_BASE.replace(/\/$/, "") : "";
-  var MOCK = !BASE;
-  var scenario = MOCK ? new URLSearchParams(root.location.search).get("mock") : null;
+  function configuredBase() {
+    var meta = document.querySelector('meta[name="bkn-api-base"]');
+    var value = typeof root.BKN_API_BASE === "string" && root.BKN_API_BASE.trim() ? root.BKN_API_BASE
+      : (meta && meta.getAttribute("content") || "");
+    value = String(value).trim();
+    return /^https:\/\/[^\s]+$/i.test(value) ? value.replace(/\/$/, "") : "";
+  }
+  var BASE = configuredBase();
+  var scenario = BASE ? null : new URLSearchParams(root.location.search).get("mock");
+  var MOCK = !BASE && !!scenario;
+  var MODE = BASE ? "live" : (MOCK ? "mock" : "off");
   var TIMEOUT_MS = 15000;
   var LANG = root.BKNText ? root.BKNText.lang : "th";   // i18n.js: page language, sent as Accept-Language (T-207)
 
@@ -36,6 +48,7 @@
   }
 
   function call(method, path, body) {
+    if (!BASE) return Promise.reject(new ApiError(0, null));   // "off" mode never talks to a server
     var ctrl = typeof AbortController === "function" ? new AbortController() : null;
     var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, TIMEOUT_MS) : null;
     return fetch(BASE + path, {
@@ -75,6 +88,8 @@
   }
 
   var api = {
+    mode: MODE,
+    enabled: MODE !== "off",
     isMock: MOCK,
     ApiError: ApiError,
     isFallback: isFallback,
