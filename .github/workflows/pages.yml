@@ -18,7 +18,11 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - run: mkdir _site && cp -r index.html colorectal-risk-quiz _site/
+      # T-106: publish the new site under /site/ next to the existing backup page and quiz (their URLs stay the same).
+      # Tests, docs and the design-system tool scripts are not published.
+      - run: |
+          mkdir _site && cp -r index.html colorectal-risk-quiz _site/
+          rsync -a --exclude 'tests/' --exclude 'DESIGN.md' --exclude 'design-system/tools/' --exclude 'mock/README.md' site/ _site/site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

@@ -28,9 +28,18 @@ jobs:
         id: tests
         if: "!cancelled() && steps.audit.outcome != 'skipped'"
         run: python -m unittest discover -s tests -v
+      - name: Frontend checks (T-107)
+        id: frontend
+        if: "!cancelled() && steps.audit.outcome != 'skipped'"
+        run: |
+          python site/design-system/tools/check_contrast.py
+          python -m unittest discover -s site/tests -p 'test_*.py' -v
+          npm install --no-save --no-audit --no-fund --prefix "$RUNNER_TEMP/jsdom" jsdom@25.0.1
+          JSDOM_PATH="$RUNNER_TEMP/jsdom/node_modules/jsdom" node --test site/tests/*.test.js
       - name: Report on the PR checks tab
         if: always()
         run: |
           echo '### Clinic repository checks' >> "$GITHUB_STEP_SUMMARY"
           echo 'Repository and OpenAPI — ${{ steps.audit.outcome }}' >> "$GITHUB_STEP_SUMMARY"
           echo 'Regression tests — ${{ steps.tests.outcome }}' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Frontend checks — ${{ steps.frontend.outcome }}' >> "$GITHUB_STEP_SUMMARY"
