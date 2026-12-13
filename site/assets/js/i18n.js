@@ -117,7 +117,7 @@
       slot_taken: "ເວລານີ້ມີຄົນຈອງແລ້ວ ກະລຸນາເລືອກເວລາໃໝ່",
       at_time: "{date} ເວລາ {time} ໂມງ",
       mode_clinic_telemedicine: "ພົບທ່ານໝໍຜ່ານວິດີໂອ (Telemedicine) ທີ່ຄລີນິກມຸກດາຫານ",
-      mode_clinic_telemedicine_where: "ຄລີນິກໃນຕົວເມືອງມຸກດາຫານ ຖະໜົນພິທັກພະນົມເຂດ",
+      mode_clinic_telemedicine_where: "Bangkok Khon Kaen Clinic, Mukdahan Branch ຖະໜົນພິທັກພະນົມເຂດ ຕົວເມືອງມຸກດາຫານ",
       mode_clinic_telemedicine_travel: "ບໍ່ຕ້ອງ ມາທີ່ຄລີນິກໃນຕົວເມືອງມຸກດາຫານ",
       mode_clinic_telemedicine_what: "ມາທີ່ຄລີນິກ ແລ້ວພົບທ່ານໝໍຜ່ານວິດີໂອ (Telemedicine)",
       mode_hospital_in_person: "ໄປພົບທ່ານໝໍທີ່ໂຮງໝໍກຸງເທບຂອນແກ່ນ",

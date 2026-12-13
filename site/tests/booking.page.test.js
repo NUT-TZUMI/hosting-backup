@@ -198,7 +198,7 @@ test("API: plain service: no route step; full slots are disabled; booking ends p
   assert.ok(!("visit_mode" in sent));
   assert.ok(!("note" in sent), "no free text");
   assert.strictEqual(sent.phone, "0812345678");
-  assert.strictEqual(sent.consent_version, "privacy-bkn-2026-12-13");
+  assert.strictEqual(sent.consent_version, "privacy-bkn-2026-12-13b");
   assert.match(d.getElementById("done-ref").textContent, /^MOCK-[A-Z0-9]{5}$/, "mock reference only under ?mock=");
   assert.match(d.getElementById("booking-done").textContent, /รอยืนยัน/);
   assert.doesNotMatch(d.getElementById("booking-done").textContent, /ยืนยันแล้ว/);

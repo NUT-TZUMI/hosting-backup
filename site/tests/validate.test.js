@@ -56,7 +56,7 @@ test("booking: plain service needs no visit_mode and never sends one (nor a note
   assert.deepStrictEqual(r.errors, {});
   assert.ok(!("visit_mode" in r.payload) && !("note" in r.payload));
   assert.strictEqual(r.payload.preferred_language, "th");
-  assert.strictEqual(r.payload.consent_version, "privacy-bkn-2026-12-13");
+  assert.strictEqual(r.payload.consent_version, "privacy-bkn-2026-12-13b");
 });
 
 test("booking: routed service requires a supported visit_mode", () => {

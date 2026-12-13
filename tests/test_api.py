@@ -78,9 +78,16 @@ class ApiTest(unittest.TestCase):
     def booking(self, **extra):
         slot = self.first_slot(extra.pop("service", "mock-general"))
         body = dict(service_id=slot["service_id"], slot_start=slot["start"], name=SECRET_NAME, phone=SECRET_PHONE,
-                    consent_pdpa=True, consent_version="privacy-bkn-2026-12-13")
+                    consent_pdpa=True, consent_version="privacy-bkn-2026-12-13b")
         body.update(extra)
         return body
+
+    def test_consent_versions_current_and_previous_notice(self):
+        """T-218 changed the privacy notice (it names WhatsApp): the new id is accepted, the first text still is
+        (a page cached before the change), anything else is refused."""
+        for version, ok in (("privacy-bkn-2026-12-13b", True), ("privacy-bkn-2026-12-13", True), ("privacy-draft-v0", False)):
+            st, _, _ = self.call("POST", "/api/v1/bookings", body=self.booking(consent_version=version))
+            self.assertEqual(st == 201, ok, (version, st))
 
     # ---------- GET ----------
     def test_health_and_services(self):

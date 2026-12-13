@@ -39,7 +39,7 @@ REF_ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ"  # no 0/O, 1/I: easy to read o
 @dataclass
 class Settings:
     db_path: str = "data/private/bkn.sqlite"
-    consent_versions: tuple = ("privacy-bkn-2026-12-13",)
+    consent_versions: tuple = ("privacy-bkn-2026-12-13b", "privacy-bkn-2026-12-13")  # b: notice names WhatsApp (T-218); the first text stays valid for pages cached before it
     allowed_origins: tuple = ()
     rate_limit: int = 5            # write requests (POST) per client ...
     rate_window: int = 600         # ... per this many seconds

@@ -662,3 +662,7 @@ application, as built, in Thai (and the EN / LO pages if they are to be publishe
 | Booking, contact, privacy pages | `site/booking/`, `site/contact/`, `site/privacy/` | No prices or promotions. |
 
 If the office asks for changes, change the Thai page first, then EN / LO, and update this table.
+
+On launch day, run `python3 tests/check_launch.py YYYY-MM-DD`: it fails when the review figure is more than 30 days old.
+The consent id is `privacy-bkn-2026-12-13b` since the notice named WhatsApp (T-218); the API still accepts the first id
+for pages cached before that change (`api/app.py`, `BKN_CONSENT_VERSIONS`).

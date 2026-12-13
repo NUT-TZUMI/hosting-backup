@@ -18,7 +18,7 @@
   var TOPICS = ["booking", "service-info", "vaccine", "checkup-package", "insurance-claim", "referral", "other"];
   var API_TOPICS = ["booking", "checkup-package", "other"];
   var VISIT_MODES = ["hospital_in_person", "clinic_telemedicine"];
-  var CONSENT_VERSION = "privacy-bkn-2026-12-13";      // id of the privacy notice text on site/privacy/ (sent with consent)
+  var CONSENT_VERSION = "privacy-bkn-2026-12-13b";      // id of the privacy notice text on site/privacy/ (sent with consent)
   /* services the clinic itself offers (content/copy.*.md, facts-ledger F-20..F-34; telemedicine: clinic Facebook
      banner 19 May 2026); emergencies are not booked: they call 1669 */
   var SERVICES = ["general", "checkup", "vaccine", "lab", "consult", "anti-ageing", "telemedicine", "insurance-claim", "referral", "other"];
