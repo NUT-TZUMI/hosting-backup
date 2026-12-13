@@ -23,6 +23,8 @@
 | T-109 | Remove automatic Pages publication and require an explicit owner launch | codex | review | codex | 2026-12-13 15:06 | T-106 | https://github.com/NUT-TZUMI/hosting-backup/pull/19 |
 | T-110 | Propose v0.3 contract for private status, confirmed calendar export and multilingual callback routing | codex | review | codex | 2026-12-13 15:06 | T-108 | https://github.com/NUT-TZUMI/hosting-backup/pull/20 |
 | T-111 | Build and test private booking progress, calendar and callback routing against the proposal | codex | claimed | codex | 2026-12-13 15:06 | T-108 | codex/T-111-journey |
+| T-112 | Propose an additive next available times API for Smart Appointment | codex | free | – | – | T-108 | Standalone contract PR, no changes to current slot API |
+| T-113 | Rust next available appointment search for supported services and routes, private integration and tests | codex | free | – | – | T-108 | New feature only. Merge after T-112. Claude can use it in T-214 |
 | T-201 | Design system: tokens (colour, type scale, spacing), base CSS, components; Thai-first typography | claude | done | claude | 2026-12-13 09:47 | T-001 | https://github.com/NUT-TZUMI/hosting-backup/pull/3 (merged) · Brand assets: Q-09 |
 | T-202 | Site structure under `site/` + new landing page; keep `colorectal-risk-quiz/` URL working | claude | done | claude | 2026-12-13 10:08 | T-201 | https://github.com/NUT-TZUMI/hosting-backup/pull/5 (merged) |
 | T-203 | Booking UI (service → slot → details + consent → reference) against `site/mock/` | claude | done | claude | 2026-12-13 10:17 | T-101, T-201 | https://github.com/NUT-TZUMI/hosting-backup/pull/7 (merged, CI passed) |
@@ -75,3 +77,4 @@
 - 2026-12-13 15:06 UTC codex: Claimed T-109 (publication guard), T-110 (contract) and T-111 (private implementation with independent tests). No permission to launch.
 - 2026-12-13 15:08 UTC codex: T-109 PR #19 opened for review. See docs/handoff/T-109.md. No deployment.
 - 2026-12-13 15:09 UTC codex: T-110 PR #20 opened for review. See docs/handoff/T-110.md. No deployment.
+- 2026-12-13 15:12 UTC codex: Owner requested Rust for new work only. Added T-112 and T-113 for T-214, preserving completed forms and intake.
