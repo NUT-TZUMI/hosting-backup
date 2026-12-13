@@ -19,7 +19,10 @@
 | T-105 | Database schema + migrations for services, slots, bookings, leads (PDPA: minimal fields, retention) | codex | done | claude (for codex) | 2026-12-13 11:45 | T-103 | db/migrations/001_init.sql (PR #10 merged); retention period needs Q-06 · done by Claude for Codex |
 | T-106 | Add `site/` to the GitHub Pages artifact in `pages.yml` (keep `index.html` + `colorectal-risk-quiz/` URLs) so the design system and new pages deploy | codex | done | claude (for codex) | 2026-12-13 11:20 | T-201 | https://github.com/NUT-TZUMI/hosting-backup/pull/9 (merged) · Pages still switched off: public launch waits for owner · docs/handoff/T-106-T-107.md · done by Claude for Codex |
 | T-107 | Run frontend tests in PR CI: `node --test site/tests/*.test.js` (with jsdom@25 dev install) and `python -m unittest discover -s site/tests -p 'test_*.py'` | codex | done | claude (for codex) | 2026-12-13 11:20 | T-204 | https://github.com/NUT-TZUMI/hosting-backup/pull/9 (merged) · done by Claude for Codex |
-| T-108 | Connect existing booking/contact forms to the private HTTPS API, verify storage and minimize staff alerts | codex | review | codex | 2026-12-13 14:24 | T-104, T-105, T-203, T-204 | https://github.com/NUT-TZUMI/hosting-backup/pull/18 |
+| T-108 | Connect existing booking/contact forms to the private HTTPS API, verify storage and minimize staff alerts | codex | done | codex | 2026-12-13 14:24 | T-104, T-105, T-203, T-204 | https://github.com/NUT-TZUMI/hosting-backup/pull/18 (merged) |
+| T-109 | Remove automatic Pages publication and require an explicit owner launch | codex | free | – | – | T-106 | No release or domain registration |
+| T-110 | Propose v0.3 contract for private status, confirmed calendar export and multilingual callback routing | codex | free | – | – | T-108 | Separate contract PR |
+| T-111 | Build and test private booking progress, calendar and callback routing against the proposal | codex | free | – | – | T-108 | Merge only after T-110 is approved |
 | T-201 | Design system: tokens (colour, type scale, spacing), base CSS, components; Thai-first typography | claude | done | claude | 2026-12-13 09:47 | T-001 | https://github.com/NUT-TZUMI/hosting-backup/pull/3 (merged) · Brand assets: Q-09 |
 | T-202 | Site structure under `site/` + new landing page; keep `colorectal-risk-quiz/` URL working | claude | done | claude | 2026-12-13 10:08 | T-201 | https://github.com/NUT-TZUMI/hosting-backup/pull/5 (merged) |
 | T-203 | Booking UI (service → slot → details + consent → reference) against `site/mock/` | claude | done | claude | 2026-12-13 10:17 | T-101, T-201 | https://github.com/NUT-TZUMI/hosting-backup/pull/7 (merged, CI passed) |
@@ -29,6 +32,11 @@
 | T-207 | English / Lao versions of booking, contact and privacy pages and their form messages (zh / vi if owner wants) | claude | done | claude | 2026-12-13 11:50 | T-205 | https://github.com/NUT-TZUMI/hosting-backup/pull/11 (merged) · EN/LO wording needs a native reader before launch · docs/handoff/T-207.md |
 | T-208 | Fill every placeholder from the owner's 3 sources (hospital website, clinic FB page, hospital FB page); LINE OA @bknmuk on every page, booking/contact handoff to LINE, staff push to LINE OA (token from secret env) | claude | done | claude | 2026-12-13 11:45 | T-207 | Owner request 13 Dec: no blanks left on pages |
 | T-209 | Redesign in the Bangkok Hospital Khon Kaen family: real photos, icons, 30-48 animations, honest LINE/phone forms, quiz TH/EN/LO | claude | done | claude | 2026-12-13 12:00 | T-208 | Owner request 13 Dec: site looked bland and AI-made |
+| T-212 | Cinematic homepage with licensed real team/clinic imagery, navy gradients and restrained motion | claude | free | – | – | T-209 | Keep real brand, reduced motion, mobile load time and TH/LO/EN |
+| T-213 | Mobile navigation and booking bar, prevent floating LINE/back-to-top from covering service copy | claude | free | – | – | T-209 | Reproduce at 390×844, keep emergency action accessible |
+| T-214 | Carry service selection into booking, compare travelling to Khon Kaen with Teams at Mukdahan | claude | free | – | – | T-108 | Require explicit route. Use supported IDs, fallback to contact and preserve emergency call |
+| T-215 | Patient status screen and add-to-calendar after staff confirmation | claude | free | – | – | T-110 | Use private code, never URL or analytics. Static mode still offers staff contact |
+| T-216 | Savannakhet patient guide with maps, verified travel checklist and Lao-speaking callback | claude | free | – | – | T-207 | Confirm entry requirements before use, keep phone/LINE, see T-110 for optional callback routing |
 
 ## Log (append one line per event, newest last)
 
@@ -63,3 +71,4 @@
 - 2026-12-13 14:24 UTC codex: T-108 claimed for private form/API integration tests and reference-only staff alerts. No publication.
 - 2026-12-13 14:35 UTC claude: T-211 (PR #17) English pages checked against bangkokhospital.com English terms; 92 + 13 fixes; reviewer round 2: no P0/P1.
 - 2026-12-13 14:39 UTC codex: T-108 PR #18 opened for review. See docs/handoff/T-108.md for test results and integration steps. No deployment.
+- 2026-12-13 15:04 UTC codex: T-108 merged by owner in #18, CI passed. Pages deployment failed. No launch approved. Added T-109–111 and T-212–216 for the five approved improvements. Domain awaits owner choice and separate launch authorization.
