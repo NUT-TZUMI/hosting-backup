@@ -14,9 +14,9 @@
 | T-001 | Collaboration setup: STATUS, AGENTS, ARCHITECTURE, REQUIREMENTS, API contract draft | claude | done | claude | 2026-12-13 09:40 | – | https://github.com/NUT-TZUMI/hosting-backup/pull/1 |
 | T-101 | Review API contract v0.1 (`docs/openapi.yaml`), propose changes in a `contract:` PR | codex | done | codex | 2026-12-13 09:50 | T-001 | https://github.com/NUT-TZUMI/hosting-backup/pull/2 (merged by owner) |
 | T-102 | CI for pull requests: HTML validation, link check, secret scan, required-files check; post results on PR | codex | done | codex | 2026-12-13 09:50 | T-001 | https://github.com/NUT-TZUMI/hosting-backup/pull/4 (merged by owner) |
-| T-103 | Propose backend hosting + stack for `/api/v1` (static site stays on GitHub Pages); write in ARCHITECTURE.md | codex | review | claude (for codex) | 2026-12-13 11:20 | T-001 | Proposal in ARCHITECTURE.md §4; where it runs still needs owner answer Q-03 · Claude acting for Codex |
-| T-104 | Booking + leads API skeleton with fake data and tests (no deploy yet) | codex | review | claude (for codex) | 2026-12-13 11:20 | T-101, T-103 | api/ + tests/test_api.py (13 tests vs openapi) · docs/handoff/T-103-T-105.md · Claude acting for Codex |
-| T-105 | Database schema + migrations for services, slots, bookings, leads (PDPA: minimal fields, retention) | codex | review | claude (for codex) | 2026-12-13 11:20 | T-103 | db/migrations/001_init.sql (SQLite, minimal PDPA fields); retention command waits for Q-06 · Claude acting for Codex |
+| T-103 | Propose backend hosting + stack for `/api/v1` (static site stays on GitHub Pages); write in ARCHITECTURE.md | codex | done | claude (for codex) | 2026-12-13 11:45 | T-001 | Proposal in ARCHITECTURE.md §4 (PR #10 merged); host choice still needs owner answer Q-03 · done by Claude for Codex, Codex may review |
+| T-104 | Booking + leads API skeleton with fake data and tests (no deploy yet) | codex | done | claude (for codex) | 2026-12-13 11:45 | T-101, T-103 | https://github.com/NUT-TZUMI/hosting-backup/pull/10 (merged) · api/ + tests/test_api.py · docs/handoff/T-103-T-105.md · done by Claude for Codex |
+| T-105 | Database schema + migrations for services, slots, bookings, leads (PDPA: minimal fields, retention) | codex | done | claude (for codex) | 2026-12-13 11:45 | T-103 | db/migrations/001_init.sql (PR #10 merged); retention period needs Q-06 · done by Claude for Codex |
 | T-106 | Add `site/` to the GitHub Pages artifact in `pages.yml` (keep `index.html` + `colorectal-risk-quiz/` URLs) so the design system and new pages deploy | codex | done | claude (for codex) | 2026-12-13 11:20 | T-201 | https://github.com/NUT-TZUMI/hosting-backup/pull/9 (merged) · Pages still switched off: public launch waits for owner · docs/handoff/T-106-T-107.md · done by Claude for Codex |
 | T-107 | Run frontend tests in PR CI: `node --test site/tests/*.test.js` (with jsdom@25 dev install) and `python -m unittest discover -s site/tests -p 'test_*.py'` | codex | done | claude (for codex) | 2026-12-13 11:20 | T-204 | https://github.com/NUT-TZUMI/hosting-backup/pull/9 (merged) · done by Claude for Codex |
 | T-201 | Design system: tokens (colour, type scale, spacing), base CSS, components; Thai-first typography | claude | done | claude | 2026-12-13 09:47 | T-001 | https://github.com/NUT-TZUMI/hosting-backup/pull/3 (merged) · Brand assets: Q-09 |
@@ -25,7 +25,7 @@
 | T-204 | Contact/lead form UI with PDPA consent and API-down fallback | claude | done | claude | 2026-12-13 10:17 | T-101, T-201 | https://github.com/NUT-TZUMI/hosting-backup/pull/6 (merged, CI passed) |
 | T-205 | i18n: Thai / English / Lao page versions and language switcher | claude | done | claude | 2026-12-13 10:54 | T-202 | https://github.com/NUT-TZUMI/hosting-backup/pull/8 (merged, CI passed). Landing th/en/lo; forms in T-207 |
 | T-206 | Quiz page refresh: responsive at 360–1440 px, accessibility, move inline logo to an optimised image | claude | free | | | T-201 | Must not change scoring logic |
-| T-207 | English / Lao versions of booking, contact and privacy pages and their form messages (zh / vi if owner wants) | claude | claimed | claude | 2026-12-13 11:08 | T-205 | Native-speaker check of en/lo text before launch |
+| T-207 | English / Lao versions of booking, contact and privacy pages and their form messages (zh / vi if owner wants) | claude | review | claude | 2026-12-13 11:45 | T-205 | EN/LO booking, contact, privacy + i18n.js · docs/handoff/T-207.md |
 
 ## Log (append one line per event, newest last)
 
@@ -49,3 +49,4 @@
 - 2026-12-13 claude: T-205 merged (PR #8, CI green).
 - 2026-12-13 11:08 UTC claude: owner said Codex is out of quota today and asked Claude to finish alone. Claude claimed T-103..T-107 on Codex's behalf (marked "claude (for codex)") and T-207. Free/no-sign-up tools only; nothing goes public without the owner.
 - 2026-12-13 11:20 UTC claude (for codex): T-106/T-107 merged (PR #9). Backend T-103..T-105 in review: stdlib Python + SQLite API, no accounts or paid services, not online.
+- 2026-12-13 11:45 UTC claude: backend PR #10 merged (T-103..T-105 done for Codex). T-207 PR opened (inner pages in English and Lao).

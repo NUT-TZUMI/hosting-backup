@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Not launched yet: keep out of search engines until the owner approves going public (and ad approval). Remove at launch. -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0B2A4A">
+  <title>Book a doctor's appointment — Bangkok Khon Kaen Clinic, Mukdahan Branch</title>
+  <meta name="description" content="Request an appointment at Bangkok Khon Kaen Clinic, Mukdahan Branch, Thailand. Choose a service, day and time, and our staff will contact you to confirm.">
+  <link rel="preload" href="../../assets/fonts/NotoSansThaiLooped.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/NotoSansThai.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="alternate" hreflang="th" href="../../booking/">
+  <link rel="alternate" hreflang="en" href="./">
+  <link rel="alternate" hreflang="lo" href="../../lo/booking/">
+  <link rel="alternate" hreflang="x-default" href="../../booking/">
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+</head>
+<body class="has-emergency-bar">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="../" aria-label="Home, Bangkok Khon Kaen Clinic, Mukdahan Branch">
+        <!-- neutral mark until the network approves logo files (REQUIREMENTS Q-09) -->
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </span>
+        <span class="brand__name">Bangkok Khon Kaen Clinic<span>Mukdahan Branch</span></span>
+      </a>
+      <div class="site-header__actions">
+        <ul class="lang-switch" aria-label="Choose language"><li><a href="../../booking/" lang="th" hreflang="th" title="ภาษาไทย">ไทย</a></li><li><a href="./" lang="en" hreflang="en" title="English" aria-current="true">EN</a></li><li><a href="../../lo/booking/" lang="lo" hreflang="lo" title="ພາສາລາວ">ລາວ</a></li></ul>
+        <a class="btn btn--primary" href="tel:+66962932888">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+          Phone<span class="btn__label-long">&nbsp;+66 96 293 2888</span>
+        </a>
+      </div>
+    </div>
+  </header>
+  <div class="draft-banner" id="mock-banner" role="note" hidden>Test mode: the booking system is not open yet. Services and times are sample data, and nothing is really booked.</div>
+  <main id="main">
+    <header class="page-head">
+      <div class="container">
+        <h1>Book a doctor's appointment</h1>
+        <p class="lead">Choose a service and a time that suit you, and our staff will contact you to confirm. You can also call <a href="tel:+66962932888">+66 96 293 2888</a> or message us on <a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">LINE</a> now.</p>
+      </div>
+    </header>
+    <section class="section">
+      <div class="container form-wrap">
+        <noscript>
+          <div class="notice notice--warning"><p><strong>JavaScript is turned off in your browser.</strong> Call +66 96 293 2888 or message us on LINE to book instead.</p></div>
+        </noscript>
+
+        <form id="booking-form" class="card" novalidate>
+          <div class="notice notice--danger error-summary" role="alert" tabindex="-1" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+            <div><p><strong>Please correct the following</strong></p><ul></ul></div>
+          </div>
+
+          <fieldset class="fieldset field" data-field="service_id">
+            <legend><span class="step-num" aria-hidden="true">1</span>Choose a service</legend>
+            <div class="choices" id="service-list"><p class="muted">Loading services…</p></div>
+            <p class="field__hint" id="phone-only" hidden>Booked by phone only (+66 96 293 2888): <span></span></p>
+            <p class="notice notice--info" id="no-online" hidden>No service can be booked online yet. Please call +66 96 293 2888.</p>
+            <p class="field__error"></p>
+          </fieldset>
+
+          <fieldset class="fieldset field" data-field="visit_mode" id="step-mode" hidden>
+            <legend><span class="step-num" aria-hidden="true">2</span>Choose how to see the doctor</legend>
+            <div class="choices" id="mode-list"></div>
+            <p class="field__error"></p>
+          </fieldset>
+
+          <fieldset class="fieldset field" data-field="slot_start" id="step-time" hidden>
+            <legend><span class="step-num" aria-hidden="true">3</span>Choose a day and time</legend>
+            <div class="field">
+              <label class="field__label" for="booking-date">Date</label>
+              <input class="input" id="booking-date" name="date" type="date">
+            </div>
+            <p class="muted" id="slot-loading" role="status" hidden>Loading free times…</p>
+            <ul class="slots" id="slot-list" aria-label="Times you can book"></ul>
+            <p class="notice notice--info" id="slot-note" hidden>No free times on this day. Choose another day, or <a href="../contact/?topic=booking">ask our staff to call you back to find a time</a>.</p>
+            <p class="field__error"></p>
+          </fieldset>
+
+          <fieldset class="fieldset" id="step-details" hidden>
+            <legend><span class="step-num" aria-hidden="true">4</span>Your contact details</legend>
+            <div class="field" data-field="name">
+              <label class="field__label" for="bk-name">Full name</label>
+              <input class="input" id="bk-name" name="name" type="text" autocomplete="name" maxlength="100" aria-describedby="bk-name-err">
+              <p class="field__error" id="bk-name-err"></p>
+            </div>
+            <div class="field" data-field="phone">
+              <label class="field__label" for="bk-phone">Phone number</label>
+              <input class="input" id="bk-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" aria-describedby="bk-phone-err">
+              <p class="field__error" id="bk-phone-err"></p>
+            </div>
+            <div class="field" data-field="preferred_language">
+              <label class="field__label" for="bk-lang">Language for our reply</label>
+              <select class="select" id="bk-lang" name="preferred_language" aria-describedby="bk-lang-err">
+                <option value="en" selected>English</option>
+                <option value="th" lang="th">ไทย (Thai)</option>
+                <option value="lo" lang="lo">ລາວ (Lao)</option>
+                <option value="zh" lang="zh">中文 (Chinese)</option>
+                <option value="vi" lang="vi">Tiếng Việt (Vietnamese)</option>
+              </select>
+              <p class="field__error" id="bk-lang-err"></p>
+            </div>
+            <div class="field" data-field="note">
+              <label class="field__label" for="bk-note">Note (optional)</label>
+              <p class="field__hint" id="bk-note-hint">Please do not write symptoms or medical history here. The doctor will ask you at the appointment.</p>
+              <textarea class="textarea" id="bk-note" name="note" maxlength="500" aria-describedby="bk-note-hint bk-note-err"></textarea>
+              <p class="field__error" id="bk-note-err"></p>
+            </div>
+            <div class="field" data-field="consent_pdpa">
+              <label class="check check--consent">
+                <input type="checkbox" name="consent_pdpa" id="bk-consent" aria-describedby="bk-consent-err">
+                <span>I agree that the clinic may use this name and phone number to confirm or change my appointment, as described in the <a href="../privacy/">privacy notice</a>.</span>
+              </label>
+              <p class="field__error" id="bk-consent-err"></p>
+            </div>
+          </fieldset>
+
+          <div class="notice notice--warning fallback" role="alert" tabindex="-1" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+            <p><strong>Online booking is not working right now.</strong> What you typed is still here. Try again, or call <a href="tel:+66962932888">+66 96 293 2888</a> / message us on <a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">LINE</a>.</p>
+          </div>
+          <p class="notice notice--info rate-limit" role="status" hidden>Too many tries. Please try again in 1 minute.</p>
+
+          <button class="btn btn--primary btn--block" type="submit">Send appointment request</button>
+        </form>
+
+        <div id="booking-done" class="card form-done" hidden>
+          <h2 class="card__title" tabindex="-1">Appointment request sent</h2>
+          <p class="muted">Reference number</p>
+          <p class="reference" id="done-ref"></p>
+          <dl class="summary-list">
+            <dt>Service</dt><dd id="done-service"></dd>
+            <dt id="done-mode-row" hidden>How you will see the doctor</dt><dd id="done-mode"></dd>
+            <dt>Requested time</dt><dd id="done-time"></dd>
+          </dl>
+          <div class="notice notice--warning" role="status">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7v5l3 2"/></svg>
+            <p><strong>This appointment is not confirmed yet.</strong> Our staff will call or message you to confirm the time. If that time is not free, they will offer you another one.</p>
+          </div>
+          <a class="link-arrow" href="../">Back to the home page</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div class="emergency-bar emergency-bar--fixed" role="region" aria-label="Emergency contact">
+    <p>Emergency in Thailand: call 1669</p>
+    <a class="btn btn--emergency" href="tel:1669">Call 1669</a>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container grid">
+      <div class="span-6">
+        <h2>Bangkok Khon Kaen Clinic, Mukdahan Branch</h2>
+        <p>35 Phithak Phanom Khet Road, Mueang, Mukdahan 49000, Thailand</p>
+      </div>
+      <div class="span-6">
+        <p>Phone <a href="tel:+66962932888">+66 96 293 2888</a> · <a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">LINE</a></p>
+        <p><a href="../contact/">ask the clinic to call you back</a> · <a href="../privacy/">Privacy notice</a></p>
+      </div>
+    </div>
+  </footer>
+  <script src="../../assets/js/i18n.js"></script>
+  <script src="../../assets/js/validate.js"></script>
+  <script src="../../assets/js/api.js"></script>
+  <script src="../../assets/js/forms.js"></script>
+  <script src="../../assets/js/booking.js"></script>
+</body>
+</html>
