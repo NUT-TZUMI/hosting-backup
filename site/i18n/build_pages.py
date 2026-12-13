@@ -77,13 +77,13 @@ STRINGS = {
     'choice__title">บริการให้คำปรึกษา<': ('choice__title">Health consultation<', 'choice__title">ບໍລິການໃຫ້ຄຳປຶກສາ<'),
     'choice__title">เวชศาสตร์ชะลอวัย<': ('choice__title">Anti-aging medicine<', 'choice__title">ເວດສາດຊະລໍຄວາມແກ່<'),
     'choice__title">บริการ Telemedicine (พบแพทย์ผ่านวิดีโอ)<': ('choice__title">Telemedicine (see a doctor by video)<', 'choice__title">ບໍລິການ Telemedicine (ພົບທ່ານໝໍຜ່ານວິດີໂອ)<'),
-    'choice__title">แฟกซ์เคลมประกัน<': ('choice__title">Insurance fax claim<', 'choice__title">ແຟັກເຄລມປະກັນໄພ<'),
+    'choice__title">แฟกซ์เคลมประกัน<': ('choice__title">Insurance fax claim (direct billing)<', 'choice__title">ແຟັກເຄລມປະກັນໄພ<'),
     'choice__title">ส่งต่อโรงพยาบาลกรุงเทพขอนแก่น<': ('choice__title">Referral to Bangkok Hospital Khon Kaen<', 'choice__title">ສົ່ງຕໍ່ໂຮງໝໍກຸງເທບຂອນແກ່ນ<'),
     'choice__title">เรื่องอื่น หรือยังไม่แน่ใจ<': ('choice__title">Something else, or not sure<', 'choice__title">ເລື່ອງອື່ນ ຫຼື ຍັງບໍ່ແນ່ໃຈ<'),
     'อาการฉุกเฉิน เช่น เจ็บหน้าอก หายใจลำบาก หมดสติ ไม่ต้องนัด โทร <a href="tel:1669">1669</a> ทันที': (
         'For an emergency such as chest pain, difficulty breathing or loss of consciousness, do not book: call <a href="tel:1669">1669</a> immediately (in Thailand).',
         'ອາການສຸກເສີນ ເຊັ່ນ ເຈັບໜ້າເອິກ ຫາຍໃຈຍາກ ສະຫຼົບ ບໍ່ຕ້ອງນັດ ໂທ <a href="tel:1669">1669</a> ທັນທີ (ໃນປະເທດໄທ)'),
-    f"บริการที่นัดได้ทางโทรศัพท์ {PHONE_TH}: ": (f"Booked by phone only ({PHONE_INTL}): ", f"ບໍລິການທີ່ນັດທາງໂທລະສັບ {PHONE_INTL}: "),
+    f"บริการที่นัดได้ทางโทรศัพท์ {PHONE_TH}: ": (f"These services can be booked by phone only ({PHONE_INTL}): ", f"ບໍລິການທີ່ນັດທາງໂທລະສັບ {PHONE_INTL}: "),
     f"ตอนนี้ยังไม่มีบริการที่จองออนไลน์ได้ กรุณาโทร {PHONE_TH}": (
         f"No service can be booked online yet. Please call {PHONE_INTL}.", f"ຕອນນີ້ຍັງບໍ່ມີບໍລິການທີ່ຈອງອອນລາຍໄດ້ ກະລຸນາໂທ {PHONE_INTL}"),
     "เลือกวิธีพบแพทย์</legend>": ("Choose how to see the doctor</legend>", "ເລືອກວິທີພົບທ່ານໝໍ</legend>"),
@@ -96,7 +96,7 @@ STRINGS = {
     "กำลังโหลดเวลาว่าง…": ("Loading available times…", "ກຳລັງໂຫຼດເວລາວ່າງ…"),
     'aria-label="เวลาที่จองได้"': ('aria-label="Times you can book"', 'aria-label="ເວລາທີ່ຈອງໄດ້"'),
     'วันนี้ไม่มีเวลาว่าง เลือกวันอื่น หรือ <a href="../contact/?topic=booking">ฝากให้เจ้าหน้าที่ติดต่อกลับเพื่อหาเวลานัด</a>': (
-        'No available times on this day. Choose another day, or <a href="../contact/?topic=booking">ask our staff to call you back to find a time</a>.',
+        'No available times on this day. Choose another day, or <a href="../contact/?topic=booking">ask our staff to contact you to find a time</a>.',
         'ມື້ນີ້ບໍ່ມີເວລາວ່າງ ເລືອກມື້ອື່ນ ຫຼື <a href="../contact/?topic=booking">ຝາກໃຫ້ພະນັກງານຕິດຕໍ່ກັບເພື່ອຫາເວລານັດ</a>'),
     "ข้อมูลสำหรับติดต่อ</legend>": ("Your contact details</legend>", "ຂໍ້ມູນສຳລັບຕິດຕໍ່</legend>"),
     "ภาษาที่สะดวกให้ติดต่อกลับ": ("Language for our reply", "ພາສາທີ່ສະດວກໃຫ້ຕິດຕໍ່ກັບ"),
@@ -130,14 +130,14 @@ STRINGS = {
     ">สอบถามบริการ<": (">Questions about a service<", ">ສອບຖາມບໍລິການ<"),
     ">วัคซีน<": (">Vaccines<", ">ວັກຊີນ<"),
     ">ตรวจสุขภาพ<": (">Health check-up<", ">ກວດສຸຂະພາບ<"),
-    ">ประกัน / แฟกซ์เคลม<": (">Insurance / fax claim<", ">ປະກັນໄພ / ແຟັກເຄລມ<"),
+    ">ประกัน / แฟกซ์เคลม<": (">Insurance / fax claim (direct billing)<", ">ປະກັນໄພ / ແຟັກເຄລມ<"),
     ">ส่งต่อโรงพยาบาลกรุงเทพขอนแก่น<": (">Referral to Bangkok Hospital Khon Kaen<", ">ສົ່ງຕໍ່ໂຮງໝໍກຸງເທບຂອນແກ່ນ<"),
     ">เรื่องอื่น<": (">Something else<", ">ເລື່ອງອື່ນ<"),
     'ยินยอมให้คลินิกใช้ชื่อและช่องทางติดต่อนี้ เพื่อติดต่อกลับเรื่องที่สอบถาม ตาม <a href="../privacy/">ประกาศความเป็นส่วนตัว</a>': (
         'I agree that the clinic may use this name and these contact details to reply to my question, as described in the <a href="../privacy/">privacy notice</a>.',
         'ຂ້ອຍຍິນຍອມໃຫ້ຄລີນິກໃຊ້ຊື່ ແລະ ຊ່ອງທາງຕິດຕໍ່ນີ້ ເພື່ອຕິດຕໍ່ກັບເລື່ອງທີ່ສອບຖາມ ຕາມ <a href="../privacy/">ປະກາດຄວາມເປັນສ່ວນຕົວ</a>'),
     f"<strong>ส่งไม่สำเร็จ ระบบขัดข้องชั่วคราว</strong> ข้อมูลที่กรอกยังอยู่ กดส่งอีกครั้งได้ หรือโทร {TEL_TH} / ": (
-        f"<strong>Not sent: the system is not working right now.</strong> What you typed is still here. Press Send again, or call {TEL} / ",
+        f"<strong>Not sent: the system is not working right now.</strong> What you typed is still here. Press Send again, call {TEL}, or use LINE: ",
         f"<strong>ສົ່ງບໍ່ສຳເລັດ ລະບົບຂັດຂ້ອງຊົ່ວຄາວ</strong> ຂໍ້ມູນທີ່ໃສ່ຍັງຢູ່ ກົດສົ່ງອີກຄັ້ງໄດ້ ຫຼື ໂທ {TEL} / "),
     "ส่งให้คลินิกติดต่อกลับ": ("Ask the clinic to contact me", "ສົ່ງໃຫ້ຄລີນິກຕິດຕໍ່ກັບ"),
     "กดส่งในแอป LINE เพื่อส่งข้อความ เจ้าหน้าที่จะตอบกลับทาง LINE": (

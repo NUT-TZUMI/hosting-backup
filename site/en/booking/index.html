@@ -51,7 +51,7 @@
               <summary aria-label="Menu"><svg class="icon nav-drawer__open" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-bars"/></svg><svg class="icon nav-drawer__close" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-xmark"/></svg></summary>
               <div class="nav-drawer__panel">
                 <nav aria-label="Menu">
-                  <ul class="nav-drawer__list"><li><a href="../"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-house"/></svg><span>Home</span></a></li><li><a href="../booking/"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-calendar-check"/></svg><span>Book an appointment</span></a></li><li><a href=".././#services"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-stethoscope"/></svg><span>Services</span></a></li><li><a href=".././#referral"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-hospital"/></svg><span>Hospital referral</span></a></li><li><a href=".././#lao"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-language"/></svg><span>Patients from Laos</span></a></li><li><a href=".././#visit"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-location-dot"/></svg><span>Getting here</span></a></li><li><a href="../contact/"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-comment-dots"/></svg><span>Ask the clinic to call you back</span></a></li></ul>
+                  <ul class="nav-drawer__list"><li><a href="../"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-house"/></svg><span>Home</span></a></li><li><a href="../booking/"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-calendar-check"/></svg><span>Book an appointment</span></a></li><li><a href=".././#services"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-stethoscope"/></svg><span>Services</span></a></li><li><a href=".././#referral"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-hospital"/></svg><span>Hospital referral</span></a></li><li><a href=".././#lao"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-language"/></svg><span>Patients from Laos</span></a></li><li><a href=".././#visit"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-location-dot"/></svg><span>Getting here</span></a></li><li><a href="../contact/"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-comment-dots"/></svg><span>Ask the clinic to contact you</span></a></li></ul>
                 </nav>
                 <div class="nav-drawer__actions">
                   <a class="btn btn--line btn--block" href="https://line.me/R/ti/p/@bknmuk" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-line"/></svg>Chat on LINE @bknmuk</a>
@@ -111,12 +111,12 @@
               <label class="choice m-ripple"><input type="radio" name="service_id" value="consult" id="svc-consult"><span class="choice__title">Health consultation</span></label>
               <label class="choice m-ripple"><input type="radio" name="service_id" value="anti-ageing" id="svc-anti-ageing"><span class="choice__title">Anti-aging medicine</span></label>
               <label class="choice m-ripple"><input type="radio" name="service_id" value="telemedicine" id="svc-telemedicine"><span class="choice__title">Telemedicine (see a doctor by video)</span></label>
-              <label class="choice m-ripple"><input type="radio" name="service_id" value="insurance-claim" id="svc-insurance-claim"><span class="choice__title">Insurance fax claim</span></label>
+              <label class="choice m-ripple"><input type="radio" name="service_id" value="insurance-claim" id="svc-insurance-claim"><span class="choice__title">Insurance fax claim (direct billing)</span></label>
               <label class="choice m-ripple"><input type="radio" name="service_id" value="referral" id="svc-referral"><span class="choice__title">Referral to Bangkok Hospital Khon Kaen</span></label>
               <label class="choice m-ripple"><input type="radio" name="service_id" value="other" id="svc-other"><span class="choice__title">Something else, or not sure</span></label>
             </div>
             <p class="field__hint">For an emergency such as chest pain, difficulty breathing or loss of consciousness, do not book: call <a href="tel:1669">1669</a> immediately (in Thailand).</p>
-            <p class="field__hint" id="phone-only" data-mode="api" hidden>Booked by phone only (+66 96 293 2888): <span></span></p>
+            <p class="field__hint" id="phone-only" data-mode="api" hidden>These services can be booked by phone only (+66 96 293 2888): <span></span></p>
             <p class="notice notice--info" id="no-online" data-mode="api" hidden>No service can be booked online yet. Please call +66 96 293 2888.</p>
             <p class="field__error"></p>
           </fieldset>
@@ -146,7 +146,7 @@
             <div class="field m-shake-error" data-field="slot_start" data-mode="api">
               <p class="muted" id="slot-loading" role="status" hidden>Loading available times…</p>
               <ul class="slots" id="slot-list" aria-label="Times you can book"></ul>
-              <p class="notice notice--info" id="slot-note" hidden>No available times on this day. Choose another day, or <a href="../contact/?topic=booking">ask our staff to call you back to find a time</a>.</p>
+              <p class="notice notice--info" id="slot-note" hidden>No available times on this day. Choose another day, or <a href="../contact/?topic=booking">ask our staff to contact you to find a time</a>.</p>
               <p class="field__error"></p>
             </div>
           </fieldset>
@@ -231,11 +231,11 @@
       </div>
       <div class="span-4">
         <h2>Contact</h2>
-        <ul class="site-footer__list m-stagger"><li><a href="tel:+66962932888"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-phone"/></svg><span>Phone +66 96 293 2888</span></a></li><li><a href="tel:1719"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-hospital"/></svg><span>Bangkok Hospital Khon Kaen hotline 1719</span></a></li><li><a href="https://line.me/R/ti/p/@bknmuk" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-line"/></svg><span>LINE @bknmuk</span></a></li><li><a href="tel:1669"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-truck-medical"/></svg><span>Emergency in Thailand 1669</span></a></li><li><a href="https://maps.app.goo.gl/CEeWfKvtxEbkavT38" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-map-location-dot"/></svg><span>Open in Google Maps</span></a></li></ul>
+        <ul class="site-footer__list m-stagger"><li><a href="tel:+66962932888"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-phone"/></svg><span>Phone +66 96 293 2888</span></a></li><li><a href="tel:1719"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-hospital"/></svg><span>Bangkok Hospital hotline 1719</span></a></li><li><a href="https://line.me/R/ti/p/@bknmuk" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-line"/></svg><span>LINE @bknmuk</span></a></li><li><a href="tel:1669"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-truck-medical"/></svg><span>Emergency in Thailand 1669</span></a></li><li><a href="https://maps.app.goo.gl/CEeWfKvtxEbkavT38" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-map-location-dot"/></svg><span>Open in Google Maps</span></a></li></ul>
       </div>
       <div class="span-3">
         <h2>Links</h2>
-        <ul class="site-footer__list m-stagger"><li><a class="m-underline-draw" href="../booking/">Book an appointment</a></li><li><a class="m-underline-draw" href="../contact/">Ask the clinic to call you back</a></li><li><a class="m-underline-draw" href="../privacy/">Privacy notice</a></li><li><a class="m-underline-draw" href="https://www.facebook.com/profile.php?id=61561921286725" rel="noopener">Clinic Facebook page</a></li></ul>
+        <ul class="site-footer__list m-stagger"><li><a class="m-underline-draw" href="../booking/">Book an appointment</a></li><li><a class="m-underline-draw" href="../contact/">Ask the clinic to contact you</a></li><li><a class="m-underline-draw" href="../privacy/">Privacy notice</a></li><li><a class="m-underline-draw" href="https://www.facebook.com/profile.php?id=61561921286725" rel="noopener">Clinic Facebook page</a></li></ul>
       </div>
     </div>
     <div class="container site-footer__bottom">
