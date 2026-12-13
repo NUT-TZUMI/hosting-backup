@@ -192,7 +192,8 @@ class App:
 
     def _client(self, environ):
         if self.settings.trust_proxy and environ.get("HTTP_X_FORWARDED_FOR"):
-            return environ["HTTP_X_FORWARDED_FOR"].split(",")[0].strip()
+            # the rightmost entry is the one our own proxy appended; the ones before it are whatever the client sent
+            return environ["HTTP_X_FORWARDED_FOR"].split(",")[-1].strip()
         return environ.get("REMOTE_ADDR", "?")
 
     @staticmethod
@@ -276,7 +277,7 @@ class App:
         lang = body.get("preferred_language", "th")
         if lang not in LANGS:
             raise ApiError("validation_error", "preferred_language")
-        note = _text(body, "note", 500)
+        note = _no_free_text(body, "note", 500)
         mode = body.get("visit_mode")
         if mode is not None and mode not in VISIT_MODES:
             raise ApiError("validation_error", "visit_mode")
@@ -332,7 +333,7 @@ class App:
         line_id = _text(body, "line_id", 50)
         if phone is None and line_id is None:
             raise ApiError("validation_error", "phone")
-        text = _text(body, "message", 1000)
+        text = _no_free_text(body, "message", 1000)
         source = body.get("source_page")
         if source is not None:
             if not isinstance(source, str) or len(source) > 300:
@@ -368,6 +369,15 @@ def _service(r):
 def _one(query, key):
     values = query.get(key) or []
     return values[0].strip() if len(values) == 1 else None
+
+
+def _no_free_text(body, key, max_len):
+    """PDPA: the site collects no symptom or free text. The contract keeps the field, but only absent or blank
+    is accepted, and nothing is stored."""
+    value = _text(body, key, max_len)
+    if value is not None:
+        raise ApiError("validation_error", key)
+    return None
 
 
 def _text(body, key, max_len, required=False):

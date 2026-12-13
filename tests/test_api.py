@@ -214,7 +214,7 @@ class ApiTest(unittest.TestCase):
     def test_leads(self):
         base = dict(name=SECRET_NAME, topic="booking", consent_pdpa=True, consent_version="privacy-bkn-2026-12-13")
         for extra in ({"phone": SECRET_PHONE}, {"line_id": "synthetic.line"},
-                      {"phone": SECRET_PHONE, "line_id": "x", "message": "call me", "source_page": "/contact/?topic=booking&x=1"}):
+                      {"phone": SECRET_PHONE, "line_id": "x", "message": " ", "source_page": "/contact/?topic=booking&x=1"}):
             st, body, _ = self.call("POST", "/api/v1/leads", dict(base, **extra))
             self.assertEqual(st, 201)
             self.check("/leads", "post", 201, body)
@@ -251,6 +251,24 @@ class ApiTest(unittest.TestCase):
             st, body, _ = self.call(method, path)
             self.assertEqual((st, body["error"]["code"]), (404, "not_found"))
 
+    def test_no_free_text_is_accepted_or_stored(self):
+        """PDPA (no symptom free text): note and message are refused unless absent or blank."""
+        st, body, _ = self.call("POST", "/api/v1/bookings", self.booking(note="SYNTHETIC-SYMPTOM"))
+        self.assertEqual((st, body["error"]["code"], body["error"].get("field")), (400, "validation_error", "note"))
+        lead = dict(name=SECRET_NAME, phone=SECRET_PHONE, topic="other", consent_pdpa=True,
+                    consent_version="privacy-bkn-2026-12-13b")
+        st, body, _ = self.call("POST", "/api/v1/leads", dict(lead, message="SYNTHETIC-SYMPTOM"))
+        self.assertEqual((st, body["error"]["code"], body["error"].get("field")), (400, "validation_error", "message"))
+        self.assertEqual(self.call("POST", "/api/v1/leads", dict(lead, message="  "))[0], 201)
+        conn = db.connect(self.settings.db_path)
+        self.assertEqual(conn.execute("SELECT count(*) FROM leads WHERE message IS NOT NULL").fetchone()[0], 0)
+        conn.close()
+
+    def test_rate_limit_keys_on_the_proxy_appended_address(self):
+        self.settings.trust_proxy = True
+        client = self.app._client({"HTTP_X_FORWARDED_FOR": "1.2.3.4, 203.0.113.9", "REMOTE_ADDR": "10.0.0.1"})
+        self.assertEqual(client, "203.0.113.9")
+
     def test_alerts_only_send_generated_references_when_configured(self):
         from queue import Queue
 
@@ -260,13 +278,13 @@ class ApiTest(unittest.TestCase):
             push.assert_not_called()
             os.environ.update(BKN_LINE_CHANNEL_TOKEN="test-token", BKN_LINE_STAFF_TO="test-to")
             with self.assertLogs("bkn.api", level="INFO") as logs:
-                st, booking, _ = self.call("POST", "/api/v1/bookings", self.booking(note="SYNTHETIC-NOTE"))
+                st, booking, _ = self.call("POST", "/api/v1/bookings", self.booking())
                 self.assertEqual(st, 201)
                 ref = booking["reference"]
                 self.assertEqual(sent.get(timeout=2), ("test-token", "test-to", f"คำขอนัดใหม่ (รอยืนยัน) {ref}", ref))
                 st, lead, _ = self.call("POST", "/api/v1/leads", dict(
                     name=SECRET_NAME, phone=SECRET_PHONE, line_id="synthetic.line", topic="checkup-package",
-                    message="SYNTHETIC-MESSAGE", consent_pdpa=True, consent_version="privacy-bkn-2026-12-13"))
+                    consent_pdpa=True, consent_version="privacy-bkn-2026-12-13b"))
                 self.assertEqual(st, 201)
                 ident = lead["id"]
                 self.assertEqual(sent.get(timeout=2), ("test-token", "test-to", f"คำขอติดต่อกลับใหม่ {ident}", ident))

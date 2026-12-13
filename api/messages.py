@@ -29,9 +29,9 @@ MESSAGES = {
         "lo": "ສົ່ງເລື້ອຍເກີນໄປ ກະລຸນາລອງໃໝ່ໃນອີກໜຶ່ງນາທີ",
     },
     "server_error": {
-        "th": "ระบบขัดข้องชั่วคราว กรุณาโทรหรือทัก LINE คลินิก",
-        "en": "Something went wrong. Please call or message the clinic on LINE.",
-        "lo": "ລະບົບຂັດຂ້ອງຊົ່ວຄາວ ກະລຸນາໂທ ຫຼື ທັກ LINE ຄລີນິກ",
+        "th": "ระบบขัดข้องชั่วคราว กรุณาโทร หรือทัก LINE หรือ WhatsApp ของคลินิก",
+        "en": "Something went wrong. Please call the clinic or message it on LINE or WhatsApp.",
+        "lo": "ລະບົບຂັດຂ້ອງຊົ່ວຄາວ ກະລຸນາໂທ ຫຼື ທັກ LINE ຫຼື WhatsApp ຄລີນິກ",
     },
 }
 

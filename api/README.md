@@ -62,6 +62,11 @@ Services are added in code for now (`db.add_service`); real services and opening
 - Errors use the contract codes with messages in th / en / lo (zh and vi fall back to Thai, as the contract says).
 - Staff notifications contain only the event label and generated reference. Staff use the private queue to look up contact details.
 
+- No free text (PDPA, no symptoms): `note` (bookings) and `message` (leads) stay in the contract, but only an absent or
+  blank value is accepted; anything else is a 400 `validation_error` for that field, and nothing is stored (T-219).
+- Rate limit key: with `BKN_TRUST_PROXY` on, the rightmost `X-Forwarded-For` entry (the one your own proxy adds);
+  the entries before it come from the client and are never trusted.
+
 ## Before it goes online (owner decisions)
 Q-03 where it runs · Q-04 real services and hours · Q-05 where staff get new bookings · Q-06 how long data is kept.
 Use a production WSGI service behind managed HTTPS. The built-in server is for local testing only.
