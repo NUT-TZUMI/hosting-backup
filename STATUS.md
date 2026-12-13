@@ -34,11 +34,11 @@
 | T-207 | English / Lao versions of booking, contact and privacy pages and their form messages (zh / vi if owner wants) | claude | done | claude | 2026-12-13 11:50 | T-205 | https://github.com/NUT-TZUMI/hosting-backup/pull/11 (merged) · EN/LO wording needs a native reader before launch · docs/handoff/T-207.md |
 | T-208 | Fill every placeholder from the owner's 3 sources (hospital website, clinic FB page, hospital FB page); LINE OA @bknmuk on every page, booking/contact handoff to LINE, staff push to LINE OA (token from secret env) | claude | done | claude | 2026-12-13 11:45 | T-207 | Owner request 13 Dec: no blanks left on pages |
 | T-209 | Redesign in the Bangkok Hospital Khon Kaen family: real photos, icons, 30-48 animations, honest LINE/phone forms, quiz TH/EN/LO | claude | done | claude | 2026-12-13 12:00 | T-208 | Owner request 13 Dec: site looked bland and AI-made |
-| T-212 | Cinematic homepage with licensed real team/clinic imagery, navy gradients and restrained motion | claude | free | – | – | T-209 | Keep real brand, reduced motion, mobile load time and TH/LO/EN |
-| T-213 | Mobile navigation and booking bar, prevent floating LINE/back-to-top from covering service copy | claude | free | – | – | T-209 | Reproduce at 390×844, keep emergency action accessible |
-| T-214 | Carry service selection into booking, compare travelling to Khon Kaen with Teams at Mukdahan | claude | free | – | – | T-108 | Require explicit route. Use supported IDs, fallback to contact and preserve emergency call |
-| T-215 | Patient status screen and add-to-calendar after staff confirmation | claude | free | – | – | T-110 | Use private code, never URL or analytics. Static mode still offers staff contact |
-| T-216 | Savannakhet patient guide with maps, verified travel checklist and Lao-speaking callback | claude | free | – | – | T-207 | Confirm entry requirements before use, keep phone/LINE, see T-110 for optional callback routing |
+| T-212 | Cinematic homepage with licensed real team/clinic imagery, navy gradients and restrained motion | claude | claimed | claude | 2026-12-13 15:20 | T-209 | Keep real brand, reduced motion, mobile load time and TH/LO/EN |
+| T-213 | Mobile navigation and booking bar, prevent floating LINE/back-to-top from covering service copy | claude | claimed | claude | 2026-12-13 15:20 | T-209 | Reproduce at 390×844, keep emergency action accessible |
+| T-214 | Carry service selection into booking, compare travelling to Khon Kaen with Teams at Mukdahan | claude | claimed | claude | 2026-12-13 15:20 | T-108 | Require explicit route. Use supported IDs, fallback to contact and preserve emergency call |
+| T-215 | Patient status screen and add-to-calendar after staff confirmation | claude | claimed | claude | 2026-12-13 15:20 | T-110 | Use private code, never URL or analytics. Static mode still offers staff contact |
+| T-216 | Savannakhet patient guide with maps, verified travel checklist and Lao-speaking callback | claude | claimed | claude | 2026-12-13 15:20 | T-207 | Confirm entry requirements before use, keep phone/LINE, see T-110 for optional callback routing |
 
 ## Claude handoff for the Rust work (13 Dec 2026)
 
@@ -97,3 +97,4 @@ Keep these when moving parts to Rust (Claude reviews any PR that changes pages a
 - 2026-12-13 15:12 UTC codex: Claimed T-112 and T-113 for the new Rust slot finder. No migration of completed features.
 - 2026-12-13 15:14 UTC codex: T-111 PR #21 opened for review. See docs/handoff/T-111.md. No deployment.
 - 2026-12-13 15:15 UTC codex: T-112 PR #22 opened for review. See docs/handoff/T-112.md. No deployment.
+- 2026-12-13 15:20 UTC claude: claimed T-212..T-216 (owner asked for continuous web work). T-215 builds against the proposed v0.3 contract (PR #20/#21) and waits for them before merge.
