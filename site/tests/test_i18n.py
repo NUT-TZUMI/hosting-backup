@@ -148,6 +148,33 @@ class I18n(unittest.TestCase):
                 self.assertIsNone(ad_words.search(words), path)
                 self.assertIsNone(uk.search(words), path)
 
+    def test_booking_route_text(self):
+        """T-214: route and ?service= texts exist in th/en/lo, Lao has no Thai, English uses US spelling,
+        and nothing names a tool or price the owner's sources do not give."""
+        js = (SITE / "assets/js/i18n.js").read_text(encoding="utf-8")
+        blocks = dict(re.findall(r"\n    (th|en|lo): \{(.*?)\n    \}", js, re.S))
+        self.assertEqual(sorted(blocks), ["en", "lo", "th"])
+        keys = {lang: dict(re.findall(r'(\w+): "([^"]*)"', body)) for lang, body in blocks.items()}
+        wanted = [f"mode_{m}{part}" for m in ("hospital_in_person", "clinic_telemedicine") for part in ("", "_where", "_travel", "_what")]
+        wanted += ["route_where", "route_travel", "route_what", "route_not_online", "contact_back", "service_picked", "service_not_online"]
+        for lang in ("th", "en", "lo"):
+            for key in wanted:
+                self.assertTrue(keys[lang].get(key, "").strip(), f"{lang}.{key}")
+        for key in wanted:
+            self.assertIsNone(THAI.search(keys["lo"][key]), f"lo.{key}")
+            self.assertTrue(LAO.search(keys["lo"][key]), f"lo.{key}")
+            self.assertIsNone(THAI.search(keys["en"][key]), f"en.{key}")
+            for lang in ("th", "en", "lo"):
+                self.assertNotRegex(keys[lang][key], r"Teams|บาท|฿|ບາດ|\bfree\b|ฟรี|พิเศษ|เท่านั้น|เพียง", f"{lang}.{key}")
+        self.assertNotRegex(" ".join(keys["en"][k] for k in wanted), r"\b(ageing|centre|organisation|programme)\b")
+        self.assertIn("{service}", keys["th"]["service_picked"])
+        for lang in ("en", "lo"):
+            for page in ("booking",):
+                html = (SITE / lang / page / "index.html").read_text(encoding="utf-8")
+                self.assertIn('id="service-picked"', html)
+                self.assertIn('id="step-mode"', html)
+                self.assertIn('href="tel:1669"', html)
+
 
 if __name__ == "__main__":
     unittest.main()

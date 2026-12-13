@@ -1,7 +1,8 @@
 /* line.js — hand a booking or contact request to the clinic's LINE Official Account @bknmuk (T-208, T-209).
    Every link with class "line-send" opens LINE with a message built from the form's fixed choices; the visitor
    presses Send in LINE. Nothing is sent by the website itself. The message never holds free text: only the chosen
-   service / topic, day, time window or slot, name, phone, LINE ID and reply language.
+   service / topic, the route in words (T-214: e.g. "ไปพบแพทย์ที่โรงพยาบาลกรุงเทพขอนแก่น"), day, time window or slot,
+   name, phone, LINE ID and reply language.
    A page registers its form with BKNLine.register(formId, { check, after }): check() validates (errors shown, consent
    ticked) and returns true to go on; after() runs once the link is opened (an honest "press Send in LINE" note).
    Without JavaScript the same links simply open the add-friend page. Owner: Claude (frontend). */
@@ -36,7 +37,7 @@
     if (form.id === "booking-form") {
       rows.push(T.t("line_booking_title"));
       add("line_service", chosen(form, "service_id"));
-      add("line_mode", chosen(form, "visit_mode"));
+      add("line_mode", chosen(form, "visit_mode"));        // route card title, only when a route was chosen
       var slot = chosen(form, "slot_start");
       if (slot) add("line_time", slot);
       else {

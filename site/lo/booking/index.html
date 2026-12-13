@@ -121,9 +121,15 @@
             <p class="field__error"></p>
           </fieldset>
 
-          <fieldset class="fieldset field m-shake-error" data-field="visit_mode" id="step-mode" data-mode="api" data-step="1" hidden>
+          <!-- T-214: ?service=<id> from the home page pre-selects a service (whitelist in validate.js); this note says which -->
+          <p class="notice notice--info" id="service-picked" role="status" hidden><span></span> <a href="#service-list">ປ່ຽນບໍລິການ</a></p>
+          <p class="notice notice--info" id="service-offline" data-mode="api" role="status" hidden><span>ບໍລິການນີ້ຍັງນັດຜ່ານເວັບໄຊບໍ່ໄດ້ ຕິດຕໍ່ທາງ</span> <a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">LINE @bknmuk</a> / <a id="service-offline-contact" href="../contact/?topic=booking">ຝາກໃຫ້ພະນັກງານຕິດຕໍ່ກັບ</a></p>
+
+          <!-- T-214: route for the referral path (and any API service that lists visit_modes): both ways side by side, one must be chosen -->
+          <fieldset class="fieldset field m-shake-error" data-field="visit_mode" id="step-mode" data-step="1" hidden>
             <legend><span class="step-num" aria-hidden="true">2</span>ເລືອກວິທີພົບທ່ານໝໍ</legend>
-            <div class="choices" id="mode-list"></div>
+            <p class="field__hint" id="mode-intro">ສອງທາງນີ້ຕ່າງກັນທີ່ສະຖານທີ່ ແລະ ການເດີນທາງ ເລືອກໜຶ່ງທາງ ພະນັກງານຈະຕອບກັບເພື່ອຢືນຢັນ</p>
+            <div class="choices grid route-compare" id="mode-list"></div>
             <p class="field__error"></p>
           </fieldset>
 

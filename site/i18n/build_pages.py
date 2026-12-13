@@ -86,6 +86,17 @@ STRINGS = {
     f"บริการที่นัดได้ทางโทรศัพท์ {PHONE_TH}: ": (f"These services can be booked by phone only ({PHONE_INTL}): ", f"ບໍລິການທີ່ນັດທາງໂທລະສັບ {PHONE_INTL}: "),
     f"ตอนนี้ยังไม่มีบริการที่จองออนไลน์ได้ กรุณาโทร {PHONE_TH}": (
         f"No service can be booked online yet. Please call {PHONE_INTL}.", f"ຕອນນີ້ຍັງບໍ່ມີບໍລິການທີ່ຈອງອອນລາຍໄດ້ ກະລຸນາໂທ {PHONE_INTL}"),
+    # ---------- booking: T-214 service carried from the home page, route comparison ----------
+    '<a href="#service-list">เปลี่ยนบริการ</a>': ('<a href="#service-list">Change service</a>', '<a href="#service-list">ປ່ຽນບໍລິການ</a>'),
+    "<span>บริการนี้ยังนัดผ่านเว็บไซต์ไม่ได้ ติดต่อทาง</span>": (
+        "<span>This service cannot be booked on the website yet. Contact us on</span>",
+        "<span>ບໍລິການນີ້ຍັງນັດຜ່ານເວັບໄຊບໍ່ໄດ້ ຕິດຕໍ່ທາງ</span>"),
+    '<a id="service-offline-contact" href="../contact/?topic=booking">ฝากให้เจ้าหน้าที่ติดต่อกลับ</a>': (
+        '<a id="service-offline-contact" href="../contact/?topic=booking">ask our staff to contact you back</a>',
+        '<a id="service-offline-contact" href="../contact/?topic=booking">ຝາກໃຫ້ພະນັກງານຕິດຕໍ່ກັບ</a>'),
+    "สองทางนี้ต่างกันที่สถานที่และการเดินทาง เลือกหนึ่งทาง เจ้าหน้าที่จะตอบกลับเพื่อยืนยัน": (
+        "The two options differ in where you go and whether you travel to Khon Kaen. Choose one, and our staff will reply to confirm.",
+        "ສອງທາງນີ້ຕ່າງກັນທີ່ສະຖານທີ່ ແລະ ການເດີນທາງ ເລືອກໜຶ່ງທາງ ພະນັກງານຈະຕອບກັບເພື່ອຢືນຢັນ"),
     "เลือกวิธีพบแพทย์</legend>": ("Choose how to see the doctor</legend>", "ເລືອກວິທີພົບທ່ານໝໍ</legend>"),
     "เลือกวันและเวลา</legend>": ("Choose a day and time</legend>", "ເລືອກມື້ ແລະ ເວລາ</legend>"),
     ">วันที่</label>": (">Date</label>", ">ວັນທີ</label>"),
