@@ -81,5 +81,82 @@ class TapTargets(unittest.TestCase):
         self.assertIn("min-height: var(--tap)", rule)
 
 
+class EnglishCopy(unittest.TestCase):
+    longMessage = False
+
+    def test_home_wording(self):
+        en = read(HOMES["en"])
+        for text in ("A Bangkok Hospital Khon Kaen network clinic with doctor-led care and Lao-speaking staff. "
+                     "Book ahead on LINE, WhatsApp or by phone.",
+                     ">General medical care<", "Vaccines include 4-strain flu, 9-strain HPV and shingles.",
+                     "Healthy-aging and preventive care.", ">Direct billing to insurers (fax claim)<",
+                     "Use your health insurance with participating insurers, subject to your policy terms. "
+                     "Our staff check your coverage before your visit.",
+                     "average from 12 Google Maps reviews (as of", "<p>Good, quick service and friendly staff.</p>"):
+            self.assertIn(text, en, msg=text)
+        self.assertNotIn("by doctors", en)
+        self.assertIn("| 1 | Good, quick service and friendly staff. |", read(ROOT / "docs/sources/reviews.md"))
+
+    def test_one_name_for_direct_billing(self):
+        for page in ("index.html", "booking/index.html", "contact/index.html", "savannakhet/index.html"):
+            html = read(SITE / "en" / page)
+            self.assertNotRegex(html, r"(?i)insurance fax claim|fax claims|fax claim \(direct billing\)", msg=page)
+            self.assertIn("Direct billing to insurers (fax claim)", html, msg=page)
+
+    def test_failure_and_offline_lines(self):
+        booking, contact = read(SITE / "en/booking/index.html"), read(SITE / "en/contact/index.html")
+        strip = lambda h: re.sub(r"<[^>]+>", "", h)
+        self.assertIn("Try again, call +66 96 293 2888, or send the request on LINE @bknmuk or WhatsApp.", strip(booking))
+        self.assertIn("Not sent: the system is down right now. What you typed is still here. Try again, call "
+                      "+66 96 293 2888, or send it on LINE @bknmuk or WhatsApp.", strip(contact))
+        self.assertIn("This service can't be booked online yet. Message us on LINE @bknmuk or WhatsApp, or ask us "
+                      "to call you back.", strip(booking))
+        self.assertIn(">Request received</h2>", contact)
+        for lang in ("", "en/", "lo/"):
+            for page in ("booking", "contact"):
+                fallback = re.search(r'<div class="notice notice--warning fallback".*?</div>',
+                                     read(SITE / f"{lang}{page}/index.html"), re.S).group(0)
+                self.assertNotIn("</a> / <a", fallback, msg=f"{lang}{page}: no slash lists")
+
+    def test_savannakhet_wording(self):
+        html = read(SITE / "en/savannakhet/index.html")
+        self.assertIn("The Thailand–Laos agreement on cross-border traffic covers Mukdahan and Savannakhet and "
+                      "requires a passport at permanent border crossings.", html)
+        self.assertIn("Tell us your insurer and the service you need, and our staff will check what your policy covers.", html)
+        self.assertNotIn("As per your policy terms.", html)
+
+    def test_i18n_plural_and_full(self):
+        js = read(SITE / "assets/js/i18n.js")
+        self.assertIn('retry_in_one: "Try again in 1 second"', js)
+        self.assertIn('full: "(full)"', js)
+        self.assertEqual(js.count("retry_in_one:"), 3)
+        self.assertIn('"retry_in_one"', read(SITE / "assets/js/forms.js"))
+
+
+class HomeFacts(unittest.TestCase):
+    longMessage = False
+
+    def test_no_unsourced_chest_xray_and_no_hours_count(self):
+        for lang, path in HOMES.items():
+            html = read(path)
+            self.assertNotRegex(html, r"(?i)x-ray|เอกซเรย์|ເອັກສະເຣ", msg=lang)
+            self.assertNotIn('data-count-to="12"', html, msg=lang)
+            self.assertNotIn('data-count-to="7"', html, msg=lang)
+            self.assertIn('data-count-to="20"', html, msg=lang)   # minutes from the bridge stays
+
+    def test_hero_has_one_contact_line_with_two_links(self):
+        for lang, path in HOMES.items():
+            html = read(path)
+            line = re.search(r'<p class="hero__contact">.*?</p>', html).group(0)
+            self.assertEqual(len(re.findall(r"<a ", line)), 2, msg=lang)
+            self.assertRegex(line, r'href="tel:(0962932888|\+66962932888)"', msg=lang)
+            self.assertIn('href="https://wa.me/66962932888"', line, msg=lang)
+            hero = html[html.index('<section class="hero'):html.index("</section>", html.index('<section class="hero'))]
+            self.assertEqual(hero.count('class="link-phone'), 2, msg=lang)
+        self.assertIn(">Call</a>", read(HOMES["en"]))
+        css = read(SITE / "assets/css/home.css")
+        self.assertRegex(css, r"\.hero__contact \.link-phone \{[^}]*min-height: var\(--tap\)")
+
+
 if __name__ == "__main__":
     unittest.main()

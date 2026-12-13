@@ -229,7 +229,9 @@ Rules:
 - As built (T-212, "cinematic"): the hero is a navy stage (`.hero--cinema .hero__stage`): one linear gradient navy-950 -> navy-900
   (-> a touch of navy-700 at the far bottom), no blobs, no glass, no blur. The header curve sits on navy-950 on the home page
   (`body.page-home`), so the header band and the hero read as one stage. White display headline, sky-300 kicker with a sun rule,
-  navy-200 lead, white phone link, (T-218) a white "แชท WhatsApp" button beside the green LINE button, an open pill (white 10 % fill + 20 % border). Photo: the clinic team in front of
+  navy-200 lead, (T-219) one white contact line under the LINE button, "โทร หรือ WhatsApp 096-293-2888" / "Call or WhatsApp
+  +66 96 293 2888" / "ໂທ ຫຼື WhatsApp +66 96 293 2888", where "โทร" (tel:) and "WhatsApp" (wa.me) are two underlined 48 px links
+  (`.hero__contact`; T-218 had a separate phone line and WhatsApp line), an open pill (white 10 % fill + 20 % border). Photo: the clinic team in front of
   the clinic (`team-clinic-front.webp`, 60 KB, staff only), in a `figure` with a small caption "ทีมงานของคลินิก" and a navy fade
   at its bottom (and at its left edge on desktop, where it bleeds to the container edge, 5 + 7 columns). The stage ends in the
   signature curve, filled with the services sky and traced with a sky line; the 4 quick tiles rise 32 px (96 px on desktop)
@@ -336,8 +338,8 @@ language chips are pills.
 ### 5.12 Patient impressions (`.reviews`, `.review-card`, T-217)
 - White section right after the services sky and before the first-aid photo band (sky -> white -> photo, so no two sky
   sections touch). `id="reviews"` on all three home pages.
-- Head: h2 "ความประทับใจของผู้รับบริการ" / "What patients say" / "ຄວາມປະທັບໃຈຂອງຜູ້ມາໃຊ້ບໍລິການ"; the rating line "5.0 ★★★★★ จาก 12 รีวิวบน
-  Google Maps (ข้อมูล ณ 13 ธ.ค. 2569)" (EN "as of 13 December 2026", LO "13 ທັນວາ 2026", AD like the Lao guide). The stars are
+- Head: h2 "ความประทับใจของผู้รับบริการ" / "What patients say" / "ຄວາມປະທັບໃຈຂອງຜູ້ມາໃຊ້ບໍລິການ"; the rating line "5.0 ★★★★★ เฉลี่ยจาก 12 รีวิวบน
+  Google Maps (ข้อมูล ณ 13 ธ.ค. 2569)" (EN "average from 12 Google Maps reviews (as of 13 December 2026)" since T-219, LO "13 ທັນວາ 2026", AD like the Lao guide). The stars are
   decorative (`aria-hidden`, amber-700, 6.16:1); screen readers get "คะแนน 5.0 จาก 5" / "Rated 5.0 out of 5" / "ຄະແນນ 5.0 ຈາກ 5".
   Link "อ่านรีวิวทั้งหมดบน Google Maps" to the clinic listing (`rel="noopener"`, same tab). Under the row, one line:
   "ความเห็นจากผู้รับบริการแต่ละราย ประสบการณ์ของแต่ละคนอาจแตกต่างกัน".
@@ -420,13 +422,13 @@ motion.js sets, so the page reads fully without JS. Idle loops are capped at 3 r
 | 22 | `m-ripple` | Hero LINE button, LINE band button, 404 LINE button | Tap |
 | 23 | `m-line-bubble` | "@bknmuk" chat bubble above the LINE band heading | Scroll, once + hover |
 | 24 | `m-typing-dots` | Inside that bubble | Loop, 3 runs |
-| 25 | `m-phone-ring` | Phone icons: header pill, hero phone link (`--loop`, 3 runs), call tile, visit card, 404 | Scroll, once + hover |
+| 25 | `m-phone-ring` | Phone icons: header pill, hero "Call" link (`--loop`, 3 runs), call tile, visit card, 404 | Scroll, once + hover |
 | 26 | `m-map-pin-drop` | Address pin in the visit card | Scroll, once |
 | 27 | `m-clock-tick` | Opening-hours clock in the visit card | Scroll, once + hover |
 | 28 | `m-blink-dot` | Sun dot beside "เปิดทุกวัน 08.00–20.00 น." (utility bar, hero); never claims "open now" | Loop, 3 runs |
 | 29 | `m-calendar-flip` | "นัดหมายทาง LINE" tile icon | Scroll, once + hover |
 | 30 | `m-focus-glow` | Quick tiles (keyboard focus) | Focus |
-| 31 | `m-count-up` | 20 minutes from the bridge; 12 hours a day, 7 days a week (never a phone number) | Scroll, once |
+| 31 | `m-count-up` | 20 minutes from the bridge (never a phone number; T-219 removed the "12 hours a day, 7 days a week" line) | Scroll, once |
 | 32 | `m-badge-pulse` | Hotline 1719 card in the referral band | Loop, 3 runs |
 | 33 | `m-tooltip-pop` | Footer icon-only links | Hover / focus |
 | 34 | `m-sticker-peel` | "@bknmuk" sticker on the QR card; 404 sticker | Scroll, once + hover |
@@ -668,6 +670,31 @@ Privacy and consent:
 
 Tap targets: the visit card's linked values (`a.info-row__value`: phone, LINE, WhatsApp) are `inline-flex` with
 `min-height: var(--tap)`; the source list of the Savannakhet guide gives each item a 44 px row (its links sit inside sentences).
+
+Copy (English wording from the review; Thai / Lao changed only where they had the same problem, no new facts):
+- EN hero lead "A Bangkok Hospital Khon Kaen network clinic with doctor-led care and Lao-speaking staff. Book ahead on LINE,
+  WhatsApp or by phone." (LO lead now names WhatsApp too, like the Thai). "General medical care" (no "by doctors") on the card,
+  the booking choice and the English mock data. Vaccines: "Vaccines include 4-strain flu, 9-strain HPV and shingles."
+  Anti-aging card: "Healthy-aging and preventive care." (US spelling, as the English pages use since T-211; the Thai line is the
+  clinic's own Facebook wording and stays).
+- One English name for the fax-claim service everywhere: "Direct billing to insurers (fax claim)" (home card and meta
+  description, booking choice, contact topic, Savannakhet guide). Card line: "Use your health insurance with participating
+  insurers, subject to your policy terms. Our staff check your coverage before your visit."
+- Reviews: "average from 12 Google Maps reviews" (TH "เฉลี่ยจาก", LO "ສະເລ່ຍຈາກ"); review 1 in English "Good, quick service and
+  friendly staff." (also in `docs/sources/reviews.md`).
+- Health check-up card: the chest X-ray is gone in all three languages; no file in the repo gives a source for it (see
+  `assets/img/SOURCES.md`). The visit card's "12 hours a day, 7 days a week" count-up is gone (it only repeated 08.00-20.00).
+- Booking / contact failure notices and the "can't be booked online yet" line are sentences instead of slash lists:
+  "Try again, call +66 96 293 2888, or send the request on LINE @bknmuk or WhatsApp." / "Not sent: the system is down right
+  now. What you typed is still here. Try again, call +66 96 293 2888, or send it on LINE @bknmuk or WhatsApp." / "This service
+  can't be booked online yet. Message us on LINE @bknmuk or WhatsApp, or ask us to call you back." (`booking.js` joins the links
+  with the new `word_or`, `word_or_last` and `sentence_end` keys in `i18n.js`). The contact page's success heading, shown only
+  after the server answers 2xx, is "Request received".
+- `i18n.js`: "Try again in 1 second" (`retry_in_one`, used by `forms.js` for the last second); a full slot reads
+  "09:00 (full)" / "(เต็ม)" / "(ເຕັມ)".
+- Savannakhet guide (EN): "The Thailand–Laos agreement on cross-border traffic covers Mukdahan and Savannakhet and requires a
+  passport at permanent border crossings." and "Tell us your insurer and the service you need, and our staff will check what
+  your policy covers." (the extra "As per your policy terms." line is gone).
 
 Tests: `site/tests/test_polish.py`, quiz checks in `tests/test_quiz.py` and `site/tests/test_whatsapp.py`.
 

@@ -67,7 +67,8 @@
     button.disabled = true;
     var tick = function () {
       if (left <= 0) { button.disabled = false; button.textContent = label; return; }
-      button.textContent = T().t("retry_in", { n: left });
+      var tx = T();
+      button.textContent = tx.t(left === 1 && tx.has && tx.has("retry_in_one") ? "retry_in_one" : "retry_in", { n: left });   // T-219: "1 second"
       left -= 1;
       setTimeout(tick, 1000);
     };

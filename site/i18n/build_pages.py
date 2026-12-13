@@ -73,14 +73,14 @@ STRINGS = {
     "<b>3</b>ข้อมูลติดต่อ</li>": ("<b>3</b>Your details</li>", "<b>3</b>ຂໍ້ມູນຕິດຕໍ່</li>"),
     "<b>4</b>ส่งคำขอ</li>": ("<b>4</b>Send</li>", "<b>4</b>ສົ່ງຄຳຂໍ</li>"),
     "เลือกบริการ</legend>": ("Choose a service</legend>", "ເລືອກບໍລິການ</legend>"),
-    'choice__title">ตรวจรักษาโรคทั่วไปโดยแพทย์<': ('choice__title">General medical care by doctors<', 'choice__title">ກວດປິ່ນປົວພະຍາດທົ່ວໄປໂດຍທ່ານໝໍ<'),
+    'choice__title">ตรวจรักษาโรคทั่วไปโดยแพทย์<': ('choice__title">General medical care<', 'choice__title">ກວດປິ່ນປົວພະຍາດທົ່ວໄປໂດຍທ່ານໝໍ<'),
     'choice__title">ตรวจสุขภาพ<': ('choice__title">Health check-up<', 'choice__title">ກວດສຸຂະພາບ<'),
     'choice__title">วัคซีนภูมิคุ้มกันโรค<': ('choice__title">Vaccination<', 'choice__title">ວັກຊີນປ້ອງກັນພະຍາດ<'),
     'choice__title">ตรวจทางห้องปฏิบัติการ<': ('choice__title">Laboratory tests<', 'choice__title">ກວດວິເຄາະທາງຫ້ອງທົດລອງ<'),
     'choice__title">บริการให้คำปรึกษา<': ('choice__title">Health consultation<', 'choice__title">ບໍລິການໃຫ້ຄຳປຶກສາ<'),
     'choice__title">เวชศาสตร์ชะลอวัย<': ('choice__title">Anti-aging medicine<', 'choice__title">ເວດສາດຊະລໍຄວາມແກ່<'),
     'choice__title">บริการ Telemedicine (พบแพทย์ผ่านวิดีโอ)<': ('choice__title">Telemedicine (see a doctor by video)<', 'choice__title">ບໍລິການ Telemedicine (ພົບທ່ານໝໍຜ່ານວິດີໂອ)<'),
-    'choice__title">แฟกซ์เคลมประกัน<': ('choice__title">Insurance fax claim (direct billing)<', 'choice__title">ແຟັກເຄລມປະກັນໄພ<'),
+    'choice__title">แฟกซ์เคลมประกัน<': ('choice__title">Direct billing to insurers (fax claim)<', 'choice__title">ແຟັກເຄລມປະກັນໄພ<'),
     'choice__title">ส่งต่อโรงพยาบาลกรุงเทพขอนแก่น<': ('choice__title">Referral to Bangkok Hospital Khon Kaen<', 'choice__title">ສົ່ງຕໍ່ໂຮງໝໍກຸງເທບຂອນແກ່ນ<'),
     'choice__title">เรื่องอื่น หรือยังไม่แน่ใจ<': ('choice__title">Something else, or not sure<', 'choice__title">ເລື່ອງອື່ນ ຫຼື ຍັງບໍ່ແນ່ໃຈ<'),
     'อาการฉุกเฉิน เช่น เจ็บหน้าอก หายใจลำบาก หมดสติ ไม่ต้องนัด โทร <a href="tel:1669">1669</a> ทันที': (
@@ -94,9 +94,12 @@ STRINGS = {
     "<span>บริการนี้ยังนัดผ่านเว็บไซต์ไม่ได้ ติดต่อทาง</span>": (
         "<span>This service can't be booked online yet. Message us on</span>",
         "<span>ບໍລິການນີ້ຍັງນັດຜ່ານເວັບໄຊບໍ່ໄດ້ ຕິດຕໍ່ທາງ</span>"),
-    '<a id="service-offline-contact" href="../contact/?topic=booking">ฝากให้เจ้าหน้าที่ติดต่อกลับ</a>': (
-        '<a id="service-offline-contact" href="../contact/?topic=booking">request a call-back</a>',
-        '<a id="service-offline-contact" href="../contact/?topic=booking">ຝາກໃຫ້ພະນັກງານຕິດຕໍ່ກັບ</a>'),
+    '</a> หรือ <a href="https://wa.me/66962932888" rel="noopener">WhatsApp</a> หรือ <a id="service-offline-contact"': (
+        '</a> or <a href="https://wa.me/66962932888" rel="noopener">WhatsApp</a>, or <a id="service-offline-contact"',
+        '</a> ຫຼື <a href="https://wa.me/66962932888" rel="noopener">WhatsApp</a> ຫຼື <a id="service-offline-contact"'),
+    '<a id="service-offline-contact" href="../contact/?topic=booking">ฝากให้เจ้าหน้าที่ติดต่อกลับ</a></p>': (
+        '<a id="service-offline-contact" href="../contact/?topic=booking">ask us to call you back</a>.</p>',
+        '<a id="service-offline-contact" href="../contact/?topic=booking">ຝາກໃຫ້ພະນັກງານຕິດຕໍ່ກັບ</a></p>'),
     "สองทางนี้ต่างกันที่สถานที่และการเดินทาง เลือกหนึ่งทาง เจ้าหน้าที่จะตอบกลับเพื่อยืนยัน": (
         "The two options differ in where you go and whether you travel to Khon Kaen. Choose one, and our staff will reply to confirm.",
         "ສອງທາງນີ້ຕ່າງກັນທີ່ສະຖານທີ່ ແລະ ການເດີນທາງ ເລືອກໜຶ່ງທາງ ພະນັກງານຈະຕອບກັບເພື່ອຢືນຢັນ"),
@@ -117,9 +120,10 @@ STRINGS = {
     'ยินยอมให้คลินิกใช้ชื่อและเบอร์โทรนี้ เพื่อติดต่อยืนยันหรือเปลี่ยนแปลงนัดหมาย ตาม <a href="../privacy/">ประกาศความเป็นส่วนตัว</a> และให้ส่งคำขอผ่าน LINE หรือ WhatsApp หากใช้ปุ่มเหล่านั้น': (
         'I agree that the clinic may use this name and phone number to confirm or change my appointment, as described in the <a href="../privacy/">privacy notice</a>, and that my request is sent through LINE or WhatsApp if I use those buttons.',
         'ຂ້ອຍຍິນຍອມໃຫ້ຄລີນິກໃຊ້ຊື່ ແລະ ເບີໂທນີ້ ເພື່ອຕິດຕໍ່ຢືນຢັນ ຫຼື ປ່ຽນແປງນັດໝາຍ ຕາມ <a href="../privacy/">ປະກາດຄວາມເປັນສ່ວນຕົວ</a> ແລະ ໃຫ້ສົ່ງຄຳຂໍຜ່ານ LINE ຫຼື WhatsApp ຖ້າໃຊ້ປຸ່ມເຫຼົ່ານັ້ນ'),
-    f"<strong>ระบบนัดออนไลน์ขัดข้องชั่วคราว</strong> ข้อมูลที่กรอกยังอยู่ ลองอีกครั้งได้ หรือโทร {TEL_TH} / ": (
-        f"<strong>Online booking is not working right now.</strong> What you typed is still here. Try again, or call {TEL} / ",
-        f"<strong>ລະບົບນັດອອນລາຍຂັດຂ້ອງຊົ່ວຄາວ</strong> ຂໍ້ມູນທີ່ໃສ່ຍັງຢູ່ ລອງອີກຄັ້ງໄດ້ ຫຼື ໂທ {TEL} / "),
+    f"<strong>ระบบนัดออนไลน์ขัดข้องชั่วคราว</strong> ข้อมูลที่กรอกยังอยู่ ลองอีกครั้ง โทร {TEL_TH} หรือ ": (
+        f"<strong>Online booking is not working right now.</strong> What you typed is still here. Try again, call {TEL}, or ",
+        f"<strong>ລະບົບນັດອອນລາຍຂັດຂ້ອງຊົ່ວຄາວ</strong> ຂໍ້ມູນທີ່ໃສ່ຍັງຢູ່ ລອງອີກຄັ້ງ ໂທ {TEL} ຫຼື "),
+    '</a> หรือ <a class="wa-send" data-form="booking-form" href="https://wa.me/66962932888" rel="noopener">WhatsApp</a></p>': ('</a> or <a class="wa-send" data-form="booking-form" href="https://wa.me/66962932888" rel="noopener">WhatsApp</a>.</p>', '</a> ຫຼື <a class="wa-send" data-form="booking-form" href="https://wa.me/66962932888" rel="noopener">WhatsApp</a></p>'),
     "ส่งคำขอนัด</button>": ("Send appointment request</button>", "ສົ່ງຄຳຂໍນັດ</button>"),
     "กดส่งในแอป LINE หรือ WhatsApp เพื่อส่งคำขอ เจ้าหน้าที่จะตอบกลับเพื่อยืนยันเวลา": (
         "Press Send in LINE or WhatsApp to send your request. Our staff will reply to confirm the time.",
@@ -144,20 +148,22 @@ STRINGS = {
     ">สอบถามบริการ<": (">Questions about a service<", ">ສອບຖາມບໍລິການ<"),
     ">วัคซีน<": (">Vaccines<", ">ວັກຊີນ<"),
     ">ตรวจสุขภาพ<": (">Health check-up<", ">ກວດສຸຂະພາບ<"),
-    ">ประกัน / แฟกซ์เคลม<": (">Insurance / fax claim (direct billing)<", ">ປະກັນໄພ / ແຟັກເຄລມ<"),
+    ">ประกัน / แฟกซ์เคลม<": (">Direct billing to insurers (fax claim)<", ">ປະກັນໄພ / ແຟັກເຄລມ<"),
     ">ส่งต่อโรงพยาบาลกรุงเทพขอนแก่น<": (">Referral to Bangkok Hospital Khon Kaen<", ">ສົ່ງຕໍ່ໂຮງໝໍກຸງເທບຂອນແກ່ນ<"),
     ">เรื่องอื่น<": (">Something else<", ">ເລື່ອງອື່ນ<"),
     'ยินยอมให้คลินิกใช้ชื่อและช่องทางติดต่อนี้ เพื่อติดต่อกลับเรื่องที่สอบถาม ตาม <a href="../privacy/">ประกาศความเป็นส่วนตัว</a> และให้ส่งคำขอผ่าน LINE หรือ WhatsApp หากใช้ปุ่มเหล่านั้น': (
         'I agree that the clinic may use this name and these contact details to reply to my question, as described in the <a href="../privacy/">privacy notice</a>, and that my request is sent through LINE or WhatsApp if I use those buttons.',
         'ຂ້ອຍຍິນຍອມໃຫ້ຄລີນິກໃຊ້ຊື່ ແລະ ຊ່ອງທາງຕິດຕໍ່ນີ້ ເພື່ອຕິດຕໍ່ກັບເລື່ອງທີ່ສອບຖາມ ຕາມ <a href="../privacy/">ປະກາດຄວາມເປັນສ່ວນຕົວ</a> ແລະ ໃຫ້ສົ່ງຄຳຂໍຜ່ານ LINE ຫຼື WhatsApp ຖ້າໃຊ້ປຸ່ມເຫຼົ່ານັ້ນ'),
-    f"<strong>ส่งไม่สำเร็จ ระบบขัดข้องชั่วคราว</strong> ข้อมูลที่กรอกยังอยู่ กดส่งอีกครั้งได้ หรือโทร {TEL_TH} / ": (
-        f"<strong>Not sent: the system is not working right now.</strong> What you typed is still here. Try again, call {TEL}, or use LINE: ",
-        f"<strong>ສົ່ງບໍ່ສຳເລັດ ລະບົບຂັດຂ້ອງຊົ່ວຄາວ</strong> ຂໍ້ມູນທີ່ໃສ່ຍັງຢູ່ ກົດສົ່ງອີກຄັ້ງໄດ້ ຫຼື ໂທ {TEL} / "),
+    f"<strong>ส่งไม่สำเร็จ ระบบขัดข้องชั่วคราว</strong> ข้อมูลที่กรอกยังอยู่ กดส่งอีกครั้ง โทร {TEL_TH} หรือ ": (
+        f"<strong>Not sent: the system is down right now.</strong> What you typed is still here. Try again, call {TEL}, or ",
+        f"<strong>ສົ່ງບໍ່ສຳເລັດ ລະບົບຂັດຂ້ອງຊົ່ວຄາວ</strong> ຂໍ້ມູນທີ່ໃສ່ຍັງຢູ່ ກົດສົ່ງອີກຄັ້ງ ໂທ {TEL} ຫຼື "),
+    "ส่งทาง LINE @bknmuk": ("send it on LINE @bknmuk", "ສົ່ງທາງ LINE @bknmuk"),
+    '</a> หรือ <a class="wa-send" data-form="lead-form" href="https://wa.me/66962932888" rel="noopener">WhatsApp</a></p>': ('</a> or <a class="wa-send" data-form="lead-form" href="https://wa.me/66962932888" rel="noopener">WhatsApp</a>.</p>', '</a> ຫຼື <a class="wa-send" data-form="lead-form" href="https://wa.me/66962932888" rel="noopener">WhatsApp</a></p>'),
     "ส่งให้คลินิกติดต่อกลับ": ("Ask the clinic to contact me", "ສົ່ງໃຫ້ຄລີນິກຕິດຕໍ່ກັບ"),
     "กดส่งในแอป LINE หรือ WhatsApp เพื่อส่งข้อความ เจ้าหน้าที่จะตอบกลับทางแอปเดียวกัน": (
         "Press Send in LINE or WhatsApp to send your message. Our staff will reply in the same app.",
         "ກົດສົ່ງໃນແອັບ LINE ຫຼື WhatsApp ເພື່ອສົ່ງຂໍ້ຄວາມ ພະນັກງານຈະຕອບກັບທາງແອັບດຽວກັນ"),
-    "ได้รับข้อมูลแล้ว": ("We have your details", "ໄດ້ຮັບຂໍ້ມູນແລ້ວ"),
+    "ได้รับข้อมูลแล้ว": ("Request received", "ໄດ້ຮັບຂໍ້ມູນແລ້ວ"),
     f"เจ้าหน้าที่จะติดต่อกลับตามช่องทางที่ให้ไว้ ถ้าต้องการคุยทันที โทร {TEL_TH}": (
         f"Our staff will contact you through the channel you gave. To talk now, call {TEL}.",
         f"ພະນັກງານຈະຕິດຕໍ່ກັບຕາມຊ່ອງທາງທີ່ໃຫ້ໄວ້ ຖ້າຕ້ອງການລົມທັນທີ ໂທ {TEL}"),

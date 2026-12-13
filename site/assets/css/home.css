@@ -80,8 +80,14 @@ a.info-row__value { display: inline-flex; align-items: center; min-height: var(-
 .hero .hero__lead { margin-bottom: var(--space-4); color: var(--c-navy-200); }
 .hero .link-phone, .hero .link-phone:hover { color: var(--c-white); }
 .hero .link-phone .icon { color: var(--c-sky-300); }
-/* T-218 review: WhatsApp is a text link beside the phone, so LINE stays the one primary action */
-.hero .link-wa { min-height: var(--tap); }
+/* T-219: one contact line under the LINE button, "Call or WhatsApp +66 96 293 2888"; "Call" and "WhatsApp" are two links
+   (tel: and wa.me), each 48 px tall, underlined so they read as links inside the line. LINE stays the one primary action. */
+.hero__contact {
+  display: flex; flex-wrap: wrap; align-items: center; column-gap: .45em; margin: 0;
+  font-family: var(--font-heading); font-weight: var(--fw-bold); font-size: 1.1875rem; color: var(--c-white);
+}
+.hero__contact .link-phone { min-height: var(--tap); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .25em; }
+.hero__contact .link-phone:hover { text-decoration-thickness: 3px; }
 .hero__stage a:focus-visible { box-shadow: var(--focus-ring-on-navy); }
 .hero__open {
   display: inline-flex; align-items: center; gap: .65em; margin: 0;

@@ -29,7 +29,8 @@
       invalid: "ข้อมูลไม่ถูกต้อง กรุณาตรวจอีกครั้ง",
       sending: "กำลังส่ง…",
       retry_in: "ลองใหม่ได้ใน {n} วินาที",
-      full: "เต็ม",
+      retry_in_one: "ลองใหม่ได้ใน 1 วินาที",
+      full: "(เต็ม)",
       slot_taken: "เวลานี้มีผู้จองแล้ว กรุณาเลือกเวลาใหม่",
       at_time: "{date} เวลา {time} น.",
       /* T-214 routes. Telemedicine at the clinic: clinic Facebook banner 19 May 2026 ("บริการ Telemedicine").
@@ -45,6 +46,8 @@
       route_where: "ที่ไหน", route_travel: "ต้องเดินทางไปขอนแก่น", route_what: "สิ่งที่เกิดขึ้น",
       route_not_online: "ทางนี้ยังนัดผ่านเว็บไซต์ไม่ได้ ติดต่อทาง",
       contact_back: "ฝากให้เจ้าหน้าที่ติดต่อกลับ",
+      /* T-219: joins "LINE @bknmuk", "WhatsApp" and the call-back link into one sentence */
+      word_or: " หรือ ", word_or_last: " หรือ ", sentence_end: "",
       service_picked: "เลือกบริการ: {service}",
       service_not_online: "“{service}” ยังนัดผ่านเว็บไซต์ไม่ได้ ติดต่อทาง"
     },
@@ -72,7 +75,8 @@
       invalid: "Some details are not valid. Please check and try again.",
       sending: "Sending…",
       retry_in: "Try again in {n} seconds",
-      full: "full",
+      retry_in_one: "Try again in 1 second",
+      full: "(full)",
       slot_taken: "This time was just taken. Please choose another time.",
       at_time: "{date} at {time}",
       mode_clinic_telemedicine: "See a doctor by video (Telemedicine) at the Mukdahan clinic",
@@ -84,10 +88,11 @@
       mode_hospital_in_person_travel: "Yes. You arrange your own travel.",
       mode_hospital_in_person_what: "The clinic coordinates your referral, then you see the doctor at the hospital.",
       route_where: "Where", route_travel: "Travel to Khon Kaen", route_what: "What happens",
-      route_not_online: "This option can't be booked online yet. Message us on",
-      contact_back: "request a call-back",
+      route_not_online: "This service can't be booked online yet. Message us on",
+      contact_back: "ask us to call you back",
+      word_or: " or ", word_or_last: ", or ", sentence_end: ".",
       service_picked: "Service selected: {service}",
-      service_not_online: "“{service}” can't be booked online yet. Message us on"
+      service_not_online: "This service can't be booked online yet. Message us on"
     },
     lo: {
       line_booking_title: "ຂໍນັດພົບທ່ານໝໍ (ສົ່ງຈາກເວັບໄຊ)",
@@ -113,7 +118,8 @@
       invalid: "ຂໍ້ມູນບໍ່ຖືກຕ້ອງ ກະລຸນາກວດອີກຄັ້ງ",
       sending: "ກຳລັງສົ່ງ…",
       retry_in: "ລອງໃໝ່ໄດ້ໃນ {n} ວິນາທີ",
-      full: "ເຕັມ",
+      retry_in_one: "ລອງໃໝ່ໄດ້ໃນ 1 ວິນາທີ",
+      full: "(ເຕັມ)",
       slot_taken: "ເວລານີ້ມີຄົນຈອງແລ້ວ ກະລຸນາເລືອກເວລາໃໝ່",
       at_time: "{date} ເວລາ {time} ໂມງ",
       mode_clinic_telemedicine: "ພົບທ່ານໝໍຜ່ານວິດີໂອ (Telemedicine) ທີ່ຄລີນິກມຸກດາຫານ",
@@ -127,6 +133,7 @@
       route_where: "ທີ່ໃສ", route_travel: "ຕ້ອງເດີນທາງໄປຂອນແກ່ນ", route_what: "ສິ່ງທີ່ເກີດຂຶ້ນ",
       route_not_online: "ທາງນີ້ຍັງນັດຜ່ານເວັບໄຊບໍ່ໄດ້ ຕິດຕໍ່ທາງ",
       contact_back: "ຝາກໃຫ້ພະນັກງານຕິດຕໍ່ກັບ",
+      word_or: " ຫຼື ", word_or_last: " ຫຼື ", sentence_end: "",
       service_picked: "ເລືອກບໍລິການ: {service}",
       service_not_online: "“{service}” ຍັງນັດຜ່ານເວັບໄຊບໍ່ໄດ້ ຕິດຕໍ່ທາງ"
     }

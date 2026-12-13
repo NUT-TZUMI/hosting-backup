@@ -106,14 +106,14 @@
           <fieldset class="fieldset field m-shake-error" data-field="service_id" data-step="1">
             <legend><span class="step-num" aria-hidden="true">1</span>Choose a service</legend>
             <div class="choices" id="service-list">
-              <label class="choice m-ripple"><input type="radio" name="service_id" value="general" id="svc-general"><span class="choice__title">General medical care by doctors</span></label>
+              <label class="choice m-ripple"><input type="radio" name="service_id" value="general" id="svc-general"><span class="choice__title">General medical care</span></label>
               <label class="choice m-ripple"><input type="radio" name="service_id" value="checkup" id="svc-checkup"><span class="choice__title">Health check-up</span></label>
               <label class="choice m-ripple"><input type="radio" name="service_id" value="vaccine" id="svc-vaccine"><span class="choice__title">Vaccination</span></label>
               <label class="choice m-ripple"><input type="radio" name="service_id" value="lab" id="svc-lab"><span class="choice__title">Laboratory tests</span></label>
               <label class="choice m-ripple"><input type="radio" name="service_id" value="consult" id="svc-consult"><span class="choice__title">Health consultation</span></label>
               <label class="choice m-ripple"><input type="radio" name="service_id" value="anti-ageing" id="svc-anti-ageing"><span class="choice__title">Anti-aging medicine</span></label>
               <label class="choice m-ripple"><input type="radio" name="service_id" value="telemedicine" id="svc-telemedicine"><span class="choice__title">Telemedicine (see a doctor by video)</span></label>
-              <label class="choice m-ripple"><input type="radio" name="service_id" value="insurance-claim" id="svc-insurance-claim"><span class="choice__title">Insurance fax claim (direct billing)</span></label>
+              <label class="choice m-ripple"><input type="radio" name="service_id" value="insurance-claim" id="svc-insurance-claim"><span class="choice__title">Direct billing to insurers (fax claim)</span></label>
               <label class="choice m-ripple"><input type="radio" name="service_id" value="referral" id="svc-referral"><span class="choice__title">Referral to Bangkok Hospital Khon Kaen</span></label>
               <label class="choice m-ripple"><input type="radio" name="service_id" value="other" id="svc-other"><span class="choice__title">Something else, or not sure</span></label>
             </div>
@@ -125,7 +125,7 @@
 
           <!-- T-214: ?service=<id> from the home page pre-selects a service (whitelist in validate.js); this note says which -->
           <p class="notice notice--info" id="service-picked" role="status" hidden><span></span> <a href="#service-list">Change service</a></p>
-          <p class="notice notice--info" id="service-offline" data-mode="api" role="status" hidden><span>This service can't be booked online yet. Message us on</span> <a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">LINE @bknmuk</a> / <a href="https://wa.me/66962932888" rel="noopener">WhatsApp</a> / <a id="service-offline-contact" href="../contact/?topic=booking">request a call-back</a></p>
+          <p class="notice notice--info" id="service-offline" data-mode="api" role="status" hidden><span>This service can't be booked online yet. Message us on</span> <a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">LINE @bknmuk</a> or <a href="https://wa.me/66962932888" rel="noopener">WhatsApp</a>, or <a id="service-offline-contact" href="../contact/?topic=booking">ask us to call you back</a>.</p>
 
           <!-- T-214: route for the referral path (and any API service that lists visit_modes): both ways side by side, one must be chosen -->
           <fieldset class="fieldset field m-shake-error" data-field="visit_mode" id="step-mode" data-step="1" hidden>
@@ -191,7 +191,7 @@
 
           <div class="notice notice--warning fallback" data-mode="api" role="alert" tabindex="-1" hidden>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
-            <p><strong>Online booking is not working right now.</strong> What you typed is still here. Try again, or call <a href="tel:+66962932888">+66 96 293 2888</a> / <a class="line-send" data-form="booking-form" href="https://line.me/R/ti/p/@bknmuk" rel="noopener">send the request on LINE @bknmuk</a> / <a class="wa-send" data-form="booking-form" href="https://wa.me/66962932888" rel="noopener">WhatsApp</a></p>
+            <p><strong>Online booking is not working right now.</strong> What you typed is still here. Try again, call <a href="tel:+66962932888">+66 96 293 2888</a>, or <a class="line-send" data-form="booking-form" href="https://line.me/R/ti/p/@bknmuk" rel="noopener">send the request on LINE @bknmuk</a> or <a class="wa-send" data-form="booking-form" href="https://wa.me/66962932888" rel="noopener">WhatsApp</a>.</p>
           </div>
           <p class="notice notice--info rate-limit" data-mode="api" role="status" hidden>Too many attempts. Please try again in 1 minute.</p>
 

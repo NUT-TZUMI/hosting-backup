@@ -3,7 +3,10 @@
 Every image in this folder, where it came from, and who is in it. RULES.md allows reuse of images from the
 Bangkok Hospital Khon Kaen website and the clinic's and hospital's Facebook pages (the owner's own organisation).
 Photos were picked so that no member of the public and no patient data can be recognised. The X-ray room photo
-was left out so the site does not suggest an X-ray service.
+was left out so the site does not suggest an X-ray service. In line with that, the health check-up card no longer names a
+chest X-ray (T-219): no file in this repository gives a source for an X-ray in the clinic's check-up, so the card says only
+blood and urine tests (TH / EN / LO). X-ray results are still named on the Savannakhet guide, where the clinic coordinates
+results for a referral (clinic Facebook post, 5 May 2026).
 
 | File | Source page | Image / post | What it shows | People |
 |---|---|---|---|---|

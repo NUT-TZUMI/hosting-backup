@@ -112,14 +112,15 @@
         var line = document.createElement("a");
         line.href = L.ADD; line.rel = "noopener"; line.textContent = "LINE @bknmuk";
         p.appendChild(line);
-        p.appendChild(document.createTextNode(" / "));
+        p.appendChild(document.createTextNode(T.t("word_or")));      // T-219: one sentence, no slashes
         var wa = document.createElement("a");                // T-218: WhatsApp beside LINE
         wa.href = L.WA; wa.rel = "noopener"; wa.textContent = "WhatsApp";
         p.appendChild(wa);
-        p.appendChild(document.createTextNode(" / "));
+        p.appendChild(document.createTextNode(T.t("word_or_last")));
         var back = document.createElement("a");
         back.href = "../contact/?topic=referral"; back.textContent = T.t("contact_back");
         p.appendChild(back);
+        p.appendChild(document.createTextNode(T.t("sentence_end")));
         box.appendChild(p);
         modeList.appendChild(box);
       }
