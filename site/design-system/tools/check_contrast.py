@@ -37,6 +37,8 @@ PAIRS = [
     ("--c-navy-700", "--c-blue-050", 4.5, "info notice"),
     ("--c-gray-900", "--c-amber-050", 4.5, "body text inside warning notice"),
     ("--c-gray-900", "--c-red-050", 4.5, "body text inside danger notice"),
+    ("--c-white", "--c-navy-900", 4.5, "white text and links on navy panel / footer"),
+    ("--c-navy-200", "--c-navy-900", 4.5, "secondary text on navy panel / footer"),
     ("--c-navy-500", "--c-white", 3.0, "hover border on inputs/cards (UI)"),
     ("--c-gray-400", "--c-white", 3.0, "input / select / checkbox border (UI)"),
 ]

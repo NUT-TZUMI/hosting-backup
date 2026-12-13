@@ -27,7 +27,17 @@ Load order on every page:
 <script src="/site/assets/js/reveal.js" defer></script>  <!-- only if the page uses .reveal -->
 ```
 
-(Use relative paths until the final URL layout is decided in T-202.)
+Pages use relative paths. URL layout (T-202):
+
+```
+site/index.html          landing page (Thai)
+site/privacy/index.html  PDPA privacy notice (draft)
+site/404.html            not-found page
+site/robots.txt          Disallow all until launch
+site/design-system/      style guide (noindex)
+../colorectal-risk-quiz/ quiz stays at the repo root, unchanged
+```
+Until launch every page carries `<meta name="robots" content="noindex, nofollow">`. Remove it, add canonical/hreflang and a sitemap only when the owner approves going public and the domain is known (Q-02).
 
 ## 1. Feel and concept
 
@@ -47,6 +57,7 @@ Colours are taken from the existing quiz page (`colorectal-risk-quiz/`) until of
 | `--c-navy-900` | `#0B2A4A` | headings, primary buttons, logo mark |
 | `--c-navy-700` | `#164B7A` | links, info notices |
 | `--c-navy-500` | `#2F6A9E` | hover borders, icons |
+| `--c-navy-200` | `#C9D7E6` | secondary text on navy panels and footer |
 | `--c-navy-100` | `#EAF1F7` | tinted surface, badges |
 | `--c-navy-050` | `#F4F7FA` | alternating section background |
 | `--c-red-600` | `#C82835` | emergency button only |
@@ -90,6 +101,9 @@ Rules:
 - **Forms**: label above field, 18 px text, hint under label, error in words (`.field--invalid .field__error`, `aria-invalid`, `aria-describedby`).
   PDPA consent (`.check--consent`) never pre-ticked. No free-text symptom field by default.
 - **Icons**: one line set (Lucide-style), 1.5 px stroke, `aria-hidden="true"`. No emoji.
+- **Ink panel + task index** (`.panel-ink`, `.task-index`): one navy field per page holding "what do you need today" rows. Added in T-202.
+- **Contact list** (`.contact-list`): label / value rows for phone, LINE, address, hours.
+- **Draft banner** (`.draft-banner`): on pages whose text is not approved yet (privacy notice).
 - **Placeholder** (`.placeholder`): marks any fact the clinic has not confirmed. A page with a `.placeholder` must not go live.
 
 ## 6. Motion
