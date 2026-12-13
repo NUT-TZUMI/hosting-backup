@@ -66,7 +66,7 @@
     button.disabled = true;
     var tick = function () {
       if (left <= 0) { button.disabled = false; button.textContent = label; return; }
-      button.textContent = "ลองใหม่ได้ใน " + left + " วินาที";
+      button.textContent = T().t("retry_in", { n: left });
       left -= 1;
       setTimeout(tick, 1000);
     };
@@ -76,8 +76,10 @@
   function busy(button, on, label) {
     button.disabled = on;
     button.setAttribute("aria-busy", on ? "true" : "false");
-    button.textContent = on ? "กำลังส่ง…" : label;
+    button.textContent = on ? T().t("sending") : label;
   }
+
+  function T() { return root.BKNText || { t: function (k, v) { return k === "sending" ? "กำลังส่ง…" : "ลองใหม่ได้ใน " + (v && v.n) + " วินาที"; } }; }
 
   root.BKNForms = { clearErrors: clearErrors, showErrors: showErrors, showFallback: showFallback, pause: pause, busy: busy };
 })(window);

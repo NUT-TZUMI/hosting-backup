@@ -35,6 +35,11 @@ class Mocks(unittest.TestCase):
         data = check(self, response("/services", "get", "200"), "services.json")
         self.assertTrue(any(s.get("visit_modes") for s in data), "one service shows the route choice")
         self.assertTrue(all(s["name"].startswith("[ตัวอย่าง]") for s in data), "mock names are clearly fake")
+        for lang, mark in (("en", "[Sample]"), ("lo", "[ຕົວຢ່າງ]")):   # T-207: same services, translated names
+            other = check(self, response("/services", "get", "200"), f"services.{lang}.json")
+            self.assertEqual([(s["id"], s.get("visit_modes"), s["bookable_online"]) for s in other],
+                             [(s["id"], s.get("visit_modes"), s["bookable_online"]) for s in data])
+            self.assertTrue(all(s["name"].startswith(mark) for s in other), lang)
 
     def test_slots(self):
         data = check(self, response("/slots", "get", "200"), "slots.json")
@@ -57,7 +62,7 @@ class Mocks(unittest.TestCase):
         for f in MOCK.glob("*.json"):
             text = f.read_text(encoding="utf-8")
             for key in ('"name":', '"phone":', '"line_id":', '"note":'):
-                if f.name != "services.json" or key != '"name":':
+                if not f.name.startswith("services") or key != '"name":':
                     self.assertNotIn(key, text, f.name)
 
 

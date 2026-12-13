@@ -7,10 +7,11 @@
   var form = document.getElementById("booking-form");
   if (!form) return;
 
-  var MODES = {
-    clinic_telemedicine: { title: "พบแพทย์เฉพาะทางผ่านวิดีโอ ที่คลินิกมุกดาหาร", desc: "มาที่คลินิก แล้วคุยกับแพทย์ของโรงพยาบาลกรุงเทพขอนแก่นทาง Microsoft Teams" },
-    hospital_in_person: { title: "ไปพบแพทย์ที่โรงพยาบาลกรุงเทพขอนแก่น", desc: "เดินทางไปจังหวัดขอนแก่นด้วยตนเอง" }
-  };
+  var T = window.BKNText;                                  // i18n.js: page language th / en / lo (T-207)
+  var MODES = {};
+  ["clinic_telemedicine", "hospital_in_person"].forEach(function (m) {
+    MODES[m] = { title: T.t("mode_" + m), desc: T.t("mode_" + m + "_desc") };
+  });
   var button = form.querySelector('button[type="submit"]');
   var label = button.textContent;
   var el = function (id) { return document.getElementById(id); };
@@ -29,12 +30,6 @@
   dateInput.min = ymd(today);
   dateInput.value = ymd(new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1));
 
-  function thaiDate(isoDay) {
-    var p = isoDay.split("-");
-    var d = new Date(+p[0], +p[1] - 1, +p[2]);
-    try { return d.toLocaleDateString("th-TH", { weekday: "long", day: "numeric", month: "long", year: "numeric" }); }
-    catch (e) { return isoDay; }
-  }
 
   function choice(name, value, title, desc, id) {
     var lab = document.createElement("label");
@@ -99,7 +94,7 @@
         input.type = "radio"; input.name = "slot_start"; input.value = s.start; input.id = "slot-" + i;
         input.disabled = !s.available;
         var span = document.createElement("span");
-        span.textContent = s.start.slice(11, 16) + (s.available ? "" : " เต็ม");
+        span.textContent = s.start.slice(11, 16) + (s.available ? "" : " " + T.t("full"));
         lab.appendChild(input); lab.appendChild(span); li.appendChild(lab); slotList.appendChild(li);
         if (s.available) any = true;
       });
@@ -138,7 +133,7 @@
     API.createBooking(checked.payload).then(function (b) {
       el("done-ref").textContent = b.reference;
       el("done-service").textContent = chosen.name;
-      el("done-time").textContent = thaiDate(b.slot_start.slice(0, 10)) + " เวลา " + b.slot_start.slice(11, 16) + " น.";
+      el("done-time").textContent = T.t("at_time", { date: T.date(b.slot_start.slice(0, 10)), time: b.slot_start.slice(11, 16) });
       if (b.visit_mode && MODES[b.visit_mode]) { el("done-mode").textContent = MODES[b.visit_mode].title; el("done-mode-row").hidden = false; }
       form.hidden = true;
       var done = el("booking-done");
@@ -148,9 +143,9 @@
       F.busy(button, false, label);
       if (API.isFallback(e)) { showFallback(true); return; }
       if (e.status === 429) { if (rate) rate.hidden = false; F.pause(button, 60, label); return; }
-      if (e.status === 409) { loadSlots("เวลานี้มีผู้จองแล้ว กรุณาเลือกเวลาใหม่"); return; }   // contract §3
+      if (e.status === 409) { loadSlots(T.t("slot_taken")); return; }   // contract §3
       var errs = {};
-      errs[e.field || "service_id"] = e.message || "ข้อมูลไม่ถูกต้อง กรุณาตรวจอีกครั้ง";
+      errs[e.field || "service_id"] = e.message || T.t("invalid");
       F.showErrors(form, errs, true);
     });
   });

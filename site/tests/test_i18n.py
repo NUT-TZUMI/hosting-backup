@@ -75,10 +75,30 @@ class I18n(unittest.TestCase):
             self.assertEqual(len(p.current), 1, path)
             self.assertEqual(p.current[0], p.lang, path)
 
-    def test_english_page_has_no_untagged_thai(self):
-        p = parse(LANDINGS["en"])
-        leftovers = [t for lang, t in p.text if THAI.search(t) and lang != "th"]
-        self.assertEqual(leftovers, [])
+    def test_english_pages_have_no_untagged_thai(self):
+        for path in sorted((SITE / "en").rglob("index.html")):
+            p = parse(path)
+            self.assertEqual(p.lang, "en", path)
+            leftovers = [t for lang, t in p.text if THAI.search(t) and lang != "th"]
+            self.assertEqual(leftovers, [], path)
+
+    def test_lao_inner_pages(self):
+        for path in sorted((SITE / "lo").rglob("index.html")):
+            p = parse(path)
+            self.assertEqual(p.lang, "lo", path)
+            self.assertEqual([t for lang, t in p.text if THAI.search(t) and lang != "th"], [], path)
+            self.assertTrue(any(LAO.search(t) for _, t in p.text), path)
+
+    def test_inner_pages_link_to_their_translations(self):
+        """T-207: every language has booking, contact and privacy; switcher and hreflang point to the same page."""
+        for page in ("booking", "contact", "privacy"):
+            paths = {"th": SITE / page / "index.html", "en": SITE / "en" / page / "index.html", "lo": SITE / "lo" / page / "index.html"}
+            for code, path in paths.items():
+                p = parse(path)
+                self.assertEqual(set(p.alternates), {"th", "en", "lo", "x-default"}, path)
+                for target_code, href in p.alternates.items():
+                    target = (path.parent / href).resolve() / "index.html"
+                    self.assertEqual(target, paths["th" if target_code == "x-default" else target_code].resolve(), path)
 
     def test_lao_page_is_lao_except_the_official_name(self):
         p = parse(LANDINGS["lo"])
@@ -90,9 +110,11 @@ class I18n(unittest.TestCase):
 
     def test_foreign_pages_use_international_phone(self):
         for code in ("en", "lo"):
-            html = LANDINGS[code].read_text(encoding="utf-8")
-            self.assertNotIn('href="tel:0962932888"', html)
-            self.assertIn('href="tel:+66962932888"', html)
+            for path in sorted((SITE / code).rglob("index.html")):
+                html = path.read_text(encoding="utf-8")
+                self.assertNotIn('href="tel:0962932888"', html, path)
+                self.assertNotIn("096-293-2888", html, path)
+                self.assertIn('href="tel:+66962932888"', html, path)
 
 
 if __name__ == "__main__":
