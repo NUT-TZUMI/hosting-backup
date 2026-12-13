@@ -39,7 +39,7 @@ REF_ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ"  # no 0/O, 1/I: easy to read o
 @dataclass
 class Settings:
     db_path: str = "data/private/bkn.sqlite"
-    consent_versions: tuple = ("privacy-draft-v0",)
+    consent_versions: tuple = ("privacy-bkn-2026-12-13",)
     allowed_origins: tuple = ()
     rate_limit: int = 5            # write requests (POST) per client ...
     rate_window: int = 600         # ... per this many seconds

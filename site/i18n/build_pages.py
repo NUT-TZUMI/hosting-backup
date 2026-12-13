@@ -23,24 +23,10 @@ NAME = "คลินิกเวชกรรมกรุงเทพขอนแ
 NAME_EN = "Bangkok Khon Kaen Clinic, Mukdahan Branch"
 TEL = f'<a href="tel:+66962932888">{PHONE_INTL}</a>'
 TEL_TH = f'<a href="tel:0962932888">{PHONE_TH}</a>'
+POLICY = "https://www.bangkokhospital.com/th/khonkaen/page/privacy-policy-bkn"
 
 # Thai source text -> (English, Lao). Keys are matched exactly, longest first; they may hold inline HTML.
 STRINGS = {
-    # ---------- T-208: LINE OA and privacy facts ----------
-    "ส่งคำขอนัดทาง LINE @bknmuk": ("Send the request on LINE @bknmuk", "ສົ່ງຄຳຂໍນັດທາງ LINE @bknmuk"),
-    "ส่งข้อความทาง LINE @bknmuk": ("Send a message on LINE @bknmuk", "ສົ່ງຂໍ້ຄວາມທາງ LINE @bknmuk"),
-    "ส่งคำขอทาง LINE @bknmuk": ("send the request on LINE @bknmuk", "ສົ່ງຄຳຂໍທາງ LINE @bknmuk"),
-    "เปิดแอป LINE พร้อมข้อความที่กรอกไว้ แล้วกดส่งในแอป": ("Opens LINE with your details filled in. Press send in LINE.", "ເປີດແອັບ LINE ພ້ອມຂໍ້ຄວາມທີ່ໃສ່ໄວ້ ແລ້ວກົດສົ່ງໃນແອັບ"),
-    'ตามมาตรฐานระยะเวลาการเก็บเวชระเบียนตามพระราชบัญญัติสถานพยาบาล พ.ศ. 2541 ตาม<a href="https://www.bangkokhospital.com/th/khonkaen/page/privacy-policy-bkn" rel="noopener">นโยบายความเป็นส่วนตัวของโรงพยาบาลกรุงเทพขอนแก่น</a>': (
-        'As long as Thailand\'s Medical Facilities Act B.E. 2541 (1998) sets for medical records, under the <a href="https://www.bangkokhospital.com/th/khonkaen/page/privacy-policy-bkn" rel="noopener">Bangkok Hospital Khon Kaen privacy policy</a> (in Thai).',
-        'ຕາມມາດຕະຖານໄລຍະເວລາເກັບເວດລະບຽນຕາມກົດໝາຍສະຖານພະຍາບານຂອງໄທ ພ.ສ. 2541 ຕາມ<a href="https://www.bangkokhospital.com/th/khonkaen/page/privacy-policy-bkn" rel="noopener">ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວຂອງໂຮງໝໍກຸງເທບຂອນແກ່ນ</a> (ພາສາໄທ)'),
-    "เฉพาะเจ้าหน้าที่ของคลินิกและโรงพยาบาลกรุงเทพขอนแก่นที่ต้องใช้ข้อมูลเพื่อติดต่อเรื่องนัดหมาย ถ้าคุณส่งข้อความทาง LINE ข้อมูลนั้นจะผ่านบริการของ LINE ด้วย": (
-        "Only staff of the clinic and Bangkok Hospital Khon Kaen who need it to contact you about your appointment. If you send a message on LINE, it also passes through LINE's service.",
-        "ສະເພາະພະນັກງານຂອງຄລີນິກ ແລະ ໂຮງໝໍກຸງເທບຂອນແກ່ນທີ່ຕ້ອງໃຊ້ຂໍ້ມູນເພື່ອຕິດຕໍ່ເລື່ອງນັດໝາຍ. ຖ້າທ່ານສົ່ງຂໍ້ຄວາມທາງ LINE ຂໍ້ມູນນັ້ນຈະຜ່ານບໍລິການຂອງ LINE ນຳ"),
-    'บริษัท โรงพยาบาลกรุงเทพขอนแก่น จำกัด เลขที่ 888 หมู่ 16 ถนนมะลิวัลย์ ตำบลในเมือง อำเภอเมือง จังหวัดขอนแก่น 40000 · เจ้าหน้าที่คุ้มครองข้อมูลส่วนบุคคล (DPO) โทร <a href="tel:043042873">043-042-873</a>': (
-        'Bangkok Hospital Khon Kaen Co., Ltd., 888 Moo 16, Maliwan Road, Nai Mueang, Mueang, Khon Kaen 40000, Thailand · Data Protection Officer (DPO): <a href="tel:+6643042873">+66 43 042 873</a>',
-        '<span lang="th">บริษัท โรงพยาบาลกรุงเทพขอนแก่น จำกัด</span> ເລກທີ 888 ໝູ່ 16 ຖະໜົນມະລິວັນ ຕາແສງໃນເມືອງ ເມືອງຂອນແກ່ນ ແຂວງຂອນແກ່ນ 40000 ປະເທດໄທ · ເຈົ້າໜ້າທີ່ຄຸ້ມຄອງຂໍ້ມູນສ່ວນບຸກຄົນ (DPO) ໂທ <a href="tel:+6643042873">+66 43 042 873</a>'),
-    "ฉบับร่าง v0 (รหัส privacy-draft-v0 ที่ฟอร์มส่งไปพร้อมความยินยอม)": ("Draft v0 (code privacy-draft-v0, sent by the forms with your consent)", "ສະບັບຮ່າງ v0 (ລະຫັດ privacy-draft-v0 ທີ່ແບບຟອມສົ່ງໄປພ້ອມຄວາມຍິນຍອມ)"),
     # ---------- head ----------
     f"นัดพบแพทย์ — {NAME}": (f"Book a doctor's appointment — {NAME_EN}", f"ນັດພົບທ່ານໝໍ — {NAME}"),
     f"ติดต่อคลินิก — {NAME}": (f"Contact the clinic — {NAME_EN}", f"ຕິດຕໍ່ຄລີນິກ — {NAME}"),
@@ -51,44 +37,62 @@ STRINGS = {
     f"ฝากชื่อและเบอร์โทรหรือ LINE ID ให้{NAME} ติดต่อกลับ หรือโทร {PHONE_TH}": (
         f"Leave your name and phone number or LINE ID and {NAME_EN} will contact you, or call {PHONE_INTL}.",
         f"ຝາກຊື່ ແລະ ເບີໂທ ຫຼື LINE ID ໃຫ້ຄລີນິກຕິດຕໍ່ກັບ ຫຼື ໂທ {PHONE_INTL}"),
-    f"ร่างประกาศความเป็นส่วนตัวตาม PDPA ของ{NAME} ข้อมูลที่เก็บผ่านเว็บไซต์ การใช้ และสิทธิของคุณ": (
-        f"Draft privacy notice of {NAME_EN} under Thailand's PDPA: what the website collects, how it is used and your rights.",
-        "ຮ່າງປະກາດຄວາມເປັນສ່ວນຕົວຕາມກົດໝາຍ PDPA ຂອງໄທ: ຂໍ້ມູນທີ່ເກັບຜ່ານເວັບໄຊ ການນຳໃຊ້ ແລະ ສິດຂອງທ່ານ"),
-    # ---------- banners ----------
-    "โหมดทดลอง: ระบบหลังบ้านยังไม่เปิด บริการและเวลาเป็นข้อมูลตัวอย่าง ไม่มีการจองจริง": (
-        "Test mode: the booking system is not open yet. Services and times are sample data, and nothing is really booked.",
-        "ໂໝດທົດລອງ: ລະບົບຍັງບໍ່ເປີດ ບໍລິການ ແລະ ເວລາເປັນຂໍ້ມູນຕົວຢ່າງ ບໍ່ມີການຈອງແທ້"),
-    "โหมดทดลอง: ระบบหลังบ้านยังไม่เปิด ข้อมูลที่กรอกจะไม่ถูกส่งไปที่ใด": (
-        "Test mode: the system is not open yet. What you type here is not sent anywhere.",
-        "ໂໝດທົດລອງ: ລະບົບຍັງບໍ່ເປີດ ຂໍ້ມູນທີ່ໃສ່ຈະບໍ່ຖືກສົ່ງໄປໃສ"),
-    "ร่าง: ข้อความในหน้านี้ยังไม่ผ่านการตรวจของฝ่ายกฎหมาย ห้ามใช้จริงจนกว่าจะได้รับอนุมัติ": (
-        "Draft: the text on this page has not been checked by the legal team. Do not use it until it is approved.",
-        "ຮ່າງ: ຂໍ້ຄວາມໃນໜ້ານີ້ຍັງບໍ່ຜ່ານການກວດຂອງຝ່າຍກົດໝາຍ ຫ້າມໃຊ້ແທ້ຈົນກວ່າຈະໄດ້ຮັບອະນຸມັດ"),
+    f"วิธีที่{NAME} เก็บและใช้ข้อมูลที่คุณกรอกบนเว็บไซต์ และช่องทางติดต่อเจ้าหน้าที่คุ้มครองข้อมูลส่วนบุคคล": (
+        "How the clinic collects and uses the details you enter on this website, and how to contact the data protection officer.",
+        "ວິທີທີ່ຄລີນິກເກັບ ແລະ ໃຊ້ຂໍ້ມູນທີ່ທ່ານປ້ອນໃນເວັບໄຊ ແລະ ຊ່ອງທາງຕິດຕໍ່ເຈົ້າໜ້າທີ່ປົກປ້ອງຂໍ້ມູນສ່ວນບຸກຄົນ."),
     # ---------- shared form text ----------
     "<strong>กรุณาแก้ข้อมูลต่อไปนี้</strong>": ("<strong>Please correct the following</strong>", "<strong>ກະລຸນາແກ້ຂໍ້ມູນຕໍ່ໄປນີ້</strong>"),
     "ชื่อ – นามสกุล": ("Full name", "ຊື່ ແລະ ນາມສະກຸນ"),
     ">เบอร์โทรศัพท์</label>": (">Phone number</label>", ">ເບີໂທລະສັບ</label>"),
     "ส่งถี่เกินไป กรุณาลองใหม่ในอีก 1 นาที": ("Too many tries. Please try again in 1 minute.", "ສົ່ງເລື້ອຍເກີນໄປ ກະລຸນາລອງໃໝ່ໃນອີກ 1 ນາທີ"),
     "กลับหน้าแรก": ("Back to the home page", "ກັບໜ້າຫຼັກ"),
-    f"<strong>เบราว์เซอร์ปิด JavaScript อยู่</strong> โทร {PHONE_TH} หรือทัก LINE เพื่อนัดหมายแทนได้เลย": (
-        f"<strong>JavaScript is turned off in your browser.</strong> Call {PHONE_INTL} or message us on LINE to book instead.",
-        f"<strong>ບຣາວເຊີປິດ JavaScript ຢູ່</strong> ໂທ {PHONE_INTL} ຫຼື ທັກ LINE ເພື່ອນັດໝາຍແທນໄດ້"),
-    f"<strong>เบราว์เซอร์ปิด JavaScript อยู่</strong> โทร {PHONE_TH} หรือทัก LINE แทนได้เลย": (
-        f"<strong>JavaScript is turned off in your browser.</strong> Call {PHONE_INTL} or message us on LINE instead.",
-        f"<strong>ບຣາວເຊີປິດ JavaScript ຢູ່</strong> ໂທ {PHONE_INTL} ຫຼື ທັກ LINE ແທນໄດ້"),
+    f'<strong>เบราว์เซอร์ปิด JavaScript อยู่</strong> โทร {TEL_TH} หรือ <a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">ทัก LINE @bknmuk</a> เพื่อนัดหมายแทนได้เลย': (
+        f'<strong>JavaScript is turned off in your browser.</strong> Call {TEL} or <a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">message us on LINE @bknmuk</a> to book instead.',
+        f'<strong>ບຣາວເຊີປິດ JavaScript ຢູ່</strong> ໂທ {TEL} ຫຼື <a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">ທັກ LINE @bknmuk</a> ເພື່ອນັດໝາຍແທນໄດ້'),
+    f'<strong>เบราว์เซอร์ปิด JavaScript อยู่</strong> โทร {TEL_TH} หรือ <a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">ทัก LINE @bknmuk</a> แทนได้เลย': (
+        f'<strong>JavaScript is turned off in your browser.</strong> Call {TEL} or <a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">message us on LINE @bknmuk</a> instead.',
+        f'<strong>ບຣາວເຊີປິດ JavaScript ຢູ່</strong> ໂທ {TEL} ຫຼື <a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">ທັກ LINE @bknmuk</a> ແທນໄດ້'),
+    "ส่งคำขอนัดทาง LINE @bknmuk": ("Send the request on LINE @bknmuk", "ສົ່ງຄຳຂໍນັດທາງ LINE @bknmuk"),
+    "ส่งข้อความทาง LINE @bknmuk": ("Send a message on LINE @bknmuk", "ສົ່ງຂໍ້ຄວາມທາງ LINE @bknmuk"),
+    "ส่งคำขอทาง LINE @bknmuk": ("send the request on LINE @bknmuk", "ສົ່ງຄຳຂໍທາງ LINE @bknmuk"),
+    "เปิดแอป LINE พร้อมข้อมูลที่เลือกไว้ ข้อมูลจะถึงคลินิกเมื่อคุณกดส่งในแอป LINE": (
+        "Opens LINE with your choices filled in. The clinic gets them only when you press Send in LINE.",
+        "ເປີດແອັບ LINE ພ້ອມຂໍ້ມູນທີ່ເລືອກໄວ້ ຂໍ້ມູນຈະເຖິງຄລີນິກເມື່ອທ່ານກົດສົ່ງໃນແອັບ LINE"),
+    f"โทร {PHONE_TH}</a>": (f"Call {PHONE_INTL}</a>", f"ໂທ {PHONE_INTL}</a>"),
     # ---------- booking ----------
     "<h1>นัดพบแพทย์</h1>": ("<h1>Book a doctor's appointment</h1>", "<h1>ນັດພົບທ່ານໝໍ</h1>"),
-    f"เลือกบริการและเวลาที่สะดวก เจ้าหน้าที่จะติดต่อกลับเพื่อยืนยันนัด หรือโทร {TEL_TH} และทัก {LINE} ได้ทันที": (
-        f"Choose a service and a time that suit you, and our staff will contact you to confirm. You can also call {TEL} or message us on {LINE} now.",
-        f"ເລືອກບໍລິການ ແລະ ເວລາທີ່ສະດວກ ພະນັກງານຈະຕິດຕໍ່ກັບເພື່ອຢືນຢັນນັດ ຫຼື ໂທ {TEL} ແລະ ທັກ {LINE} ໄດ້ທັນທີ"),
+    f"เลือกบริการ วัน และเวลาที่สะดวก เจ้าหน้าที่จะตอบกลับเพื่อยืนยันเวลานัด หรือโทร {TEL_TH} เปิดทุกวัน 08.00–20.00 น.": (
+        f"Choose a service, a day and a time that suit you, and our staff will reply to confirm the time. Or call {TEL}. Open every day, 08:00–20:00.",
+        f"ເລືອກບໍລິການ ມື້ ແລະ ເວລາທີ່ສະດວກ ພະນັກງານຈະຕອບກັບເພື່ອຢືນຢັນເວລານັດ ຫຼື ໂທ {TEL} ເປີດທຸກມື້ 08:00–20:00 ໂມງ"),
+    'aria-label="ขั้นตอนการนัด"': ('aria-label="Booking steps"', 'aria-label="ຂັ້ນຕອນການນັດ"'),
+    "<b>1</b>บริการ</li>": ("<b>1</b>Service</li>", "<b>1</b>ບໍລິການ</li>"),
+    "<b>2</b>วันเวลา</li>": ("<b>2</b>Day and time</li>", "<b>2</b>ມື້ ແລະ ເວລາ</li>"),
+    "<b>3</b>ข้อมูลติดต่อ</li>": ("<b>3</b>Your details</li>", "<b>3</b>ຂໍ້ມູນຕິດຕໍ່</li>"),
+    "<b>4</b>ส่งคำขอ</li>": ("<b>4</b>Send</li>", "<b>4</b>ສົ່ງຄຳຂໍ</li>"),
     "เลือกบริการ</legend>": ("Choose a service</legend>", "ເລືອກບໍລິການ</legend>"),
-    "กำลังโหลดรายการบริการ…": ("Loading services…", "ກຳລັງໂຫຼດລາຍການບໍລິການ…"),
+    'choice__title">ตรวจรักษาโรคทั่วไปโดยแพทย์<': ('choice__title">General medical care by doctors<', 'choice__title">ກວດປິ່ນປົວພະຍາດທົ່ວໄປໂດຍທ່ານໝໍ<'),
+    'choice__title">ตรวจสุขภาพ<': ('choice__title">Health check-up<', 'choice__title">ກວດສຸຂະພາບ<'),
+    'choice__title">วัคซีนภูมิคุ้มกันโรค<': ('choice__title">Vaccination<', 'choice__title">ວັກຊີນປ້ອງກັນພະຍາດ<'),
+    'choice__title">ตรวจทางห้องปฏิบัติการ<': ('choice__title">Laboratory tests<', 'choice__title">ກວດວິເຄາະທາງຫ້ອງທົດລອງ<'),
+    'choice__title">บริการให้คำปรึกษา<': ('choice__title">Health consultation<', 'choice__title">ບໍລິການໃຫ້ຄຳປຶກສາ<'),
+    'choice__title">เวชศาสตร์ชะลอวัย<': ('choice__title">Anti-ageing medicine<', 'choice__title">ເວດສາດຊະລໍຄວາມແກ່<'),
+    'choice__title">บริการ Telemedicine (พบแพทย์ผ่านวิดีโอ)<': ('choice__title">Telemedicine (see a doctor by video)<', 'choice__title">ບໍລິການ Telemedicine (ພົບທ່ານໝໍຜ່ານວິດີໂອ)<'),
+    'choice__title">แฟกซ์เคลมประกัน<': ('choice__title">Insurance fax claim<', 'choice__title">ແຟັກເຄລມປະກັນໄພ<'),
+    'choice__title">ส่งต่อโรงพยาบาลกรุงเทพขอนแก่น<': ('choice__title">Referral to Bangkok Hospital Khon Kaen<', 'choice__title">ສົ່ງຕໍ່ໂຮງໝໍກຸງເທບຂອນແກ່ນ<'),
+    'choice__title">เรื่องอื่น หรือยังไม่แน่ใจ<': ('choice__title">Something else, or not sure<', 'choice__title">ເລື່ອງອື່ນ ຫຼື ຍັງບໍ່ແນ່ໃຈ<'),
+    'อาการฉุกเฉิน เช่น เจ็บหน้าอก หายใจลำบาก หมดสติ ไม่ต้องนัด โทร <a href="tel:1669">1669</a> ทันที': (
+        'For an emergency such as chest pain, trouble breathing or fainting, do not book: call <a href="tel:1669">1669</a> at once (in Thailand).',
+        'ອາການສຸກເສີນ ເຊັ່ນ ເຈັບໜ້າເອິກ ຫາຍໃຈຍາກ ສະຫຼົບ ບໍ່ຕ້ອງນັດ ໂທ <a href="tel:1669">1669</a> ທັນທີ (ໃນປະເທດໄທ)'),
     f"บริการที่นัดได้ทางโทรศัพท์ {PHONE_TH}: ": (f"Booked by phone only ({PHONE_INTL}): ", f"ບໍລິການທີ່ນັດທາງໂທລະສັບ {PHONE_INTL}: "),
     f"ตอนนี้ยังไม่มีบริการที่จองออนไลน์ได้ กรุณาโทร {PHONE_TH}": (
         f"No service can be booked online yet. Please call {PHONE_INTL}.", f"ຕອນນີ້ຍັງບໍ່ມີບໍລິການທີ່ຈອງອອນລາຍໄດ້ ກະລຸນາໂທ {PHONE_INTL}"),
     "เลือกวิธีพบแพทย์</legend>": ("Choose how to see the doctor</legend>", "ເລືອກວິທີພົບທ່ານໝໍ</legend>"),
     "เลือกวันและเวลา</legend>": ("Choose a day and time</legend>", "ເລືອກມື້ ແລະ ເວລາ</legend>"),
     ">วันที่</label>": (">Date</label>", ">ວັນທີ</label>"),
+    " ช่วงเวลาที่สะดวก (คลินิกเปิด 08.00–20.00 น.)</legend>": (" Time of day that suits you (the clinic is open 08:00–20:00)</legend>", " ຊ່ວງເວລາທີ່ສະດວກ (ຄລີນິກເປີດ 08:00–20:00 ໂມງ)</legend>"),
+    'choice__title">เช้า 08.00–12.00 น.<': ('choice__title">Morning, 08:00–12:00<', 'choice__title">ຕອນເຊົ້າ 08:00–12:00 ໂມງ<'),
+    'choice__title">บ่าย 12.00–16.00 น.<': ('choice__title">Afternoon, 12:00–16:00<', 'choice__title">ຕອນບ່າຍ 12:00–16:00 ໂມງ<'),
+    'choice__title">เย็น 16.00–20.00 น.<': ('choice__title">Evening, 16:00–20:00<', 'choice__title">ຕອນແລງ 16:00–20:00 ໂມງ<'),
     "กำลังโหลดเวลาว่าง…": ("Loading free times…", "ກຳລັງໂຫຼດເວລາວ່າງ…"),
     'aria-label="เวลาที่จองได้"': ('aria-label="Times you can book"', 'aria-label="ເວລາທີ່ຈອງໄດ້"'),
     'วันนี้ไม่มีเวลาว่าง เลือกวันอื่น หรือ <a href="../contact/?topic=booking">ฝากให้เจ้าหน้าที่ติดต่อกลับเพื่อหาเวลานัด</a>': (
@@ -96,10 +100,6 @@ STRINGS = {
         'ມື້ນີ້ບໍ່ມີເວລາວ່າງ ເລືອກມື້ອື່ນ ຫຼື <a href="../contact/?topic=booking">ຝາກໃຫ້ພະນັກງານຕິດຕໍ່ກັບເພື່ອຫາເວລານັດ</a>'),
     "ข้อมูลสำหรับติดต่อ</legend>": ("Your contact details</legend>", "ຂໍ້ມູນສຳລັບຕິດຕໍ່</legend>"),
     "ภาษาที่สะดวกให้ติดต่อกลับ": ("Language for our reply", "ພາສາທີ່ສະດວກໃຫ້ຕິດຕໍ່ກັບ"),
-    "หมายเหตุ (ไม่บังคับ)": ("Note (optional)", "ໝາຍເຫດ (ບໍ່ບັງຄັບ)"),
-    "กรุณาอย่าใส่อาการหรือประวัติการรักษา แพทย์จะสอบถามเองในวันนัด": (
-        "Please do not write symptoms or medical history here. The doctor will ask you at the appointment.",
-        "ກະລຸນາຢ່າໃສ່ອາການ ຫຼື ປະຫວັດການປິ່ນປົວ ທ່ານໝໍຈະຖາມເອງໃນມື້ນັດ"),
     'ยินยอมให้คลินิกใช้ชื่อและเบอร์โทรนี้ เพื่อติดต่อยืนยันหรือเปลี่ยนแปลงนัดหมาย ตาม <a href="../privacy/">ประกาศความเป็นส่วนตัว</a>': (
         'I agree that the clinic may use this name and phone number to confirm or change my appointment, as described in the <a href="../privacy/">privacy notice</a>.',
         'ຂ້ອຍຍິນຍອມໃຫ້ຄລີນິກໃຊ້ຊື່ ແລະ ເບີໂທນີ້ ເພື່ອຕິດຕໍ່ຢືນຢັນ ຫຼື ປ່ຽນແປງນັດໝາຍ ຕາມ <a href="../privacy/">ປະກາດຄວາມເປັນສ່ວນຕົວ</a>'),
@@ -107,7 +107,10 @@ STRINGS = {
         f"<strong>Online booking is not working right now.</strong> What you typed is still here. Try again, or call {TEL} / ",
         f"<strong>ລະບົບນັດອອນລາຍຂັດຂ້ອງຊົ່ວຄາວ</strong> ຂໍ້ມູນທີ່ໃສ່ຍັງຢູ່ ລອງອີກຄັ້ງໄດ້ ຫຼື ໂທ {TEL} / "),
     "ส่งคำขอนัด</button>": ("Send appointment request</button>", "ສົ່ງຄຳຂໍນັດ</button>"),
-    "ส่งคำขอนัดแล้ว</h2>": ("Appointment request sent</h2>", "ສົ່ງຄຳຂໍນັດແລ້ວ</h2>"),
+    "กดส่งในแอป LINE เพื่อส่งคำขอ เจ้าหน้าที่จะตอบกลับเพื่อยืนยันเวลา": (
+        "Press Send in the LINE app to send your request. Our staff will reply to confirm the time.",
+        "ກົດສົ່ງໃນແອັບ LINE ເພື່ອສົ່ງຄຳຂໍ ພະນັກງານຈະຕອບກັບເພື່ອຢືນຢັນເວລາ"),
+    "รับคำขอนัดแล้ว รอเจ้าหน้าที่ยืนยัน</h2>": ("Request received: waiting for our staff to confirm</h2>", "ຮັບຄຳຂໍນັດແລ້ວ ລໍຖ້າພະນັກງານຢືນຢັນ</h2>"),
     ">เลขอ้างอิง<": (">Reference number<", ">ເລກອ້າງອີງ<"),
     "<dt>บริการ</dt>": ("<dt>Service</dt>", "<dt>ບໍລິການ</dt>"),
     ">วิธีพบแพทย์</dt>": (">How you will see the doctor</dt>", ">ວິທີພົບທ່ານໝໍ</dt>"),
@@ -117,19 +120,19 @@ STRINGS = {
         "<strong>ນັດນີ້ຍັງລໍຖ້າຢືນຢັນ</strong> ພະນັກງານຈະໂທ ຫຼື ສົ່ງຂໍ້ຄວາມຢືນຢັນເວລາອີກຄັ້ງ ຖ້າເວລາບໍ່ວ່າງຈະສະເໜີເວລາໃໝ່ໃຫ້"),
     # ---------- contact ----------
     "<h1>ติดต่อคลินิก</h1>": ("<h1>Contact the clinic</h1>", "<h1>ຕິດຕໍ່ຄລີນິກ</h1>"),
-    f"ฝากชื่อและช่องทางติดต่อไว้ เจ้าหน้าที่จะติดต่อกลับ หรือโทร {TEL_TH} และทัก {LINE} ได้ทันที": (
-        f"Leave your name and how to reach you, and our staff will contact you. You can also call {TEL} or message us on {LINE} now.",
-        f"ຝາກຊື່ ແລະ ຊ່ອງທາງຕິດຕໍ່ໄວ້ ພະນັກງານຈະຕິດຕໍ່ກັບ ຫຼື ໂທ {TEL} ແລະ ທັກ {LINE} ໄດ້ທັນທີ"),
+    f"เลือกเรื่องที่ต้องการ ใส่ชื่อและช่องทางติดต่อ แล้วส่งข้อความทาง LINE @bknmuk เจ้าหน้าที่จะตอบกลับ หรือโทร {TEL_TH} เปิดทุกวัน 08.00–20.00 น.": (
+        f"Choose a topic, add your name and how to reach you, then send the message on LINE @bknmuk and our staff will reply. Or call {TEL}. Open every day, 08:00–20:00.",
+        f"ເລືອກເລື່ອງທີ່ຕ້ອງການ ໃສ່ຊື່ ແລະ ຊ່ອງທາງຕິດຕໍ່ ແລ້ວສົ່ງຂໍ້ຄວາມທາງ LINE @bknmuk ພະນັກງານຈະຕອບກັບ ຫຼື ໂທ {TEL} ເປີດທຸກມື້ 08:00–20:00 ໂມງ"),
     "กรอกเบอร์โทรหรือ LINE ID อย่างน้อยหนึ่งช่อง": ("Fill in a phone number, a LINE ID, or both.", "ໃສ່ເບີໂທ ຫຼື LINE ID ຢ່າງໜ້ອຍໜຶ່ງຊ່ອງ"),
     "เรื่องที่ต้องการติดต่อ": ("What is it about?", "ເລື່ອງທີ່ຕ້ອງການຕິດຕໍ່"),
     ">เลือกเรื่อง<": (">Choose a topic<", ">ເລືອກເລື່ອງ<"),
     ">นัดหมาย<": (">Appointment<", ">ນັດໝາຍ<"),
+    ">สอบถามบริการ<": (">Questions about a service<", ">ສອບຖາມບໍລິການ<"),
+    ">วัคซีน<": (">Vaccines<", ">ວັກຊີນ<"),
     ">ตรวจสุขภาพ<": (">Health check-up<", ">ກວດສຸຂະພາບ<"),
+    ">ประกัน / แฟกซ์เคลม<": (">Insurance / fax claim<", ">ປະກັນໄພ / ແຟັກເຄລມ<"),
+    ">ส่งต่อโรงพยาบาลกรุงเทพขอนแก่น<": (">Referral to Bangkok Hospital Khon Kaen<", ">ສົ່ງຕໍ່ໂຮງໝໍກຸງເທບຂອນແກ່ນ<"),
     ">เรื่องอื่น<": (">Something else<", ">ເລື່ອງອື່ນ<"),
-    "ข้อความ (ไม่บังคับ)": ("Message (optional)", "ຂໍ້ຄວາມ (ບໍ່ບັງຄັບ)"),
-    "กรุณาอย่าใส่อาการหรือประวัติการรักษา เจ้าหน้าที่จะสอบถามเองเมื่อติดต่อกลับ": (
-        "Please do not write symptoms or medical history here. Our staff will ask when they contact you.",
-        "ກະລຸນາຢ່າໃສ່ອາການ ຫຼື ປະຫວັດການປິ່ນປົວ ພະນັກງານຈະຖາມເອງເມື່ອຕິດຕໍ່ກັບ"),
     'ยินยอมให้คลินิกใช้ชื่อและช่องทางติดต่อนี้ เพื่อติดต่อกลับเรื่องที่สอบถาม ตาม <a href="../privacy/">ประกาศความเป็นส่วนตัว</a>': (
         'I agree that the clinic may use this name and contact detail to reply to my question, as described in the <a href="../privacy/">privacy notice</a>.',
         'ຂ້ອຍຍິນຍອມໃຫ້ຄລີນິກໃຊ້ຊື່ ແລະ ຊ່ອງທາງຕິດຕໍ່ນີ້ ເພື່ອຕິດຕໍ່ກັບເລື່ອງທີ່ສອບຖາມ ຕາມ <a href="../privacy/">ປະກາດຄວາມເປັນສ່ວນຕົວ</a>'),
@@ -137,51 +140,67 @@ STRINGS = {
         f"<strong>Not sent: the system is not working right now.</strong> What you typed is still here. Press send again, or call {TEL} / ",
         f"<strong>ສົ່ງບໍ່ສຳເລັດ ລະບົບຂັດຂ້ອງຊົ່ວຄາວ</strong> ຂໍ້ມູນທີ່ໃສ່ຍັງຢູ່ ກົດສົ່ງອີກຄັ້ງໄດ້ ຫຼື ໂທ {TEL} / "),
     "ส่งให้คลินิกติดต่อกลับ": ("Ask the clinic to contact me", "ສົ່ງໃຫ້ຄລີນິກຕິດຕໍ່ກັບ"),
+    "กดส่งในแอป LINE เพื่อส่งข้อความ เจ้าหน้าที่จะตอบกลับทาง LINE": (
+        "Press Send in the LINE app to send your message. Our staff will reply on LINE.",
+        "ກົດສົ່ງໃນແອັບ LINE ເພື່ອສົ່ງຂໍ້ຄວາມ ພະນັກງານຈະຕອບກັບທາງ LINE"),
     "ได้รับข้อมูลแล้ว": ("We have your details", "ໄດ້ຮັບຂໍ້ມູນແລ້ວ"),
     f"เจ้าหน้าที่จะติดต่อกลับตามช่องทางที่ให้ไว้ ถ้าต้องการคุยทันที โทร {TEL_TH}": (
         f"Our staff will contact you the way you asked. To talk now, call {TEL}.",
         f"ພະນັກງານຈະຕິດຕໍ່ກັບຕາມຊ່ອງທາງທີ່ໃຫ້ໄວ້ ຖ້າຕ້ອງການລົມທັນທີ ໂທ {TEL}"),
-    # ---------- privacy ----------
+    # ---------- privacy (from https://www.bangkokhospital.com/th/khonkaen/page/privacy-policy-bkn, read 13 Dec 2026) ----------
     "<h1>ประกาศความเป็นส่วนตัว</h1>": ("<h1>Privacy notice</h1>", "<h1>ປະກາດຄວາມເປັນສ່ວນຕົວ</h1>"),
     f"{NAME} เก็บและใช้ข้อมูลส่วนบุคคลของคุณตามพระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562</p>": (
         f"{NAME_EN} collects and uses your personal data under Thailand's Personal Data Protection Act B.E. 2562 (2019).</p>\n"
         '        <p class="text-small">This is a translation. If it differs from the <a href="../../privacy/" hreflang="th">Thai notice</a>, the Thai notice applies.</p>',
         f'<span lang="th">{NAME}</span> ເກັບ ແລະ ໃຊ້ຂໍ້ມູນສ່ວນບຸກຄົນຂອງທ່ານ ຕາມກົດໝາຍຄຸ້ມຄອງຂໍ້ມູນສ່ວນບຸກຄົນຂອງປະເທດໄທ ພ.ສ. 2562 (ຄ.ສ. 2019)</p>\n'
         '        <p class="text-small">ນີ້ແມ່ນສະບັບແປ. ຖ້າຂໍ້ຄວາມຕ່າງຈາກ <a href="../../privacy/" hreflang="th">ປະກາດສະບັບພາສາໄທ</a> ໃຫ້ຖືສະບັບພາສາໄທ.</p>'),
-    "<h2>ข้อมูลที่เราเก็บผ่านเว็บไซต์</h2>": ("<h2>What we collect through the website</h2>", "<h2>ຂໍ້ມູນທີ່ພວກເຮົາເກັບຜ່ານເວັບໄຊ</h2>"),
-    "เมื่อคุณส่งคำขอนัดหมายหรือขอให้ติดต่อกลับ เราเก็บชื่อ เบอร์โทรศัพท์ หรือ LINE ID ที่คุณกรอก บริการที่ต้องการ และเวลาที่สะดวก เราไม่ขอให้กรอกอาการหรือประวัติการรักษาในแบบฟอร์มบนเว็บไซต์": (
-        "When you send an appointment request or ask us to contact you, we keep the name, phone number or LINE ID you enter, the service you want and the time that suits you. The website forms do not ask for symptoms or medical history.",
-        "ເມື່ອທ່ານສົ່ງຄຳຂໍນັດໝາຍ ຫຼື ຂໍໃຫ້ຕິດຕໍ່ກັບ ພວກເຮົາເກັບຊື່ ເບີໂທລະສັບ ຫຼື LINE ID ທີ່ທ່ານໃສ່ ບໍລິການທີ່ຕ້ອງການ ແລະ ເວລາທີ່ສະດວກ. ແບບຟອມໃນເວັບໄຊບໍ່ຂໍໃຫ້ໃສ່ອາການ ຫຼື ປະຫວັດການປິ່ນປົວ"),
+    f'หน้านี้สรุปส่วนที่เกี่ยวกับเว็บไซต์ของคลินิก จาก<a href="{POLICY}" rel="noopener">นโยบายความเป็นส่วนตัวของโรงพยาบาลกรุงเทพขอนแก่น</a> ถ้าข้อความต่างกัน ให้ถือตามนโยบายของโรงพยาบาล': (
+        f'This page sums up the parts of the <a href="{POLICY}" rel="noopener">Bangkok Hospital Khon Kaen privacy policy</a> (in Thai) that concern the clinic\'s website. If the two differ, the hospital\'s policy applies.',
+        f'ໜ້ານີ້ສະຫຼຸບສ່ວນທີ່ກ່ຽວກັບເວັບໄຊຂອງຄລີນິກ ຈາກ<a href="{POLICY}" rel="noopener">ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວຂອງໂຮງໝໍກຸງເທບຂອນແກ່ນ</a> (ພາສາໄທ) ຖ້າຂໍ້ຄວາມຕ່າງກັນ ໃຫ້ຖືຕາມນະໂຍບາຍຂອງໂຮງໝໍ'),
+    "<h2>ข้อมูลที่กรอกบนเว็บไซต์</h2>": ("<h2>What you enter on the website</h2>", "<h2>ຂໍ້ມູນທີ່ໃສ່ໃນເວັບໄຊ</h2>"),
+    "แบบฟอร์มนัดหมายและแบบฟอร์มติดต่อขอชื่อ เบอร์โทรศัพท์หรือ LINE ID บริการหรือเรื่องที่ต้องการ วันและช่วงเวลาที่สะดวก และภาษาที่สะดวกให้ติดต่อกลับ ไม่มีช่องให้กรอกอาการหรือประวัติการรักษา": (
+        "The booking and contact forms ask for your name, phone number or LINE ID, the service or topic, the day and time of day that suit you, and the language for our reply. There is no box for symptoms or medical history.",
+        "ແບບຟອມນັດໝາຍ ແລະ ແບບຟອມຕິດຕໍ່ ຂໍຊື່ ເບີໂທລະສັບ ຫຼື LINE ID ບໍລິການ ຫຼື ເລື່ອງທີ່ຕ້ອງການ ມື້ ແລະ ຊ່ວງເວລາທີ່ສະດວກ ແລະ ພາສາທີ່ສະດວກໃຫ້ຕິດຕໍ່ກັບ. ບໍ່ມີຊ່ອງໃຫ້ໃສ່ອາການ ຫຼື ປະຫວັດການປິ່ນປົວ"),
     "แบบประเมินความเสี่ยงมะเร็งลำไส้ใหญ่ประมวลผลในเครื่องของคุณ คำตอบไม่ถูกส่งออกไปที่ใด": (
         "The colorectal cancer risk questionnaire runs on your own device. Your answers are not sent anywhere.",
         "ແບບປະເມີນຄວາມສ່ຽງມະເຮັງລຳໄສ້ໃຫຍ່ ເຮັດວຽກໃນເຄື່ອງຂອງທ່ານ ຄຳຕອບບໍ່ຖືກສົ່ງອອກໄປໃສ"),
+    "<h2>คำขอที่ส่งทาง LINE</h2>": ("<h2>Requests sent on LINE</h2>", "<h2>ຄຳຂໍທີ່ສົ່ງທາງ LINE</h2>"),
+    "เมื่อกดปุ่ม LINE เว็บไซต์จะเปิดแอป LINE พร้อมข้อมูลที่คุณเลือกไว้ ข้อมูลยังไม่ถูกส่งจนกว่าคุณจะกดส่งในแอป เมื่อส่งแล้ว ข้อความจะไปถึงบัญชี LINE Official Account @bknmuk ของคลินิก และอยู่ภายใต้ข้อกำหนดการใช้งานและนโยบายความเป็นส่วนตัวของ LINE ด้วย": (
+        "When you press a LINE button, the website opens the LINE app with your choices filled in. Nothing is sent until you press Send in LINE. Once sent, the message goes to the clinic's LINE Official Account @bknmuk and is also covered by LINE's terms of use and privacy policy.",
+        "ເມື່ອກົດປຸ່ມ LINE ເວັບໄຊຈະເປີດແອັບ LINE ພ້ອມຂໍ້ມູນທີ່ທ່ານເລືອກໄວ້. ຂໍ້ມູນຍັງບໍ່ຖືກສົ່ງຈົນກວ່າທ່ານຈະກົດສົ່ງໃນແອັບ. ເມື່ອສົ່ງແລ້ວ ຂໍ້ຄວາມຈະໄປເຖິງບັນຊີ LINE Official Account @bknmuk ຂອງຄລີນິກ ແລະ ຢູ່ພາຍໃຕ້ຂໍ້ກຳນົດການນຳໃຊ້ ແລະ ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວຂອງ LINE ນຳ"),
     "<h2>เราใช้ข้อมูลเพื่ออะไร</h2>": ("<h2>What we use it for</h2>", "<h2>ພວກເຮົາໃຊ້ຂໍ້ມູນເພື່ອຫຍັງ</h2>"),
     "เพื่อติดต่อกลับ ยืนยัน หรือเปลี่ยนแปลงนัดหมายตามที่คุณขอ": (
         "To contact you, and to confirm or change the appointment you asked for.", "ເພື່ອຕິດຕໍ່ກັບ ຢືນຢັນ ຫຼື ປ່ຽນແປງນັດໝາຍຕາມທີ່ທ່ານຂໍ"),
-    "<h2>ระยะเวลาเก็บข้อมูล</h2>": ("<h2>How long we keep it</h2>", "<h2>ໄລຍະເວລາເກັບຂໍ້ມູນ</h2>"),
-    "[รอคลินิกกำหนด (REQUIREMENTS Q-06)]": ("[to be set by the clinic (REQUIREMENTS Q-06)]", "[ລໍຖ້າຄລີນິກກຳນົດ (REQUIREMENTS Q-06)]"),
     "<h2>ผู้ที่เข้าถึงข้อมูล</h2>": ("<h2>Who can see it</h2>", "<h2>ຜູ້ທີ່ເຂົ້າເຖິງຂໍ້ມູນ</h2>"),
+    "เฉพาะเจ้าหน้าที่ของคลินิกและโรงพยาบาลกรุงเทพขอนแก่นที่ต้องใช้ข้อมูลเพื่อติดต่อเรื่องนัดหมาย ถ้าคุณส่งข้อความทาง LINE ข้อมูลนั้นจะผ่านบริการของ LINE ด้วย": (
+        "Only staff of the clinic and Bangkok Hospital Khon Kaen who need it to contact you about your appointment. If you send a message on LINE, it also passes through LINE's service.",
+        "ສະເພາະພະນັກງານຂອງຄລີນິກ ແລະ ໂຮງໝໍກຸງເທບຂອນແກ່ນທີ່ຕ້ອງໃຊ້ຂໍ້ມູນເພື່ອຕິດຕໍ່ເລື່ອງນັດໝາຍ. ຖ້າທ່ານສົ່ງຂໍ້ຄວາມທາງ LINE ຂໍ້ມູນນັ້ນຈະຜ່ານບໍລິການຂອງ LINE ນຳ"),
+    "<h2>ระยะเวลาเก็บข้อมูล</h2>": ("<h2>How long we keep it</h2>", "<h2>ໄລຍະເວລາເກັບຂໍ້ມູນ</h2>"),
+    f'เป็นไปตาม<a href="{POLICY}" rel="noopener">นโยบายความเป็นส่วนตัวของโรงพยาบาลกรุงเทพขอนแก่น</a> ซึ่งใช้มาตรฐานระยะเวลาการเก็บเวชระเบียนตามพระราชบัญญัติสถานพยาบาล พ.ศ. 2541 และฉบับแก้ไขล่าสุด': (
+        f'As set in the <a href="{POLICY}" rel="noopener">Bangkok Hospital Khon Kaen privacy policy</a> (in Thai), which follows the medical-record retention periods of Thailand\'s Medical Facilities Act B.E. 2541 (1998) and its latest amendments.',
+        f'ຕາມ<a href="{POLICY}" rel="noopener">ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວຂອງໂຮງໝໍກຸງເທບຂອນແກ່ນ</a> (ພາສາໄທ) ເຊິ່ງໃຊ້ມາດຕະຖານໄລຍະເວລາເກັບເວດລະບຽນຕາມກົດໝາຍສະຖານພະຍາບານຂອງໄທ ພ.ສ. 2541 ແລະ ສະບັບແກ້ໄຂລ່າສຸດ'),
     "<h2>สิทธิของคุณ</h2>": ("<h2>Your rights</h2>", "<h2>ສິດຂອງທ່ານ</h2>"),
-    f"คุณขอดู ขอแก้ไข ขอลบ หรือถอนความยินยอมได้ โดยติดต่อคลินิกที่ {TEL_TH}": (
-        f"You can ask to see, correct or delete your data, or withdraw your consent, by contacting the clinic on {TEL}.",
-        f"ທ່ານຂໍເບິ່ງ ຂໍແກ້ໄຂ ຂໍລຶບ ຫຼື ຖອນຄວາມຍິນຍອມໄດ້ ໂດຍຕິດຕໍ່ຄລີນິກທີ່ {TEL}"),
+    "<li>ถอนความยินยอม</li>": ("<li>Withdraw your consent</li>", "<li>ຖອນຄວາມຍິນຍອມ</li>"),
+    "<li>ขอเข้าถึงข้อมูลส่วนบุคคลของคุณ</li>": ("<li>See your personal data</li>", "<li>ຂໍເຂົ້າເຖິງຂໍ້ມູນສ່ວນບຸກຄົນຂອງທ່ານ</li>"),
+    "<li>ขอแก้ไขข้อมูลให้ถูกต้อง</li>": ("<li>Have it corrected</li>", "<li>ຂໍແກ້ໄຂຂໍ້ມູນໃຫ້ຖືກຕ້ອງ</li>"),
+    "<li>ขอลบข้อมูล</li>": ("<li>Have it deleted</li>", "<li>ຂໍລຶບຂໍ້ມູນ</li>"),
+    "<li>ขอระงับการใช้ข้อมูล</li>": ("<li>Have its use paused</li>", "<li>ຂໍລະງັບການໃຊ້ຂໍ້ມູນ</li>"),
+    "<li>ขอให้โอนย้ายข้อมูล</li>": ("<li>Have it moved to another organisation</li>", "<li>ຂໍໃຫ້ໂອນຍ້າຍຂໍ້ມູນ</li>"),
+    "<li>คัดค้านการประมวลผลข้อมูล</li>": ("<li>Object to its processing</li>", "<li>ຄັດຄ້ານການປະມວນຜົນຂໍ້ມູນ</li>"),
+    f"ติดต่อคลินิกได้ที่ {TEL_TH} หรือเจ้าหน้าที่คุ้มครองข้อมูลส่วนบุคคลตามช่องทางด้านล่าง": (
+        f"Contact the clinic on {TEL}, or the data protection officer as shown below.",
+        f"ຕິດຕໍ່ຄລີນິກໄດ້ທີ່ {TEL} ຫຼື ເຈົ້າໜ້າທີ່ຄຸ້ມຄອງຂໍ້ມູນສ່ວນບຸກຄົນຕາມຊ່ອງທາງດ້ານລຸ່ມ"),
     "<h2>ผู้ควบคุมข้อมูลและช่องทางติดต่อ</h2>": ("<h2>Data controller and contact</h2>", "<h2>ຜູ້ຄວບຄຸມຂໍ້ມູນ ແລະ ຊ່ອງທາງຕິດຕໍ່</h2>"),
-    "[ชื่อผู้ควบคุมข้อมูลส่วนบุคคล และเจ้าหน้าที่คุ้มครองข้อมูล (DPO) ของเครือ]": (
-        "[name of the data controller and the network's data protection officer (DPO)]",
-        "[ຊື່ຜູ້ຄວບຄຸມຂໍ້ມູນສ່ວນບຸກຄົນ ແລະ ເຈົ້າໜ້າທີ່ຄຸ້ມຄອງຂໍ້ມູນ (DPO) ຂອງເຄືອ]"),
-    "ฉบับร่าง v0 (รหัส privacy-draft-v0 ที่ฟอร์มส่งไปพร้อมความยินยอม) · ": (
-        "Draft v0 (code privacy-draft-v0, sent by the forms with your consent) · ",
-        "ສະບັບຮ່າງ v0 (ລະຫັດ privacy-draft-v0 ທີ່ແບບຟອມສົ່ງໄປພ້ອມຄວາມຍິນຍອມ) · "),
-    "[วันที่มีผล]": ("[date it takes effect]", "[ວັນທີມີຜົນ]"),
+    'บริษัท โรงพยาบาลกรุงเทพขอนแก่น จำกัด เลขที่ 888 หมู่ 16 ถนนมะลิวัลย์ ตำบลในเมือง อำเภอเมือง จังหวัดขอนแก่น 40000 · เจ้าหน้าที่คุ้มครองข้อมูลส่วนบุคคล (DPO) โทร <a href="tel:043042873">043-042-873</a>': (
+        'Bangkok Hospital Khon Kaen Co., Ltd., 888 Moo 16, Maliwan Road, Nai Mueang, Mueang, Khon Kaen 40000, Thailand · Data Protection Officer (DPO): <a href="tel:+6643042873">+66 43 042 873</a>',
+        '<span lang="th">บริษัท โรงพยาบาลกรุงเทพขอนแก่น จำกัด</span> ເລກທີ 888 ໝູ່ 16 ຖະໜົນມະລິວັນ ຕາແສງໃນເມືອງ ເມືອງຂອນແກ່ນ ແຂວງຂອນແກ່ນ 40000 ປະເທດໄທ · ເຈົ້າໜ້າທີ່ຄຸ້ມຄອງຂໍ້ມູນສ່ວນບຸກຄົນ (DPO) ໂທ <a href="tel:+6643042873">+66 43 042 873</a>'),
 }
 
 LANG_OPTIONS = {  # the visitor's reply language: page language first and selected
     "en": ('<option value="en" selected>English</option>', '<option value="th" lang="th">ไทย (Thai)</option>',
-           '<option value="lo" lang="lo">ລາວ (Lao)</option>', '<option value="zh" lang="zh">中文 (Chinese)</option>',
-           '<option value="vi" lang="vi">Tiếng Việt (Vietnamese)</option>'),
+           '<option value="lo" lang="lo">ລາວ (Lao)</option>'),
     "lo": ('<option value="lo" selected>ລາວ</option>', '<option value="th" lang="th">ไทย</option>',
-           '<option value="en" lang="en">English</option>', '<option value="zh" lang="zh">中文</option>',
-           '<option value="vi" lang="vi">Tiếng Việt</option>'),
+           '<option value="en" lang="en">English</option>'),
 }
 THAI = re.compile("[฀-๿]")
 
@@ -252,9 +271,9 @@ def build(page: str, lang: str) -> str:
     body_tag = re.search(r"<body[^>]*>", src).group(0)
     between = src[src.index("</header>", src.index('<header class="site-header">')) + len("</header>"): src.index("<main")]
     main = src[src.index("<main"): src.index("</main>") + len("</main>")]
-    scripts = "\n".join(re.findall(r"  <script src=[^>]*></script>", src)).replace('src="../assets/', 'src="../../assets/')
+    scripts = "\n".join(re.findall(r"  <script src=[^>]*></script>", src.split("</main>", 1)[-1])).replace('src="../assets/', 'src="../../assets/')
     if lang in LANG_OPTIONS:
-        main = re.sub(r'(<select class="select" id="bk-lang"[^>]*>).*?(\s*</select>)',
+        main = re.sub(r'(<select class="select[^"]*" id="bk-lang"[^>]*>).*?(\s*</select>)',
                       lambda m: m.group(1) + "".join("\n                " + o for o in LANG_OPTIONS[lang]) + m.group(2), main, flags=re.S)
     html = (translate(head, lang) + body_tag + "\n  " + parts["skip"] + "\n  " + parts["header"]
             + translate(between, lang) + translate(main, lang) + "\n  " + parts["emergency"] + "\n\n  "

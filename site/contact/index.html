@@ -8,6 +8,8 @@
   <meta name="theme-color" content="#0B2A4A">
   <title>ติดต่อคลินิก — คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร</title>
   <meta name="description" content="ฝากชื่อและเบอร์โทรหรือ LINE ID ให้คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร ติดต่อกลับ หรือโทร 096-293-2888">
+  <!-- T-209: set content to the real API base (https://…/api/v1) to switch the form from LINE hand-off to POST /leads -->
+  <meta name="bkn-api-base" content="">
   <link rel="preload" href="../assets/fonts/NotoSansThaiLooped.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/NotoSansThai.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="alternate" hreflang="th" href="./">
@@ -17,85 +19,115 @@
   <link rel="stylesheet" href="../assets/css/tokens.css">
   <link rel="stylesheet" href="../assets/css/base.css">
   <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/motion.css">
+  <script src="../assets/js/motion.js"></script>
+  <script src="../assets/js/reveal.js" defer></script>
 </head>
-<body class="has-emergency-bar">
+<body class="has-emergency-bar page--form">
   <a class="skip-link" href="#main">ข้ามไปเนื้อหาหลัก</a>
   <header class="site-header">
-    <div class="container site-header__inner">
-      <a class="brand" href="../" aria-label="หน้าแรก คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร">
-        <!-- neutral mark until the network approves logo files (REQUIREMENTS Q-09) -->
-        <span class="brand__mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-        </span>
-        <span class="brand__name">คลินิกเวชกรรมกรุงเทพขอนแก่น<span>สาขามุกดาหาร</span></span>
-      </a>
-      <div class="site-header__actions">
-        <ul class="lang-switch" aria-label="เลือกภาษา"><li><a href="./" lang="th" hreflang="th" title="ภาษาไทย" aria-current="true">ไทย</a></li><li><a href="../en/contact/" lang="en" hreflang="en" title="English">EN</a></li><li><a href="../lo/contact/" lang="lo" hreflang="lo" title="ພາສາລາວ">ລາວ</a></li></ul>
-        <a class="btn btn--primary" href="tel:0962932888">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
-          โทร<span class="btn__label-long">&nbsp;096-293-2888</span>
-        </a>
+    <div class="utility-bar">
+      <div class="container utility-bar__inner">
+        <p class="utility-bar__hours"><span class="open-dot m-blink-dot" aria-hidden="true"></span><span><span class="utility-bar__hours-long">เปิดทุกวัน </span>08.00–20.00 น.</span></p>
+        <div class="utility-bar__end">
+          <a class="utility-bar__hotline" href="tel:1719" aria-label="โทรสายด่วนโรงพยาบาลกรุงเทพ 1719"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-phone"/></svg><span class="utility-bar__hours-long">สายด่วน รพ.กรุงเทพ</span> <b>1719</b></a>
+          <div class="m-lang-switch-flip">
+            <ul class="lang-switch" aria-label="เลือกภาษา"><li><a href="./" lang="th" hreflang="th" title="ภาษาไทย" aria-current="true">ไทย</a></li><li><a href="../en/contact/" lang="en" hreflang="en" title="English">EN</a></li><li><a href="../lo/contact/" lang="lo" hreflang="lo" title="ພາສາລາວ">ລາວ</a></li></ul>
+          </div>
+        </div>
       </div>
     </div>
+    <div class="site-header__row">
+      <div class="site-header__main">
+        <div class="container site-header__inner">
+          <a class="brand" href="../" aria-label="หน้าแรก คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร">
+            <img class="brand__logo" src="../assets/img/logo-bkn.svg" alt="" width="129" height="42">
+            <span class="brand__rule" aria-hidden="true"></span>
+            <span class="brand__name"><span class="brand__name-main">คลินิกเวชกรรมกรุงเทพขอนแก่น</span><span>สาขามุกดาหาร</span></span>
+          </a>
+          <div class="site-header__actions">
+            <a class="phone-pill m-jelly" href="tel:0962932888" aria-label="โทรหาคลินิก 096-293-2888"><span class="m-phone-ring"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-phone"/></svg></span>โทร<span class="btn__label-long">&nbsp;096-293-2888</span></a>
+            <details class="nav-drawer">
+              <summary aria-label="เมนู"><svg class="icon nav-drawer__open" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-bars"/></svg><svg class="icon nav-drawer__close" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-xmark"/></svg></summary>
+              <div class="nav-drawer__panel">
+                <nav aria-label="เมนู">
+                  <ul class="nav-drawer__list"><li><a href="../"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-house"/></svg><span>หน้าแรก</span></a></li><li><a href="../booking/"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-calendar-check"/></svg><span>นัดหมาย</span></a></li><li><a href="../#services"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-stethoscope"/></svg><span>บริการ</span></a></li><li><a href="../#referral"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-hospital"/></svg><span>ส่งต่อโรงพยาบาล</span></a></li><li><a href="../#lao"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-language"/></svg><span>ผู้ป่วยจาก สปป.ลาว</span></a></li><li><a href="../#visit"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-location-dot"/></svg><span>มาที่คลินิก</span></a></li><li><a href="../contact/"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-comment-dots"/></svg><span>ฝากให้คลินิกติดต่อกลับ</span></a></li></ul>
+                </nav>
+                <div class="nav-drawer__actions">
+                  <a class="btn btn--line btn--block" href="https://line.me/R/ti/p/@bknmuk" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-line"/></svg>แชท LINE @bknmuk</a>
+                  <a class="btn btn--outline btn--block" href="tel:0962932888"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-phone"/></svg>โทร 096-293-2888</a>
+                  <a class="link-phone" href="tel:1719"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-hospital"/></svg>สายด่วนโรงพยาบาลกรุงเทพ 1719</a>
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="header-band">
+      <nav class="container header-band__nav" aria-label="เมนูหลัก">
+        <ul class="m-stagger"><li><a class="m-underline-draw" href="../booking/"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-calendar-check"/></svg><span>นัดหมาย</span></a></li><li><a class="m-underline-draw" href="../#services"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-stethoscope"/></svg><span>บริการ</span></a></li><li><a class="m-underline-draw" href="../#referral"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-hospital"/></svg><span>ส่งต่อโรงพยาบาล</span></a></li><li><a class="m-underline-draw" href="../#lao"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-language"/></svg><span>ผู้ป่วยจาก สปป.ลาว</span></a></li><li><a class="m-underline-draw" href="../#visit"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-location-dot"/></svg><span>มาที่คลินิก</span></a></li></ul>
+      </nav>
+      <div class="curve-wrap"><svg class="curve m-curve-wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="curve__fill" d="M0 0H1440V24C1140 74 300 74 0 24Z"/><path class="curve__line" d="M0 24C300 74 1140 74 1440 24"/></svg></div>
+    </div>
   </header>
-  <div class="draft-banner" id="mock-banner" role="note" hidden>โหมดทดลอง: ระบบหลังบ้านยังไม่เปิด ข้อมูลที่กรอกจะไม่ถูกส่งไปที่ใด</div>
   <main id="main">
     <header class="page-head">
       <div class="container">
         <h1>ติดต่อคลินิก</h1>
-        <p class="lead">ฝากชื่อและช่องทางติดต่อไว้ เจ้าหน้าที่จะติดต่อกลับ หรือโทร <a href="tel:0962932888">096-293-2888</a> และทัก <a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">LINE</a> ได้ทันที</p>
+        <p class="lead">เลือกเรื่องที่ต้องการ ใส่ชื่อและช่องทางติดต่อ แล้วส่งข้อความทาง LINE @bknmuk เจ้าหน้าที่จะตอบกลับ หรือโทร <a href="tel:0962932888">096-293-2888</a> เปิดทุกวัน 08.00–20.00 น.</p>
       </div>
     </header>
     <section class="section">
       <div class="container form-wrap">
         <noscript>
-          <div class="notice notice--warning"><p><strong>เบราว์เซอร์ปิด JavaScript อยู่</strong> โทร 096-293-2888 หรือทัก LINE แทนได้เลย</p></div>
+          <div class="notice notice--warning"><p><strong>เบราว์เซอร์ปิด JavaScript อยู่</strong> โทร <a href="tel:0962932888">096-293-2888</a> หรือ <a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">ทัก LINE @bknmuk</a> แทนได้เลย</p></div>
         </noscript>
 
-        <form id="lead-form" class="card" novalidate>
+        <!-- T-209: shown by contact.js. Default: the message goes to LINE @bknmuk or the phone (nothing is sent by the site).
+             API mode (POST /leads) only when <meta name="bkn-api-base"> or window.BKN_API_BASE is set. -->
+        <form id="lead-form" class="card" novalidate hidden>
           <div class="notice notice--danger error-summary" role="alert" tabindex="-1" hidden>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
             <div><p><strong>กรุณาแก้ข้อมูลต่อไปนี้</strong></p><ul></ul></div>
           </div>
+          <input type="hidden" name="consent_version" value="privacy-bkn-2026-12-13">
 
-          <div class="field" data-field="name">
-            <label class="field__label" for="lead-name">ชื่อ – นามสกุล</label>
-            <input class="input" id="lead-name" name="name" type="text" autocomplete="name" maxlength="100" aria-describedby="lead-name-err">
-            <p class="field__error" id="lead-name-err"></p>
-          </div>
-
-          <div class="field" data-field="phone">
-            <label class="field__label" for="lead-phone">เบอร์โทรศัพท์</label>
-            <p class="field__hint" id="lead-phone-hint">กรอกเบอร์โทรหรือ LINE ID อย่างน้อยหนึ่งช่อง</p>
-            <input class="input" id="lead-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" aria-describedby="lead-phone-hint lead-phone-err">
-            <p class="field__error" id="lead-phone-err"></p>
-          </div>
-
-          <div class="field" data-field="line_id">
-            <label class="field__label" for="lead-line">LINE ID</label>
-            <input class="input" id="lead-line" name="line_id" type="text" autocomplete="off" maxlength="50" aria-describedby="lead-line-err">
-            <p class="field__error" id="lead-line-err"></p>
-          </div>
-
-          <div class="field" data-field="topic">
+          <div class="field m-shake-error" data-field="topic">
             <label class="field__label" for="lead-topic">เรื่องที่ต้องการติดต่อ</label>
-            <select class="select" id="lead-topic" name="topic" aria-describedby="lead-topic-err">
+            <select class="select m-focus-glow" id="lead-topic" name="topic" aria-describedby="lead-topic-err">
               <option value="">เลือกเรื่อง</option>
               <option value="booking">นัดหมาย</option>
+              <option value="service-info">สอบถามบริการ</option>
+              <option value="vaccine">วัคซีน</option>
               <option value="checkup-package">ตรวจสุขภาพ</option>
+              <option value="insurance-claim">ประกัน / แฟกซ์เคลม</option>
+              <option value="referral">ส่งต่อโรงพยาบาลกรุงเทพขอนแก่น</option>
               <option value="other">เรื่องอื่น</option>
             </select>
             <p class="field__error" id="lead-topic-err"></p>
           </div>
 
-          <div class="field" data-field="message">
-            <label class="field__label" for="lead-message">ข้อความ (ไม่บังคับ)</label>
-            <p class="field__hint" id="lead-message-hint">กรุณาอย่าใส่อาการหรือประวัติการรักษา เจ้าหน้าที่จะสอบถามเองเมื่อติดต่อกลับ</p>
-            <textarea class="textarea" id="lead-message" name="message" maxlength="1000" aria-describedby="lead-message-hint lead-message-err"></textarea>
-            <p class="field__error" id="lead-message-err"></p>
+          <div class="field m-shake-error" data-field="name">
+            <label class="field__label" for="lead-name">ชื่อ – นามสกุล</label>
+            <input class="input m-focus-glow" id="lead-name" name="name" type="text" autocomplete="name" maxlength="100" aria-describedby="lead-name-err">
+            <p class="field__error" id="lead-name-err"></p>
           </div>
 
-          <div class="field" data-field="consent_pdpa">
+          <div class="field m-shake-error" data-field="phone">
+            <label class="field__label" for="lead-phone">เบอร์โทรศัพท์</label>
+            <p class="field__hint" id="lead-phone-hint">กรอกเบอร์โทรหรือ LINE ID อย่างน้อยหนึ่งช่อง</p>
+            <input class="input m-focus-glow" id="lead-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" aria-describedby="lead-phone-hint lead-phone-err">
+            <p class="field__error" id="lead-phone-err"></p>
+          </div>
+
+          <div class="field m-shake-error" data-field="line_id">
+            <label class="field__label" for="lead-line">LINE ID</label>
+            <input class="input m-focus-glow" id="lead-line" name="line_id" type="text" autocomplete="off" maxlength="50" aria-describedby="lead-line-err">
+            <p class="field__error" id="lead-line-err"></p>
+          </div>
+
+          <div class="field m-shake-error" data-field="consent_pdpa">
             <label class="check check--consent">
               <input type="checkbox" name="consent_pdpa" id="lead-consent" aria-describedby="lead-consent-err">
               <span>ยินยอมให้คลินิกใช้ชื่อและช่องทางติดต่อนี้ เพื่อติดต่อกลับเรื่องที่สอบถาม ตาม <a href="../privacy/">ประกาศความเป็นส่วนตัว</a></span>
@@ -103,18 +135,20 @@
             <p class="field__error" id="lead-consent-err"></p>
           </div>
 
-          <div class="notice notice--warning fallback" role="alert" tabindex="-1" hidden>
+          <div class="notice notice--warning fallback" data-mode="api" role="alert" tabindex="-1" hidden>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
             <p><strong>ส่งไม่สำเร็จ ระบบขัดข้องชั่วคราว</strong> ข้อมูลที่กรอกยังอยู่ กดส่งอีกครั้งได้ หรือโทร <a href="tel:0962932888">096-293-2888</a> / <a class="line-send" data-form="lead-form" href="https://line.me/R/ti/p/@bknmuk" rel="noopener">ส่งข้อความทาง LINE @bknmuk</a></p>
           </div>
-          <p class="notice notice--info rate-limit" role="status" hidden>ส่งถี่เกินไป กรุณาลองใหม่ในอีก 1 นาที</p>
+          <p class="notice notice--info rate-limit" data-mode="api" role="status" hidden>ส่งถี่เกินไป กรุณาลองใหม่ในอีก 1 นาที</p>
 
-          <button class="btn btn--primary btn--block" type="submit">ส่งให้คลินิกติดต่อกลับ</button>
-          <a class="btn btn--line btn--block line-send" data-form="lead-form" href="https://line.me/R/ti/p/@bknmuk" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.6-.7L3 21l1.6-4.4A8 8 0 0 1 3 11.5 8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></svg>ส่งข้อความทาง LINE @bknmuk</a>
-          <p class="field__hint line-hint">เปิดแอป LINE พร้อมข้อความที่กรอกไว้ แล้วกดส่งในแอป</p>
+          <button class="btn btn--primary btn--block m-ripple m-jelly" type="submit" data-mode="api">ส่งให้คลินิกติดต่อกลับ</button>
+          <a class="btn btn--line btn--block line-send m-ripple m-jelly" id="line-main" data-form="lead-form" href="https://line.me/R/ti/p/@bknmuk" target="_blank" rel="noopener"><svg class="m-line-bubble" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.6-.7L3 21l1.6-4.4A8 8 0 0 1 3 11.5 8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></svg>ส่งข้อความทาง LINE @bknmuk</a>
+          <p class="field__hint line-hint">เปิดแอป LINE พร้อมข้อมูลที่เลือกไว้ ข้อมูลจะถึงคลินิกเมื่อคุณกดส่งในแอป LINE</p>
+          <p class="notice notice--info" id="line-note" role="status" tabindex="-1" hidden>กดส่งในแอป LINE เพื่อส่งข้อความ เจ้าหน้าที่จะตอบกลับทาง LINE</p>
+          <a class="btn btn--outline btn--block m-ripple m-jelly" id="call-main" href="tel:0962932888"><svg class="m-phone-ring" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>โทร 096-293-2888</a>
         </form>
 
-        <div id="lead-done" class="card form-done" hidden>
+        <div id="lead-done" class="card form-done" data-mode="api" hidden>
           <div class="notice notice--success" role="status">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>
             <div>
@@ -127,21 +161,38 @@
       </div>
     </section>
   </main>
-  <div class="emergency-bar emergency-bar--fixed" role="region" aria-label="ติดต่อฉุกเฉิน">
-    <p>อาการฉุกเฉิน โทร 1669</p>
-    <a class="btn btn--emergency" href="tel:1669">โทร 1669</a>
+  <div class="emergency-bar emergency-bar--fixed m-fade-up" role="region" aria-label="ติดต่อฉุกเฉิน">
+    <p><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-truck-medical"/></svg><span>อาการฉุกเฉิน<span class="emergency-bar__more"> เจ็บหน้าอก หายใจลำบาก หมดสติ</span></span></p>
+    <a class="btn btn--emergency m-jelly" href="tel:1669"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-phone"/></svg>โทร 1669</a>
   </div>
 
   <footer class="site-footer">
-    <div class="container grid">
-      <div class="span-6">
+    <div class="site-footer__curve" aria-hidden="true"><svg class="curve" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="curve__fill" d="M0 80V56C300 6 1140 6 1440 56V80Z"/><path class="curve__line" d="M0 56C300 6 1140 6 1440 56"/></svg></div>
+    <div class="container grid site-footer__grid">
+      <div class="span-5">
+        <div class="site-footer__logos m-fade-up">
+          <img src="../assets/img/logo-bkn.svg" alt="โรงพยาบาลกรุงเทพขอนแก่น" width="129" height="42" loading="lazy" decoding="async">
+        </div>
         <h2>คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร</h2>
-        <p>35 ถนนพิทักษ์พนมเขต อำเภอเมือง จังหวัดมุกดาหาร</p>
+        <p>ในเครือโรงพยาบาลกรุงเทพขอนแก่น · Member of BDMS</p>
+        <p>35 ถนนพิทักษ์พนมเขต ต.เมืองมุกดาหาร อ.เมืองมุกดาหาร จ.มุกดาหาร 49000<br>เปิดทุกวัน 08.00–20.00 น.</p>
+        <ul class="site-footer__icons"><li><a class="m-tooltip-pop" href="https://www.facebook.com/profile.php?id=61561921286725" rel="noopener" aria-label="Facebook คลินิก" data-tip="Facebook คลินิก"><span class="m-wiggle-hover"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-facebook"/></svg></span></a></li><li><a class="m-tooltip-pop" href="https://line.me/R/ti/p/@bknmuk" rel="noopener" aria-label="LINE @bknmuk" data-tip="LINE @bknmuk"><span class="m-wiggle-hover"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-line"/></svg></span></a></li><li><a class="m-tooltip-pop" href="https://maps.app.goo.gl/CEeWfKvtxEbkavT38" rel="noopener" aria-label="Google Maps" data-tip="Google Maps"><span class="m-wiggle-hover"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-map-location-dot"/></svg></span></a></li></ul>
       </div>
-      <div class="span-6">
-        <p>โทร <a href="tel:0962932888">096-293-2888</a> · <a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">LINE</a></p>
-        <p><a href="../contact/">ฝากให้คลินิกติดต่อกลับ</a> · <a href="../privacy/">ประกาศความเป็นส่วนตัว</a></p>
+      <div class="span-4">
+        <h2>ติดต่อ</h2>
+        <ul class="site-footer__list m-stagger"><li><a href="tel:0962932888"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-phone"/></svg><span>โทร 096-293-2888</span></a></li><li><a href="tel:1719"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-hospital"/></svg><span>สายด่วนโรงพยาบาลกรุงเทพขอนแก่น 1719</span></a></li><li><a href="https://line.me/R/ti/p/@bknmuk" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-line"/></svg><span>LINE @bknmuk</span></a></li><li><a href="tel:1669"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-truck-medical"/></svg><span>ฉุกเฉิน 1669</span></a></li><li><a href="https://maps.app.goo.gl/CEeWfKvtxEbkavT38" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-map-location-dot"/></svg><span>เปิดใน Google Maps</span></a></li></ul>
       </div>
+      <div class="span-3">
+        <h2>ลิงก์</h2>
+        <ul class="site-footer__list m-stagger"><li><a class="m-underline-draw" href="../booking/">นัดหมาย</a></li><li><a class="m-underline-draw" href="../contact/">ฝากให้คลินิกติดต่อกลับ</a></li><li><a class="m-underline-draw" href="../privacy/">ประกาศความเป็นส่วนตัว</a></li><li><a class="m-underline-draw" href="https://www.facebook.com/profile.php?id=61561921286725" rel="noopener">Facebook คลินิก</a></li></ul>
+      </div>
+    </div>
+    <div class="container site-footer__bottom">
+      <p class="site-footer__member">Member of <img src="../assets/img/logo-bdms.svg" alt="BDMS" width="95" height="40" loading="lazy" decoding="async"></p>
+      <p>© 2569 คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร</p>
+    </div>
+    <div class="float-line m-pop-in">
+      <a class="float-line__btn m-jelly" href="https://line.me/R/ti/p/@bknmuk" rel="noopener" aria-label="แชทกับคลินิกทาง LINE @bknmuk"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-line"/></svg><span class="float-line__text">แชท LINE</span></a>
     </div>
   </footer>
   <script src="../assets/js/i18n.js"></script>

@@ -1,5 +1,7 @@
-/* validate.js — client-side checks that mirror docs/openapi.yaml v0.2 (BookingRequest, LeadRequest).
-   The backend validates again; this only gives the visitor clear messages before sending (th/en/lo via i18n.js).
+/* validate.js — client-side checks for the booking and contact forms (th/en/lo messages via i18n.js).
+   handoff(): the default LINE / phone request (no backend): service, day, time window, name, phone, consent.
+   booking() / lead(): mirror docs/openapi.yaml v0.2 (BookingRequest, LeadRequest) for API mode; the backend validates again.
+   No free-text field exists on the site any more (PDPA: no symptoms in forms), so none is checked or sent.
    Works in the browser (window.BKNValidate) and in Node tests (module.exports).
    Owner: Claude (frontend). Tasks: T-203, T-204. */
 (function (root, factory) {
@@ -10,10 +12,17 @@
   "use strict";
 
   var PHONE = /^\+?[0-9](?: ?[0-9]){8,14}$/;          // same pattern as components.schemas.Phone
-  var LANGS = ["th", "en", "lo", "zh", "vi"];
-  var TOPICS = ["booking", "checkup-package", "other"];
+  var LANGS = ["th", "en", "lo"];
+  /* contact topics shown on the page; the API contract knows only booking / checkup-package / other */
+  var TOPICS = ["booking", "service-info", "vaccine", "checkup-package", "insurance-claim", "referral", "other"];
+  var API_TOPICS = ["booking", "checkup-package", "other"];
   var VISIT_MODES = ["hospital_in_person", "clinic_telemedicine"];
-  var CONSENT_VERSION = "privacy-draft-v0";            // id of the privacy notice text on site/privacy/
+  var CONSENT_VERSION = "privacy-bkn-2026-12-13";      // id of the privacy notice text on site/privacy/ (sent with consent)
+  /* services the clinic itself offers (content/copy.*.md, facts-ledger F-20..F-34; telemedicine: clinic Facebook
+     banner 19 May 2026); emergencies are not booked: they call 1669 */
+  var SERVICES = ["general", "checkup", "vaccine", "lab", "consult", "anti-ageing", "telemedicine", "insurance-claim", "referral", "other"];
+  /* time windows inside opening hours 08.00–20.00: [start hour, end hour] */
+  var WINDOWS = { morning: [8, 12], afternoon: [12, 16], evening: [16, 20] };
 
   var MESSAGES = {
     name_required: "กรุณากรอกชื่อ",
@@ -22,8 +31,10 @@
     contact_required: "กรุณากรอกเบอร์โทรหรือ LINE ID อย่างน้อยหนึ่งช่อง",
     line_too_long: "LINE ID ยาวเกิน 50 ตัวอักษร",
     topic_required: "กรุณาเลือกเรื่องที่ต้องการติดต่อ",
-    message_too_long: "ข้อความยาวเกิน 1,000 ตัวอักษร",
-    note_too_long: "หมายเหตุยาวเกิน 500 ตัวอักษร",
+    date_required: "กรุณาเลือกวันที่",
+    date_past: "วันที่ผ่านไปแล้ว กรุณาเลือกวันนี้หรือวันถัดไป",
+    window_required: "กรุณาเลือกช่วงเวลา",
+    window_past: "ช่วงเวลานี้ของวันนี้ผ่านไปแล้ว กรุณาเลือกช่วงอื่นหรือวันอื่น",
     consent_required: "กรุณาติ๊กยินยอมก่อนส่ง",
     service_required: "กรุณาเลือกบริการ",
     visit_mode_required: "กรุณาเลือกวิธีพบแพทย์",
@@ -73,12 +84,7 @@
     }
     var topic = clean(input.topic);
     if (TOPICS.indexOf(topic) < 0) errors.topic = "topic_required";
-    payload.topic = topic;
-    var message = clean(input.message);
-    if (message) {
-      if (message.length > 1000) errors.message = "message_too_long";
-      payload.message = message;
-    }
+    payload.topic = API_TOPICS.indexOf(topic) >= 0 ? topic : "other";
     if (sourcePath) payload.source_page = String(sourcePath).split(/[?#]/)[0];
     checkConsent(input.consent_pdpa, errors);
     payload.consent_pdpa = true;
@@ -106,14 +112,41 @@
     var lang = clean(input.preferred_language) || "th";
     if (LANGS.indexOf(lang) < 0) errors.preferred_language = "language_invalid";
     payload.preferred_language = lang;
-    var note = clean(input.note);
-    if (note) {
-      if (note.length > 500) errors.note = "note_too_long";
-      payload.note = note;
-    }
     checkConsent(input.consent_pdpa, errors);
     payload.consent_pdpa = true;
     payload.consent_version = CONSENT_VERSION;
+    return { payload: payload, errors: errors };
+  }
+
+  function ymd(d) {
+    var m = d.getMonth() + 1, day = d.getDate();
+    return d.getFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (day < 10 ? "0" : "") + day;
+  }
+
+  /* Default mode: the request the visitor sends themselves in LINE (or reads out on the phone).
+     input: { service, date (YYYY-MM-DD), window, name, phone, consent_pdpa }; now: Date (for tests).
+     Returns { payload, errors }; payload never holds free text. */
+  function handoff(input, now) {
+    var errors = {};
+    var payload = {};
+    var today = ymd(now || new Date());
+    var hour = (now || new Date()).getHours();
+    var service = clean(input.service);
+    if (SERVICES.indexOf(service) < 0) errors.service_id = "service_required";   // same box as API mode
+    else payload.service = service;
+    var date = clean(input.date);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) errors.date = "date_required";
+    else if (date < today) errors.date = "date_past";
+    else payload.date = date;
+    var win = clean(input.window);
+    if (!WINDOWS[win]) errors.window = "window_required";
+    else if (payload.date === today && hour >= WINDOWS[win][1]) errors.window = "window_past";
+    else payload.window = win;
+    payload.name = checkName(input.name, errors);
+    var phone = normalizePhone(input.phone);
+    if (!PHONE.test(phone)) errors.phone = "phone_invalid";
+    payload.phone = phone;
+    checkConsent(input.consent_pdpa, errors);
     return { payload: payload, errors: errors };
   }
 
@@ -125,7 +158,8 @@
   }
 
   return {
-    PHONE: PHONE, LANGS: LANGS, TOPICS: TOPICS, VISIT_MODES: VISIT_MODES, CONSENT_VERSION: CONSENT_VERSION,
-    normalizePhone: normalizePhone, lead: lead, booking: booking, message: message
+    PHONE: PHONE, LANGS: LANGS, TOPICS: TOPICS, API_TOPICS: API_TOPICS, VISIT_MODES: VISIT_MODES,
+    SERVICES: SERVICES, WINDOWS: WINDOWS, CONSENT_VERSION: CONSENT_VERSION,
+    normalizePhone: normalizePhone, ymd: ymd, handoff: handoff, lead: lead, booking: booking, message: message
   };
 });

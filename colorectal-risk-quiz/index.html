@@ -3,396 +3,212 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0B2A4A">
+  <!-- Not launched yet: keep out of search engines until the owner approves going public. -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#092C74">
   <title>แบบประเมินความเสี่ยงมะเร็งลำไส้ใหญ่และไส้ตรง</title>
-  <meta name="description" content="แบบประเมินความเสี่ยงมะเร็งลำไส้ใหญ่และไส้ตรงเบื้องต้น 8 ข้อ จากคลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร คำนวณในเครื่องของคุณ ไม่ส่งคำตอบออกไป">
-  <style>
-    :root{
-      --navy:#0B2A4A;
-      --blue:#164B7A;
-      --red:#C82835;
-      --soft:#F4F7FA;
-      --line:#DCE5ED;
-      --text:#17212B;
-      --muted:#55667A;
-      --green:#197548;
-      --amber:#9A6100;
-      --shadow:0 18px 50px rgba(11,42,74,.12);
-    }
-    *{box-sizing:border-box}
-    html,body{margin:0;min-height:100%;background:linear-gradient(180deg,#EEF4F8 0%,#FFFFFF 65%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans Thai",Tahoma,sans-serif}
-    body{display:flex;justify-content:center}
-    button,a{font:inherit}
-    .app{width:100%;max-width:560px;min-height:100vh;padding:env(safe-area-inset-top) 18px env(safe-area-inset-bottom)}
-    .brand{display:flex;align-items:center;gap:12px;padding:18px 2px 12px}
-    .brand-mark{width:44px;height:44px;border-radius:14px;background:var(--navy);display:grid;place-items:center;box-shadow:0 8px 22px rgba(11,42,74,.2)}
-    .brand-mark svg{width:26px;height:26px}
-    .brand-text strong{display:block;font-size:14px;color:var(--navy);line-height:1.25}
-    .brand-text span{display:block;font-size:12px;color:var(--muted);margin-top:2px}
-    .card{background:#fff;border:1px solid rgba(220,229,237,.85);border-radius:26px;box-shadow:var(--shadow);overflow:hidden}
-    .hero{padding:28px 24px 24px;background:
-      radial-gradient(circle at 95% 5%, rgba(200,40,53,.12), transparent 35%),
-      linear-gradient(145deg,#fff 0%,#F7FAFC 100%)}
-    .eyebrow{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border-radius:999px;background:#EAF1F7;color:var(--blue);font-size:12px;font-weight:700}
-    h1{font-size:31px;line-height:1.18;margin:16px 0 10px;color:var(--navy);letter-spacing:-.6px}
-    .lead{font-size:16px;line-height:1.65;color:#425466;margin:0}
-    .minutes{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
-    .mini{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}
-    .mini b{color:var(--text)}
-    .notice{margin:0 24px 22px;padding:14px 15px;border-radius:16px;background:#FFF7E8;border:1px solid #F3D9A9;color:#755016;font-size:13px;line-height:1.55}
-    .privacy{margin:0 24px 22px;padding:13px 15px;border-radius:16px;background:#F2F8F5;color:#285E42;font-size:12px;line-height:1.55}
-    .footer-note{padding:18px 6px 28px;text-align:center;color:var(--muted);font-size:13px;line-height:1.55}
-    .btn{width:100%;min-height:56px;border:0;border-radius:17px;font-weight:800;font-size:17px;cursor:pointer;transition:.18s transform,.18s opacity,.18s box-shadow;display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none}
-    .btn:active{transform:scale(.985)}
-    .btn-primary{background:var(--navy);color:#fff;box-shadow:0 12px 26px rgba(11,42,74,.23)}
-    .btn-secondary{background:#EEF3F7;color:var(--navy)}
-    .btn-red{background:var(--red);color:#fff}
-    .action-wrap{padding:0 24px 26px}
-    .screen{display:none}
-    .screen.active{display:block}
-    .quiz-card{padding:22px 20px 20px}
-    .toprow{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-    .counter{font-size:13px;color:var(--muted);font-weight:700}
-    .scorehint{font-size:12px;color:var(--blue);background:#EEF4F9;padding:6px 9px;border-radius:999px}
-    .progress{height:8px;background:#E9EFF4;border-radius:999px;overflow:hidden}
-    .progress>div{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--red));border-radius:inherit;transition:width .25s ease}
-    .question{padding:30px 4px 24px;min-height:260px;display:flex;flex-direction:column;justify-content:center}
-    .qnum{color:var(--red);font-weight:900;font-size:14px;margin-bottom:10px}
-    .question h2{font-size:25px;line-height:1.45;color:var(--navy);margin:0}
-    .question p{font-size:14px;line-height:1.55;color:var(--muted);margin:11px 0 0}
-    .choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-    .choice{min-height:70px;border-radius:18px;border:2px solid var(--line);background:#fff;font-size:18px;font-weight:900;color:var(--navy);cursor:pointer}
-    .choice.yes:hover,.choice.yes:focus{border-color:var(--red);background:#FFF5F6}
-    .choice.no:hover,.choice.no:focus{border-color:var(--blue);background:#F2F7FB}
-    .navrow{display:flex;gap:10px;margin-top:14px}
-    .back{width:auto;padding:0 18px;min-height:46px;font-size:14px;background:transparent;color:var(--muted);border:0;cursor:pointer}
-    .result{padding:26px 22px 24px}
-    .result-badge{width:76px;height:76px;border-radius:24px;display:grid;place-items:center;font-size:32px;margin-bottom:17px}
-    .result h2{font-size:28px;line-height:1.25;color:var(--navy);margin:0 0 8px}
-    .scoreline{font-size:16px;color:var(--muted);margin-bottom:18px}
-    .scoreline b{font-size:24px;color:var(--text)}
-    .result-box{border-radius:18px;padding:17px 16px;margin:15px 0;line-height:1.6;font-size:15px}
-    .result-box strong{display:block;margin-bottom:5px}
-    .low{background:#EFF8F3;border:1px solid #CBE8D6;color:#205A3B}
-    .medium{background:#FFF8E9;border:1px solid #F2D9A4;color:#704B0F}
-    .high{background:#FFF0F1;border:1px solid #F3C4C9;color:#7D2028}
-    .selected{margin:18px 0;padding:0;list-style:none}
-    .selected li{display:flex;gap:9px;padding:10px 0;border-bottom:1px solid #EDF1F4;font-size:14px;line-height:1.45}
-    .selected li::before{content:"✓";color:var(--red);font-weight:900}
-    .cta-grid{display:grid;gap:10px;margin-top:18px}
-    .smallprint{font-size:13px;color:var(--muted);line-height:1.55;margin-top:16px}
-    .contact{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
-    .contact-title{font-size:13px;color:var(--muted);font-weight:700;margin-bottom:9px}
-    .contact-links{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-    .contact-links a{min-height:48px;border-radius:14px;text-decoration:none;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
-    .qr-wrap{margin-top:14px;padding:16px;border:1px solid var(--line);border-radius:18px;background:#FAFCFE;text-align:center}
-    .qr-wrap img{width:100%;max-width:240px;border-radius:14px;display:block;margin:0 auto 10px;border:1px solid #E6EDF3}
-    .qr-wrap strong{display:block;color:var(--navy);font-size:16px;margin-bottom:5px}
-    .qr-wrap p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}
-
-    .linebtn{background:#EAF8EF;color:#18743D}
-    .phonebtn{background:#EDF3F8;color:var(--navy)}
-    /* T-206 refresh: focus, icons, very small and wide screens, reduced motion. Scoring script unchanged. */
-    .ico{width:16px;height:16px;flex:none}
-    .privacy{display:flex;gap:6px;align-items:flex-start}
-    .privacy .ico{margin-top:2px}
-    :focus-visible{outline:3px solid #2F6A9E;outline-offset:3px}
-    .choice:focus-visible{outline-offset:2px}
-    [tabindex="-1"]:focus{outline:none}
-    .contact-links a{padding:6px 10px;text-align:center;line-height:1.3}
-    @media (max-width:360px){
-      .app{padding-left:12px;padding-right:12px}
-      .contact-links{grid-template-columns:1fr}
-      .choices{gap:10px}
-    }
-    @media (min-width:768px){
-      .app{max-width:640px;padding-top:24px}
-      h1{font-size:36px}
-      .question h2{font-size:27px}
-      .hero{padding:36px 32px 28px}
-      .notice,.privacy{margin-left:32px;margin-right:32px}
-      .action-wrap{padding-left:32px;padding-right:32px}
-      .quiz-card,.result{padding:30px 32px 28px}
-    }
-    @media (prefers-reduced-motion:reduce){
-      *{transition:none!important;scroll-behavior:auto!important}
-    }
-    @media (max-width:390px){
-      h1{font-size:27px}
-      .question h2{font-size:22px}
-      .hero{padding:24px 20px 20px}
-      .notice,.privacy{margin-left:20px;margin-right:20px}
-      .action-wrap{padding-left:20px;padding-right:20px}
-    }
-  </style>
+  <meta name="description" content="แบบประเมินความเสี่ยงมะเร็งลำไส้ใหญ่และไส้ตรงเบื้องต้น 8 ข้อ จากคลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร คำนวณในเครื่องของท่าน ไม่ส่งคำตอบออกไป">
+  <link rel="preload" href="assets/fonts/NotoSansThaiLooped.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/NotoSansThai.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="alternate" hreflang="th" href="./">
+  <link rel="alternate" hreflang="en" href="en/">
+  <link rel="alternate" hreflang="lo" href="lo/">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/quiz.css">
+  <link rel="stylesheet" href="assets/css/motion.css">
+  <script src="assets/js/motion.js" defer></script>
 </head>
 <body>
-<main class="app">
-  <div class="brand">
-    <div class="brand-mark" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none">
-        <path d="M12 3v18M3 12h18" stroke="white" stroke-width="2.6" stroke-linecap="round"/>
-        <path d="M17.5 6.5c-2.2-2.2-5.8-2.2-8 0s-2.2 5.8 0 8 5.8 2.2 8 0" stroke="#F45D68" stroke-width="2" stroke-linecap="round"/>
-      </svg>
-    </div>
-    <div class="brand-text">
-      <strong>คลินิกเวชกรรมกรุงเทพขอนแก่น</strong>
-      <span>สาขามุกดาหาร</span>
-    </div>
+<a class="skip" href="#main">ข้ามไปที่แบบประเมิน</a>
+<header class="top">
+  <div class="top__in">
+    <a class="brand" href="../site/">
+      <img src="assets/img/logo-bkn.svg" width="129" height="42" alt="โรงพยาบาลกรุงเทพขอนแก่น">
+      <span class="brand__rule" aria-hidden="true"></span>
+      <span class="brand__name">คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร</span>
+    </a>
+    <nav class="nav">
+      <a class="nav__home" href="../site/"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-house"></use></svg>หน้าหลักคลินิก</a>
+      <ul class="langs" aria-label="เลือกภาษา"><li><a href="./" lang="th" hreflang="th" title="ภาษาไทย" aria-current="page">ไทย</a></li><li><a href="en/" lang="en" hreflang="en" title="English">EN</a></li><li><a href="lo/" lang="lo" hreflang="lo" title="ພາສາລາວ">ລາວ</a></li></ul>
+    </nav>
   </div>
+</header>
+<div class="band">
+  <div class="band__in">
+    <p class="kicker"><span class="m-heartbeat"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-heart-pulse"></use></svg></span>แบบประเมินสุขภาพเบื้องต้น</p>
+    <h1 data-m="title"><span>แบบประเมินความเสี่ยง</span><br><span>มะเร็งลำไส้ใหญ่และไส้ตรง</span></h1>
+    <p>จากคลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร</p>
+  </div>
+  <svg class="curve" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80V24C300 74 1140 74 1440 24V80Z"></path></svg>
+</div>
 
+<main id="main" class="wrap">
   <section id="startScreen" class="screen active">
-    <div class="card">
-      <div class="hero">
-        <span class="eyebrow"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v3a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="12" r="2"/></svg>แบบประเมินสุขภาพเบื้องต้น</span>
-        <h1 tabindex="-1">คุณมีความเสี่ยง<br>มะเร็งลำไส้ใหญ่หรือไม่?</h1>
-        <p class="lead">ตอบ 8 ข้อ เพื่อดูว่าควรปรึกษาแพทย์หรือตรวจคัดกรองเพิ่มเติมหรือไม่</p>
-        <div class="minutes">
-          <div class="mini"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg><b>ใช้เวลาประมาณ 1 นาที</b></div>
-          <div class="mini"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>ออกแบบสำหรับมือถือ</div>
-        </div>
-      </div>
-      <div class="notice">
-        <strong>สำคัญ:</strong> แบบประเมินนี้ไม่ใช่การวินิจฉัยโรค หากกำลังถ่ายเป็นเลือดหรือสีดำ มีอาการหน้ามืด ใจสั่น อ่อนเพลียมาก หรือปวดท้องรุนแรง ควรพบแพทย์ทันที
-      </div>
-      <div class="privacy"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> คำตอบจะคำนวณอยู่ในอุปกรณ์ของคุณ และไม่ถูกส่งหรือบันทึกไว้ในระบบนี้</div>
-      <div class="action-wrap">
-        <button type="button" class="btn btn-primary" onclick="startQuiz()">เริ่มทำแบบประเมิน <span>→</span></button>
+    <div class="card m-fade-up">
+      <h2 tabindex="-1">ท่านมีความเสี่ยง<br>มะเร็งลำไส้ใหญ่หรือไม่</h2>
+      <p class="lead">ตอบ 8 ข้อ ด้วยคำว่า ใช่ หรือ ไม่ใช่ เพื่อดูว่าควรปรึกษาแพทย์หรือตรวจเพิ่มเติมหรือไม่</p>
+      <ul class="facts">
+        <li><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-clock"></use></svg>ใช้เวลาประมาณ 1 นาที</li>
+        <li><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-mobile-screen"></use></svg>ทำบนมือถือได้</li>
+      </ul>
+      <p class="notice notice--warn"><strong>สำคัญ:</strong> แบบประเมินนี้ไม่ใช่การวินิจฉัยโรค หากกำลังถ่ายเป็นเลือดหรือสีดำ หน้ามืด ใจสั่น อ่อนเพลียมาก หรือปวดท้องรุนแรง ให้ไปโรงพยาบาลทันที หรือโทร 1669</p>
+      <p class="notice notice--ok"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-shield-heart"></use></svg><span>คำตอบคำนวณอยู่ในอุปกรณ์ของท่าน ไม่ถูกส่งออกไปและไม่ถูกบันทึกไว้ในระบบใด</span></p>
+      <div class="actions">
+        <button type="button" id="startBtn" class="btn btn--primary m-ripple">เริ่มทำแบบประเมิน<svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-arrow-right"></use></svg></button>
       </div>
     </div>
   </section>
 
   <section id="quizScreen" class="screen">
-    <div class="card quiz-card">
-      <div class="toprow">
-        <div id="counter" class="counter">ข้อ 1 จาก 8</div>
-        <div class="scorehint">ใช่ = 1 คะแนน</div>
-      </div>
-      <div class="progress" role="progressbar" aria-label="ความคืบหน้า" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"><div id="progressBar"></div></div>
-      <div class="question" aria-live="polite">
-        <div id="qnum" class="qnum">คำถามข้อที่ 1</div>
+    <div class="card">
+      <div class="toprow"><span id="counter"></span></div>
+      <div id="progress" class="progress" role="progressbar" aria-label="ความคืบหน้า" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"><div id="progressBar"></div></div>
+      <div id="questionBlock" class="question m-pop-in" aria-live="polite">
+        <p id="qnum" class="qnum"></p>
         <h2 id="questionText" tabindex="-1"></h2>
         <p id="questionHelp"></p>
       </div>
       <div class="choices">
-        <button type="button" class="choice yes" onclick="answer(true)">ใช่</button>
-        <button type="button" class="choice no" onclick="answer(false)">ไม่ใช่</button>
+        <button type="button" id="yesBtn" class="choice m-jelly">ใช่</button>
+        <button type="button" id="noBtn" class="choice m-jelly">ไม่ใช่</button>
       </div>
-      <div class="navrow">
-        <button type="button" id="backBtn" class="back" onclick="goBack()">← ย้อนกลับ</button>
-      </div>
+      <button type="button" id="backBtn" class="back"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-chevron-left"></use></svg>ย้อนกลับ</button>
     </div>
   </section>
 
   <section id="resultScreen" class="screen">
-    <div class="card result">
-      <div id="resultBadge" class="result-badge"></div>
+    <div class="card">
+      <div id="resultBadge" class="badge m-pop-in" aria-hidden="true">
+        <span data-badge="high"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-hospital"></use></svg></span>
+        <span data-badge="medium" hidden><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-stethoscope"></use></svg></span>
+        <span data-badge="age" hidden><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-calendar-check"></use></svg></span>
+        <span data-badge="low" hidden><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-circle-check"></use></svg></span>
+      </div>
+      <p class="level">ระดับผลประเมิน: <span id="resultLevel"></span></p>
       <h2 id="resultTitle" tabindex="-1"></h2>
-      <div class="scoreline">คะแนนของคุณ <b id="scoreValue">0</b> / 8 คะแนน</div>
       <div id="resultBox" class="result-box"></div>
-      <ul id="selectedList" class="selected"></ul>
-      <div class="cta-grid">
-        <button type="button" class="btn btn-primary" onclick="shareResult()">แชร์ผลประเมิน</button>
-        <button type="button" class="btn btn-secondary" onclick="restart()">ทำแบบประเมินอีกครั้ง</button>
+      <div>
+        <p id="yesTitle" class="yes-title"></p>
+        <ul id="selectedList" class="selected m-stagger"></ul>
       </div>
-      
-      <div class="contact">
-        <div class="contact-title">ปรึกษาหรือนัดหมาย</div>
-        <div class="contact-links">
-          <a class="linebtn" href="https://line.me/R/ti/p/@bknmuk" target="_blank" rel="noopener" aria-label="เพิ่มเพื่อน LINE @bknmuk (เปิดหน้าต่างใหม่)">เพิ่มเพื่อน LINE @bknmuk</a>
-          <a class="phonebtn" href="tel:0962932888">โทร 096-293-2888</a>
-        </div>
-        <div class="qr-wrap">
-          <img src="line-oa-qr.png" width="240" height="240" loading="lazy" alt="QR Code เพิ่มเพื่อน LINE Official Account @bknmuk ของคลินิก">
-          <strong>สแกน QR Code เพื่อติดต่อเรา</strong>
-          <p>หากต้องการสอบถามข้อมูลเพิ่มเติม หรือนัดหมาย<br>สามารถสแกนคิวอาร์โค้ดนี้เพื่อแอด LINE ได้ทันที</p>
-        </div>
+      <div class="actions two">
+        <button type="button" id="copyBtn" class="btn btn--ghost m-ripple"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-notes-medical"></use></svg>คัดลอกผลไว้ดูเอง</button>
+        <button type="button" id="againBtn" class="btn btn--ghost m-ripple">ทำแบบประเมินอีกครั้ง</button>
       </div>
-      <div class="smallprint">
+      <p id="copyStatus" class="note" aria-live="polite"></p>
+      <p class="note">ผลนี้เป็นข้อมูลสุขภาพของท่าน ไม่จำเป็นต้องส่งทางแชท นำมาให้แพทย์ดูเมื่อมาที่คลินิกได้</p>
 
-        ผลนี้เป็นการประเมินเบื้องต้น ไม่สามารถยืนยันหรือปฏิเสธโรคได้ แพทย์จะพิจารณาจากอาการ ประวัติ การตรวจร่างกาย และการตรวจเพิ่มเติม เช่น FIT หรือการส่องกล้องลำไส้ใหญ่
+      <div class="contact">
+        <h3>ปรึกษาหรือนัดหมาย</h3>
+        <div class="contact-links">
+          <a class="btn btn--line m-hover-lift" href="https://line.me/R/ti/p/@bknmuk" target="_blank" rel="noopener" aria-label="เพิ่มเพื่อน LINE @bknmuk (เปิดหน้าต่างใหม่)"><span class="m-line-bubble"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-line"></use></svg></span>เพิ่มเพื่อน LINE @bknmuk</a>
+          <a class="btn btn--call m-hover-lift" href="tel:0962932888"><span class="m-phone-ring"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-phone"></use></svg></span>โทร 096-293-2888</a>
+        </div>
+        
+        <div class="qr">
+          <img src="line-oa-qr.png" width="240" height="240" loading="lazy" alt="QR Code เพิ่มเพื่อน LINE Official Account @bknmuk ของคลินิก">
+          <strong>สแกน QR Code เพื่อเพิ่มเพื่อน LINE @bknmuk</strong>
+          <p>สอบถามข้อมูลหรือนัดหมายผ่าน LINE ของคลินิก</p>
+        </div>
       </div>
+      <p class="note">ผลนี้เป็นการประเมินเบื้องต้น ไม่สามารถยืนยันหรือปฏิเสธโรคได้ แพทย์จะพิจารณาจากอาการ ประวัติ การตรวจร่างกาย และการตรวจเพิ่มเติมที่เหมาะสม</p>
     </div>
   </section>
-
-  <div class="footer-note">
-    เปิดบริการทุกวัน 08.00–20.00 น.<br>
-    คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร
-  </div>
 </main>
 
+<footer class="foot">
+  <p>เปิดบริการทุกวัน 08.00–20.00 น.</p>
+  <p lang="th">คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร</p>
+  <p><a href="../site/">กลับหน้าหลักคลินิก</a></p>
+</footer>
+
 <script>
-const questions = [
+window.QUIZ = {
+ "counter": "ข้อ {n} จาก {total}",
+ "qnum": "คำถามข้อที่ {n}",
+ "yesTitle": "ท่านตอบ “ใช่” ในข้อต่อไปนี้",
+ "allNo": "ท่านตอบ “ไม่ใช่” ทุกข้อ",
+ "copyHeader": "ผลแบบประเมินความเสี่ยงมะเร็งลำไส้ใหญ่และไส้ตรง (คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร)",
+ "copyFooter": "ผลนี้เป็นการประเมินเบื้องต้น ไม่ใช่การวินิจฉัยโรค",
+ "copyDone": "คัดลอกผลแล้ว เก็บไว้ดูเองหรือเปิดให้แพทย์ดูเมื่อมาตรวจ",
+ "copyFail": "คัดลอกไม่ได้ในเบราว์เซอร์นี้ ท่านจดผลจากหน้านี้ไว้ได้",
+ "questions": [
   {
-    text:"คุณมีอายุ 45 ปีขึ้นไปหรือไม่?",
-    help:"คนอายุ 45 ปีขึ้นไปควรเริ่มพูดคุยกับแพทย์เรื่องการตรวจคัดกรองมะเร็งลำไส้ใหญ่"
+   "text": "ท่านมีอายุ 45 ปีขึ้นไปหรือไม่",
+   "help": "ปรึกษาแพทย์เรื่องการตรวจคัดกรองที่เหมาะกับอายุและความเสี่ยงของท่าน",
+   "yes": "อายุ 45 ปีขึ้นไป"
   },
   {
-    text:"บิดา มารดา พี่ หรือน้อง เคยพบติ่งเนื้อหรือเป็นมะเร็งลำไส้ใหญ่หรือไม่?",
-    help:"หมายถึงญาติสายตรงในครอบครัว"
+   "text": "บิดา มารดา พี่ หรือน้อง เคยพบติ่งเนื้อหรือเป็นมะเร็งลำไส้ใหญ่หรือไม่",
+   "help": "หมายถึงญาติสายตรงในครอบครัว",
+   "yes": "บิดา มารดา พี่ หรือน้อง เคยพบติ่งเนื้อหรือมะเร็งลำไส้ใหญ่"
   },
   {
-    text:"คุณเคยได้รับแจ้งว่ามีภาวะโลหิตจางหรือซีดหรือไม่?",
-    help:"โดยเฉพาะภาวะซีดที่ยังไม่ทราบสาเหตุ"
+   "text": "ท่านเคยได้รับแจ้งว่ามีภาวะโลหิตจางหรือซีดหรือไม่",
+   "help": "โดยเฉพาะภาวะซีดที่ยังไม่ทราบสาเหตุ",
+   "yes": "เคยได้รับแจ้งว่ามีภาวะโลหิตจางหรือซีด"
   },
   {
-    text:"คุณมีอาการปวดท้อง ท้องอืด หรือแน่นท้องเรื้อรังหรือไม่?",
-    help:"เป็นต่อเนื่องหรือเกิดซ้ำบ่อยจนรบกวนชีวิตประจำวัน"
+   "text": "ท่านมีอาการปวดท้อง ท้องอืด หรือแน่นท้องเรื้อรังหรือไม่",
+   "help": "เป็นต่อเนื่องหรือเกิดซ้ำบ่อยจนรบกวนชีวิตประจำวัน",
+   "yes": "ปวดท้อง ท้องอืด หรือแน่นท้องเรื้อรัง"
   },
   {
-    text:"คุณมีน้ำหนักลดหรือเบื่ออาหารโดยไม่ได้ตั้งใจหรือไม่?",
-    help:"เช่น น้ำหนักลดลงทั้งที่ไม่ได้ควบคุมอาหารหรือเพิ่มการออกกำลังกาย"
+   "text": "ท่านมีน้ำหนักลดหรือเบื่ออาหารโดยไม่ได้ตั้งใจหรือไม่",
+   "help": "เช่น น้ำหนักลดลงทั้งที่ไม่ได้ควบคุมอาหารหรือเพิ่มการออกกำลังกาย",
+   "yes": "น้ำหนักลดหรือเบื่ออาหารโดยไม่ได้ตั้งใจ"
   },
   {
-    text:"การขับถ่ายของคุณเปลี่ยนไปจากเดิมอย่างต่อเนื่องหรือไม่?",
-    help:"เช่น ท้องผูกเรื้อรัง ท้องเสียเรื้อรัง หรือท้องผูกสลับท้องเสีย"
+   "text": "การขับถ่ายของท่านเปลี่ยนไปจากเดิมอย่างต่อเนื่องหรือไม่",
+   "help": "เช่น ท้องผูกเรื้อรัง ท้องเสียเรื้อรัง หรือท้องผูกสลับท้องเสีย",
+   "yes": "การขับถ่ายเปลี่ยนไปจากเดิมอย่างต่อเนื่อง"
   },
   {
-    text:"คุณเคยถ่ายอุจจาระปนเลือด หรืออุจจาระมีสีดำผิดปกติหรือไม่?",
-    help:"หากกำลังมีเลือดออกมาก หน้ามืด ใจสั่น หรืออ่อนเพลียมาก ควรไปโรงพยาบาลทันที"
+   "text": "ท่านเคยถ่ายอุจจาระปนเลือด หรืออุจจาระมีสีดำผิดปกติหรือไม่",
+   "help": "หากกำลังมีเลือดออกมาก หน้ามืด ใจสั่น หรืออ่อนเพลียมาก ให้ไปโรงพยาบาลทันที หรือโทร 1669",
+   "yes": "เคยถ่ายอุจจาระปนเลือดหรือสีดำผิดปกติ"
   },
   {
-    text:"คุณเคยตรวจพบเลือดแฝงในอุจจาระ (FIT/FOBT) หรือไม่?",
-    help:"หมายถึงผลตรวจพบเลือดที่มองไม่เห็นด้วยตาเปล่า"
+   "text": "ท่านเคยตรวจพบเลือดแฝงในอุจจาระ (FIT/FOBT) หรือไม่",
+   "help": "หมายถึงผลตรวจที่พบเลือดซึ่งมองไม่เห็นด้วยตาเปล่า",
+   "yes": "เคยตรวจพบเลือดแฝงในอุจจาระ (FIT/FOBT)"
   }
-];
-
-let current = 0;
-let answers = new Array(questions.length).fill(null);
-
-function showScreen(id){
-  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-function startQuiz(){
-  current=0;
-  renderQuestion();
-  showScreen('quizScreen');
-}
-function renderQuestion(){
-  const q=questions[current];
-  document.getElementById('counter').textContent=`ข้อ ${current+1} จาก ${questions.length}`;
-  document.getElementById('qnum').textContent=`คำถามข้อที่ ${current+1}`;
-  document.getElementById('questionText').textContent=q.text;
-  document.getElementById('questionHelp').textContent=q.help;
-  document.getElementById('progressBar').style.width=`${((current)/questions.length)*100}%`;
-  document.getElementById('backBtn').style.visibility=current===0?'hidden':'visible';
-}
-function answer(value){
-  answers[current]=value;
-  if(current<questions.length-1){
-    current++;
-    renderQuestion();
-  }else{
-    document.getElementById('progressBar').style.width='100%';
-    setTimeout(showResult,180);
+ ],
+ "levels": {
+  "blood": {
+   "level": "สูง",
+   "title": "ควรพบแพทย์เพื่อประเมินโดยเร็ว",
+   "heading": "พบสัญญาณที่ไม่ควรรอ",
+   "message": "การถ่ายเป็นเลือดหรือสีดำควรให้แพทย์ตรวจหาสาเหตุ หากกำลังมีเลือดออกมาก หน้ามืด ใจสั่น หรืออ่อนเพลียมาก ให้ไปโรงพยาบาลทันที หรือโทร 1669"
+  },
+  "fit": {
+   "level": "สูง",
+   "title": "ควรพบแพทย์เพื่อประเมินโดยเร็ว",
+   "heading": "พบสัญญาณที่ไม่ควรรอ",
+   "message": "ผลตรวจเลือดแฝงในอุจจาระเป็นบวก ควรพบแพทย์เพื่อวางแผนการตรวจเพิ่มเติม"
+  },
+  "medium": {
+   "level": "ปานกลาง",
+   "title": "แนะนำให้ปรึกษาแพทย์",
+   "heading": "พบปัจจัยที่ควรให้แพทย์ประเมินเพิ่มเติม",
+   "message": "แพทย์จะสอบถามอาการและประวัติครอบครัว แล้วพิจารณาการตรวจที่เหมาะกับท่าน"
+  },
+  "age": {
+   "level": "ปานกลาง",
+   "title": "ปรึกษาแพทย์เรื่องการตรวจคัดกรอง",
+   "heading": "แม้ไม่มีอาการ ก็ปรึกษาแพทย์ได้",
+   "message": "ปรึกษาแพทย์เรื่องการตรวจคัดกรองที่เหมาะกับอายุและความเสี่ยงของท่าน"
+  },
+  "low": {
+   "level": "ต่ำ",
+   "title": "ยังไม่พบปัจจัยเสี่ยงจากคำตอบ",
+   "heading": "ดูแลสุขภาพและสังเกตความเปลี่ยนแปลง",
+   "message": "ผลนี้ไม่ได้แปลว่าไม่มีโรค หากมีอาการใหม่ อาการต่อเนื่อง หรือกังวลเรื่องสุขภาพ ควรปรึกษาแพทย์"
   }
-}
-function goBack(){
-  if(current>0){current--;renderQuestion();}
-}
-function showResult(){
-  const score=answers.filter(Boolean).length;
-  const hasBlood=answers[6]===true;
-  const fitPositive=answers[7]===true;
-  const hasAlarm=answers[2]===true || answers[4]===true || answers[5]===true || hasBlood || fitPositive;
-  const familyHistory=answers[1]===true;
-  const age45=answers[0]===true;
-
-  let title, badge, boxClass, heading, message;
-  if(hasBlood || fitPositive){
-    title='ควรพบแพทย์เพื่อประเมินโดยเร็ว';
-    badge='🚨'; boxClass='high';
-    heading='พบสัญญาณที่ไม่ควรรอ';
-    message = hasBlood
-      ? 'การถ่ายเป็นเลือดหรือสีดำควรได้รับการประเมินหาสาเหตุ หากกำลังมีเลือดออกมาก หน้ามืด ใจสั่น หรืออ่อนเพลียมาก ให้ไปโรงพยาบาลทันที'
-      : 'ผลตรวจเลือดแฝงในอุจจาระเป็นบวก ควรพบแพทย์เพื่อวางแผนตรวจยืนยัน ซึ่งมักรวมถึงการส่องกล้องลำไส้ใหญ่';
-  } else if(hasAlarm || familyHistory || score>=2){
-    title='แนะนำให้ปรึกษาแพทย์';
-    badge='🩺'; boxClass='medium';
-    heading='พบปัจจัยที่ควรตรวจประเมินเพิ่มเติม';
-    message='แพทย์จะประเมินอาการ ประวัติครอบครัว และพิจารณาว่าควรตรวจ FIT ตรวจเลือด หรือส่องกล้องลำไส้ใหญ่หรือไม่';
-  } else if(age45){
-    title='ถึงวัยเริ่มตรวจคัดกรอง';
-    badge='📅'; boxClass='medium';
-    heading='แม้ไม่มีอาการ ก็ควรพูดคุยเรื่องการคัดกรอง';
-    message='ผู้ที่มีอายุ 45 ปีขึ้นไปควรหารือกับแพทย์เพื่อเลือกวิธีตรวจคัดกรองที่เหมาะสม เช่น การตรวจอุจจาระหรือการส่องกล้อง';
-  } else {
-    title='ยังไม่พบปัจจัยเสี่ยงจากคำตอบ';
-    badge='✅'; boxClass='low';
-    heading='ดูแลสุขภาพและสังเกตความเปลี่ยนแปลง';
-    message='ผลนี้ไม่ได้แปลว่าไม่มีโรค หากมีอาการใหม่ อาการต่อเนื่อง หรือกังวลเรื่องสุขภาพ ควรปรึกษาแพทย์';
-  }
-
-  document.getElementById('resultTitle').textContent=title;
-  document.getElementById('resultBadge').textContent=badge;
-  document.getElementById('resultBadge').className=`result-badge ${boxClass}`;
-  document.getElementById('scoreValue').textContent=score;
-  const box=document.getElementById('resultBox');
-  box.className=`result-box ${boxClass}`;
-  box.innerHTML=`<strong>${heading}</strong>${message}`;
-
-  const list=document.getElementById('selectedList');
-  list.innerHTML='';
-  answers.forEach((a,i)=>{
-    if(a){
-      const li=document.createElement('li');
-      li.textContent=questions[i].text.replace('หรือไม่?','');
-      list.appendChild(li);
-    }
-  });
-  if(!answers.some(Boolean)){
-    list.innerHTML='<li>คุณตอบ “ไม่ใช่” ทุกข้อ</li>';
-  }
-
-  showScreen('resultScreen');
-}
-function resultText(){
-  const score=answers.filter(Boolean).length;
-  const yes=answers.map((a,i)=>a?`${i+1}. ${questions[i].text}`:null).filter(Boolean);
-  return `ผลแบบประเมินความเสี่ยงมะเร็งลำไส้ใหญ่\nคะแนน ${score}/8\n${yes.length?'ตอบ “ใช่” ในข้อ:\\n'+yes.join('\\n'):'ไม่พบคำตอบ “ใช่”'}\n\nผลนี้เป็นการประเมินเบื้องต้น ไม่ใช่การวินิจฉัยโรค`;
-}
-async function shareResult(){
-  const text=resultText();
-  try{
-    if(navigator.share){
-      await navigator.share({title:'ผลแบบประเมินความเสี่ยงมะเร็งลำไส้ใหญ่',text});
-    }else{
-      await navigator.clipboard.writeText(text);
-      alert('คัดลอกผลประเมินแล้ว สามารถนำไปส่งให้เจ้าหน้าที่ได้');
-    }
-  }catch(e){
-    if(e.name!=='AbortError'){
-      try{await navigator.clipboard.writeText(text);alert('คัดลอกผลประเมินแล้ว');}
-      catch(_){alert(text);}
-    }
-  }
-}
-function restart(){
-  answers=new Array(questions.length).fill(null);
-  current=0;
-  showScreen('startScreen');
-}
+ },
+ "sprite": "assets/icons/sprite.svg"
+};
 </script>
-<script>
-/* T-206 accessibility helper. Does not touch the questions or the scoring above: it only watches the page. */
-(function(){
-  var bar=document.querySelector('.progress');
-  function focusActive(){
-    var active=document.querySelector('.screen.active');
-    if(!active||active.id==='startScreen')return;
-    var h=active.querySelector('h2[tabindex]');
-    if(h)h.focus({preventScroll:false});
-  }
-  new MutationObserver(focusActive).observe(document.querySelector('.app'),{attributes:true,subtree:true,attributeFilter:['class']});
-  var counter=document.getElementById('counter');
-  if(!counter||!bar)return;
-  new MutationObserver(function(){
-    var m=/(\d+)\D+(\d+)/.exec(counter.textContent||'');
-    if(m){bar.setAttribute('aria-valuenow',String(+m[1]-1));bar.setAttribute('aria-valuemax',m[2]);}
-  }).observe(counter,{childList:true,characterData:true,subtree:true});
-})();
-</script>
+<script src="assets/js/quiz.js"></script>
 </body>
 </html>

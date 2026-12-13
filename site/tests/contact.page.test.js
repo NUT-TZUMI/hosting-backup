@@ -1,4 +1,5 @@
-/* Page tests for site/contact/ (T-204) in jsdom against site/mock/. Run: node --test site/tests/*.test.js */
+/* Page tests for site/contact/ (T-204, T-209) in jsdom. Run: node --test site/tests/*.test.js
+   Default mode: LINE @bknmuk + phone hand-off. API mode: ?mock=<scenario> (site/mock/ answers). */
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert");
@@ -13,10 +14,39 @@ function fill(d, values) {
   return f;
 }
 
-test("empty form: errors in words, summary takes focus, nothing sent", { skip }, async () => {
-  const { document: d, calls, window } = await H.load("contact/index.html");
+function pressLine(window, a) {
+  let out = null;
+  const catcher = (ev) => { out = { href: ev.target.closest("a").href, prevented: ev.defaultPrevented }; ev.preventDefault(); };
+  window.addEventListener("click", catcher);
+  a.dispatchEvent(new window.MouseEvent("click", { bubbles: true, cancelable: true }));
+  window.removeEventListener("click", catcher);
+  return out;
+}
+
+/* ---------------- default mode ---------------- */
+
+test("default: real topics, no message box, no mock banner, nothing fetched", { skip }, async () => {
+  const { document: d, window, calls } = await H.load("contact/index.html");
   const f = d.getElementById("lead-form");
-  H.submit(f);
+  assert.strictEqual(f.hidden, false);
+  const topics = [...f.elements.topic.options].map((o) => o.value).filter(Boolean);
+  assert.deepStrictEqual(topics, ["booking", "service-info", "vaccine", "checkup-package", "insurance-claim", "referral", "other"]);
+  assert.strictEqual(d.querySelectorAll("textarea").length, 0);
+  assert.strictEqual(f.elements.message, undefined);
+  assert.strictEqual(d.getElementById("mock-banner"), null);
+  assert.strictEqual(d.getElementById("lead-done"), null, "no 'received' panel without a backend");
+  assert.strictEqual(f.querySelector('button[type="submit"]'), null);
+  assert.doesNotMatch(d.body.textContent, /ส่งแล้ว|ได้รับข้อมูลแล้ว|MOCK-|โหมดทดลอง/);
+  assert.strictEqual(d.getElementById("call-main").getAttribute("href"), "tel:0962932888");
+  assert.strictEqual(calls.length, 0);
+  window.close();
+});
+
+test("default: empty form: errors in words, summary takes focus, LINE stays closed", { skip }, async () => {
+  const { document: d, window } = await H.load("contact/index.html");
+  const f = d.getElementById("lead-form");
+  const out = pressLine(window, d.getElementById("line-main"));
+  assert.strictEqual(out.prevented, true);
   const summary = f.querySelector(".error-summary");
   assert.strictEqual(summary.hidden, false);
   assert.strictEqual(d.activeElement, summary);
@@ -26,14 +56,50 @@ test("empty form: errors in words, summary takes focus, nothing sent", { skip },
     assert.ok(box.classList.contains("field--invalid"), name);
     assert.ok(box.querySelector(".field__error").textContent.length > 3, name);
   }
-  assert.strictEqual(calls.length, 0);
-  assert.strictEqual(d.getElementById("mock-banner").hidden, false, "mock banner shows in mock mode");
   window.close();
 });
 
-test("valid form: sent, then the thank-you panel replaces the form", { skip }, async () => {
+test("default: LINE message carries topic, name, phone and LINE ID only; honest note after", { skip }, async () => {
   const { document: d, window } = await H.load("contact/index.html");
-  const f = fill(d, { name: "ทดสอบ", phone: "096-293-2888", topic: "other", consent_pdpa: true });
+  fill(d, { topic: "insurance-claim", name: "ทดสอบ", phone: "096-293-2888", line_id: "test-line", consent_pdpa: true });
+  const out = pressLine(window, d.getElementById("line-main"));
+  assert.strictEqual(out.prevented, false);
+  assert.match(out.href, /^https:\/\/line\.me\/R\/oaMessage\/%40bknmuk\/\?/);
+  const rows = decodeURIComponent(out.href.split("?")[1]).split("\n");
+  assert.deepStrictEqual(rows, [
+    "ขอให้คลินิกติดต่อกลับ (ส่งจากเว็บไซต์)",
+    "เรื่อง: ประกัน / แฟกซ์เคลม",
+    "ชื่อ: ทดสอบ",
+    "โทร: 096-293-2888",
+    "LINE ID: test-line"
+  ]);
+  const note = d.getElementById("line-note");
+  assert.strictEqual(note.hidden, false);
+  assert.match(note.textContent, /กดส่งในแอป LINE/);
+  window.close();
+});
+
+test("default: no consent, no LINE", { skip }, async () => {
+  const { document: d, window } = await H.load("contact/index.html");
+  fill(d, { topic: "vaccine", name: "ทดสอบ", phone: "0812345678", consent_pdpa: false });
+  const out = pressLine(window, d.getElementById("line-main"));
+  assert.strictEqual(out.prevented, true);
+  assert.strictEqual(out.href, "https://line.me/R/ti/p/@bknmuk");
+  assert.ok(d.querySelector('[data-field="consent_pdpa"]').classList.contains("field--invalid"));
+  window.close();
+});
+
+test("?topic=booking preselects the topic", { skip }, async () => {
+  const { document: d, window } = await H.load("contact/index.html", "?topic=booking");
+  assert.strictEqual(d.getElementById("lead-topic").value, "booking");
+  window.close();
+});
+
+/* ---------------- API mode ---------------- */
+
+test("API: valid form is sent; topics outside the contract go as 'other'", { skip }, async () => {
+  const { document: d, window } = await H.load("contact/index.html", "?mock=1");
+  const f = fill(d, { name: "ทดสอบ", phone: "096-293-2888", topic: "vaccine", consent_pdpa: true });
   let sent = null;
   const orig = window.BKNApi.createLead;
   window.BKNApi.createLead = (p) => { sent = p; return orig(p); };
@@ -41,12 +107,13 @@ test("valid form: sent, then the thank-you panel replaces the form", { skip }, a
   await H.until(() => !d.getElementById("lead-done").hidden);
   assert.strictEqual(f.hidden, true);
   assert.deepStrictEqual(Object.keys(sent).sort(), ["consent_pdpa", "consent_version", "name", "phone", "source_page", "topic"]);
+  assert.strictEqual(sent.topic, "other");
   assert.strictEqual(sent.phone, "0962932888");
   assert.ok(!sent.source_page.includes("?"));
   window.close();
 });
 
-test("API down: fallback with phone and LINE, typed data kept", { skip }, async () => {
+test("API: down: fallback with phone and LINE, typed data kept", { skip }, async () => {
   const { document: d, window } = await H.load("contact/index.html", "?mock=offline");
   const f = fill(d, { name: "ทดสอบ", line_id: "test-line", topic: "booking", consent_pdpa: true });
   H.submit(f);
@@ -59,7 +126,7 @@ test("API down: fallback with phone and LINE, typed data kept", { skip }, async 
   window.close();
 });
 
-test("429: try-again notice and the button pauses", { skip }, async () => {
+test("API: 429: try-again notice and the button pauses", { skip }, async () => {
   const { document: d, window } = await H.load("contact/index.html", "?mock=429");
   const f = fill(d, { name: "ทดสอบ", phone: "0812345678", topic: "other", consent_pdpa: true });
   H.submit(f);
@@ -68,11 +135,5 @@ test("429: try-again notice and the button pauses", { skip }, async () => {
   const btn = f.querySelector('button[type="submit"]');
   assert.strictEqual(btn.disabled, true);
   assert.match(btn.textContent, /วินาที/);
-  window.close();
-});
-
-test("?topic=booking preselects the topic", { skip }, async () => {
-  const { document: d, window } = await H.load("contact/index.html", "?topic=booking");
-  assert.strictEqual(d.getElementById("lead-topic").value, "booking");
   window.close();
 });

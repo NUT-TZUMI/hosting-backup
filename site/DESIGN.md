@@ -1,137 +1,464 @@
-# DESIGN.md — เว็บคลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร
+# DESIGN.md — คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร (final spec, as built in T-209, 13 Dec 2026)
 
-> สรุปภาษาไทย: ทุกหน้าและทุกชิ้นส่วนของเว็บต้องทำตามไฟล์นี้ ใช้สี ตัวอักษร ระยะ จาก `assets/css/tokens.css`
-> ห้ามใส่ค่าสีหรือขนาดตัวอักษรเองในหน้า ดูตัวอย่างจริงที่ `design-system/index.html`
+> สรุปภาษาไทย: เว็บคลินิกต้องดูเป็น "ครอบครัวเดียวกัน" กับเว็บโรงพยาบาลกรุงเทพขอนแก่น คือแถบบนสีกรมท่าเข้ม (เวลาเปิด สายด่วน 1719 ภาษา)
+> แถวโลโก้สีขาวกับปุ่มโทรสีแดง แถบกรมท่าโค้งลงมา รูปจริงเป็นตัวนำ ไทล์ทางลัดซ้อนบนรอยต่อ การ์ดบริการมีไอคอน แถบส่งต่อโรงพยาบาล 1719
+> แถบผู้ป่วยลาว แถบ LINE @bknmuk พร้อม QR การ์ดแผนที่ ส่วนท้ายกรมท่าพร้อมโลโก้ BKN และ BDMS ปุ่ม LINE ลอยมุมขวาล่าง
+> หัวข้อตัวหนาใหญ่ ลูกเล่นเคลื่อนไหว 36 แบบ ปิดทั้งหมดเมื่อผู้ใช้ตั้งค่าลดการเคลื่อนไหว เนื้อหาอ่านได้แม้ไม่มี JavaScript
+> ค่าสี ตัวอักษร ระยะ ความโค้ง อยู่ใน `assets/css/tokens.css` เท่านั้น
 
-Strictly follow this file for every page and component. Owner: Claude (frontend). Created in T-201.
+Strictly follow this file for every page and component. It started from the design helper's spec
+(`clinic-web-redesign/design/DESIGN.md`) and records what was built. Owner: Claude (frontend). T-201, T-209.
 
 Files:
 
 | File | What it holds |
 |---|---|
 | `assets/css/tokens.css` | `@font-face`, colour, type, spacing, radius, shadow, motion tokens. The only place raw values live. |
-| `assets/css/base.css` | Reset, element defaults, `.container`, `.section`, `.grid` (4 → 12 columns), helpers, skip link, `.placeholder`. |
-| `assets/css/components.css` | Buttons, header, language switch, cards, service list, doctor card, notices, emergency bar, badge, form fields, consent checkbox, footer, reveal. |
-| `assets/js/reveal.js` | Optional fade-in on scroll. Pages work without it. |
-| `assets/js/validate.js` | Form checks that mirror `docs/openapi.yaml` (Thai messages). Also runs in Node tests. |
-| `assets/js/api.js` | The only code that calls `/api/v1`; mock mode reads `site/mock/` until `window.BKN_API_BASE` is set. |
-| `assets/js/forms.js` | Error summary, field errors, phone + LINE fallback, 60 s pause after 429. |
-| `assets/fonts/` | Self-hosted WOFF2 (Noto Sans Thai, Noto Sans Thai Looped, Noto Sans Lao; SIL OFL 1.1, see `OFL.txt`). |
-| `design-system/index.html` | Living style guide: every token and component on one page. |
-| `design-system/tools/check_contrast.py` | WCAG contrast check of the token pairs; exit 1 on failure (for CI). |
+| `assets/css/base.css` | Reset, element defaults, `.container`, `.section`, `.grid` (4 to 12 columns), helpers, skip link. |
+| `assets/css/components.css` | Shared parts every page uses: icons, buttons (`.btn--line`, `.btn--on-navy`), phone pill, utility bar, header row, menu drawer, navy band and curve, language chips, cards, notices, emergency strip, forms, footer, floating LINE button. Works without motion.css and without JS. |
+| `assets/css/motion.css` | The animation library (42 `m-*` effects, see section 6). All off under `prefers-reduced-motion: reduce` and in print. |
+| `assets/css/home.css` | Sections of the home page and the 404 pages; loaded last so it can tune motion.css (loop counts, back-to-top position). |
+| `assets/js/motion.js` | Runs the `m-*` entrances (IntersectionObserver), splits titles into words, count-up, ripple, back-to-top. Loaded in `<head>` without `defer` so hidden-before-entrance states apply before first paint; if it is missing nothing is hidden. |
+| `assets/js/reveal.js` | Sticky logo row (`.site-header.is-stuck`), menu drawer (Escape / tap outside closes), floating LINE hides over the LINE band and footer, and the old `.reveal` fade. |
+| `assets/icons/sprite.svg` | Font Awesome Free 6.7.2 symbols (CC BY 4.0, `assets/icons/LICENSE-icons.txt`). Use: `<svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-phone"/></svg>`. |
+| `assets/img/` | Real photos (WebP, each under 120 KB), BKN and BDMS logos, LINE QR. Sources in `assets/img/SOURCES.md`. |
+| `assets/fonts/` | Self-hosted WOFF2 (Noto Sans Thai, Noto Sans Thai Looped, Noto Sans Lao; SIL OFL 1.1). |
+| `design-system/index.html` | Living style guide, now with the T-209 parts. |
+| `tests/test_home.py`, `tests/home.page.test.js` | Checks for the home and 404 pages (facts, photos, animation count, scripts in jsdom). |
 
-Load order on every page:
+Load order on the home and 404 pages:
 
 ```html
-<link rel="preload" href="/site/assets/fonts/NotoSansThaiLooped.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site/assets/css/tokens.css">
-<link rel="stylesheet" href="/site/assets/css/base.css">
-<link rel="stylesheet" href="/site/assets/css/components.css">
-<script src="/site/assets/js/reveal.js" defer></script>  <!-- only if the page uses .reveal -->
+<link rel="preload" href="assets/fonts/NotoSansThai.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/NotoSansThaiLooped.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/motion.css">
+<link rel="stylesheet" href="assets/css/home.css">      <!-- home and 404 only -->
+<script src="assets/js/motion.js"></script>
+<script src="assets/js/reveal.js" defer></script>
 ```
 
-Pages use relative paths. URL layout (T-202):
+Inner pages need tokens, base, components; add motion.css + motion.js for the header and footer animations and reveal.js
+for the sticky row, menu and floating LINE button. Shared header and footer snippets for inner pages:
+`clinic-web-redesign/partials/header.{th,en,lo}.html` and `footer.{th,en,lo}.html` (paths one folder below each language's
+home page). Lao pages also preload `NotoSansLao.woff2`.
 
-```
-site/index.html          landing page (Thai)
-site/privacy/index.html  PDPA privacy notice (draft)
-site/404.html            not-found page
-site/robots.txt          Disallow all until launch
-site/design-system/      style guide (noindex)
-../colorectal-risk-quiz/ quiz stays at the repo root, unchanged
-```
-Until launch every page carries `<meta name="robots" content="noindex, nofollow">`. Remove it, add canonical/hreflang and a sitemap only when the owner approves going public and the domain is known (Q-02).
+Until launch every page keeps `<meta name="robots" content="noindex, nofollow">`.
+
+---
 
 ## 1. Feel and concept
 
-- Personality: calm, precise, warm — a senior doctor explaining clearly to an older patient and their family.
-- Layout concept: an editorial clinic directory. Content set as readable rows and columns on a real grid
-  (service list, schedules, documents to bring), not a stack of identical centred cards.
-- References (structure and restraint only, not effects): Minimal Gallery / Land-book healthcare listings for calm
-  directory layouts; GOV.UK-style forms for clear labels and errors in words. Owner may send screenshots of sites he likes
-  (REQUIREMENTS Q-09) and this section will be updated.
+- Personality: the Mukdahan branch of a big, trusted hospital, with a small-town warm smile. Confident navy, clear red for
+  "call now", sky-blue air, real faces of the place. Bold headings that speak first; body text that an older reader in
+  Mukdahan or Savannakhet reads without glasses.
+- Layout concept: "the hospital's front door, brought to Mukdahan". The curved navy header band of
+  bangkokhospital.com/th/khonkaen sits on top of every page; under it, a photo-led hero, a row of quick-action tiles that
+  overlap the curve (like the hospital's ค้นหาแพทย์ / ทำนัด / ติดต่อ row), then service cards with solid icons, a navy
+  referral band to Bangkok Hospital Khon Kaen, a LINE band, a visit card, and the navy footer with BKN + BDMS logos.
+- Signature (spend boldness here, keep the rest quiet): the curve. One curve shape is reused as the header edge, the bottom of
+  the hero photo mask, the top of the referral band and the top of the footer. Same path, same depth token `--curve-h`.
+  That repetition is what makes the site read as one family with the hospital site instead of a template.
+- Playful layer: small "ดุ๊กดิ๊ก" motions on icons, buttons and the floating LINE button (catalogue by the motion helper,
+  slots named in `page-plan.md`). Playful in motion, serious in words.
+
+### Reference board
+
+| Reference | Take | Do not copy |
+|---|---|---|
+| bangkokhospital.com/th/khonkaen (home) | Utility row: logo left; search, quick links, red phone "โทร 1719", menu (bars) right. Blue header band with a curved lower edge (`blue-header-curve.svg`, labelled "CTA Curve"). Hero banner, then "บริการของเรา" grid with "ดูทั้งหมด", "ติดต่อเรา", network link. Footer: ติดต่อเรา / พูดคุยกับเรา / ข้อเสนอแนะ / Google Maps / privacy / cookie, "MEMBER OF" + BDMS logo. | The shopping cart, currency picker and "เลือกโรงพยาบาล" drawer (we are one branch). The hero carousel (auto-rotating slides hurt older readers). Their broken links (`tel:undefined`, `privacy-policy-undefined`). |
+| Hospital page for our clinic (`/content/1732869908-bkn`) | Our service names as the hospital lists them; hours, phone, 1719; the hospital's own clinic photo (`imported_5ca8c045…jpg`). | The packages and news blocks: those are hospital packages. |
+| Hospital doctor profile | Info rows with a small icon each (`doctor-center.svg`, `doctor-specialty.svg`, `doctor-language.svg`): icon + label + value. Action trio นัดหมาย / โทรนัด / PDF. | Repeating the same buttons twice on one screen. |
+| Hospital package page | Clear price block, "แชทผ่าน LINE" button beside the phone number, grouped lists with headings instead of tabs. | Cart and "ซื้อเลย" (no online payment on our site). |
+| design-md-refs/airbnb | Photo-led trust, big rounded photo panels, one clear booking path. | Pink, Cereal type, marketplace density. |
+| design-md-refs/apple | Restraint: one idea per section, generous space, large confident type. | Black hero, product-style scroll stunts. |
+| ui-ux-pro-max: Medical Clinic / Senior Care rows | Trust and authority, large text, big tap targets, simple navigation, booking always one tap away. | Their palette (#0077B6): brand stays BDMS navy + red. |
+
+---
 
 ## 2. Colour tokens
 
-Colours are taken from the existing quiz page (`colorectal-risk-quiz/`) until official brand assets are confirmed (Q-09).
+Base palette (5 named colours): **BDMS navy** `#092C74`, **BDMS red** `#B31C27`, **Sky** `#E6F2FD` / `#8CC4F0`,
+**White** `#FFFFFF`, **Ink** `#14213D`. Two guests with strict jobs: **LINE green** (LINE only) and **Sun** (decoration only).
 
 | Token | Hex | Use |
 |---|---|---|
-| `--c-navy-900` | `#0B2A4A` | headings, primary buttons, logo mark |
-| `--c-navy-700` | `#164B7A` | links, info notices |
-| `--c-navy-500` | `#2F6A9E` | hover borders, icons |
-| `--c-navy-200` | `#C9D7E6` | secondary text on navy panels and footer |
-| `--c-navy-100` | `#EAF1F7` | tinted surface, badges |
-| `--c-navy-050` | `#F4F7FA` | alternating section background |
-| `--c-red-600` | `#C82835` | emergency button only |
-| `--c-red-700` | `#B3202C` | error and emergency text |
-| `--c-gray-900` | `#17212B` | body text |
-| `--c-gray-600` | `#55667A` | secondary text |
-| `--c-gray-400` | `#7D8FA1` | input borders |
-| `--c-gray-200` | `#DCE5ED` | dividers, card borders |
-| `--c-green-700` / `--c-amber-700` | `#197548` / `#8A5600` | success / warning text on their tints |
+| `--c-navy-950` | `#061A47` | footer background |
+| `--c-navy-900` | `#092C74` | curved header band, headings, primary buttons, solid icons |
+| `--c-navy-700` | `#1F4FA3` | links, primary hover |
+| `--c-navy-500` | `#3D7BD6` | hover borders, secondary icon tone (UI only) |
+| `--c-navy-200` | `#C5D6F2` | secondary text on navy bands and footer |
+| `--c-sky-400` | `#5AA9E6` | decoration only: curve highlight line, doodles, dots |
+| `--c-sky-300` | `#8CC4F0` | decoration: second curve layer, duo-tone icon back |
+| `--c-sky-200` | `#CFE6FA` | curve edge on white, card hover wash |
+| `--c-sky-100` (= `--c-navy-100`) | `#E6F2FD` | icon tiles, tint cards, language chip active |
+| `--c-sky-050` (= `--c-navy-050`) | `#F3F8FE` | alternating "sky" sections |
+| `--c-red-600` | `#B31C27` | phone pill and phone icon (like the hospital's red phone), emergency button; one red thing per screen |
+| `--c-red-700` | `#941621` | red hover, error text on tint |
+| `--c-red-050` | `#FDEEEF` | emergency bar, error tint |
+| `--c-line-600` | `#00873C` | LINE button fill (white text) |
+| `--c-line-700` | `#006B30` | LINE hover, green text |
+| `--c-line-500` | `#06C755` | LINE logo bubble only, never behind text |
+| `--c-sun-400` | `#FFC233` | sparkles, the "open now" dot, focus ring on navy; never text |
+| `--c-gray-900` | `#14213D` | body text (navy-tinted, never pure black) |
+| `--c-gray-600` | `#4E5D78` | secondary text |
+| `--c-gray-400` | `#7A879E` | input borders |
+| `--c-gray-200` | `#DCE4F0` | dividers, card borders |
+| status | green `#197548`/`#F2F8F5`, amber `#8A5600`/`#FFF7E8`, info `#1F4FA3` on `#EEF5FB` | notices |
+
+Semantic roles (components use only these): all old `--color-*` roles kept, plus `--color-band`, `--color-band-text`,
+`--color-band-muted`, `--color-footer`, `--color-accent`, `--color-line-cta(-hover)`, `--color-icon`, `--color-icon-tile`,
+`--color-decor`, `--color-decor-warm`.
+
+Contrast (WCAG 2.1, computed by `tools/contrast.py`, all pass):
+
+| Pair | Ratio | Need |
+|---|---|---|
+| body `#14213D` on white / sky-050 / sky-100 | 15.97 / 14.96 / 14.06 | 4.5 |
+| muted `#4E5D78` on white / sky-050 | 6.64 / 6.22 | 4.5 |
+| navy-900 heading on white / sky-100 | 12.93 / 11.38 | 4.5 |
+| link navy-700 on white / sky-050 / sky-100 | 7.76 / 7.27 / 6.83 | 4.5 |
+| white on navy-900 (header band, primary button) | 12.93 | 4.5 |
+| white on navy-950 (footer) | 16.85 | 4.5 |
+| navy-200 on navy-900 / navy-950 | 8.79 / 11.45 | 4.5 |
+| white on red-600 (phone pill, emergency) | 6.75 | 4.5 |
+| red-600 text on white | 6.75 | 4.5 |
+| red-700 on red-050 (emergency bar) | 7.79 | 4.5 |
+| white on LINE green `#00873C` | 4.63 | 4.5 |
+| LINE text `#006B30` on white | 6.68 | 4.5 |
+| navy on sun sticker | 8.01 | 4.5 |
+| navy-500 icon/border on white | 4.20 | 3.0 |
+| gray-400 input border on white | 3.63 | 3.0 |
+| focus `#1D6FD1` on white | 4.95 | 3.0 |
+| sky-300 / sun on navy (decor, large) | 6.94 / 8.01 | 3.0 |
 
 Rules:
-- Components use the semantic roles (`--color-text`, `--color-primary`, `--color-emergency` …), never raw hex.
-- Text contrast ≥ 4.5:1, UI borders ≥ 3:1. Run `python3 site/design-system/tools/check_contrast.py` after any colour change.
-- Red only for emergency and errors. One accent per screen. No gradients behind text.
+- Red is for "call" and "emergency" and errors only. One red element per screen (header phone pill counts).
+- LINE green appears only on things that open LINE @bknmuk.
+- Sky colours are backgrounds and decoration, never text.
+- No gradient behind text. The one allowed gradient: a 2-stop navy-900 to navy-700 inside the header band, top to bottom,
+  under white text (both stops pass 4.5:1).
 
-## 3. Typography (self-hosted)
+---
 
-- Body: **Noto Sans Thai Looped** 400/600 (looped Thai is easier for older readers). Latin glyphs included.
-- Headings: **Noto Sans Thai** 600/700 (loopless).
-- Lao: **Noto Sans Lao**, applied automatically to any element with `lang="lo"`.
-- Sizes (mobile → desktop, fluid): body 18 · small 16 (minimum) · lead 19→22 · h4 20→22 · h3 22→24 · h2 28→36 · h1 34→52 px.
-- Line height 1.65 body (room for Thai upper/lower marks), 1.3 headings. Reading width ≤ 38em.
-- Thai headings: short lines, explicit `<br>` where needed, `text-wrap: balance`, never a break inside a word.
+## 3. Typography (self-hosted, already in `assets/fonts/`)
 
-## 4. Spacing and layout
+| Role | Family | Weight | Size mobile / desktop | Line height |
+|---|---|---|---|---|
+| Display (hero headline only) | Noto Sans Thai | 800 (`--fw-heavy`) | 40 / 72 px (`--fs-display`) | 1.22 |
+| h1 (inner pages) | Noto Sans Thai | 800 | 36 / 60 px | 1.3 |
+| h2 (section) | Noto Sans Thai | 800 | 30 / 46 px | 1.3 |
+| h3 (card title) | Noto Sans Thai | 700 | 22 / 28 px | 1.3 |
+| h4 | Noto Sans Thai | 700 | 20 / 24 px | 1.3 |
+| Kicker (one short line above an h2, optional) | Noto Sans Thai | 700, navy-700 | 17 / 20 px | 1.3 |
+| Lead | Noto Sans Thai Looped | 400 | 19 / 23 px | 1.65 |
+| Body | Noto Sans Thai Looped | 400, 600 for emphasis | 18 / 18 px | 1.65 |
+| Small (captions, legal) | Noto Sans Thai Looped | 400 | 16 px minimum | 1.6 |
+| Buttons | Noto Sans Thai | 700 | 18 px | 1.3 |
+| Lao (`lang="lo"`) | Noto Sans Lao | same weights | same sizes | 1.75 body |
 
-- 8 px base: `--space-1` 4 … `--space-10` 120 px.
-- Section padding 64 px mobile → 120 px desktop (`.section`). Content max 1200 px (`.container`).
-- Grid: 4 columns mobile, 12 columns from 768 px (`.grid` + `.span-*`). Use asymmetry (5 + 7) where it helps reading.
-- Test widths: 360, 390, 768, 1280, 1440 px. No sideways scroll at any width.
+- Bold BDMS tone = heavy, large, navy, left-aligned, short lines. Headings say something concrete
+  ("เปิดทุกวัน 08.00–20.00 น."), not slogans.
+- Weight 800: the current WOFF2 subsets are variable 400–700, so 800 renders as 700 today. To get real 800, re-subset
+  `NotoSansThai[wdth,wght].ttf` (github.com/notofonts/thai, OFL) to Thai + Basic Latin + punctuation with wght 400–800,
+  keep the file name, and change the `@font-face` range in `tokens.css` to `400 800`. Add `font-synthesis: none` in base.css
+  so no browser fakes a bold.
+- Thai headings: explicit `<br>` at word boundaries plus `text-wrap: balance`; never break inside a word; no letter-spacing
+  on Thai; no italics anywhere; no ALL-CAPS labels (English pages use sentence case).
+- Numbers that matter (phone, hours, 1719, 1669) are set in the heading face at 700 so they read as headings.
+- English pages use the same families (both subsets carry Basic Latin). Lao blocks get `lang="lo"` and `--font-lao`.
+
+---
+
+## 4. Spacing and layout grid
+
+- 8 px base: `--space-1` 4 ... `--space-10` 120 px. Section padding `--section-pad` 64 px mobile to 120 px desktop.
+- Text container `--container` 1216 px; photo bands may bleed to `--container-wide` 1440 px.
+- Grid: 4 columns under 768 px, 12 columns from 768 px; gutter 16 to 32 px (`--gutter`).
+- Rhythm by section type (so pages are not a stack of identical blocks):
+  1. Navy curved band (header, referral band, footer): white text, curve edge `--curve-h` 28 to 72 px.
+  2. White section with photo split 6 + 6 or 7 + 5.
+  3. Sky section (`--color-bg-alt`) with cards.
+  Never two sky sections in a row; never two navy bands in a row.
+- Alignment: left-aligned text everywhere; centred only for the 404 number and the LINE QR caption.
+- Breakpoints to test: 360, 390, 768, 1024, 1280, 1440 px. No sideways scroll. Tap targets 48 px (`--tap`).
+- Mobile bottom area holds the emergency strip; the floating LINE button sits `--float-offset` above it.
+
+---
 
 ## 5. Components
 
-- **Buttons** (`.btn--primary`, `.btn--outline`, `.btn--emergency`): height ≥ 48 px, radius 12 px. A secondary action is a text link (`.link-arrow`), not a second pill.
-- **Header** (`.site-header`): logo left; language switch, phone and LINE right; sticky. On mobile long labels hide.
-- **Emergency** (`.emergency-bar`, `--fixed` on mobile): always reachable on mobile. National EMS number 1669; the clinic's own number when confirmed (Q-08).
-- **Cards** (`.card`): 1 px border, 12 px radius, no heavy shadow.
-- **Service list** (`.service-list`): editorial rows, whole row clickable, one-line "who it is for".
-- **Doctor card** (`.doctor-card`): real photo 4:5 with consent, นพ./พญ. + name, specialty as registered with the Medical Council, languages, schedule link.
-- **Notices** (`.notice--info|success|warning|danger`): icon + bold label + text; never colour alone.
-- **Forms**: label above field, 18 px text, hint under label, error in words (`.field--invalid .field__error`, `aria-invalid`, `aria-describedby`).
-  PDPA consent (`.check--consent`) never pre-ticked. No free-text symptom field by default.
-- **Forms that send data**: error summary at top (`.error-summary`, takes focus), `[data-field]` boxes with `.field__error`,
-  a `.fallback` block with phone + LINE shown on network error or 5xx (typed data kept), `.rate-limit` notice on 429.
-  Never show a booking as confirmed: the API returns `pending` only.
-- **Icons**: one line set (Lucide-style), 1.5 px stroke, `aria-hidden="true"`. No emoji.
-- **Ink panel + task index** (`.panel-ink`, `.task-index`): one navy field per page holding "what do you need today" rows. Added in T-202.
-- **Contact list** (`.contact-list`): label / value rows for phone, LINE, address, hours.
-- **Draft banner** (`.draft-banner`): on pages whose text is not approved yet (privacy notice).
-- **Placeholder** (`.placeholder`): marks any fact the clinic has not confirmed. A page with a `.placeholder` must not go live.
+### 5.1 Header with curve (`.site-header`, `.utility-bar`, `.site-header__main`, `.header-band`, `.curve`)
+- Row 1, white, 72 px (60 px after scroll, `--header-h-compact`): logo pair left (Bangkok Hospital Khon Kaen logo first, thin
+  vertical rule, then clinic name lockup; both marks the same height, transparent background, never a white box).
+  Right: language chips ไทย / EN / ລາວ (`--radius-pill`, active chip sky-100 + navy text), red phone pill
+  "โทร 096-293-2888" (red phone icon like the hospital's `phone-solid-red`, white text on red-600), menu button (bars icon)
+  under 1024 px.
+- Row 2, navy band: quick links as icon + label buttons in white: นัดหมาย, บริการ, ผู้ป่วยจาก สปป.ลาว, ติดต่อ / แผนที่.
+  On desktop they sit in the band; on mobile the band shows only the curve and the page title, and the links move into the
+  menu drawer.
+- The band ends in the curve: an inline SVG at the band's bottom, `preserveAspectRatio="none"`, height `--curve-h`,
+  `fill: var(--color-band)`, with a 2 px `--c-sky-300` highlight stroke following the same path. Path (viewBox 0 0 1440 80):
+  `M0 0H1440V24C1140 74 300 74 0 24Z` (shallow downward smile). Redraw it; do not hotlink the hospital's SVG.
+- Sticky: row 1 only. The band scrolls away.
+- Menu drawer (mobile): full-height sheet from the right, white, links 56 px tall with icons, the phone pill and LINE button
+  at the bottom, close button 48 px. Focus is trapped and returned.
+
+### 5.2 Hero with real photo (`.hero`)
+- Desktop: 12-col grid, text 6 cols left, photo 6 cols right bleeding to the container edge; photo panel `--radius-lg` with the
+  curve cut into its bottom edge (CSS `mask` or SVG `clipPath` using the same path). Mobile: photo first (16:10), text below.
+- Text: display headline (2 to 3 short lines), one lead sentence, an "open today" line with a sun dot
+  ("เปิดทุกวัน 08.00–20.00 น."), then one primary action (LINE, green) and the phone as a text link with icon.
+- No pill tag above the headline, no stats row, no outline-pill twin button.
+
+### 5.3 Quick-action tiles (`.quick-tiles`)
+- 4 tiles that overlap the curve by half their height (negative margin = `--curve-h`), white, `--radius`, `--shadow-2`,
+  icon in a 56 px sky-100 circle tile + label 20 px bold navy. Mirrors the hospital's ค้นหาแพทย์ / ทำนัด / ติดต่อ row.
+- Tiles: นัดหมายทาง LINE, โทรคลินิก, เส้นทางมาคลินิก, ผู้ป่วยจาก สปป.ลาว. 2 x 2 on mobile, 4 in a row from 768 px.
+
+### 5.4 Service cards with icon (`.service-card`)
+- White card, 1 px `--color-line`, `--radius`, padding 24 px; icon tile 56 px (`--color-icon-tile` circle, navy solid icon
+  28 px); h3 name; one line who it is for; whole card is one link (LINE or the service's info). Hover: lift `--lift`,
+  `--shadow-lift`, border navy-500, icon plays its slot animation.
+- Grid: 1 column under 480 px, 2 columns to 1024 px, 3 columns above. The first card (ตรวจรักษาโรคทั่วไป) spans 2 columns on
+  desktop with a photo, so the grid is not identical cards.
+- Only services the Mukdahan clinic provides (from the hospital clinic page and the clinic knowledge base). Hospital-only
+  services appear only in the referral band.
+
+### 5.5 Referral band "ส่งต่อโรงพยาบาลกรุงเทพขอนแก่น" (`.referral`, `.hotline`)
+- Navy band with the curve on top (flipped path), white h2, one sentence on how the clinic coordinates referral to Bangkok
+  Hospital Khon Kaen (ศูนย์รับส่งผู้ป่วย / Referral Center is listed as a clinic service on the hospital page), hotline 1719 set
+  large in the heading face, a white outline button "เว็บไซต์โรงพยาบาลกรุงเทพขอนแก่น" (opens bangkokhospital.com/th/khonkaen),
+  and a photo of the hospital (from the hospital website) in a `--radius-lg` panel. Icons: hospital, truck-medical.
+- Desktop 7 + 5; mobile stacked, photo last.
+
+### 5.6 LINE CTA band (`.line-band`)
+- Sky-050 section. Left: h2 "ทัก LINE @bknmuk", 3 short rows with check icons for what you can do in LINE (ask, book a time,
+  ask prices), the green LINE button (LINE logo + "เพิ่มเพื่อน @bknmuk"). As built the QR card is on the left and the text on the right, so the band does not repeat the referral band's text-left split. QR card (768 px and up): QR code for `https://line.me/R/ti/p/@bknmuk` (as built: the repo's own `line-oa-qr.png`, self-hosted), 200 px, white card, caption "สแกนด้วยมือถือ".
+- Only @bknmuk. Never the old personal link.
+
+### 5.7 Visit / map card (`.visit-card`)
+- White card `--radius-lg`, split: photo left (as built: the clinic's entrance door with its logo, because the clinic front is the hero photo) (from the clinic Facebook page or the hospital clinic page), info
+  right as hospital-style info rows (icon + label + value): location-dot ที่อยู่, clock เวลาทำการ, phone โทร, LINE.
+  Button "เปิดใน Google Maps" (opens https://maps.app.goo.gl/CEeWfKvtxEbkavT38). No embedded Google Map iframe (no
+  third-party load at runtime).
+- As built: the what-to-bring list is left out (no source). A booking notice (นัดก่อนมา ช่วยลดเวลารอ) sits under the card.
+
+### 5.8 Footer with BKN + BDMS logos (`.site-footer`)
+- Navy-950, curve on top. Column 1: logo pair in white versions, clinic name, address. Column 2: ติดต่อ (phone, 1719, LINE,
+  map). Column 3: links (นัดหมาย, ฝากให้คลินิกติดต่อกลับ, ประกาศความเป็นส่วนตัว). Bottom row: "Member of" + BDMS logo
+  (white), copyright line. Text white / navy-200.
+
+### 5.9 Floating LINE button (`.float-line`)
+- Like the hospital's floating chat button. Fixed bottom-right, `--float-offset` inset; on mobile it sits above the emergency
+  strip (`bottom: calc(strip height + offset + safe-area)`).
+- Desktop: pill `--radius-pill`, LINE green `--c-line-600`, LINE logo + "แชท LINE", 56 px tall, `--shadow-float`.
+  Mobile: 60 px circle, logo only, `aria-label="แชทกับคลินิกทาง LINE @bknmuk"`.
+- Hidden while the LINE band or the footer is in view (no duplicate CTA on screen). Animation slots: `float-line-enter`,
+  `float-line-nudge`.
+
+### 5.10 Kept components (restyle only)
+Buttons (`.btn--primary` navy, `.btn--line` new, `.btn--emergency` red, `.btn--outline` and `.btn--on-navy`), `.link-arrow`
+(arrow drawn as an icon, not a typed "→"), notices, emergency bar, forms, error summary, fallback, rate-limit notice,
+draft banner, badge, contact list, doctor card. Button radius `--radius` 16 px; only the floating button, phone pill and
+language chips are pills.
+
+### 5.11 Icons
+- Font Awesome **Free** 6 (solid style, matching the hospital's solid FA Pro set), as an SVG sprite in
+  `assets/icons/sprite.svg` (self-hosted, no icon font, no CDN). Licence: CC BY 4.0 for icons, keep the attribution
+  comment in the sprite file. LINE logo from FA Free brands (`line`).
+- Sizes: 20 px in buttons, 24 px in info rows, 28 px in tiles. `fill: currentColor`, `aria-hidden="true"`; the label carries
+  the meaning.
+- Mapping from the hospital set: `phone-solid-red` -> `phone` in red; `magnifying-glass-solid` -> `magnifying-glass`;
+  `bars-regular` -> `bars`; `caret-right-solid` -> `caret-right`; `doctor-center/specialty/language` -> `hospital`,
+  `stethoscope`, `language`.
+- Service icons as built (only icons in the sprite): ตรวจรักษาโรคทั่วไป `stethoscope`; ตรวจสุขภาพ `heart-pulse`; วัคซีน `syringe`;
+  ตรวจทางห้องปฏิบัติการ `vial`; บริการให้คำปรึกษา `user-doctor`; บริการ Telemedicine `mobile-screen`; เวชศาสตร์ชะลอวัย `shield-heart`;
+  แฟกซ์เคลมประกัน `file-medical`; อุบัติเหตุฉุกเฉิน `kit-medical` (red tile, calls 1669); referral band `truck-medical` / `hospital`;
+  แบบประเมินมะเร็งลำไส้ `notes-medical`. Info rows: `location-dot`, a drawn clock (for `m-clock-tick`), `phone`, `line`, `language`,
+  `bridge`, `money-bill`.
+
+---
 
 ## 6. Motion
 
-- 150–250 ms ease-out for hover and focus. Reveal (`.reveal` + `reveal.js`) at most 300 ms, once.
-- All motion off under `prefers-reduced-motion`. No parallax on text, no 3D, no autoplay video with sound.
+Principles (the catalogue of 30 to 48 named animations is written by the motion helper; this section is the law it follows):
 
-## 7. Imagery
+1. Playful in motion, calm in reading. Motion lives on icons, buttons, tiles, stickers and the floating button, never on body
+   text or headings while they are being read.
+2. One orchestrated entrance per page (`hero-*` slots: curve draws, headline pops line by line, tiles drop in with
+   `--stagger`). Everything else answers the person: hover, tap, focus, scroll into view, form result.
+3. Durations: hover/press 150 to 220 ms; "pop" and wiggle 420 to 640 ms with `--ease-spring` / `--ease-bounce`; nothing
+   over 800 ms except the one-time curve draw.
+4. Only `transform` and `opacity` (plus SVG stroke-dashoffset for the curve). No layout-shifting animation, no scroll-jacking,
+   no parallax on text, no 3D, no autoplay video.
+5. Idle loops (the floating LINE nudge, the open-now dot pulse): at most 2 on screen, at most 3 repeats, then still. Stop when
+   off screen.
+6. `prefers-reduced-motion: reduce`: tokens drop to 0 ms (in `tokens.css`); the catalogue must also remove transforms so
+   elements simply appear. Content never depends on motion.
+7. Slot names: `area-element-verb` in kebab case (e.g. `hero-title-pop`, `card-hover-wiggle`). `page-plan.md` names the slot
+   for every section; the motion helper fills each slot with one animation from the catalogue.
 
-- Real photos of the clinic and team, with written consent. No AI-generated people or rooms, no stock "smiling doctor".
-- Every image has `alt`, `width` and `height`; below-the-fold images use `loading="lazy"`; home page under ~1.5 MB.
-- Logos: only official files approved by the network (Q-09). Until then the header uses a neutral placeholder mark.
+Slots used in `page-plan.md` (the catalogue must cover at least these):
+`header-curve-draw`, `header-phone-ring`, `header-shrink`, `lang-chip-press`, `menu-drawer-slide`, `hero-title-pop`,
+`hero-photo-reveal`, `hero-open-dot-pulse`, `hero-cta-bounce`, `tile-drop-in`, `tile-icon-wiggle`, `tile-press-squish`,
+`section-kicker-slide`, `card-rise-in`, `card-hover-wiggle`, `card-icon-spin-pop`, `referral-curve-wave`,
+`referral-ambulance-drive`, `referral-number-pop`, `line-band-bubble-pop`, `line-qr-shine`, `line-check-tick`,
+`visit-pin-drop`, `visit-clock-tick`, `footer-logo-fade`, `float-line-enter`, `float-line-nudge`, `float-line-hide`,
+`emergency-bar-slide-up`, `btn-press`, `link-arrow-nudge`, `form-step-slide`, `form-field-shake`, `form-success-confetti-soft`,
+`form-check-tick`, `notice-pop`, `lao-doodle-wave` (sky doodle; no national flags as icons), `404-number-wobble`,
+`404-curve-sway`, `privacy-toc-highlight`.
+
+### Animations in use (T-209)
+
+36 distinct classes from `motion.css` on the home pages (TH / EN / LO), the 404 pages and the shared header and footer
+(allowed: 30 to 48). Checked by `tests/test_home.py`. Every one is off under `prefers-reduced-motion: reduce` (motion.css block D,
+plus motion.js does not split titles, count, ripple or squish), and entrance states only hide content under `html.m-js`, which
+motion.js sets, so the page reads fully without JS. Idle loops are capped at 3 runs in `home.css`.
+
+| # | Class | Where it is used | Trigger |
+|---|---|---|---|
+| 1 | `m-fade-up` | Hero kicker and lead, section leads, photo-band caption, Lao kicker, visit card, footer logo, emergency strip (slides up) | Scroll, once |
+| 2 | `m-pop-in` | Service cards (each `li`), visit notice, floating LINE button, 404 number | Scroll, once |
+| 3 | `m-title-rise` | Hero h1, h2 of services / referral / LINE band / visit, 404 h1 (word chunks, never inside a Thai word) | Scroll, once |
+| 4 | `m-stagger` | Header band links, quick tiles, referral list, Lao info rows, LINE check list, footer lists | Scroll, once |
+| 5 | `m-curve-wave` | The navy header curve; the sky line under 404 | Load, once |
+| 6 | `m-photo-kenburns` | Hero clinic photo, visit card door photo | Scroll, once + hover |
+| 7 | `m-photo-reveal-mask` | Feature service card photo (reception), hospital photo in the referral band | Scroll, once |
+| 8 | `m-wave-hand` | Hand icon in the "patients from Laos" heading | Scroll, once + hover |
+| 9 | `m-float` | Mekong doodle in the Lao band; map icon on 404 | Loop, 3 runs |
+| 10 | `m-scroll-cue` | Chevron at the bottom of the hero (desktop) | Loop, 3 runs |
+| 11 | `m-bounce-icon` | Service icons (lab, consult, telemedicine, anti-ageing, fax claim, emergency), language tile, ambulance icon in the referral band, quiz row | Scroll, once + hover |
+| 12 | `m-heartbeat` | Health check-up icon | Loop, 3 runs |
+| 13 | `m-stethoscope-swing` | General care icon (feature card) | Scroll, once + hover |
+| 14 | `m-syringe-tap` | Vaccine icon | Scroll, once + hover |
+| 15 | `m-wiggle-hover` | Map tile icon, footer icon links (Facebook, LINE, Maps) | Hover / focus |
+| 16 | `m-hover-lift` | Quick tiles, service cards, quiz row | Hover / focus inside |
+| 17 | `m-card-tilt` | LINE QR card (mouse only) | Hover |
+| 18 | `m-underline-draw` | Header band links (sun-yellow bar), footer links | Hover / focus |
+| 19 | `m-arrow-nudge` | "ทัก LINE" arrows on service cards, quiz row | Loop, 3 runs |
+| 20 | `m-shine` | "เปิดใน Google Maps", hospital website button, 404 home button | Hover / focus |
+| 21 | `m-jelly` | Header phone pill, LINE buttons, emergency call button, floating LINE | Tap |
+| 22 | `m-ripple` | Hero LINE button, LINE band button, 404 LINE button | Tap |
+| 23 | `m-line-bubble` | "@bknmuk" chat bubble above the LINE band heading | Scroll, once + hover |
+| 24 | `m-typing-dots` | Inside that bubble | Loop, 3 runs |
+| 25 | `m-phone-ring` | Phone icons: header pill, hero phone link (`--loop`, 3 runs), call tile, visit card, 404 | Scroll, once + hover |
+| 26 | `m-map-pin-drop` | Address pin in the visit card | Scroll, once |
+| 27 | `m-clock-tick` | Opening-hours clock in the visit card | Scroll, once + hover |
+| 28 | `m-blink-dot` | Sun dot beside "เปิดทุกวัน 08.00–20.00 น." (utility bar, hero); never claims "open now" | Loop, 3 runs |
+| 29 | `m-calendar-flip` | "นัดหมายทาง LINE" tile icon | Scroll, once + hover |
+| 30 | `m-focus-glow` | Quick tiles (keyboard focus) | Focus |
+| 31 | `m-count-up` | 20 minutes from the bridge; 12 hours a day, 7 days a week (never a phone number) | Scroll, once |
+| 32 | `m-badge-pulse` | Hotline 1719 card in the referral band | Loop, 3 runs |
+| 33 | `m-tooltip-pop` | Footer icon-only links | Hover / focus |
+| 34 | `m-sticker-peel` | "@bknmuk" sticker on the QR card; 404 sticker | Scroll, once + hover |
+| 35 | `m-lang-switch-flip` | Wrapper of the language chips (ไทย / EN / ລາວ) | Load, once + hover |
+| 36 | `m-back-to-top-hop` | Back-to-top button, bottom-left on home pages (the floating LINE button owns bottom-right) | Scroll + hover |
+
+Total: **36** distinct animations. Not used here (kept for the form pages): `m-progress-steps`, `m-skeleton-shimmer`,
+`m-toggle-squish`, `m-shake-error`, `m-check-draw`, `m-confetti-mini`.
+
+Own CSS motion outside the library (also off under reduced motion): header row drop-in when it sticks (`header-drop`), menu drawer
+slide (`drawer-in`), floating LINE hide/show transition.
+
+---
+
+## 7. Imagery (real photos only, from the 3 sources)
+
+Sources allowed (RULES.md): bangkokhospital.com/th/khonkaen pages; the clinic Facebook page (id 61561921286725); the
+Bangkok Hospital Khon Kaen Facebook page. Download, compress to WebP (and JPEG fallback), self-host in `assets/img/`.
+
+Choose photos that show:
+1. The Mukdahan clinic front / signage (hero, visit card).
+2. Staff at work at the clinic: reception, nurse with vaccine tray, doctor at desk (service cards, LINE band).
+3. Community work by the clinic team: health checks and first-aid units at events (optional strip; groups, no patient close-ups).
+4. Bangkok Hospital Khon Kaen building / ambulance (referral band).
+
+Rules:
+- No photo where a patient's face is clear or any patient data, screen or chart is visible. Staff faces are fine.
+- Skip posters and promo graphics that carry prices or dates (they expire and need ad approval); photos only.
+- The hospital clinic page image `static.bangkokhospital.com/uploads/2025/06/imported_5ca8c045a58be984db9a19f5e2e65a07.jpg`:
+  use only if it is a photo, not a text poster.
+- Crops: hero 4:3 desktop / 16:10 mobile; cards 3:2; referral 4:5; visit 1:1. `object-fit: cover`, focal point set with
+  `object-position`.
+- Every `<img>` has Thai `alt`, `width`, `height`, `loading="lazy"` below the fold, `decoding="async"`. Hero under 180 KB,
+  whole home page under 1.5 MB.
+- No AI-generated people or rooms, no stock "smiling doctor", no illustrations of people. Decorative doodles (sky lines,
+  sun sparkles, curve echoes) are SVG shapes, not characters.
+- Logos: Bangkok Hospital Khon Kaen logo and clinic logo taken from the hospital site / Facebook pages as transparent SVG or
+  PNG; BDMS logo `static.bangkokhospital.com/uploads/2020/03/bdms-logo.svg` (download and self-host).
+- If a needed photo is not available, the layout drops the photo column (text-led version), never a grey placeholder box.
+
+---
 
 ## 8. Voice
 
-- Thai: polite, plain, factual. English and Lao are translated from the approved Thai and checked by a native speaker.
-- Clinic name always: คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร.
-- Banned in copy (Thai medical-facility advertising rules): เพียง เท่านั้น พิเศษ ฟรี ล้ำสมัย ครบวงจร เหนือกว่า สูงกว่า เก่งที่สุด กูรู;
-  no superlatives, guarantees, cure claims or result promises. Prices, discounts and packages only in approved wording.
-- Treat every public page as advertising: final Thai copy goes to the licensing office for approval before launch.
+- Thai first: polite, plain, short sentences; speaks like the clinic's own nurse on the phone. English and Lao are translated
+  from the approved Thai and checked by a native speaker.
+- Clinic name always exactly: คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร (English: Bangkok Khon Kaen Clinic, Mukdahan Branch).
+- Facts only from the 3 sources and the owner's knowledge base. Unknown = leave out (no placeholders on pages).
+- Buttons say what happens: "แชท LINE", "โทร 096-293-2888", "เปิดใน Google Maps", "ส่งคำขอนัด".
 
-## 8b. Languages (T-205)
+Banned words in page copy (Thai medical-advertising approval):
+เพียง, เท่านั้น, พิเศษ, ฟรี, ล้ำสมัย, ครบวงจร, เหนือกว่า, สูงกว่า, เก่งที่สุด, กูรู, GURU, ความสวยรอไม่ได้.
+Also avoid: ที่สุด, อันดับ 1, หายขาด, การันตี, รับประกัน, 100%, ไม่มีผลข้างเคียง, ไม่เจ็บ, เห็นผลทันที, เชี่ยวชาญ (use
+ผู้ชำนาญการ only with approval), best, No.1, guarantee, cure, painless, free. No prices, discounts or promotions on the site
+unless approved wording. No made-up numbers, ratings, reviews or patient counts.
+
+---
+
+## 9. Don't (anti-AI-formula rules)
+
+1. No template hero: pill tag above + two-line headline with one coloured or italic word + filled pill and outline pill
+   buttons + stats row.
+2. No made-up numbers, stars, reviews, testimonials, "10,000+ patients".
+3. No gradient blobs, glassmorphism, neon glow, purple/pink AI gradients, gradient text.
+4. No emoji as icons; one icon set (Font Awesome Free solid) at fixed sizes.
+5. No grid of identical cards with the same soft grey shadow; vary span (feature card), and use navy-tinted shadows only.
+6. Not everything centred; left-aligned text on a real 12-column grid.
+7. No ALL-CAPS eyebrow above every heading; at most one kicker line per 3 sections; no "01 / 02 / 03" unless the content is
+   a real sequence (booking steps are).
+8. No middle-dot meta strings ("A · B · C") and no typed "→" glued to link text (use the arrow icon).
+9. No stock or AI people, no illustrated doctors, no 3D blobs.
+10. No auto-rotating carousel, no autoplay video, no motion on text being read, no infinite loops.
+11. No pure black `#000`; ink is `#14213D`. No cream backgrounds; the world is white and sky blue.
+12. No third-party runtime loads (fonts, icons, maps, analytics) and no Google Maps iframe.
+13. Red only for call / emergency / errors; LINE green only for LINE.
+14. No pill-shaped everything: pills only for the floating LINE button, phone pill and language chips.
+15. No break inside a Thai word; no letter-spacing or italics on Thai.
+16. Never the old personal LINE link; only @bknmuk.
+17. Hospital-only services never appear as clinic services; they live in the referral band.
+
+---
+
+## 10. Taken from the hospital website
+
+| Element | Where on bangkokhospital.com/th/khonkaen | How we reproduce it |
+|---|---|---|
+| Curved blue header | `blue-header-curve.svg` ("CTA Curve") under the header on every page | Navy band + inline SVG curve (our own path), `--curve-h`; reused at hero photo, referral band, footer |
+| Red phone call-to-action | `phone-solid-red.svg` + "โทร 1719" in the header | Red phone pill "โทร 096-293-2888" in header row 1; 1719 shown in referral band and footer |
+| Quick links with icons | Header row: ค้นหาแพทย์ / ทำนัด / ติดต่อ | Quick-action tiles overlapping the curve: นัดหมายทาง LINE / โทรคลินิก / เส้นทาง / ผู้ป่วยจาก สปป.ลาว |
+| Menu (bars) and search icons | `bars-regular.svg`, `magnifying-glass-solid.svg` | FA Free `bars` for the mobile drawer; no search (one small site) |
+| Solid Font Awesome icon style | `/images/fa/*.svg` (FA Pro solid/regular) | FA Free 6 solid as self-hosted SVG sprite |
+| Floating chat button | Bottom-right chat button (per owner brief; it is a script widget, not in the fetched markup) | Floating LINE button, pill on desktop, circle on mobile |
+| "บริการของเรา" grid + "ดูทั้งหมด" | Home page services section | Service cards with icon tiles; feature card spans 2 columns |
+| Info rows with small icons | Doctor page: `doctor-center`, `doctor-specialty`, `doctor-language` | Visit card and Lao section info rows: icon + label + value |
+| "แชทผ่าน LINE" beside phone | Package page action area | LINE button (green) + phone text link pair in hero and visit card |
+| Grouped lists under headings, no tabs | Package page "รายการตรวจสุขภาพ", "คำแนะนำและการเตรียมตัว" | What-to-bring list, privacy page sections, booking steps |
+| Footer: ติดต่อเรา / Google Maps / privacy / "MEMBER OF" BDMS | Footer of every page | Navy-950 footer with curve, logo pair, contact, links, "Member of" + BDMS logo |
+| Light-blue section backgrounds | `banner-gradient.webp`, `about-gradient.webp` behind hero and contact | Flat sky-050 / sky-100 sections (no gradient image behind text) |
+| Thin utility bar | Top bar with hotline, search and contact icons | Navy-950 utility bar: hours with sun dot, "สายด่วน รพ.กรุงเทพ 1719", language chips |
+| Logo top left | Bangkok Hospital Khon Kaen B+ logo in the white header | The hospital's own `bkn.svg` (self-hosted) + thin rule + clinic name; white version in the footer |
+| Navy + red brand | Bangkok Hospital B+ mark (red top, navy bottom) | `--c-navy-900` `#092C74` + `--c-red-600` `#B31C27` (owner's BDMS design system); eyedrop to confirm |
+
+Not taken: cart and currency, hospital selector, hero carousel, package "ซื้อเลย", news feed, doctor search (the clinic has
+no doctor list of its own; doctors' Mukdahan schedules stay on the hospital site).
+
+---
+
+## 11. Languages (T-205, T-207, T-209)
 
 - Thai at `site/`, English at `site/en/`, Lao at `site/lo/`. Same markup and components; only text changes.
 - Every page header has `.lang-switch` (ไทย / EN / ລາວ) with `aria-current="true"` on the page language.
@@ -145,16 +472,48 @@ Rules:
 - Form scripts take their words from `assets/js/i18n.js` (th / en / lo, chosen by `<html lang>`), which every form page loads first.
   `api.js` sends the page language as `Accept-Language`, and in mock mode reads `mock/services.<lang>.json`.
 - English and Lao text was written by Claude: a native reader should check it before launch. The translated privacy notice says the Thai notice applies.
+- T-209 home pages: the three languages carry the same sections, cards, rows and animations (checked by `tests/test_home.py`).
+  New Lao and English lines written in T-209 (telemedicine, consult and anti-ageing lines, referral coordination line, LINE band rows,
+  hours counts, photo caption, menu and tile labels) need the same native check.
+- On the Lao home page Thai text appears only as the clinic's official name (test in `tests/test_i18n.py`), so the Thai-script
+  address for drivers from `copy.lo.md` was left out.
 
-## 9. Don't
+---
 
-1. No AI-template hero: pill tag + two-line headline with one coloured word + filled and outline pill buttons + stats row.
-2. No made-up numbers, ratings, reviews or testimonials.
-3. No decorative gradient blobs, glassmorphism or neon.
-4. Not everything centred: use the grid.
-5. No AI-generated or stock people.
-6. No emoji as icons.
-7. One radius family (6 / 12 / 20 px); not pill-shaped everything.
-8. No break inside a Thai word in headings.
-9. No raw hex or px font sizes in page CSS: add a token instead.
-10. No fonts, scripts or trackers loaded from third-party CDNs.
+## 12. As built (T-209)
+
+Home page order: utility bar (navy-950: hours with sun dot, hotline 1719, language chips) / white logo row (BKN logo, rule, clinic
+name; red phone pill; menu button under 1024 px) / navy band with 5 quick links (desktop) ending in the curve / hero (photo of the
+clinic front, h1, green LINE button + phone link, lead, open line) / 4 quick tiles straddling the white-to-sky edge / services
+(sky): feature card with reception photo spans 2 x 2 on desktop, 8 icon cards, quiz row styled apart / full-width photo of the
+clinic's first-aid team / referral band (navy, arch on top): text, hospital services list, LINE + hospital website buttons,
+hospital photo with the 1719 card over it / patients from Laos (white): Lao line, 4 info cards / LINE band (sky): QR card + rows +
+button / visit card (door photo, address with 49000, hours, phone, LINE, Google Maps button) and the booking notice / emergency
+strip / footer (navy-950, arch on top, logos white, contact list with 1719 and 1669, links incl. the clinic Facebook page,
+"Member of" BDMS) / floating LINE button.
+
+Decisions taken while building (safe option each time):
+- Hero headline follows the copy helper (`copy.th.md`: "พบแพทย์ในตัวเมืองมุกดาหาร"); the clinic name sits above it as the hero kicker.
+  Small labels on the page: 2 (hero kicker, Lao band kicker).
+- Telemedicine is listed as "บริการ Telemedicine" with a neutral line (source: clinic Facebook banner, 19 May 2026); no claim of
+  specialists by video. Consult and anti-ageing lines use the wording of the clinic Facebook post of 5 May 2026.
+- "สิ่งที่ควรนำมาด้วย" was removed: no source. Insurer list and FAQ from the copy file are not on the home page (page plan).
+- The X-ray room photo, the opening-day photos with guests and the waiting-room photo with a guest are not used.
+- The kicker rule is sky blue, not red, so red stays for call / emergency (one red pill per screen).
+- Mobile: the emergency strip is one slim line (about 62 px) with "โทร 1669"; the floating LINE circle sits above it; the
+  phone pill is in the sticky logo row, the LINE button is the first thing under the headline.
+- Sticky header: only the white logo row returns (fixed) once the whole header has scrolled away; the band scrolls away.
+- 404 pages (`404.html`, `en/404.html`, `lo/404.html`): a tiny inline script in `<head>` sets `<base>` to the folder of that
+  404 file (path up to `/site/`), so CSS, images and links work at any depth. The skip link points to `404.html#main` because of
+  the base. GitHub Pages serves only the artifact root `404.html`; the deploy workflow would have to copy one of these there.
+- `site/i18n/build_pages.py` copies the header, emergency strip and footer from `en/index.html` and `lo/index.html`; the blocks keep
+  `<header class="site-header">`, a single-level `<div class="emergency-bar ...">` and `<ul class="lang-switch" aria-label="...">`
+  for its regexes, and the floating LINE button lives inside the footer so inner pages get it too.
+
+Page weight, Thai home page (bytes on disk; gzip in brackets): HTML 45 KB (8 KB); CSS tokens + base + components + motion + home
+93 KB (24 KB); JS motion + reveal 9 KB (4 KB); icon sprite 39 KB (11 KB); BKN logo 19 KB; hero photo 106 KB; fonts preloaded
+66 KB (Lao page +32 KB). First screen about 377 KB raw, about 240 KB over the wire. Below the fold, lazy: reception 34 KB, first-aid
+team 57 KB, hospital 101 KB, door 24 KB, QR 1 KB, BDMS logo 28 KB. Whole home page about 620 KB.
+
+Still to do by someone with a normal browser: screenshots at 360 / 390 / 768 / 1024 / 1440 px (no browser could run in this
+sandbox), eyedrop the hospital navy, and a native Lao and English read.

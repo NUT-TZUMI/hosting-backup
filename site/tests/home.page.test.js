@@ -1,0 +1,104 @@
+/* Home page scripts (T-209): motion.js + reveal.js in jsdom with a fake IntersectionObserver.
+   Run: JSDOM_PATH=/path/to/jsdom node --test site/tests/*.test.js   (skipped when jsdom is not installed) */
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert");
+const fs = require("node:fs");
+const path = require("node:path");
+const { pathToFileURL } = require("node:url");
+
+let JSDOM = null;
+try { ({ JSDOM } = require(process.env.JSDOM_PATH || "jsdom")); } catch (e) { JSDOM = null; }
+const skip = !JSDOM && "jsdom not installed";
+const SITE = path.resolve(__dirname, "..");
+
+function open(page, { reduce = false } = {}) {
+  const file = path.join(SITE, page);
+  const observers = [];
+  const errors = [];
+  const dom = new JSDOM(fs.readFileSync(file, "utf8"), {
+    url: pathToFileURL(file).href, runScripts: "dangerously", resources: "usable", pretendToBeVisual: true,
+    beforeParse(window) {
+      window.matchMedia = (q) => ({ matches: reduce && /reduce/.test(q), media: q, addEventListener() {}, removeEventListener() {} });
+      window.IntersectionObserver = class {
+        constructor(cb) { this.cb = cb; this.els = new Set(); observers.push(this); }
+        observe(el) { this.els.add(el); }
+        unobserve(el) { this.els.delete(el); }
+        disconnect() { this.els.clear(); }
+        fire(el, isIntersecting, top) {
+          if (this.els.has(el)) this.cb([{ target: el, isIntersecting, boundingClientRect: { top: top || 0 } }], this);
+        }
+      };
+      window.addEventListener("error", (e) => errors.push(e.message));
+    }
+  });
+  const fireAll = (el, on, top) => observers.slice().forEach((o) => o.fire(el, on, top));
+  return new Promise((resolve) => dom.window.addEventListener("load", () =>
+    resolve({ window: dom.window, document: dom.window.document, fireAll, errors })));
+}
+
+for (const page of ["index.html", "en/index.html", "lo/index.html", "404.html", "en/404.html", "lo/404.html"]) {
+  test(`${page}: animation scripts run, headings stay readable`, { skip }, async () => {
+    const { window, document: d, fireAll, errors } = await open(page);
+    assert.deepStrictEqual(errors, []);
+    assert.ok(d.documentElement.classList.contains("m-js"), "motion switched on");
+    const h1 = d.querySelector("h1");
+    const words = h1.querySelectorAll(".m-w");
+    assert.ok(words.length >= 2, "title split into chunks");
+    const sr = h1.querySelector(".m-sr");
+    assert.ok(sr && sr.textContent.trim().length > 3, "screen readers get the whole title once");
+    // Thai and Lao chunks are whole words: no chunk is a lone combining mark
+    words.forEach((w) => assert.ok(!/^[ัิ-ฺ็-๎ັິ-ຼ່-ໍ]/.test(w.textContent), w.textContent));
+    const pop = d.querySelector(".m-pop-in");
+    fireAll(pop, true);
+    assert.ok(pop.classList.contains("is-in"), "entrance plays when it comes into view");
+    window.close();
+  });
+}
+
+test("reduced motion: nothing is split or hidden", { skip }, async () => {
+  const { window, document: d } = await open("index.html", { reduce: true });
+  assert.ok(!d.documentElement.classList.contains("m-js"));
+  assert.strictEqual(d.querySelector("h1 .m-w"), null);
+  window.close();
+});
+
+test("count-up only counts to the number printed in the page", { skip }, async () => {
+  const { window, document: d } = await open("index.html");
+  d.querySelectorAll("[data-count-to]").forEach((el) => assert.strictEqual(el.textContent.trim(), el.getAttribute("data-count-to")));
+  window.close();
+});
+
+test("sticky header, menu and floating LINE button", { skip }, async () => {
+  const { window, document: d, fireAll } = await open("index.html");
+  const header = d.querySelector(".site-header");
+  fireAll(header, false, -400);
+  assert.ok(header.classList.contains("is-stuck"), "logo row comes back when the header has scrolled away");
+  fireAll(header, true, 0);
+  assert.ok(!header.classList.contains("is-stuck"));
+
+  const drawer = d.querySelector(".nav-drawer");
+  drawer.open = true;
+  d.dispatchEvent(new window.KeyboardEvent("keydown", { key: "Escape" }));
+  assert.strictEqual(drawer.open, false, "Escape closes the menu");
+  drawer.open = true;
+  drawer.querySelector(".nav-drawer__panel a").dispatchEvent(new window.MouseEvent("click", { bubbles: true }));
+  assert.strictEqual(drawer.open, false, "a menu link closes the menu");
+
+  const float = d.querySelector(".float-line");
+  fireAll(d.getElementById("line"), true);
+  assert.ok(float.classList.contains("is-hidden"), "hidden while the LINE band is on screen");
+  fireAll(d.getElementById("line"), false);
+  assert.ok(!float.classList.contains("is-hidden"));
+  assert.strictEqual(float.querySelector("a").getAttribute("href"), "https://line.me/R/ti/p/@bknmuk");
+  window.close();
+});
+
+test("back-to-top button is wired by motion.js", { skip }, async () => {
+  const { window, document: d } = await open("en/index.html");
+  const b = d.querySelector(".m-back-to-top-hop");
+  assert.ok(b);
+  assert.strictEqual(b.getAttribute("aria-label"), "Back to top");
+  assert.strictEqual(d.querySelectorAll(".m-back-to-top-hop").length, 1, "no second button added");
+  window.close();
+});

@@ -117,5 +117,23 @@ class I18n(unittest.TestCase):
                 self.assertIn('href="tel:+66962932888"', html, path)
 
 
+    def test_form_pages_are_honest_and_clean(self):
+        """T-209: default mode is a LINE/phone hand-off; no mock banner, no draft notice, no free text, no banned words."""
+        banned = ("เพียง", "เท่านั้น", "พิเศษ", "ฟรี", "ล้ำสมัย", "ครบวงจร", "เหนือกว่า", "สูงกว่า", "เก่งที่สุด", "กูรู",
+                  "Sssqv7DXV_", "[ตัวอย่าง]", "MOCK-", "โหมดทดลอง", "mock-banner", "<textarea", "ห้ามใช้จริง", "ฉบับร่าง",
+                  "privacy-draft", "Test mode", "Draft", "ໂໝດທົດລອງ", "ສະບັບຮ່າງ")
+        for lang in ("", "en/", "lo/"):
+            for page in ("booking", "contact", "privacy"):
+                path = SITE / f"{lang}{page}" / "index.html"
+                html = path.read_text(encoding="utf-8")
+                for word in banned:
+                    self.assertNotIn(word, html, f"{path}: {word}")
+                self.assertIn("https://line.me/R/ti/p/@bknmuk", html, path)
+                if page != "privacy":
+                    self.assertIn('<meta name="bkn-api-base" content="">', html, path)
+                    self.assertIn('id="line-main"', html, path)
+                    self.assertRegex(html, r'href="tel:(0962932888|\+66962932888)"', path)
+
+
 if __name__ == "__main__":
     unittest.main()

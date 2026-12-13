@@ -5,11 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <!-- Not launched yet: keep out of search engines until the owner approves going public (and ad approval). Remove at launch. -->
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#0B2A4A">
-  <title>คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร</title>
-  <meta name="description" content="ຄລີນິກໃນເຄືອໂຮງໝໍກຸງເທບຂອນແກ່ນ ຢູ່ຕົວເມືອງມຸກດາຫານ ປະເທດໄທ. ໂທ +66 96 293 2888 ຫຼື ຕິດຕໍ່ທາງ LINE ເພື່ອສອບຖາມ ແລະ ນັດໝາຍ.">
-  <link rel="preload" href="../assets/fonts/NotoSansThaiLooped.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#092C74">
+  <title>คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร · ເປີດທຸກມື້ 08:00–20:00 ໂມງ</title>
+  <meta name="description" content="ຄລີນິກໃນເຄືອໂຮງໝໍກຸງເທບຂອນແກ່ນ ຕົວເມືອງມຸກດາຫານ: ກວດປິ່ນປົວໂດຍທ່ານໝໍ, ກວດສຸຂະພາບ, ວັກຊີນ, ແຟັກເຄລມປະກັນໄພ, ມີພະນັກງານເວົ້າພາສາລາວ. ໂທ +66 96 293 2888 LINE @bknmuk">
   <link rel="preload" href="../assets/fonts/NotoSansThai.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/NotoSansThaiLooped.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/NotoSansLao.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="alternate" hreflang="th" href="../">
   <link rel="alternate" hreflang="en" href="../en/">
   <link rel="alternate" hreflang="lo" href="./">
@@ -17,17 +18,10 @@
   <link rel="stylesheet" href="../assets/css/tokens.css">
   <link rel="stylesheet" href="../assets/css/base.css">
   <link rel="stylesheet" href="../assets/css/components.css">
-  <style>
-    .intro { padding-block: var(--space-7) var(--section-pad); }
-    .intro__grid { align-items: start; row-gap: var(--space-7); }
-    .intro h1 { margin-bottom: var(--space-5); }
-    .intro .contact-list { margin-top: var(--space-6); }
-    .intro__actions { margin-top: var(--space-6); }
-    .section-head { margin-bottom: var(--space-6); }
-    .lao-block { padding-left: var(--space-5); border-left: 3px solid var(--c-navy-500); }
-    .bring li { padding-left: 0; }
-    @media (min-width: 768px) { .intro { padding-top: var(--space-9); } }
-  </style>
+  <link rel="stylesheet" href="../assets/css/motion.css">
+  <link rel="stylesheet" href="../assets/css/home.css">
+  <script src="../assets/js/motion.js"></script>
+  <script src="../assets/js/reveal.js" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -36,14 +30,25 @@
     "alternateName": "Bangkok Khon Kaen Clinic, Mukdahan Branch",
     "telephone": "+66-96-293-2888",
     "openingHours": "Mo-Su 08:00-20:00",
-    "sameAs": ["https://line.me/R/ti/p/@bknmuk"],
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "35 ถนนพิทักษ์พนมเขต",
-      "addressLocality": "มุกดาหาร",
+      "addressLocality": "ตำบลเมืองมุกดาหาร อำเภอเมืองมุกดาหาร",
       "addressRegion": "มุกดาหาร",
+      "postalCode": "49000",
       "addressCountry": "TH"
-    }
+    },
+    "hasMap": "https://maps.app.goo.gl/CEeWfKvtxEbkavT38",
+    "parentOrganization": {
+      "@type": "Hospital",
+      "name": "โรงพยาบาลกรุงเทพขอนแก่น",
+      "telephone": "1719",
+      "url": "https://www.bangkokhospital.com/th/khonkaen"
+    },
+    "sameAs": [
+      "https://line.me/R/ti/p/@bknmuk",
+      "https://www.facebook.com/profile.php?id=61561921286725"
+    ]
   }
   </script>
 </head>
@@ -51,148 +56,334 @@
   <a class="skip-link" href="#main">ຂ້າມໄປເນື້ອຫາຫຼັກ</a>
 
   <header class="site-header">
-    <div class="container site-header__inner">
-      <a class="brand" href="./" aria-label="ໜ້າຫຼັກ คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร">
-        <!-- neutral mark until the network approves logo files (REQUIREMENTS Q-09) -->
-        <span class="brand__mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-        </span>
-        <span class="brand__name" lang="th">คลินิกเวชกรรมกรุงเทพขอนแก่น<span>สาขามุกดาหาร</span></span>
-      </a>
-      <div class="site-header__actions">
-        <ul class="lang-switch" aria-label="ເລືອກພາສາ"><li><a href="../" lang="th" hreflang="th" title="ภาษาไทย">ไทย</a></li><li><a href="../en/" lang="en" hreflang="en" title="English">EN</a></li><li><a href="./" lang="lo" hreflang="lo" title="ພາສາລາວ" aria-current="true">ລາວ</a></li></ul>
-        <a class="btn btn--primary" href="tel:+66962932888">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
-          ໂທ<span class="btn__label-long">&nbsp;+66 96 293 2888</span>
-        </a>
+    <div class="utility-bar">
+      <div class="container utility-bar__inner">
+        <p class="utility-bar__hours"><span class="open-dot m-blink-dot" aria-hidden="true"></span><span><span class="utility-bar__hours-long">ເປີດທຸກມື້ </span>08:00–20:00 ໂມງ</span></p>
+        <div class="utility-bar__end">
+          <a class="utility-bar__hotline" href="tel:1719" aria-label="ໂທສາຍດ່ວນໂຮງໝໍກຸງເທບ 1719 (ໂທຈາກເບີໄທ)"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-phone"/></svg><span class="utility-bar__hours-long">ສາຍດ່ວນໂຮງໝໍກຸງເທບ</span> <b>1719</b></a>
+          <div class="m-lang-switch-flip">
+            <ul class="lang-switch" aria-label="ເລືອກພາສາ"><li><a href="../" lang="th" hreflang="th" title="ภาษาไทย">ไทย</a></li><li><a href="../en/" lang="en" hreflang="en" title="English">EN</a></li><li><a href="./" lang="lo" hreflang="lo" title="ພາສາລາວ" aria-current="true">ລາວ</a></li></ul>
+          </div>
+        </div>
       </div>
+    </div>
+    <div class="site-header__row">
+      <div class="site-header__main">
+        <div class="container site-header__inner">
+          <a class="brand" href="./" aria-label="ໜ້າຫຼັກ คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร">
+            <img class="brand__logo" src="../assets/img/logo-bkn.svg" alt="" width="129" height="42">
+            <span class="brand__rule" aria-hidden="true"></span>
+            <span class="brand__name"><span class="brand__name-main" lang="th">คลินิกเวชกรรมกรุงเทพขอนแก่น</span><span lang="th">สาขามุกดาหาร</span></span>
+          </a>
+          <div class="site-header__actions">
+            <a class="phone-pill m-jelly" href="tel:+66962932888" aria-label="ໂທຫາຄລີນິກ +66 96 293 2888"><span class="m-phone-ring"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-phone"/></svg></span>ໂທ<span class="btn__label-long">&nbsp;+66 96 293 2888</span></a>
+            <details class="nav-drawer">
+              <summary aria-label="ເມນູ"><svg class="icon nav-drawer__open" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-bars"/></svg><svg class="icon nav-drawer__close" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-xmark"/></svg></summary>
+              <div class="nav-drawer__panel">
+                <nav aria-label="ເມນູ">
+                  <ul class="nav-drawer__list"><li><a href="./"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-house"/></svg><span>ໜ້າຫຼັກ</span></a></li><li><a href="booking/"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-calendar-check"/></svg><span>ນັດໝາຍ</span></a></li><li><a href="./#services"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-stethoscope"/></svg><span>ບໍລິການ</span></a></li><li><a href="./#referral"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-hospital"/></svg><span>ສົ່ງຕໍ່ໂຮງໝໍ</span></a></li><li><a href="./#lao"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-language"/></svg><span>ຄົນເຈັບຈາກ ສປປ ລາວ</span></a></li><li><a href="./#visit"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-location-dot"/></svg><span>ການເດີນທາງ</span></a></li><li><a href="contact/"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-comment-dots"/></svg><span>ຝາກໃຫ້ຄລີນິກໂທກັບ</span></a></li></ul>
+                </nav>
+                <div class="nav-drawer__actions">
+                  <a class="btn btn--line btn--block" href="https://line.me/R/ti/p/@bknmuk" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-line"/></svg>ແຊັດ LINE @bknmuk</a>
+                  <a class="btn btn--outline btn--block" href="tel:+66962932888"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-phone"/></svg>ໂທ +66 96 293 2888</a>
+                  <a class="link-phone" href="tel:1719"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-hospital"/></svg>ສາຍດ່ວນໂຮງໝໍກຸງເທບ 1719</a>
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="header-band">
+      <nav class="container header-band__nav" aria-label="ເມນູຫຼັກ">
+        <ul class="m-stagger"><li><a class="m-underline-draw" href="booking/"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-calendar-check"/></svg><span>ນັດໝາຍ</span></a></li><li><a class="m-underline-draw" href="./#services"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-stethoscope"/></svg><span>ບໍລິການ</span></a></li><li><a class="m-underline-draw" href="./#referral"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-hospital"/></svg><span>ສົ່ງຕໍ່ໂຮງໝໍ</span></a></li><li><a class="m-underline-draw" href="./#lao"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-language"/></svg><span>ຄົນເຈັບຈາກ ສປປ ລາວ</span></a></li><li><a class="m-underline-draw" href="./#visit"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-location-dot"/></svg><span>ການເດີນທາງ</span></a></li></ul>
+      </nav>
+      <div class="curve-wrap"><svg class="curve m-curve-wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="curve__fill" d="M0 0H1440V24C1140 74 300 74 0 24Z"/><path class="curve__line" d="M0 24C300 74 1140 74 1440 24"/></svg></div>
     </div>
   </header>
 
   <main id="main">
-    <!-- ===== Who, where, how to reach us + what do you need today ===== -->
-    <section class="intro" aria-labelledby="intro-h">
-      <div class="container grid intro__grid">
-        <div class="span-7">
-          <p class="eyebrow-rule">ຕົວເມືອງມຸກດາຫານ ປະເທດໄທ</p>
-          <h1 id="intro-h" lang="th">คลินิกเวชกรรม<br>กรุงเทพขอนแก่น<br>สาขามุกดาหาร</h1>
-          <p class="lead">ຄລີນິກໃນເຄືອໂຮງໝໍກຸງເທບຂອນແກ່ນ ກວດປິ່ນປົວໂດຍທ່ານໝໍ. ທັກ LINE @bknmuk ຫຼື ໂທ ເພື່ອສອບຖາມ ແລະ ນັດເວລາກ່ອນມາ.</p>
-          <dl class="contact-list">
-            <dt>ໂທ</dt>
-            <dd><a href="tel:+66962932888">+66 96 293 2888</a></dd>
-            <dt>LINE</dt>
-            <dd><a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">LINE Official @bknmuk</a></dd>
-            <dt>ທີ່ຢູ່</dt>
-            <dd>35 ຖະໜົນພິທັກພະນົມເຂດ ເມືອງມຸກດາຫານ ແຂວງມຸກດາຫານ ປະເທດໄທ</dd>
-            <dt>ເວລາເປີດ</dt>
-            <dd>ທຸກມື້ 08:00–20:00 ໂມງ</dd>
-          </dl>
-          <div class="cluster intro__actions">
-            <a class="btn btn--primary" href="https://line.me/R/ti/p/@bknmuk" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.6-.7L3 21l1.6-4.4A8 8 0 0 1 3 11.5 8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></svg>
-              ນັດໝາຍທາງ LINE
-            </a>
-            <a class="link-arrow" href="booking/">ຈອງເວລາອອນລາຍ</a>
+    <!-- ===== Hero: real photo of the clinic, one action (LINE) + phone ===== -->
+    <section class="hero" aria-labelledby="hero-h">
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <p class="hero__kicker m-fade-up" lang="th">คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร</p>
+          <h1 id="hero-h" class="hero__title m-title-rise"><span>ພົບທ່ານໝໍ</span><br><span>ໃນຕົວເມືອງ</span><br><span>ມຸກດາຫານ</span></h1>
+          <div class="hero__actions">
+            <a class="btn btn--line btn--lg m-jelly m-ripple" href="https://line.me/R/ti/p/@bknmuk" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-line"/></svg>ແຊັດ LINE @bknmuk</a>
+            <a class="link-phone" href="tel:+66962932888"><span class="m-phone-ring m-phone-ring--loop"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-phone"/></svg></span>ຫຼື ໂທ +66 96 293 2888</a>
           </div>
+          <p class="lead hero__lead m-fade-up">ຄລີນິກໃນເຄືອໂຮງໝໍກຸງເທບຂອນແກ່ນ ກວດປິ່ນປົວໂດຍທ່ານໝໍ ມີພະນັກງານເວົ້າພາສາລາວໄດ້. ນັດໝາຍລ່ວງໜ້າໄດ້ທາງ LINE ຫຼື ໂທລະສັບ.</p>
+          <p class="hero__open"><span class="open-dot m-blink-dot" aria-hidden="true"></span>ເປີດທຸກມື້ 08:00–20:00 ໂມງ</p>
         </div>
+        <div class="hero__media m-photo-kenburns">
+          <img src="../assets/img/clinic-front.webp" alt="ດ້ານໜ້າອາຄານຄລີນິກ ສາຂາມຸກດາຫານ" width="1122" height="660" fetchpriority="high" decoding="async">
+          <svg class="hero__cut" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 80V24C300 74 1140 74 1440 24V80Z"/></svg>
+        </div>
+      </div>
+      <a class="hero__cue" href="#services" aria-label="ເລື່ອນລົງເບິ່ງບໍລິການ"><span class="m-scroll-cue"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-chevron-down"/></svg></span></a>
+    </section>
 
-        <nav class="span-5 panel-ink" aria-labelledby="today-h">
-          <h2 id="today-h" class="card__title">ມື້ນີ້ທ່ານຕ້ອງການຫຍັງ</h2>
-          <ul class="task-index">
-            <li><a href="tel:1669"><span class="task-index__label">ກໍລະນີສຸກເສີນ</span><span class="task-index__hint">ເຈັບໜ້າເອິກ ຫາຍໃຈຍາກ ສະຫຼົບ: ໂທ 1669 (ໃນປະເທດໄທ)</span></a></li>
-            <li><a href="booking/"><span class="task-index__label">ນັດພົບທ່ານໝໍ</span><span class="task-index__hint">ເລືອກບໍລິການ ແລະ ເວລາອອນລາຍ ຫຼື ທາງ LINE</span></a></li>
-            <li><a href="#services"><span class="task-index__label">ບໍລິການຂອງຄລີນິກ</span><span class="task-index__hint">ກວດປິ່ນປົວ ປຶກສາທ່ານໝໍຊ່ຽວຊານ</span></a></li>
-            <li><a href="../../colorectal-risk-quiz/"><span class="task-index__label">ປະເມີນຄວາມສ່ຽງມະເຮັງລຳໄສ້</span><span class="task-index__hint">ຕອບຄຳຖາມໃນມືຖື (ພາສາໄທ)</span></a></li>
-            <li><a href="#lao"><span class="task-index__label">ຄົນເຈັບຈາກ ສປປ ລາວ</span><span class="task-index__hint">ຄົນເຈັບຈາກ ສປປ ລາວ</span></a></li>
-          </ul>
-        </nav>
+    <!-- ===== Quick actions, overlapping the curve (like the hospital's ค้นหาแพทย์ / ทำนัด / ติดต่อ row) ===== -->
+    <nav class="quick-tiles" aria-label="ທາງລັດ">
+      <ul class="container quick-tiles__list m-stagger">
+        <li><a class="tile m-hover-lift m-focus-glow m-host" href="https://line.me/R/ti/p/@bknmuk" rel="noopener"><span class="icon-tile"><span class="m-calendar-flip"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-calendar-check"/></svg></span></span><span class="tile__text"><span class="tile__label">ນັດໝາຍທາງ LINE</span><span class="tile__hint">@bknmuk</span></span></a></li>
+        <li><a class="tile m-hover-lift m-focus-glow m-host" href="tel:+66962932888"><span class="icon-tile"><span class="m-phone-ring"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-phone"/></svg></span></span><span class="tile__text"><span class="tile__label">ໂທຫາຄລີນິກ</span><span class="tile__hint">+66 96 293 2888</span></span></a></li>
+        <li><a class="tile m-hover-lift m-focus-glow m-host" href="#visit"><span class="icon-tile"><span class="m-wiggle-hover"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-location-dot"/></svg></span></span><span class="tile__text"><span class="tile__label">ເສັ້ນທາງມາຄລີນິກ</span><span class="tile__hint">35 ຖະໜົນພິທັກພະນົມເຂດ</span></span></a></li>
+        <li><a class="tile m-hover-lift m-focus-glow m-host" href="#lao"><span class="icon-tile"><span class="m-bounce-icon"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-language"/></svg></span></span><span class="tile__text"><span class="tile__label">ຄົນເຈັບຈາກ ສປປ ລາວ</span><span class="tile__hint">ເວົ້າພາສາລາວໄດ້</span></span></a></li>
+      </ul>
+    </nav>
+
+    <!-- ===== Services the Mukdahan clinic itself provides ===== -->
+    <section class="section section--alt services" id="services" aria-labelledby="services-h">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="services-h" class="m-title-rise">ບໍລິການທີ່ຄລີນິກມຸກດາຫານ</h2>
+          <p class="lead m-fade-up">ສອບຖາມລາຍລະອຽດ ແລະ ການກຽມຕົວຂອງແຕ່ລະບໍລິການໄດ້ທາງ LINE @bknmuk ຫຼື ໂທ +66 96 293 2888.</p>
+        </div>
+        <ul class="service-grid">
+          <li class="m-pop-in">
+            <article class="service-card m-hover-lift m-host service-card--feature">
+              <div class="service-card__photo m-photo-reveal-mask"><img src="../assets/img/clinic-reception.webp" alt="ເຄົາເຕີຕ້ອນຮັບພາຍໃນຄລີນິກ" width="1000" height="628" loading="lazy" decoding="async"></div><div class="service-card__body">
+                <span class="icon-tile"><span class="m-stethoscope-swing"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-stethoscope"/></svg></span></span>
+                <h3 class="service-card__name"><a class="service-card__link" href="https://line.me/R/ti/p/@bknmuk" rel="noopener">ກວດປິ່ນປົວພະຍາດທົ່ວໄປໂດຍທ່ານໝໍ<span class="visually-hidden"> (ທັກ LINE @bknmuk)</span></a></h3>
+                <p class="service-card__desc">ພົບທ່ານໝໍທີ່ຄລີນິກ ເພື່ອກວດ ບົ່ງມະຕິ ແລະ ຮັບການປິ່ນປົວ.</p>
+                <span class="link-arrow m-arrow-nudge" aria-hidden="true">ທັກ LINE<span class="m-arrow"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-arrow-right"/></svg></span></span>
+              </div>
+            </article>
+          </li>
+          <li class="m-pop-in">
+            <article class="service-card m-hover-lift m-host">
+              <div class="service-card__body">
+                <span class="icon-tile"><span class="m-heartbeat"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-heart-pulse"/></svg></span></span>
+                <h3 class="service-card__name"><a class="service-card__link" href="https://line.me/R/ti/p/@bknmuk" rel="noopener">ກວດສຸຂະພາບ<span class="visually-hidden"> (ທັກ LINE @bknmuk)</span></a></h3>
+                <p class="service-card__desc">ກວດສຸຂະພາບພື້ນຖານ ດ້ວຍການກວດເລືອດ ກວດປັດສະວະ ແລະ ເອັກສະເຣໜ້າເອິກ. ໂທນັດເພື່ອຮັບຄຳແນະນຳການກຽມຕົວກ່ອນກວດ.</p>
+                <span class="link-arrow m-arrow-nudge" aria-hidden="true">ທັກ LINE<span class="m-arrow"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-arrow-right"/></svg></span></span>
+              </div>
+            </article>
+          </li>
+          <li class="m-pop-in">
+            <article class="service-card m-hover-lift m-host">
+              <div class="service-card__body">
+                <span class="icon-tile"><span class="m-syringe-tap"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-syringe"/></svg></span></span>
+                <h3 class="service-card__name"><a class="service-card__link" href="https://line.me/R/ti/p/@bknmuk" rel="noopener">ວັກຊີນປ້ອງກັນພະຍາດ<span class="visually-hidden"> (ທັກ LINE @bknmuk)</span></a></h3>
+                <p class="service-card__desc">ມີວັກຊີນ ເຊັ່ນ ໄຂ້ຫວັດໃຫຍ່ 4 ສາຍພັນ, HPV 9 ສາຍພັນ ແລະ ງູສະຫວັດ. ສອບຖາມຊະນິດວັກຊີນ ແລະ ນັດສັກທາງ LINE @bknmuk.</p>
+                <span class="link-arrow m-arrow-nudge" aria-hidden="true">ທັກ LINE<span class="m-arrow"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-arrow-right"/></svg></span></span>
+              </div>
+            </article>
+          </li>
+          <li class="m-pop-in">
+            <article class="service-card m-hover-lift m-host">
+              <div class="service-card__body">
+                <span class="icon-tile"><span class="m-bounce-icon"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-vial"/></svg></span></span>
+                <h3 class="service-card__name"><a class="service-card__link" href="https://line.me/R/ti/p/@bknmuk" rel="noopener">ກວດວິເຄາະທາງຫ້ອງທົດລອງ<span class="visually-hidden"> (ທັກ LINE @bknmuk)</span></a></h3>
+                <p class="service-card__desc">ກວດເລືອດ ແລະ ປັດສະວະ ລວມທັງກວດປັດສະວະຫາແມ່ທ້ອງໃບໄມ້ຕັບ.</p>
+                <span class="link-arrow m-arrow-nudge" aria-hidden="true">ທັກ LINE<span class="m-arrow"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-arrow-right"/></svg></span></span>
+              </div>
+            </article>
+          </li>
+          <li class="m-pop-in">
+            <article class="service-card m-hover-lift m-host">
+              <div class="service-card__body">
+                <span class="icon-tile"><span class="m-bounce-icon"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-user-doctor"/></svg></span></span>
+                <h3 class="service-card__name"><a class="service-card__link" href="https://line.me/R/ti/p/@bknmuk" rel="noopener">ບໍລິການໃຫ້ຄຳປຶກສາ<span class="visually-hidden"> (ທັກ LINE @bknmuk)</span></a></h3>
+                <p class="service-card__desc">ໃຫ້ຄຳປຶກສາດ້ານສຸຂະພາບ ແລະ ຊ່ວຍປະສານຂໍ້ມູນການປິ່ນປົວ ແລະ ຜົນກວດທາງການແພດ.</p>
+                <span class="link-arrow m-arrow-nudge" aria-hidden="true">ທັກ LINE<span class="m-arrow"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-arrow-right"/></svg></span></span>
+              </div>
+            </article>
+          </li>
+          <li class="m-pop-in">
+            <article class="service-card m-hover-lift m-host">
+              <div class="service-card__body">
+                <span class="icon-tile"><span class="m-bounce-icon"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-mobile-screen"/></svg></span></span>
+                <h3 class="service-card__name"><a class="service-card__link" href="https://line.me/R/ti/p/@bknmuk" rel="noopener">ບໍລິການ Telemedicine<span class="visually-hidden"> (ທັກ LINE @bknmuk)</span></a></h3>
+                <p class="service-card__desc">ສອບຖາມຮູບແບບການໃຫ້ບໍລິການ ແລະ ນັດເວລາທາງ LINE @bknmuk.</p>
+                <span class="link-arrow m-arrow-nudge" aria-hidden="true">ທັກ LINE<span class="m-arrow"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-arrow-right"/></svg></span></span>
+              </div>
+            </article>
+          </li>
+          <li class="m-pop-in">
+            <article class="service-card m-hover-lift m-host">
+              <div class="service-card__body">
+                <span class="icon-tile"><span class="m-bounce-icon"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-shield-heart"/></svg></span></span>
+                <h3 class="service-card__name"><a class="service-card__link" href="https://line.me/R/ti/p/@bknmuk" rel="noopener">ເວດສາດຊະລໍຄວາມແກ່<span class="visually-hidden"> (ທັກ LINE @bknmuk)</span></a></h3>
+                <p class="service-card__desc">ເວດສາດຊະລໍຄວາມແກ່ ແລະ ການດູແລສຸຂະພາບເຊີງປ້ອງກັນ. ສອບຖາມລາຍລະອຽດທາງ LINE @bknmuk.</p>
+                <span class="link-arrow m-arrow-nudge" aria-hidden="true">ທັກ LINE<span class="m-arrow"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-arrow-right"/></svg></span></span>
+              </div>
+            </article>
+          </li>
+          <li class="m-pop-in">
+            <article class="service-card m-hover-lift m-host">
+              <div class="service-card__body">
+                <span class="icon-tile"><span class="m-bounce-icon"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-file-medical"/></svg></span></span>
+                <h3 class="service-card__name"><a class="service-card__link" href="https://line.me/R/ti/p/@bknmuk" rel="noopener">ແຟັກເຄລມປະກັນໄພ<span class="visually-hidden"> (ທັກ LINE @bknmuk)</span></a></h3>
+                <p class="service-card__desc">ໃຊ້ປະກັນສຸຂະພາບກັບບໍລິສັດທີ່ຮ່ວມບໍລິການໄດ້ ຕາມເງື່ອນໄຂຂອງສັນຍາປະກັນໄພ. ພະນັກງານກວດເງື່ອນໄຂໃຫ້ກ່ອນມາ.</p>
+                <span class="link-arrow m-arrow-nudge" aria-hidden="true">ທັກ LINE<span class="m-arrow"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-arrow-right"/></svg></span></span>
+              </div>
+            </article>
+          </li>
+          <li class="m-pop-in">
+            <article class="service-card m-hover-lift m-host service-card--emergency">
+              <div class="service-card__body">
+                <span class="icon-tile icon-tile--red"><span class="m-bounce-icon"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-kit-medical"/></svg></span></span>
+                <h3 class="service-card__name"><a class="service-card__link" href="tel:1669">ອຸບັດຕິເຫດສຸກເສີນ</a></h3>
+                <p class="service-card__desc">ຄລີນິກໃຫ້ການດູແລອຸບັດຕິເຫດ ແລະ ພາວະສຸກເສີນເບື້ອງຕົ້ນ. ຖ້າເຈັບໜ້າເອິກ ຫາຍໃຈຍາກ ຫຼື ສະຫຼົບ ໂທ 1669 ທັນທີ (ໃນປະເທດໄທ).</p>
+                <span class="link-arrow m-arrow-nudge" aria-hidden="true">ໂທ 1669<span class="m-arrow"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-arrow-right"/></svg></span></span>
+              </div>
+            </article>
+          </li>
+        </ul>
+        <a class="quiz-row m-hover-lift m-host" href="../../colorectal-risk-quiz/lo/">
+          <span class="icon-tile"><span class="m-bounce-icon"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-notes-medical"/></svg></span></span>
+          <span class="quiz-row__text"><span class="quiz-row__tag">ເຄື່ອງມືໃນເວັບ</span><span class="quiz-row__name">ແບບປະເມີນຄວາມສ່ຽງມະເຮັງລຳໄສ້ໃຫຍ່ ແລະ ລຳໄສ້ຊື່</span><span class="quiz-row__desc">ເຮັດເອງໄດ້ໃນມືຖື. ຄຳຕອບປະມວນຜົນໃນເຄື່ອງຂອງທ່ານ ບໍ່ຖືກສົ່ງອອກໄປ.</span></span>
+          <span class="link-arrow m-arrow-nudge">ເລີ່ມແບບປະເມີນ<span class="m-arrow"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-arrow-right"/></svg></span></span>
+        </a>
       </div>
     </section>
 
-    <!-- ===== Services ===== -->
-    <section class="section section--alt" id="services" aria-labelledby="services-h">
-      <div class="container grid">
-        <div class="span-5 section-head">
-          <p class="eyebrow-rule">ບໍລິການ</p>
-          <h2 id="services-h">ບໍລິການທີ່ຄລີນິກ</h2>
-          <p class="lead">ສອບຖາມລາຍລະອຽດ ແລະ ການກຽມຕົວຂອງແຕ່ລະບໍລິການໄດ້ທາງ LINE ຫຼື ໂທລະສັບ.</p>
+    <!-- ===== Full-width photo ===== -->
+    <figure class="photo-band">
+      <img src="../assets/img/team-first-aid-event.webp" alt="ທີມປະຖົມພະຍາບານຂອງຄລີນິກໃນງານກິດຈະກຳ" width="1000" height="452" loading="lazy" decoding="async">
+      <figcaption class="container"><span class="photo-band__caption m-fade-up">ທີມຂອງຄລີນິກປະຈຳຈຸດປະຖົມພະຍາບານໃນງານກິລາ<small>ຮູບຈາກໜ້າ Facebook ຂອງຄລີນິກ</small></span></figcaption>
+    </figure>
+
+    <!-- ===== Referral to Bangkok Hospital Khon Kaen (hospital-only services live here, never as clinic services) ===== -->
+    <section class="referral" id="referral" aria-labelledby="referral-h">
+      <div class="referral__curve" aria-hidden="true"><svg class="curve" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="curve__fill" d="M0 80V56C300 6 1140 6 1440 56V80Z"/><path class="curve__line" d="M0 56C300 6 1140 6 1440 56"/></svg></div>
+      <div class="container grid referral__grid">
+        <div class="span-7 referral__text">
+          <span class="icon-tile icon-tile--on-navy"><span class="m-bounce-icon"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-truck-medical"/></svg></span></span>
+          <h2 id="referral-h" class="m-title-rise">ສົ່ງຕໍ່ໂຮງໝໍກຸງເທບຂອນແກ່ນ</h2>
+          <p class="lead m-fade-up">ເມື່ອຕ້ອງພົບທ່ານໝໍຊ່ຽວຊານ ຫຼື ຕ້ອງກວດປິ່ນປົວທີ່ຄລີນິກເຮັດບໍ່ໄດ້ ຄລີນິກຈະປະສານສົ່ງຕໍ່ໄປໂຮງໝໍກຸງເທບຂອນແກ່ນ ຖະໜົນມະລິວັນ ແຂວງຂອນແກ່ນ.</p>
+          <p>ຄລີນິກມີສູນຮັບສົ່ງຄົນເຈັບ (Referral Center) ແລະ ຊ່ວຍປະສານຂໍ້ມູນການປິ່ນປົວ ແລະ ຜົນກວດທີ່ກ່ຽວຂ້ອງ ເພື່ອໃຫ້ທີມທ່ານໝໍປາຍທາງໄດ້ຮັບຂໍ້ມູນຄົບຖ້ວນ.</p>
+          <h3 class="referral__list-h">ບໍລິການທີ່ໂຮງໝໍກຸງເທບຂອນແກ່ນ ເຊັ່ນ:</h3>
+          <ul class="referral__list m-stagger"><li><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-circle-check"/></svg><span>ການດູແລຄົນເຈັບລະດັບຕະຕິຍະພູມ ໂດຍທ່ານໝໍຊ່ຽວຊານ</span></li><li><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-circle-check"/></svg><span>ການຜ່າຕັດ ລວມທັງຜ່າຕັດແຜນ້ອຍຜ່ານກ້ອງ 3 ມິຕິ</span></li><li><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-circle-check"/></svg><span>ການດູແລພະຍາດຫົວໃຈ ແລະ ເສັ້ນເລືອດ</span></li><li><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-circle-check"/></svg><span>ກວດດ້ວຍເຄື່ອງ MRI, ສ່ອງກ້ອງລະບົບທາງເດີນອາຫານ ແລະ ກວດການນອນ</span></li><li><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-circle-check"/></svg><span>ກວດເຕົ້ານົມດ້ວຍແມມໂມແກຣມ (Mammogram)</span></li><li><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-circle-check"/></svg><span>ຝາກທ້ອງ</span></li><li><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-circle-check"/></svg><span>ວັກຊີນປ້ອງກັນໄຂ້ເລືອດອອກ (ຄລີນິກເປັນຜູ້ປະສານງານ, ສັກທີ່ໂຮງໝໍກຸງເທບຂອນແກ່ນ)</span></li></ul>
+          <div class="referral__actions">
+            <a class="btn btn--line m-jelly" href="https://line.me/R/ti/p/@bknmuk" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-line"/></svg>ສອບຖາມການສົ່ງຕໍ່ທາງ LINE</a>
+            <a class="btn btn--on-navy m-shine" href="https://www.bangkokhospital.com/th/khonkaen" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-arrow-up-right-from-square"/></svg>ເວັບໄຊໂຮງໝໍກຸງເທບຂອນແກ່ນ (ພາສາໄທ)</a>
+          </div>
         </div>
-        <div class="span-7">
-          <ul class="service-list">
-            <li><a href="https://line.me/R/ti/p/@bknmuk" rel="noopener"><span class="service-list__name">ກວດປິ່ນປົວພະຍາດທົ່ວໄປ</span><span class="service-list__desc">ພົບທ່ານໝໍທີ່ຄລີນິກ ກວດ ບົ່ງມະຕິ ແລະ ຮັບຢາ.</span></a></li>
-            <li><a href="https://line.me/R/ti/p/@bknmuk" rel="noopener"><span class="service-list__name">ປຶກສາທ່ານໝໍຊ່ຽວຊານຜ່ານວິດີໂອ</span><span class="service-list__desc">ມາທີ່ຄລີນິກມຸກດາຫານ ແລ້ວລົມກັບທ່ານໝໍຊ່ຽວຊານຂອງໂຮງໝໍກຸງເທບຂອນແກ່ນທາງວິດີໂອຄອນ.</span></a></li>
-            <li><a href="https://line.me/R/ti/p/@bknmuk" rel="noopener"><span class="service-list__name">ບໍລິການໃຫ້ຄຳປຶກສາ</span><span class="service-list__desc">ປຶກສາທ່ານໝໍເລື່ອງສຸຂະພາບຂອງທ່ານ</span></a></li>
-            <li><a href="https://line.me/R/ti/p/@bknmuk" rel="noopener"><span class="service-list__name">ວັກຊີນປ້ອງກັນພະຍາດ</span><span class="service-list__desc">ສອບຖາມຊະນິດວັກຊີນ ແລະ ນັດສັກທາງ LINE @bknmuk</span></a></li>
-            <li><a href="https://line.me/R/ti/p/@bknmuk" rel="noopener"><span class="service-list__name">ເວດສາດຊະລໍຄວາມແກ່</span><span class="service-list__desc">ສອບຖາມລາຍລະອຽດທາງ LINE @bknmuk</span></a></li>
-            <li><a href="https://line.me/R/ti/p/@bknmuk" rel="noopener"><span class="service-list__name">ອຸບັດຕິເຫດສຸກເສີນ</span><span class="service-list__desc">ຖ້າອາການຮຸນແຮງ ຫຼື ສະຫຼົບ ໂທ 1669 (ໃນປະເທດໄທ)</span></a></li>
-            <li><a href="https://line.me/R/ti/p/@bknmuk" rel="noopener"><span class="service-list__name">ສູນຮັບສົ່ງຄົນເຈັບ (Referral Center)</span><span class="service-list__desc">ປະສານການຮັບສົ່ງຄົນເຈັບ</span></a></li>
-            <li><a href="../../colorectal-risk-quiz/"><span class="service-list__name">ແບບປະເມີນຄວາມສ່ຽງມະເຮັງລຳໄສ້ໃຫຍ່ (ພາສາໄທ)</span><span class="service-list__desc">ເຮັດເອງໄດ້ໃນມືຖື. ຄຳຕອບຢູ່ໃນເຄື່ອງຂອງທ່ານ ບໍ່ຖືກສົ່ງອອກໄປ.</span></a></li>
-          </ul>
+        <div class="span-5 referral__side">
+          <div class="referral__photo m-photo-reveal-mask">
+            <img src="../assets/img/hospital-building-khonkaen.webp" alt="ອາຄານໂຮງໝໍກຸງເທບຂອນແກ່ນ" width="1400" height="934" loading="lazy" decoding="async">
+          </div>
+          <a class="hotline m-badge-pulse" href="tel:1719">
+            <span class="hotline__label">ສາຍດ່ວນໂຮງໝໍກຸງເທບ (ໂທຈາກເບີໄທ)</span>
+            <span class="hotline__number"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-phone"/></svg>1719</span>
+          </a>
+          <p class="referral__note">ສອບຖາມກ່ອນເດີນທາງໄດ້ທາງ LINE @bknmuk ຫຼື ໂທ +66 96 293 2888.</p>
         </div>
       </div>
     </section>
 
     <!-- ===== Patients from Laos ===== -->
-    <section class="section" id="lao" aria-labelledby="lao-h">
-      <div class="container grid">
-        <div class="span-5 section-head">
-          <p class="eyebrow-rule">ຂ້າມແດນ ມຸກດາຫານ – ສະຫວັນນະເຂດ</p>
-          <h2 id="lao-h">ຄົນເຈັບຈາກ ສປປ ລາວ</h2>
+    <section class="section lao" id="lao" aria-labelledby="lao-h">
+      <svg class="lao__doodle m-float" viewBox="0 0 200 120" aria-hidden="true" focusable="false"><path d="M4 90C40 40 70 110 104 64S170 20 196 40" /><path d="M4 106C44 60 74 124 110 82S172 40 196 58" /></svg>
+      <div class="container grid lao__grid">
+        <div class="span-5 lao__intro">
+          <p class="kicker m-fade-up">ຂ້າມແດນ ມຸກດາຫານ – ສະຫວັນນະເຂດ</p>
+          <h2 id="lao-h"><span class="m-wave-hand lao__wave"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-hand-holding-medical"/></svg></span> ຍິນດີຕ້ອນຮັບຄົນເຈັບຈາກ ສປປ ລາວ</h2>
+          <p class="lao__lo">ມີພະນັກງານເວົ້າພາສາລາວໄດ້ ສອບຖາມໄດ້ທາງ LINE ແລະ ໂທລະສັບ</p>
+          <p>ກ່ອນເດີນທາງ ສອບຖາມ ແລະ ນັດໝາຍໄດ້ທາງ LINE @bknmuk ຫຼື ໂທ <a href="tel:+66962932888">+66 96 293 2888</a>.</p>
+          <a class="btn btn--line btn--lg m-jelly" href="https://line.me/R/ti/p/@bknmuk" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-line"/></svg>ແອດ LINE @bknmuk</a>
         </div>
-        <div class="span-7">
-          <p>ມີພະນັກງານເວົ້າພາສາລາວໄດ້ທີ່ຄລີນິກ. ຈາກຂົວມິດຕະພາບໄທ-ລາວ ແຫ່ງທີ 2 ມາຄລີນິກປະມານ 20 ນາທີ. ຊຳລະເງິນໄດ້ດ້ວຍເງິນສົດ (ເງິນບາດ), ໂອນທະນາຄານໄທ, ບັດເຄຣດິດ ຫຼື ສະແກນ QR Code. ກ່ອນເດີນທາງ ສອບຖາມ ແລະ ນັດໝາຍໄດ້ທາງ LINE @bknmuk ຫຼື ໂທ <a href="tel:+66962932888">+66 96 293 2888</a>. ຄລີນິກເປີດທຸກມື້ 08:00–20:00 ໂມງ.</p>
-          <p><a class="btn btn--primary" href="https://line.me/R/ti/p/@bknmuk" rel="noopener">ແອດ LINE @bknmuk</a></p>
+        <ul class="span-7 info-rows m-stagger">
+            <li class="info-row">
+              <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-language"/></svg></span>
+              <span class="info-row__text"><span class="info-row__label">ພາສາ</span><span class="info-row__value">ມີພະນັກງານເວົ້າພາສາລາວໄດ້ທີ່ຄລີນິກ.</span></span>
+            </li><li class="info-row">
+              <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-bridge"/></svg></span>
+              <span class="info-row__text"><span class="info-row__label">ການເດີນທາງ</span><span class="info-row__value">ຈາກຂົວມິດຕະພາບໄທ-ລາວ ແຫ່ງທີ 2 ມາຄລີນິກປະມານ <span class="m-count-up" data-count-to="20">20</span> ນາທີ.</span></span>
+            </li><li class="info-row">
+              <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-money-bill"/></svg></span>
+              <span class="info-row__text"><span class="info-row__label">ການຊຳລະເງິນ</span><span class="info-row__value">ຊຳລະເງິນໄດ້ດ້ວຍເງິນສົດ (ເງິນບາດ), ໂອນຜ່ານທະນາຄານໄທ, ບັດເຄຣດິດ ຫຼື ສະແກນ QR Code.</span></span>
+            </li><li class="info-row">
+              <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-clock"/></svg></span>
+              <span class="info-row__text"><span class="info-row__label">ເວລາເປີດ</span><span class="info-row__value">ເປີດທຸກມື້ 08:00–20:00 ໂມງ.</span></span>
+            </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== LINE @bknmuk ===== -->
+    <section class="section section--alt line-band" id="line" aria-labelledby="line-h">
+      <div class="container grid line-band__grid">
+        <div class="span-5 line-band__qr">
+          <figure class="qr-card m-card-tilt">
+            <span class="qr-card__sticker m-sticker-peel">@bknmuk</span>
+            <img src="../assets/img/line-oa-qr.png" alt="QR Code ເພີ່ມໝູ່ LINE @bknmuk" width="480" height="480" loading="lazy" decoding="async">
+            <figcaption><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-qrcode"/></svg>ສະແກນດ້ວຍມືຖື</figcaption>
+          </figure>
+        </div>
+        <div class="span-7 line-band__text">
+          <p class="line-band__chat" aria-hidden="true"><span class="m-line-bubble"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-line"/></svg> @bknmuk <span class="m-typing-dots"><i></i><i></i><i></i></span></span></p>
+          <h2 id="line-h" class="m-title-rise">ທັກ LINE @bknmuk</h2>
+          <ul class="check-list m-stagger"><li><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-circle-check"/></svg><span>ສອບຖາມບໍລິການ ແລະ ລາຄາ</span></li><li><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-circle-check"/></svg><span>ນັດມື້ ແລະ ເວລາກ່ອນມາ</span></li><li><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-circle-check"/></svg><span>ຝາກເລື່ອງໃຫ້ພະນັກງານຕິດຕໍ່ກັບ</span></li></ul>
+          <a class="btn btn--line btn--lg m-jelly m-ripple" href="https://line.me/R/ti/p/@bknmuk" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-line"/></svg>ແອດ LINE @bknmuk</a>
         </div>
       </div>
     </section>
 
-    <!-- ===== Visit ===== -->
-    <section class="section section--alt" id="visit" aria-labelledby="visit-h">
-      <div class="container grid">
-        <div class="span-5 section-head">
-          <p class="eyebrow-rule">ມາທີ່ຄລີນິກ</p>
-          <h2 id="visit-h">ທີ່ຕັ້ງ ແລະ ການກຽມຕົວ</h2>
-          <dl class="contact-list">
-            <dt>ທີ່ຢູ່</dt>
-            <dd>35 ຖະໜົນພິທັກພະນົມເຂດ ເມືອງມຸກດາຫານ ແຂວງມຸກດາຫານ ປະເທດໄທ</dd>
-            <dt>ແຜນທີ່</dt>
-            <dd><a href="https://maps.app.goo.gl/CEeWfKvtxEbkavT38" rel="noopener">ເປີດໃນ Google Maps</a></dd>
-            <dt>ເວລາເປີດ</dt>
-            <dd>ທຸກມື້ 08:00–20:00 ໂມງ</dd>
-          </dl>
-        </div>
-        <div class="span-7 card">
-          <h3 class="card__title">ສິ່ງທີ່ຄວນເອົາມາ</h3>
-          <ul class="bring">
-            <li>ໜັງສືຜ່ານແດນ (Passport) ຫຼື ເອກະສານຜ່ານແດນ</li>
-            <li>ຢາທີ່ໃຊ້ປະຈຳ ຫຼື ລາຍຊື່ຢາ</li>
-            <li>ຜົນກວດ ຫຼື ເອກະສານຈາກໂຮງໝໍອື່ນ (ຖ້າມີ)</li>
-          </ul>
-          <div class="notice notice--info" role="note">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
-            <p><strong>ນັດກ່ອນມາ</strong> ເພື່ອລໍຖ້າໜ້ອຍລົງ. ທາງ LINE ໂທ +66 96 293 2888 ຫຼື <a href="contact/">ຝາກໃຫ້ຄລີນິກໂທກັບ</a></p>
+    <!-- ===== Visit / map card ===== -->
+    <section class="section visit" id="visit" aria-labelledby="visit-h">
+      <div class="container">
+        <div class="visit-card m-fade-up">
+          <div class="visit-card__photo m-photo-kenburns">
+            <img src="../assets/img/clinic-entrance-door.webp" alt="ປະຕູທາງເຂົ້າຄລີນິກທີ່ມີໂລໂກ້ຄລີນິກ" width="667" height="1000" loading="lazy" decoding="async">
           </div>
+          <div class="visit-card__body">
+            <h2 id="visit-h" class="m-title-rise">ມາທີ່ຄລີນິກ</h2>
+            <ul class="info-list">
+              <li class="info-row"><span class="icon-tile"><span class="m-map-pin-drop"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-location-dot"/></svg></span></span><span class="info-row__text"><span class="info-row__label">ທີ່ຢູ່</span><span class="info-row__value">35 ຖະໜົນພິທັກພະນົມເຂດ ຕາແສງເມືອງມຸກດາຫານ ເມືອງມຸກດາຫານ ແຂວງມຸກດາຫານ 49000 ປະເທດໄທ</span></span></li>
+              <li class="info-row"><span class="icon-tile"><svg class="icon m-clock-tick" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M12 12h3.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path class="m-hand" d="M12 12V6.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span><span class="info-row__text"><span class="info-row__label">ເວລາເປີດ</span><span class="info-row__value">ທຸກມື້ 08:00–20:00 ໂມງ</span><span class="info-row__extra"><span class="m-count-up" data-count-to="12">12</span> ຊົ່ວໂມງຕໍ່ມື້ <span class="m-count-up" data-count-to="7">7</span> ມື້ຕໍ່ອາທິດ</span></span></li>
+              <li class="info-row"><span class="icon-tile"><span class="m-phone-ring"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-phone"/></svg></span></span><span class="info-row__text"><span class="info-row__label">ໂທ</span><a class="info-row__value" href="tel:+66962932888">+66 96 293 2888</a></span></li>
+              <li class="info-row"><span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-line"/></svg></span><span class="info-row__text"><span class="info-row__label">LINE</span><a class="info-row__value" href="https://line.me/R/ti/p/@bknmuk" rel="noopener">@bknmuk</a></span></li>
+            </ul>
+            <a class="btn btn--primary btn--lg m-shine" href="https://maps.app.goo.gl/CEeWfKvtxEbkavT38" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-map-location-dot"/></svg>ເປີດໃນ Google Maps</a>
+          </div>
+        </div>
+        <div class="notice notice--info visit__notice m-pop-in" role="note">
+          <svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-calendar-check"/></svg>
+          <p><strong>ນັດກ່ອນມາ ເພື່ອລໍຖ້າໜ້ອຍລົງ.</strong> <a href="booking/">ນັດໝາຍອອນລາຍ</a> ຫຼື <a href="contact/">ຝາກໃຫ້ຄລີນິກໂທກັບ</a></p>
         </div>
       </div>
     </section>
   </main>
 
-  <div class="emergency-bar emergency-bar--fixed" role="region" aria-label="ຕິດຕໍ່ສຸກເສີນ">
-    <p>ສຸກເສີນໃນປະເທດໄທ ໂທ 1669</p>
-    <a class="btn btn--emergency" href="tel:1669">ໂທ 1669</a>
+  <div class="emergency-bar emergency-bar--fixed m-fade-up" role="region" aria-label="ຕິດຕໍ່ສຸກເສີນ">
+    <p><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-truck-medical"/></svg><span>ອາການສຸກເສີນ<span class="emergency-bar__more"> ເຈັບໜ້າເອິກ ຫາຍໃຈຍາກ ສະຫຼົບ (ໃນປະເທດໄທ)</span></span></p>
+    <a class="btn btn--emergency m-jelly" href="tel:1669"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-phone"/></svg>ໂທ 1669</a>
   </div>
 
   <footer class="site-footer">
-    <div class="container grid">
-      <div class="span-6">
+    <div class="site-footer__curve" aria-hidden="true"><svg class="curve" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="curve__fill" d="M0 80V56C300 6 1140 6 1440 56V80Z"/><path class="curve__line" d="M0 56C300 6 1140 6 1440 56"/></svg></div>
+    <div class="container grid site-footer__grid">
+      <div class="span-5">
+        <div class="site-footer__logos m-fade-up">
+          <img src="../assets/img/logo-bkn.svg" alt="ໂຮງໝໍກຸງເທບຂອນແກ່ນ" width="129" height="42" loading="lazy" decoding="async">
+        </div>
         <h2 lang="th">คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร</h2>
-        <p>35 ຖະໜົນພິທັກພະນົມເຂດ ເມືອງມຸກດາຫານ ແຂວງມຸກດາຫານ ປະເທດໄທ</p>
+        <p>ໃນເຄືອໂຮງໝໍກຸງເທບຂອນແກ່ນ · Member of BDMS</p>
+        <p>35 ຖະໜົນພິທັກພະນົມເຂດ ເມືອງມຸກດາຫານ ແຂວງມຸກດາຫານ 49000 ປະເທດໄທ<br>ເປີດທຸກມື້ 08:00–20:00 ໂມງ</p>
+        <ul class="site-footer__icons"><li><a class="m-tooltip-pop" href="https://www.facebook.com/profile.php?id=61561921286725" rel="noopener" aria-label="Facebook ຄລີນິກ" data-tip="Facebook ຄລີນິກ"><span class="m-wiggle-hover"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-facebook"/></svg></span></a></li><li><a class="m-tooltip-pop" href="https://line.me/R/ti/p/@bknmuk" rel="noopener" aria-label="LINE @bknmuk" data-tip="LINE @bknmuk"><span class="m-wiggle-hover"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-line"/></svg></span></a></li><li><a class="m-tooltip-pop" href="https://maps.app.goo.gl/CEeWfKvtxEbkavT38" rel="noopener" aria-label="Google Maps" data-tip="Google Maps"><span class="m-wiggle-hover"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-map-location-dot"/></svg></span></a></li></ul>
       </div>
-      <div class="span-6">
-        <p>ໂທ <a href="tel:+66962932888">+66 96 293 2888</a> · <a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">LINE</a></p>
-        <p><a href="contact/">ຝາກໃຫ້ຄລີນິກໂທກັບ</a> · <a href="privacy/">ປະກາດຄວາມເປັນສ່ວນຕົວ</a></p>
+      <div class="span-4">
+        <h2>ຕິດຕໍ່</h2>
+        <ul class="site-footer__list m-stagger"><li><a href="tel:+66962932888"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-phone"/></svg><span>ໂທ +66 96 293 2888</span></a></li><li><a href="tel:1719"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-hospital"/></svg><span>ສາຍດ່ວນໂຮງໝໍກຸງເທບຂອນແກ່ນ 1719</span></a></li><li><a href="https://line.me/R/ti/p/@bknmuk" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-line"/></svg><span>LINE @bknmuk</span></a></li><li><a href="tel:1669"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-truck-medical"/></svg><span>ສຸກເສີນໃນປະເທດໄທ 1669</span></a></li><li><a href="https://maps.app.goo.gl/CEeWfKvtxEbkavT38" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-map-location-dot"/></svg><span>ເປີດໃນ Google Maps</span></a></li></ul>
+      </div>
+      <div class="span-3">
+        <h2>ລິ້ງ</h2>
+        <ul class="site-footer__list m-stagger"><li><a class="m-underline-draw" href="booking/">ນັດໝາຍ</a></li><li><a class="m-underline-draw" href="contact/">ຝາກໃຫ້ຄລີນິກໂທກັບ</a></li><li><a class="m-underline-draw" href="privacy/">ປະກາດຄວາມເປັນສ່ວນຕົວ</a></li><li><a class="m-underline-draw" href="https://www.facebook.com/profile.php?id=61561921286725" rel="noopener">Facebook ຄລີນິກ</a></li></ul>
       </div>
     </div>
+    <div class="container site-footer__bottom">
+      <p class="site-footer__member">Member of <img src="../assets/img/logo-bdms.svg" alt="BDMS" width="95" height="40" loading="lazy" decoding="async"></p>
+      <p>© 2026 <span lang="th">คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร</span></p>
+    </div>
+    <div class="float-line m-pop-in">
+      <a class="float-line__btn m-jelly" href="https://line.me/R/ti/p/@bknmuk" rel="noopener" aria-label="ແຊັດກັບຄລີນິກທາງ LINE @bknmuk"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-line"/></svg><span class="float-line__text">ແຊັດ LINE</span></a>
+    </div>
   </footer>
+  <button type="button" class="m-back-to-top-hop" aria-label="ກັບຂຶ້ນເທິງ"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-arrow-up"/></svg></button>
 </body>
 </html>
