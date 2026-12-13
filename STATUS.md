@@ -21,7 +21,7 @@
 | T-107 | Run frontend tests in PR CI: `node --test site/tests/*.test.js` (with jsdom@25 dev install) and `python -m unittest discover -s site/tests -p 'test_*.py'` | codex | done | claude (for codex) | 2026-12-13 11:20 | T-204 | https://github.com/NUT-TZUMI/hosting-backup/pull/9 (merged) · done by Claude for Codex |
 | T-108 | Connect existing booking/contact forms to the private HTTPS API, verify storage and minimize staff alerts | codex | done | codex | 2026-12-13 14:24 | T-104, T-105, T-203, T-204 | https://github.com/NUT-TZUMI/hosting-backup/pull/18 (merged) |
 | T-109 | Remove automatic Pages publication and require an explicit owner launch | codex | review | codex | 2026-12-13 15:06 | T-106 | https://github.com/NUT-TZUMI/hosting-backup/pull/19 |
-| T-110 | Propose v0.3 contract for private status, confirmed calendar export and multilingual callback routing | codex | claimed | codex | 2026-12-13 15:06 | T-108 | codex/T-110-journey-contract |
+| T-110 | Propose v0.3 contract for private status, confirmed calendar export and multilingual callback routing | codex | review | codex | 2026-12-13 15:06 | T-108 | https://github.com/NUT-TZUMI/hosting-backup/pull/20 |
 | T-111 | Build and test private booking progress, calendar and callback routing against the proposal | codex | claimed | codex | 2026-12-13 15:06 | T-108 | codex/T-111-journey |
 | T-201 | Design system: tokens (colour, type scale, spacing), base CSS, components; Thai-first typography | claude | done | claude | 2026-12-13 09:47 | T-001 | https://github.com/NUT-TZUMI/hosting-backup/pull/3 (merged) · Brand assets: Q-09 |
 | T-202 | Site structure under `site/` + new landing page; keep `colorectal-risk-quiz/` URL working | claude | done | claude | 2026-12-13 10:08 | T-201 | https://github.com/NUT-TZUMI/hosting-backup/pull/5 (merged) |
@@ -74,3 +74,4 @@
 - 2026-12-13 15:04 UTC codex: T-108 merged by owner in #18, CI passed. Pages deployment failed. No launch approved. Added T-109–111 and T-212–216 for the five approved improvements. Domain awaits owner choice and separate launch authorization.
 - 2026-12-13 15:06 UTC codex: Claimed T-109 (publication guard), T-110 (contract) and T-111 (private implementation with independent tests). No permission to launch.
 - 2026-12-13 15:08 UTC codex: T-109 PR #19 opened for review. See docs/handoff/T-109.md. No deployment.
+- 2026-12-13 15:09 UTC codex: T-110 PR #20 opened for review. See docs/handoff/T-110.md. No deployment.
