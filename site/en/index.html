@@ -51,7 +51,7 @@
   }
   </script>
 </head>
-<body class="has-emergency-bar">
+<body class="has-emergency-bar page-home">
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="site-header">
@@ -103,8 +103,9 @@
   </header>
 
   <main id="main">
-    <!-- ===== Hero: real photo of the clinic, one action (LINE) + phone ===== -->
-    <section class="hero" aria-labelledby="hero-h">
+    <!-- ===== Hero (T-212): navy stage, the clinic team photo, one action (LINE) + phone, the curve cut ===== -->
+    <section class="hero hero--cinema" aria-labelledby="hero-h">
+      <div class="hero__stage">
       <div class="container hero__grid">
         <div class="hero__text">
           <p class="hero__kicker m-fade-up">Bangkok Khon Kaen Clinic, Mukdahan Branch</p>
@@ -116,12 +117,14 @@
           <p class="lead hero__lead m-fade-up">A clinic in the Bangkok Hospital Khon Kaen network, with medical care by doctors and Lao-speaking staff. Book ahead on LINE or by phone.</p>
           <p class="hero__open"><span class="open-dot m-blink-dot" aria-hidden="true"></span>Open every day, 08:00–20:00</p>
         </div>
-        <div class="hero__media m-photo-kenburns">
-          <img src="../assets/img/clinic-front.webp" alt="Front of Bangkok Khon Kaen Clinic, Mukdahan Branch" width="1122" height="660" fetchpriority="high" decoding="async">
-          <svg class="hero__cut" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 80V24C300 74 1140 74 1440 24V80Z"/></svg>
-        </div>
+        <figure class="hero__media m-photo-kenburns">
+          <img src="../assets/img/team-clinic-front.webp" alt="The team of Bangkok Khon Kaen Clinic, Mukdahan Branch, in front of the clinic" width="1000" height="667" fetchpriority="high" decoding="async">
+          <figcaption class="hero__credit">Our clinic team</figcaption>
+        </figure>
       </div>
       <a class="hero__cue" href="#services" aria-label="Scroll down to services"><span class="m-scroll-cue"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-chevron-down"/></svg></span></a>
+      <svg class="hero__cut" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 80V24C300 74 1140 74 1440 24V80Z"/><path class="hero__cut-line" d="M0 24C300 74 1140 74 1440 24"/></svg>
+      </div>
     </section>
 
     <!-- ===== Quick actions, overlapping the curve (like the hospital's ค้นหาแพทย์ / ทำนัด / ติดต่อ row) ===== -->
@@ -146,9 +149,9 @@
             <article class="service-card m-hover-lift m-host service-card--feature">
               <div class="service-card__photo m-photo-reveal-mask"><img src="../assets/img/clinic-reception.webp" alt="Reception counter inside the clinic" width="1000" height="628" loading="lazy" decoding="async"></div><div class="service-card__body">
                 <span class="icon-tile"><span class="m-stethoscope-swing"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-stethoscope"/></svg></span></span>
-                <h3 class="service-card__name"><a class="service-card__link" href="https://line.me/R/ti/p/@bknmuk" rel="noopener">General medical care by doctors<span class="visually-hidden"> (chat on LINE @bknmuk)</span></a></h3>
+                <h3 class="service-card__name"><a class="service-card__link" href="booking/?service=general">General medical care by doctors<span class="visually-hidden"> (book this service)</span></a></h3>
                 <p class="service-card__desc">See a doctor at the clinic for examination, diagnosis and treatment.</p>
-                <span class="link-arrow m-arrow-nudge" aria-hidden="true">Message on LINE<span class="m-arrow"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-arrow-right"/></svg></span></span>
+                <span class="link-arrow m-arrow-nudge" aria-hidden="true">Book this service<span class="m-arrow"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-arrow-right"/></svg></span></span>
               </div>
             </article>
           </li>
@@ -156,9 +159,9 @@
             <article class="service-card m-hover-lift m-host">
               <div class="service-card__body">
                 <span class="icon-tile"><span class="m-heartbeat"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-heart-pulse"/></svg></span></span>
-                <h3 class="service-card__name"><a class="service-card__link" href="https://line.me/R/ti/p/@bknmuk" rel="noopener">Health check-ups<span class="visually-hidden"> (chat on LINE @bknmuk)</span></a></h3>
+                <h3 class="service-card__name"><a class="service-card__link" href="booking/?service=checkup">Health check-ups<span class="visually-hidden"> (book this service)</span></a></h3>
                 <p class="service-card__desc">A basic health check-up with blood tests, a urine test and a chest X-ray. Call to book and get advice on how to prepare.</p>
-                <span class="link-arrow m-arrow-nudge" aria-hidden="true">Message on LINE<span class="m-arrow"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-arrow-right"/></svg></span></span>
+                <span class="link-arrow m-arrow-nudge" aria-hidden="true">Book this service<span class="m-arrow"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-arrow-right"/></svg></span></span>
               </div>
             </article>
           </li>
@@ -166,9 +169,9 @@
             <article class="service-card m-hover-lift m-host">
               <div class="service-card__body">
                 <span class="icon-tile"><span class="m-syringe-tap"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-syringe"/></svg></span></span>
-                <h3 class="service-card__name"><a class="service-card__link" href="https://line.me/R/ti/p/@bknmuk" rel="noopener">Vaccinations<span class="visually-hidden"> (chat on LINE @bknmuk)</span></a></h3>
+                <h3 class="service-card__name"><a class="service-card__link" href="booking/?service=vaccine">Vaccinations<span class="visually-hidden"> (book this service)</span></a></h3>
                 <p class="service-card__desc">Vaccines include influenza (4-strain), HPV (9-strain) and shingles. Ask on LINE @bknmuk which vaccines are available and book your vaccination.</p>
-                <span class="link-arrow m-arrow-nudge" aria-hidden="true">Message on LINE<span class="m-arrow"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-arrow-right"/></svg></span></span>
+                <span class="link-arrow m-arrow-nudge" aria-hidden="true">Book this service<span class="m-arrow"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-arrow-right"/></svg></span></span>
               </div>
             </article>
           </li>
@@ -176,9 +179,9 @@
             <article class="service-card m-hover-lift m-host">
               <div class="service-card__body">
                 <span class="icon-tile"><span class="m-bounce-icon"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-vial"/></svg></span></span>
-                <h3 class="service-card__name"><a class="service-card__link" href="https://line.me/R/ti/p/@bknmuk" rel="noopener">Laboratory tests<span class="visually-hidden"> (chat on LINE @bknmuk)</span></a></h3>
+                <h3 class="service-card__name"><a class="service-card__link" href="booking/?service=lab">Laboratory tests<span class="visually-hidden"> (book this service)</span></a></h3>
                 <p class="service-card__desc">Blood and urine tests, including a urine test for liver fluke infection.</p>
-                <span class="link-arrow m-arrow-nudge" aria-hidden="true">Message on LINE<span class="m-arrow"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-arrow-right"/></svg></span></span>
+                <span class="link-arrow m-arrow-nudge" aria-hidden="true">Book this service<span class="m-arrow"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-arrow-right"/></svg></span></span>
               </div>
             </article>
           </li>
@@ -186,9 +189,9 @@
             <article class="service-card m-hover-lift m-host">
               <div class="service-card__body">
                 <span class="icon-tile"><span class="m-bounce-icon"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-user-doctor"/></svg></span></span>
-                <h3 class="service-card__name"><a class="service-card__link" href="https://line.me/R/ti/p/@bknmuk" rel="noopener">Health consultations<span class="visually-hidden"> (chat on LINE @bknmuk)</span></a></h3>
+                <h3 class="service-card__name"><a class="service-card__link" href="booking/?service=consult">Health consultations<span class="visually-hidden"> (book this service)</span></a></h3>
                 <p class="service-card__desc">Health advice, and help coordinating your treatment records and medical test results.</p>
-                <span class="link-arrow m-arrow-nudge" aria-hidden="true">Message on LINE<span class="m-arrow"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-arrow-right"/></svg></span></span>
+                <span class="link-arrow m-arrow-nudge" aria-hidden="true">Book this service<span class="m-arrow"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-arrow-right"/></svg></span></span>
               </div>
             </article>
           </li>
@@ -196,9 +199,9 @@
             <article class="service-card m-hover-lift m-host">
               <div class="service-card__body">
                 <span class="icon-tile"><span class="m-bounce-icon"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-mobile-screen"/></svg></span></span>
-                <h3 class="service-card__name"><a class="service-card__link" href="https://line.me/R/ti/p/@bknmuk" rel="noopener">Telemedicine<span class="visually-hidden"> (chat on LINE @bknmuk)</span></a></h3>
+                <h3 class="service-card__name"><a class="service-card__link" href="booking/?service=telemedicine">Telemedicine<span class="visually-hidden"> (book this service)</span></a></h3>
                 <p class="service-card__desc">Ask on LINE @bknmuk how the service works and book a time.</p>
-                <span class="link-arrow m-arrow-nudge" aria-hidden="true">Message on LINE<span class="m-arrow"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-arrow-right"/></svg></span></span>
+                <span class="link-arrow m-arrow-nudge" aria-hidden="true">Book this service<span class="m-arrow"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-arrow-right"/></svg></span></span>
               </div>
             </article>
           </li>
@@ -206,9 +209,9 @@
             <article class="service-card m-hover-lift m-host">
               <div class="service-card__body">
                 <span class="icon-tile"><span class="m-bounce-icon"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-shield-heart"/></svg></span></span>
-                <h3 class="service-card__name"><a class="service-card__link" href="https://line.me/R/ti/p/@bknmuk" rel="noopener">Anti-aging medicine<span class="visually-hidden"> (chat on LINE @bknmuk)</span></a></h3>
+                <h3 class="service-card__name"><a class="service-card__link" href="booking/?service=anti-ageing">Anti-aging medicine<span class="visually-hidden"> (book this service)</span></a></h3>
                 <p class="service-card__desc">Anti-aging medicine and preventive healthcare. Ask on LINE @bknmuk for details.</p>
-                <span class="link-arrow m-arrow-nudge" aria-hidden="true">Message on LINE<span class="m-arrow"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-arrow-right"/></svg></span></span>
+                <span class="link-arrow m-arrow-nudge" aria-hidden="true">Book this service<span class="m-arrow"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-arrow-right"/></svg></span></span>
               </div>
             </article>
           </li>
@@ -216,9 +219,9 @@
             <article class="service-card m-hover-lift m-host">
               <div class="service-card__body">
                 <span class="icon-tile"><span class="m-bounce-icon"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-file-medical"/></svg></span></span>
-                <h3 class="service-card__name"><a class="service-card__link" href="https://line.me/R/ti/p/@bknmuk" rel="noopener">Insurance fax claims (direct billing)<span class="visually-hidden"> (chat on LINE @bknmuk)</span></a></h3>
+                <h3 class="service-card__name"><a class="service-card__link" href="booking/?service=insurance-claim">Insurance fax claims (direct billing)<span class="visually-hidden"> (book this service)</span></a></h3>
                 <p class="service-card__desc">Use your health insurance with participating insurance companies, as per your policy terms. Contact us before your visit and our staff will check your coverage.</p>
-                <span class="link-arrow m-arrow-nudge" aria-hidden="true">Message on LINE<span class="m-arrow"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-arrow-right"/></svg></span></span>
+                <span class="link-arrow m-arrow-nudge" aria-hidden="true">Book this service<span class="m-arrow"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-arrow-right"/></svg></span></span>
               </div>
             </article>
           </li>
@@ -285,6 +288,7 @@
           <h2 id="lao-h"><span class="m-wave-hand lao__wave"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-hand-holding-medical"/></svg></span> Welcome, patients from Laos</h2>
           <p class="lao__lo" lang="lo">ມີພະນັກງານເວົ້າພາສາລາວໄດ້ ສອບຖາມໄດ້ທາງ LINE ແລະ ໂທລະສັບ <a href="../lo/" hreflang="lo">ອ່ານເປັນພາສາລາວ</a></p>
           <p>Before you travel, ask or book on LINE @bknmuk or call <a href="tel:+66962932888">+66 96 293 2888</a>.</p>
+          <p class="lao__guide"><a class="link-arrow" href="savannakhet/"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-map-location-dot"/></svg><span>Travel guide for patients from Savannakhet</span><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-arrow-right"/></svg></a></p>
           <a class="btn btn--line btn--lg m-jelly" href="https://line.me/R/ti/p/@bknmuk" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-line"/></svg>Add @bknmuk on LINE</a>
         </div>
         <ul class="span-7 info-rows m-stagger">
@@ -380,6 +384,9 @@
       <p class="site-footer__member">Member of <img src="../assets/img/logo-bdms.svg" alt="BDMS" width="95" height="40" loading="lazy" decoding="async"></p>
       <p>© 2026 Bangkok Khon Kaen Clinic, Mukdahan Branch</p>
     </div>
+    <nav class="mobile-bar" aria-label="Book or contact the clinic">
+      <ul class="mobile-bar__list"><li><a class="mobile-bar__item" href="booking/"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-calendar-check"/></svg><span>Book</span></a></li><li><a class="mobile-bar__item" href="tel:+66962932888"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-phone"/></svg><span>Call<span class="visually-hidden"> the clinic, +66 96 293 2888</span></span></a></li><li><a class="mobile-bar__item mobile-bar__item--line" href="https://line.me/R/ti/p/@bknmuk" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-line"/></svg><span>LINE<span class="visually-hidden"> @bknmuk</span></span></a></li><li><a class="mobile-bar__item mobile-bar__item--emergency" href="tel:1669"><span class="mobile-bar__num" aria-hidden="true">1669</span><span>Emergency<span class="visually-hidden">, call 1669</span></span></a></li></ul>
+    </nav>
     <div class="float-line m-pop-in">
       <a class="float-line__btn m-jelly" href="https://line.me/R/ti/p/@bknmuk" rel="noopener" aria-label="Chat with the clinic on LINE @bknmuk"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-line"/></svg><span class="float-line__text">Chat on LINE</span></a>
     </div>

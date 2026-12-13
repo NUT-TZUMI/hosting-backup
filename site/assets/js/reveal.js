@@ -4,6 +4,7 @@
    2. Sticky header: when the header has scrolled away, its white logo row comes back fixed at the top.
    3. Mobile menu (<details class="nav-drawer">): Escape or a tap outside closes it, a tap on a link closes it.
    4. Floating LINE button hides while the LINE band (#line) or the footer is on screen, so the same action is not shown twice.
+   5. Phone action bar (T-213): the button for the page you are on gets aria-current="page".
    Owner: Claude (frontend). */
 (function (w, d) {
   var root = d.documentElement;
@@ -48,8 +49,30 @@
         drawer.addEventListener("toggle", function () {
           summary.setAttribute("aria-expanded", drawer.open ? "true" : "false");
         });
+        // T-213: while the menu is open, Tab and Shift+Tab stay inside it (menu button + panel links),
+        // because the panel covers the page and a keyboard user would otherwise tab into hidden content.
+        drawer.addEventListener("keydown", function (e) {
+          if (e.key !== "Tab" || !drawer.open) return;
+          var items = [summary].concat(Array.prototype.slice.call(drawer.querySelectorAll(".nav-drawer__panel a[href], .nav-drawer__panel button")));
+          var first = items[0], last = items[items.length - 1];
+          if (e.shiftKey && d.activeElement === first) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && d.activeElement === last) { e.preventDefault(); first.focus(); }
+        });
+        // the menu button disappears on wide screens: close the menu there so nothing stays covered
+        var wide = w.matchMedia && w.matchMedia("(min-width: 1024px)");
+        if (wide) {
+          var shut = function () { if (wide.matches && drawer.open) drawer.open = false; };
+          if (wide.addEventListener) wide.addEventListener("change", shut); else if (wide.addListener) wide.addListener(shut);
+        }
       }
     }
+
+    // 5. phone action bar: mark the page you are on
+    var here = w.location.pathname.replace(/index\.html$/, "");
+    d.querySelectorAll(".mobile-bar a[href]").forEach(function (a) {
+      if (a.protocol !== w.location.protocol || a.host !== w.location.host) return;
+      if (a.pathname.replace(/index\.html$/, "") === here) a.setAttribute("aria-current", "page");
+    });
 
     // 4. floating LINE button
     var float = d.querySelector(".float-line");

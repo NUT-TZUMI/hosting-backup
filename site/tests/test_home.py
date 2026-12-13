@@ -204,5 +204,133 @@ class HomePages(unittest.TestCase):
             self.assertRegex(html, r'<ul class="lang-switch" aria-label="[^"]*">', path)
 
 
+
+# ---------- T-212 / T-213 ----------
+SERVICE_IDS = ["general", "checkup", "vaccine", "lab", "consult", "telemedicine", "anti-ageing", "insurance-claim"]
+BOOK_WORDS = {"th": "นัดบริการนี้", "en": "Book this service", "lo": "ນັດບໍລິການນີ້"}
+CHROME_PAGES = {  # every page that carries the shared header and footer -> its language
+    **{p: c for c, p in HOMES.items()}, **{p: c for c, p in NOT_FOUND.items()},
+    **{SITE / page / "index.html": "th" for page in ("booking", "contact", "privacy")},
+    **{SITE / c / page / "index.html": c for c in ("en", "lo") for page in ("booking", "contact", "privacy")},
+}
+CLINIC_TEL = {"th": "tel:0962932888", "en": "tel:+66962932888", "lo": "tel:+66962932888"}
+
+
+def booking_page(code):
+    return SITE / ("" if code == "th" else code) / "booking/index.html"
+
+
+def media_blocks(css, query):
+    """Bodies of every @media block whose condition contains `query` (brace matched)."""
+    out, i = [], 0
+    while True:
+        i = css.find("@media", i)
+        if i < 0:
+            return out
+        open_ = css.index("{", i)
+        cond, depth, j = css[i:open_], 1, open_ + 1
+        while depth:
+            depth += {"{": 1, "}": -1}.get(css[j], 0)
+            j += 1
+        if query in cond:
+            out.append(css[open_ + 1: j - 1])
+        i = j
+
+
+class CinematicHome(unittest.TestCase):
+    def test_service_cards_open_booking_with_the_service(self):
+        for code, path in HOMES.items():
+            html = path.read_text(encoding="utf-8")
+            links = re.findall(r'<a class="service-card__link" href="([^"]*)"', html)
+            self.assertEqual(len(links), 9, code)
+            self.assertEqual(links[-1], "tel:1669", "the emergency card still calls 1669")
+            ids = []
+            for href in links[:-1]:
+                m = re.fullmatch(r"booking/\?service=([a-z-]+)", href)
+                self.assertTrue(m, (code, href))
+                ids.append(m.group(1))
+            self.assertEqual(ids, SERVICE_IDS, code)
+            # each ID is a real choice on the booking page of the same language
+            target = booking_page(code)
+            self.assertTrue(target.is_file(), target)
+            radios = set(re.findall(r'name="service_id" value="([^"]+)"', target.read_text(encoding="utf-8")))
+            self.assertTrue(set(ids) <= radios, (code, set(ids) - radios))
+            # visible arrow and the screen-reader hint say it opens booking, not LINE
+            arrows = re.findall(r'<span class="link-arrow m-arrow-nudge" aria-hidden="true">([^<]*)<', block(html, '<ul class="service-grid">', "</ul>"))
+            self.assertEqual(arrows.count(BOOK_WORDS[code]), 8, (code, arrows))
+            for card in re.findall(r'<a class="service-card__link" href="booking/[^"]*">.*?</a>', html):
+                self.assertIn('class="visually-hidden"', card, code)
+                self.assertNotIn("LINE", card, code)
+            # a LINE route stays visible on the page
+            self.assertGreaterEqual(html.count('href="https://line.me/R/ti/p/@bknmuk"'), 4, code)
+
+    def test_lao_band_links_to_the_savannakhet_guide(self):
+        for code, path in HOMES.items():
+            lao = block(path.read_text(encoding="utf-8"), '<section class="section lao"', "</section>")
+            self.assertRegex(lao, r'<a class="link-arrow" href="savannakhet/">', code)
+
+    def test_hero_is_a_navy_stage_with_a_real_team_photo(self):
+        css = (SITE / "assets/css/home.css").read_text(encoding="utf-8")
+        self.assertRegex(css, r"\.hero__stage \{[^}]*linear-gradient\([^)]*--c-navy-950", "navy gradient stage")
+        for banned in ("radial-gradient", "backdrop-filter", "blur("):
+            self.assertNotIn(banned, css, "no gradient blobs, no glassmorphism")
+        for code, path in HOMES.items():
+            hero = block(path.read_text(encoding="utf-8"), '<section class="hero hero--cinema"', "</section>")
+            img = re.search(r"<img [^>]*>", hero).group(0)
+            self.assertIn("assets/img/team-clinic-front.webp", img, code)
+            self.assertIn('fetchpriority="high"', img, code)
+            self.assertIn('class="hero__cut"', hero, code)
+
+    def test_first_screen_stays_light(self):
+        """HTML + CSS + JS + sprite + logo + preloaded fonts + hero photo, raw bytes, under ~450 KB per home page."""
+        for code, path in HOMES.items():
+            html = path.read_text(encoding="utf-8")
+            files = {path}
+            for ref in re.findall(r'<link rel="(?:stylesheet|preload)" href="([^"]+)"', html) + re.findall(r'<script src="([^"]+)"', html):
+                files.add((path.parent / ref).resolve())
+            files.add((path.parent / re.search(r'src="([^"]*logo-bkn\.svg)"', html).group(1)).resolve())
+            files.add((path.parent / re.search(r'href="([^"]*sprite\.svg)#', html).group(1)).resolve())
+            hero = block(html, '<section class="hero hero--cinema"', "</section>")
+            files.add((path.parent / re.search(r'<img src="([^"]+)"', hero).group(1)).resolve())
+            total = sum(f.stat().st_size for f in files)
+            self.assertLess(total, 450_000, (code, total))
+
+
+class PhoneActionBar(unittest.TestCase):
+    def test_bar_on_every_page_with_the_shared_footer(self):
+        for path, code in CHROME_PAGES.items():
+            html = path.read_text(encoding="utf-8")
+            footer = block(html, '<footer class="site-footer">', "</footer>")
+            bar = block(footer, '<nav class="mobile-bar"', "</nav>")
+            hrefs = re.findall(r'href="([^"]+)"', bar)
+            book = [h for h in hrefs if h.rstrip("/").endswith("booking")]
+            self.assertEqual(len(book), 1, (path, hrefs))
+            self.assertEqual((path.parent / book[0] / "index.html").resolve(), booking_page(code).resolve(), path)
+            self.assertIn(CLINIC_TEL[code], hrefs, path)
+            self.assertIn(LINE, hrefs, path)
+            self.assertIn("tel:1669", hrefs, path)
+            self.assertRegex(bar, r'<nav class="mobile-bar" aria-label="[^"]+">', path)
+            # the bar comes before the floating LINE button, so `.mobile-bar ~ .float-line` can hide it
+            self.assertLess(footer.index('class="mobile-bar"'), footer.index('class="float-line'), path)
+            # 1669 is still on the page outside the bar too (emergency strip)
+            self.assertIn('href="tel:1669"', block(html, '<div class="emergency-bar', "</div>"), path)
+            for word in BANNED:
+                self.assertNotIn(word, bar, path)
+
+    def test_phone_css_keeps_text_clear_and_1669_reachable(self):
+        comp = (SITE / "assets/css/components.css").read_text(encoding="utf-8")
+        phone = "".join(media_blocks(comp, "max-width: 767px"))
+        self.assertRegex(phone, r"\.mobile-bar ~ \.float-line \{\s*display: none;", "floating LINE hidden when the bar exists")
+        self.assertRegex(phone, r"\.mobile-bar__list \{[^}]*position: fixed;[^}]*bottom: 0;", "bar fixed to the bottom")
+        self.assertIn("env(safe-area-inset-bottom", phone)
+        self.assertNotRegex(phone, r"(emergency-bar|mobile-bar__item--emergency)[^{]*\{[^}]*display: none", "1669 never hidden")
+        self.assertNotRegex(phone, r"\.mobile-bar(__list)? \{[^}]*display: none", "bar not hidden on phones")
+        motion = (SITE / "assets/css/motion.css").read_text(encoding="utf-8")
+        top = "".join(media_blocks(motion, "max-width: 767px"))
+        self.assertRegex(top, r"\.m-back-to-top-hop[^{]*\{[^}]*bottom: calc\(var\(--mbar-h", "back-to-top above the bar")
+        home = (SITE / "assets/css/home.css").read_text(encoding="utf-8")
+        self.assertRegex(home, r"\.has-emergency-bar \.m-back-to-top-hop \{[^}]*var\(--mbar-h\)")
+        self.assertIn("--mbar-h:", (SITE / "assets/css/tokens.css").read_text(encoding="utf-8"))
+
 if __name__ == "__main__":
     unittest.main()

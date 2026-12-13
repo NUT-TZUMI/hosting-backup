@@ -109,3 +109,51 @@ test("back-to-top button is wired by motion.js", { skip }, async () => {
   assert.strictEqual(d.querySelectorAll(".m-back-to-top-hop").length, 1, "no second button added");
   window.close();
 });
+
+test("menu drawer keeps keyboard focus inside while open (T-213)", { skip }, async () => {
+  const { window, document: d } = await open("index.html");
+  const drawer = d.querySelector(".nav-drawer");
+  const summary = drawer.querySelector("summary");
+  drawer.open = true;
+  drawer.dispatchEvent(new window.Event("toggle"));
+  assert.strictEqual(summary.getAttribute("aria-expanded"), "true");
+  const links = drawer.querySelectorAll(".nav-drawer__panel a[href]");
+  const last = links[links.length - 1];
+  last.focus();
+  const tab = new window.KeyboardEvent("keydown", { key: "Tab", bubbles: true, cancelable: true });
+  last.dispatchEvent(tab);
+  assert.ok(tab.defaultPrevented, "Tab on the last menu link wraps");
+  assert.strictEqual(d.activeElement, summary, "focus goes back to the menu button");
+  const back = new window.KeyboardEvent("keydown", { key: "Tab", shiftKey: true, bubbles: true, cancelable: true });
+  summary.dispatchEvent(back);
+  assert.strictEqual(d.activeElement, last, "Shift+Tab on the menu button goes to the last link");
+  drawer.open = false;
+  drawer.dispatchEvent(new window.Event("toggle"));
+  const free = new window.KeyboardEvent("keydown", { key: "Tab", bubbles: true, cancelable: true });
+  last.dispatchEvent(free);
+  assert.ok(!free.defaultPrevented, "closed menu does not trap focus");
+  window.close();
+});
+
+for (const [page, bookHref] of [["index.html", "booking/"], ["en/index.html", "booking/"], ["lo/index.html", "booking/"], ["booking/index.html", "../booking/"]]) {
+  test(`${page}: phone action bar has booking, call, LINE and 1669; floating LINE comes after it (T-213)`, { skip }, async () => {
+    const { window, document: d } = await open(page);
+    const bar = d.querySelector("footer .mobile-bar");
+    assert.ok(bar && bar.getAttribute("aria-label"), "bar is a labelled nav");
+    const hrefs = [...bar.querySelectorAll("a")].map((a) => a.getAttribute("href"));
+    assert.strictEqual(hrefs[0], bookHref);
+    assert.ok(/^tel:(0962932888|\+66962932888)$/.test(hrefs[1]), hrefs[1]);
+    assert.strictEqual(hrefs[2], "https://line.me/R/ti/p/@bknmuk");
+    assert.strictEqual(hrefs[3], "tel:1669");
+    // every button has a readable name
+    bar.querySelectorAll("a").forEach((a) => assert.ok(a.textContent.trim().length >= 3, a.outerHTML));
+    // `.mobile-bar ~ .float-line` hides the floating button on phones: it must be a later sibling
+    const float = d.querySelector(".float-line");
+    assert.strictEqual(float.parentElement, bar.parentElement);
+    assert.ok(bar.compareDocumentPosition(float) & window.Node.DOCUMENT_POSITION_FOLLOWING);
+    const current = bar.querySelector('[aria-current="page"]');
+    if (page.startsWith("booking/")) assert.strictEqual(current, bar.querySelector("a"), "booking page marks the booking button");
+    else assert.strictEqual(current, null, "home page marks no bar button");
+    window.close();
+  });
+}

@@ -563,3 +563,46 @@
     color: var(--c-white); text-align: left;
   }
 }
+
+/* ---------- T-213: phone action bar (book, call, LINE, emergency 1669) ----------
+   Lives inside the shared footer, so build_pages.py copies it to every inner page in EN / LO.
+   The <nav> stays in the footer's flow as a spacer; its list is fixed to the bottom of the screen.
+   On phones it replaces the fixed emergency strip (the strip goes back into the page above the footer,
+   1669 stays one tap away in the bar) and the floating LINE button (LINE is the bar's third button). */
+.mobile-bar { display: none; }
+@media (max-width: 767px) {
+  .mobile-bar { display: block; height: calc(var(--mbar-h) + env(safe-area-inset-bottom, 0px)); }
+  .mobile-bar__list {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 62;
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 0; padding: 0 0 env(safe-area-inset-bottom, 0px); list-style: none;
+    background: var(--c-white); border-top: 1px solid var(--color-line);
+    box-shadow: 0 -8px 24px rgba(6, 26, 71, .14);
+  }
+  .mobile-bar__list li { margin: 0; max-width: none; }
+  .mobile-bar__item {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .2rem;
+    height: var(--mbar-h); padding: .35rem .25rem;
+    color: var(--c-navy-900); text-decoration: none; text-align: center;
+    font-family: var(--font-heading); font-weight: var(--fw-bold); font-size: 1rem; line-height: 1.2;
+  }
+  .mobile-bar__item .icon { width: 1.5rem; height: 1.5rem; color: var(--c-navy-700); }
+  .mobile-bar__item:hover { background: var(--c-sky-050); color: var(--c-navy-900); }
+  .mobile-bar__item:focus-visible { box-shadow: inset 0 0 0 3px var(--color-focus); }
+  .mobile-bar__item[aria-current="page"] { box-shadow: inset 0 4px 0 var(--c-navy-900); background: var(--c-sky-050); }
+  .mobile-bar__item--line .icon { color: var(--c-line-600); }
+  .mobile-bar__item--emergency, .mobile-bar__item--emergency:hover { background: var(--c-red-600); color: var(--c-white); }
+  .mobile-bar__item--emergency:hover { background: var(--c-red-700); }
+  .mobile-bar__item--emergency:focus-visible { box-shadow: inset 0 0 0 3px var(--c-white), inset 0 0 0 6px var(--c-navy-900); }
+  .mobile-bar__num { font-weight: var(--fw-heavy); font-size: 1.375rem; line-height: 1.1; letter-spacing: .02em; }
+
+  /* the floating LINE button would sit on top of service text; the bar already has LINE */
+  .mobile-bar ~ .float-line { display: none; }
+  /* the fixed emergency strip goes back into the page (above the footer); 1669 stays in the bar */
+  body:has(.mobile-bar) .emergency-bar--fixed { position: static; padding-bottom: calc(var(--space-3) + var(--curve-h)); }
+  .has-emergency-bar:has(.mobile-bar) { padding-bottom: 0; }
+  /* open menu: its last link stays above the bar (the bar is under the menu's backdrop where :has works) */
+  .nav-drawer__panel { padding-bottom: calc(var(--space-6) + var(--mbar-h) + env(safe-area-inset-bottom, 0px)); }
+}
+@media (max-width: 359px) { .mobile-bar__item { font-size: .9375rem; } }
+@media print { .mobile-bar { display: none !important; } }
