@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+"""Check WCAG 2.1 contrast of the design-token colour pairs used by the components.
+
+Reads hex values from site/assets/css/tokens.css, so the check follows the tokens.
+Exit code 1 if any pair fails, so CI (owned by Codex, T-102) can run it as-is:
+
+    python3 site/design-system/tools/check_contrast.py
+
+Owner: Claude (frontend). Task: T-201.
+"""
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+TOKENS = os.path.normpath(os.path.join(HERE, "..", "..", "assets", "css", "tokens.css"))
+
+# (foreground token, background token, minimum ratio, where it is used)
+# 4.5 = normal text, 3.0 = large text (>= 24 px or >= 19 px bold) and UI parts like borders/focus.
+PAIRS = [
+    ("--c-gray-900", "--c-white", 4.5, "body text on page"),
+    ("--c-gray-900", "--c-navy-050", 4.5, "body text on alternate section"),
+    ("--c-gray-600", "--c-white", 4.5, "muted text on page"),
+    ("--c-gray-600", "--c-navy-050", 4.5, "muted text on alternate section"),
+    ("--c-navy-900", "--c-white", 4.5, "headings"),
+    ("--c-navy-700", "--c-white", 4.5, "links"),
+    ("--c-navy-700", "--c-navy-050", 4.5, "links on alternate section"),
+    ("--c-navy-700", "--c-navy-100", 4.5, "label / badge on tint"),
+    ("--c-white", "--c-navy-900", 4.5, "primary button"),
+    ("--c-white", "--c-navy-700", 4.5, "primary button hover"),
+    ("--c-white", "--c-red-600", 4.5, "emergency button"),
+    ("--c-white", "--c-red-700", 4.5, "emergency button hover"),
+    ("--c-red-700", "--c-white", 4.5, "error text"),
+    ("--c-red-700", "--c-red-050", 4.5, "danger notice / emergency bar"),
+    ("--c-green-700", "--c-green-050", 4.5, "success notice"),
+    ("--c-amber-700", "--c-amber-050", 4.5, "warning notice / placeholder"),
+    ("--c-navy-700", "--c-blue-050", 4.5, "info notice"),
+    ("--c-gray-900", "--c-amber-050", 4.5, "body text inside warning notice"),
+    ("--c-gray-900", "--c-red-050", 4.5, "body text inside danger notice"),
+    ("--c-navy-500", "--c-white", 3.0, "hover border on inputs/cards (UI)"),
+    ("--c-gray-400", "--c-white", 3.0, "input / select / checkbox border (UI)"),
+]
+
+
+def load_tokens(path):
+    css = open(path, encoding="utf-8").read()
+    return {name: value for name, value in re.findall(r"(--c-[a-z0-9-]+):\s*(#[0-9A-Fa-f]{6})", css)}
+
+
+def luminance(hex_colour):
+    def channel(c):
+        c = c / 255
+        return c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
+    r, g, b = (int(hex_colour[i:i + 2], 16) for i in (1, 3, 5))
+    return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b)
+
+
+def ratio(fg, bg):
+    a, b = sorted((luminance(fg), luminance(bg)), reverse=True)
+    return (a + 0.05) / (b + 0.05)
+
+
+def main():
+    tokens = load_tokens(TOKENS)
+    failed = 0
+    print(f"{'pair':<34} {'ratio':>6}  need  result  use")
+    for fg, bg, need, use in PAIRS:
+        if fg not in tokens or bg not in tokens:
+            print(f"{fg} / {bg}: token missing in tokens.css")
+            failed += 1
+            continue
+        r = ratio(tokens[fg], tokens[bg])
+        ok = r >= need
+        failed += not ok
+        print(f"{fg + ' / ' + bg:<34} {r:6.2f}  {need:>4}  {'pass' if ok else 'FAIL':>6}  {use}")
+    print(f"\n{len(PAIRS) - failed}/{len(PAIRS)} pairs pass")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

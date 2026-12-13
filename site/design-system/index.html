@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0B2A4A">
+  <title>Design System — คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร</title>
+  <meta name="description" content="คู่มือสี ตัวอักษร ระยะ และชิ้นส่วนหน้าเว็บของคลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร สำหรับทีมพัฒนาเว็บ (หน้านี้ไม่ใช่หน้าสำหรับผู้ป่วย)">
+  <link rel="preload" href="../assets/fonts/NotoSansThaiLooped.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <style>
+    /* page-only styles for showing the system; not part of the design system */
+    .ds-hero { padding-block: var(--space-8) var(--space-7); border-bottom: var(--border); }
+    .ds-hero__meta { display: grid; gap: var(--space-2); margin: var(--space-6) 0 0; padding: 0; list-style: none; font-size: var(--fs-small); color: var(--color-text-muted); }
+    .ds-hero__meta li { margin: 0; max-width: none; }
+    .ds-nav { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); margin: var(--space-5) 0 0; padding: 0; list-style: none; }
+    .ds-nav li { margin: 0; }
+    .ds-nav a { display: inline-flex; align-items: center; min-height: var(--tap); }
+    .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: var(--space-4); list-style: none; margin: 0; padding: 0; }
+    .swatches li { margin: 0; max-width: none; border: var(--border); border-radius: var(--radius); overflow: hidden; }
+    .swatch__chip { height: 4.5rem; border-bottom: var(--border); }
+    .swatch__body { padding: var(--space-3) var(--space-4); font-size: var(--fs-small); line-height: 1.5; }
+    .swatch__body code { display: block; color: var(--color-text-muted); }
+    .type-row { display: grid; gap: var(--space-2); padding-block: var(--space-5); border-bottom: var(--border); }
+    .type-row__label { font-size: var(--fs-small); color: var(--color-text-muted); font-family: var(--font-body); }
+    .type-row > :is(h1, h2, h3, h4, p) { margin: 0; }
+    .space-row { display: flex; align-items: center; gap: var(--space-4); margin: 0 0 var(--space-2); font-size: var(--fs-small); }
+    .space-row span:first-child { width: 6rem; color: var(--color-text-muted); }
+    .space-bar { height: 12px; background: var(--c-navy-500); border-radius: 2px; }
+    .demo-header { border: var(--border); border-radius: var(--radius); overflow: hidden; }
+    .demo-header .site-header { position: static; }
+    .rule-list li::marker { color: var(--color-link); }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .9em; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">ข้ามไปเนื้อหาหลัก</a>
+
+  <main id="main">
+    <!-- ===== Intro ===== -->
+    <header class="ds-hero">
+      <div class="container">
+        <p class="eyebrow-rule">Design System v0.1 · T-201</p>
+        <h1>หน้าตาเดียวกัน<br>ทุกหน้าของเว็บคลินิก</h1>
+        <p class="lead">คู่มือนี้รวมสี ตัวอักษร ระยะห่าง และชิ้นส่วนหน้าเว็บ ที่ทุกหน้าใหม่ต้องใช้ ตัวอักษรอ่านง่ายสำหรับผู้สูงอายุ ปุ่มกดง่ายบนมือถือ และผ่านเกณฑ์ความคมชัดของสี WCAG 2.1 AA</p>
+        <ul class="ds-hero__meta">
+          <li>ไฟล์: <code>site/assets/css/tokens.css</code> · <code>base.css</code> · <code>components.css</code></li>
+          <li>กติกาออกแบบ: <code>site/DESIGN.md</code></li>
+          <li>ข้อความในกรอบสีเหลือง <span class="placeholder">[ใส่ข้อมูลจริง]</span> คือข้อมูลที่คลินิกยังไม่ยืนยัน ห้ามขึ้นเว็บจริง</li>
+        </ul>
+        <ul class="ds-nav" aria-label="สารบัญ">
+          <li><a href="#colour">สี</a></li>
+          <li><a href="#type">ตัวอักษร</a></li>
+          <li><a href="#space">ระยะ</a></li>
+          <li><a href="#buttons">ปุ่ม</a></li>
+          <li><a href="#header">ส่วนหัว</a></li>
+          <li><a href="#content">เนื้อหา</a></li>
+          <li><a href="#notices">ข้อความแจ้ง</a></li>
+          <li><a href="#forms">ฟอร์ม</a></li>
+          <li><a href="#rules">ข้อห้าม</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- ===== Colour ===== -->
+    <section class="section" id="colour" aria-labelledby="colour-h">
+      <div class="container">
+        <h2 id="colour-h">สี</h2>
+        <p class="lead">น้ำเงินเข้มคือสีหลัก แดงสงวนไว้ให้เรื่องฉุกเฉินและข้อผิดพลาด หนึ่งหน้าจอมีสีเน้นได้หนึ่งจุด</p>
+        <ul class="swatches">
+          <li><div class="swatch__chip" style="background:#0B2A4A"></div><div class="swatch__body"><strong>navy-900</strong><code>#0B2A4A</code>หัวข้อ ปุ่มหลัก</div></li>
+          <li><div class="swatch__chip" style="background:#164B7A"></div><div class="swatch__body"><strong>navy-700</strong><code>#164B7A</code>ลิงก์</div></li>
+          <li><div class="swatch__chip" style="background:#2F6A9E"></div><div class="swatch__body"><strong>navy-500</strong><code>#2F6A9E</code>ขอบตอนชี้ ไอคอน</div></li>
+          <li><div class="swatch__chip" style="background:#EAF1F7"></div><div class="swatch__body"><strong>navy-100</strong><code>#EAF1F7</code>พื้นสีอ่อน</div></li>
+          <li><div class="swatch__chip" style="background:#F4F7FA"></div><div class="swatch__body"><strong>navy-050</strong><code>#F4F7FA</code>พื้นสลับ section</div></li>
+          <li><div class="swatch__chip" style="background:#C82835"></div><div class="swatch__body"><strong>red-600</strong><code>#C82835</code>ปุ่มฉุกเฉิน</div></li>
+          <li><div class="swatch__chip" style="background:#B3202C"></div><div class="swatch__body"><strong>red-700</strong><code>#B3202C</code>ข้อความเตือน</div></li>
+          <li><div class="swatch__chip" style="background:#17212B"></div><div class="swatch__body"><strong>gray-900</strong><code>#17212B</code>ตัวหนังสือเนื้อหา</div></li>
+          <li><div class="swatch__chip" style="background:#55667A"></div><div class="swatch__body"><strong>gray-600</strong><code>#55667A</code>ตัวหนังสือรอง</div></li>
+          <li><div class="swatch__chip" style="background:#7D8FA1"></div><div class="swatch__body"><strong>gray-400</strong><code>#7D8FA1</code>ขอบช่องกรอก</div></li>
+          <li><div class="swatch__chip" style="background:#DCE5ED"></div><div class="swatch__body"><strong>gray-200</strong><code>#DCE5ED</code>เส้นแบ่ง ขอบการ์ด</div></li>
+          <li><div class="swatch__chip" style="background:#197548"></div><div class="swatch__body"><strong>green-700</strong><code>#197548</code>สำเร็จ</div></li>
+        </ul>
+        <p class="muted text-small" style="margin-top:var(--space-4)">ตรวจความคมชัดทุกคู่สีด้วย <code>python3 site/design-system/tools/check_contrast.py</code> (21/21 ผ่าน)</p>
+      </div>
+    </section>
+
+    <!-- ===== Typography ===== -->
+    <section class="section section--alt" id="type" aria-labelledby="type-h">
+      <div class="container">
+        <h2 id="type-h">ตัวอักษร</h2>
+        <p class="lead">เนื้อหาใช้ Noto Sans Thai Looped (มีหัว อ่านง่ายสำหรับผู้สูงอายุ) หัวข้อใช้ Noto Sans Thai ภาษาลาวใช้ Noto Sans Lao ทุกไฟล์เก็บในเว็บเอง ไม่ดึงจากภายนอก</p>
+        <div class="type-row"><span class="type-row__label">H1 · 34 → 52 px · 700</span><h3 style="font-size:var(--fs-h1);font-weight:700">ดูแลสุขภาพใกล้บ้าน</h3></div>
+        <div class="type-row"><span class="type-row__label">H2 · 28 → 36 px · 600</span><h3 style="font-size:var(--fs-h2)">นัดหมายแพทย์ล่วงหน้า</h3></div>
+        <div class="type-row"><span class="type-row__label">H3 · 22 → 24 px · 600</span><h3>เตรียมตัวก่อนตรวจสุขภาพ</h3></div>
+        <div class="type-row"><span class="type-row__label">Lead · 19 → 22 px</span><p class="lead">ข้อความนำสั้น ๆ ที่อธิบายว่าหน้านี้ช่วยอะไรผู้อ่าน</p></div>
+        <div class="type-row"><span class="type-row__label">Body · 18 px · line-height 1.65</span><p>ตัวหนังสือเนื้อหาขนาด 18 พิกเซล ระยะบรรทัดกว้างพอให้สระบนและวรรณยุกต์ไม่ชนกัน อ่านสบายบนมือถือ Body text in English uses the same family, 18 px.</p></div>
+        <div class="type-row"><span class="type-row__label">Small · 16 px (คำอธิบายใต้ภาพ ข้อความกฎหมาย)</span><p class="text-small">ข้อความเล็กไม่ต่ำกว่า 16 พิกเซล</p></div>
+        <div class="type-row" lang="lo"><span class="type-row__label" lang="th">ภาษาลาว · Noto Sans Lao (ตัวอย่าง ต้องให้เจ้าของภาษาตรวจก่อนใช้จริง)</span><h3>ສະບາຍດີ</h3><p>ຍິນດີຕ້ອນຮັບ</p></div>
+      </div>
+    </section>
+
+    <!-- ===== Spacing ===== -->
+    <section class="section" id="space" aria-labelledby="space-h">
+      <div class="container">
+        <h2 id="space-h">ระยะห่าง</h2>
+        <p class="lead">ฐาน 8 พิกเซล ระยะบนล่างของแต่ละ section 64 px บนมือถือ ถึง 120 px บนจอใหญ่ เนื้อหากว้างสุด 1200 px</p>
+        <div class="space-row"><span>--space-2 · 8</span><span class="space-bar" style="width:8px"></span></div>
+        <div class="space-row"><span>--space-4 · 16</span><span class="space-bar" style="width:16px"></span></div>
+        <div class="space-row"><span>--space-5 · 24</span><span class="space-bar" style="width:24px"></span></div>
+        <div class="space-row"><span>--space-6 · 32</span><span class="space-bar" style="width:32px"></span></div>
+        <div class="space-row"><span>--space-7 · 48</span><span class="space-bar" style="width:48px"></span></div>
+        <div class="space-row"><span>--space-8 · 64</span><span class="space-bar" style="width:64px"></span></div>
+        <div class="space-row"><span>--space-10 · 120</span><span class="space-bar" style="width:120px"></span></div>
+      </div>
+    </section>
+
+    <!-- ===== Buttons ===== -->
+    <section class="section section--alt" id="buttons" aria-labelledby="buttons-h">
+      <div class="container">
+        <h2 id="buttons-h">ปุ่มและลิงก์</h2>
+        <p class="lead">ปุ่มสูงอย่างน้อย 48 px มุมโค้ง 12 px ทุกปุ่ม การกระทำรองเป็นลิงก์ตัวหนังสือ ไม่ใช่ปุ่มกรอบคู่กัน</p>
+        <div class="cluster">
+          <a class="btn btn--primary" href="#forms">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            นัดหมาย
+          </a>
+          <a class="btn btn--outline" href="#notices">ดูวิธีเตรียมตัว</a>
+          <a class="btn btn--emergency" href="#notices">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+            โทรฉุกเฉิน
+          </a>
+          <a class="link-arrow" href="#content">ดูบริการทั้งหมด</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Header ===== -->
+    <section class="section" id="header" aria-labelledby="header-h">
+      <div class="container">
+        <h2 id="header-h">ส่วนหัวของเว็บ</h2>
+        <p class="lead">โลโก้ซ้าย ปุ่มโทรและ LINE ขวา ติดอยู่ด้านบนตอนเลื่อน บนมือถือย่อเหลือคำสั้น</p>
+        <div class="demo-header">
+          <div class="site-header">
+            <div class="container site-header__inner">
+              <a class="brand" href="#header" aria-label="หน้าแรก คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร">
+                <span class="brand__mark" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                </span>
+                <span class="brand__name">คลินิกเวชกรรมกรุงเทพขอนแก่น<span>สาขามุกดาหาร</span></span>
+              </a>
+              <div class="site-header__actions">
+                <ul class="lang-switch" aria-label="เลือกภาษา">
+                  <li><a href="#header" aria-current="true" lang="th">ไทย</a></li>
+                  <li><a href="#header" lang="en">EN</a></li>
+                  <li><a href="#header" lang="lo">ລາວ</a></li>
+                </ul>
+                <a class="btn btn--primary" href="#header">โทร<span class="btn__label-long">&nbsp;<span class="placeholder">[เบอร์จริง]</span></span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="muted text-small" style="margin-top:var(--space-3)">สัญลักษณ์บวกในกรอบเป็นที่วางโลโก้ชั่วคราว รอไฟล์โลโก้ที่ได้รับอนุญาต (REQUIREMENTS Q-09)</p>
+      </div>
+    </section>
+
+    <!-- ===== Content blocks ===== -->
+    <section class="section section--alt" id="content" aria-labelledby="content-h">
+      <div class="container">
+        <p class="eyebrow-rule">ตัวอย่างการวางเนื้อหา</p>
+        <div class="grid">
+          <div class="span-5">
+            <h2 id="content-h">บริการเป็นรายการ<br>ไม่ใช่การ์ดไอคอนเหมือนกันหมด</h2>
+            <p class="lead">อ่านไล่ลงได้เร็ว กดได้ทั้งแถว แต่ละแถวบอกว่าเหมาะกับใคร</p>
+          </div>
+          <div class="span-7">
+            <ul class="service-list">
+              <li><a href="#content"><span class="service-list__name"><span class="placeholder">[ชื่อบริการ 1]</span></span><span class="service-list__desc">คำอธิบายหนึ่งประโยคว่าบริการนี้เหมาะกับใคร <span class="placeholder">[ใส่ข้อมูลจริง]</span></span></a></li>
+              <li><a href="#content"><span class="service-list__name"><span class="placeholder">[ชื่อบริการ 2]</span></span><span class="service-list__desc">คำอธิบายหนึ่งประโยค <span class="placeholder">[ใส่ข้อมูลจริง]</span></span></a></li>
+              <li><a href="../../colorectal-risk-quiz/"><span class="service-list__name">แบบประเมินความเสี่ยงมะเร็งลำไส้ใหญ่</span><span class="service-list__desc">ตอบคำถามบนมือถือ ประมวลผลในเครื่องของคุณ ไม่มีการส่งคำตอบออกไป</span></a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid" style="margin-top:var(--space-8)">
+          <article class="card span-4">
+            <span class="badge">การ์ด</span>
+            <h3 class="card__title">ขอบบาง ไม่มีเงาหนา</h3>
+            <p>มุมโค้งเท่ากับปุ่ม ใช้กับข้อมูลที่เป็นชิ้นแยก เช่น เวลาทำการ หรือเอกสารที่ต้องเตรียม</p>
+          </article>
+          <article class="card span-4">
+            <span class="badge">เวลาทำการ</span>
+            <h3 class="card__title">จันทร์ – ศุกร์</h3>
+            <p><span class="placeholder">[เวลาจริง]</span></p>
+          </article>
+          <article class="doctor-card span-4" aria-label="ตัวอย่างการ์ดแพทย์">
+            <div class="doctor-card__photo doctor-card__photo--empty" role="img" aria-label="ที่วางรูปแพทย์จริง สัดส่วน 4:5">รูปจริงของแพทย์ (ได้รับความยินยอม)</div>
+            <h3 class="doctor-card__name"><span class="placeholder">[นพ./พญ. ชื่อ นามสกุล]</span></h3>
+            <p class="doctor-card__meta">สาขาตามที่ขึ้นทะเบียนแพทยสภา · ภาษาที่พูดได้ · <a href="#content">ตารางออกตรวจ</a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Notices ===== -->
+    <section class="section" id="notices" aria-labelledby="notices-h">
+      <div class="container">
+        <h2 id="notices-h">ข้อความแจ้ง</h2>
+        <p class="lead">ทุกกล่องมีไอคอนและคำบอก ไม่ใช้สีอย่างเดียวในการสื่อความหมาย</p>
+        <div class="stack" style="max-width:48rem">
+          <div class="notice notice--info" role="note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+            <p><strong>ข้อมูล:</strong> กรุณานำบัตรประชาชนหรือหนังสือเดินทางมาในวันนัด</p>
+          </div>
+          <div class="notice notice--success" role="status">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>
+            <p><strong>ส่งคำขอนัดแล้ว:</strong> เจ้าหน้าที่จะติดต่อกลับเพื่อยืนยันเวลา</p>
+          </div>
+          <div class="notice notice--warning" role="note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+            <p><strong>ระบบนัดออนไลน์ใช้ไม่ได้ชั่วคราว:</strong> โทร <span class="placeholder">[เบอร์จริง]</span> หรือทัก LINE <span class="placeholder">[LINE จริง]</span></p>
+          </div>
+          <div class="notice notice--danger" role="alert">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+            <p><strong>อาการฉุกเฉิน:</strong> เจ็บหน้าอก หายใจไม่ออก หรือหมดสติ โทร 1669 ทันที</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Forms ===== -->
+    <section class="section section--alt" id="forms" aria-labelledby="forms-h">
+      <div class="container">
+        <div class="grid">
+          <div class="span-5">
+            <h2 id="forms-h">ฟอร์ม</h2>
+            <p class="lead">ป้ายชื่ออยู่เหนือช่อง ตัวหนังสือ 18 px ข้อผิดพลาดบอกเป็นคำ ช่องยินยอม PDPA ไม่ติ๊กไว้ก่อน เก็บข้อมูลเท่าที่จำเป็น ไม่มีช่องให้พิมพ์อาการ</p>
+            <p class="muted text-small">ฟอร์มนี้เป็นตัวอย่างหน้าตา ไม่ส่งข้อมูลไปที่ใด การส่งจริงทำใน T-203 / T-204 ตาม <code>docs/openapi.yaml</code></p>
+          </div>
+          <form class="span-7 card" action="#" onsubmit="return false" novalidate aria-label="ตัวอย่างฟอร์มขอนัด">
+            <div class="field">
+              <label class="field__label" for="f-name">ชื่อ – นามสกุล</label>
+              <input class="input" id="f-name" name="name" type="text" autocomplete="name">
+            </div>
+            <div class="field field--invalid">
+              <label class="field__label" for="f-phone">เบอร์โทรศัพท์</label>
+              <p class="field__hint" id="f-phone-hint">ตัวเลข 9–10 หลัก</p>
+              <input class="input" id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" value="08123" aria-invalid="true" aria-describedby="f-phone-hint f-phone-err">
+              <p class="field__error" id="f-phone-err">เบอร์โทรสั้นเกินไป กรุณากรอก 9–10 หลัก</p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="f-dept">บริการที่ต้องการ</label>
+              <select class="select" id="f-dept" name="service">
+                <option value="">เลือกบริการ</option>
+                <option>[บริการ 1]</option>
+                <option>[บริการ 2]</option>
+              </select>
+            </div>
+            <label class="check check--consent">
+              <input type="checkbox" name="consent" required>
+              <span>ข้าพเจ้ายินยอมให้คลินิกเก็บและใช้ชื่อและเบอร์โทรศัพท์นี้ เพื่อติดต่อยืนยันการนัดหมาย ตาม <a href="#forms">ประกาศความเป็นส่วนตัว</a> <span class="placeholder">[ร่าง รอฝ่ายกฎหมายตรวจ]</span></span>
+            </label>
+            <button class="btn btn--primary btn--block" type="submit" style="margin-top:var(--space-4)">ส่งคำขอนัด</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Rules ===== -->
+    <section class="section" id="rules" aria-labelledby="rules-h">
+      <div class="container">
+        <h2 id="rules-h">ข้อห้าม (สรุปจาก DESIGN.md)</h2>
+        <ol class="rule-list">
+          <li>ไม่ใช้สูตรหน้าเว็บ AI: ป้ายแคปซูล + หัวข้อสองบรรทัดคำเดียวสี + ปุ่มคู่แคปซูล + แถวตัวเลขสถิติ</li>
+          <li>ไม่มีตัวเลข คะแนนรีวิว หรือคำรับรองที่ไม่มีแหล่งที่มาและไม่ผ่านการอนุมัติโฆษณา</li>
+          <li>ไม่ใช้รูปคน หมอ หรือห้องที่ AI สร้าง ใช้รูปจริงที่ได้รับความยินยอม</li>
+          <li>ไม่ใช้อีโมจิแทนไอคอน ใช้ไอคอนเส้นชุดเดียว เส้นหนา 1.5</li>
+          <li>ไม่ใช้คำต้องห้ามตามเกณฑ์โฆษณาสถานพยาบาล และไม่สัญญาผลการรักษา</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <div class="emergency-bar" role="region" aria-label="ติดต่อฉุกเฉิน">
+    <p>ฉุกเฉิน โทร 1669</p>
+    <a class="btn btn--emergency" href="tel:1669">โทร 1669</a>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <h2>คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร</h2>
+      <p>ที่อยู่ <span class="placeholder">[ใส่ข้อมูลจริง]</span> · โทร <span class="placeholder">[ใส่ข้อมูลจริง]</span></p>
+      <p>หน้านี้เป็นคู่มือสำหรับทีมพัฒนาเว็บ ไม่ใช่หน้าสำหรับผู้ป่วย</p>
+    </div>
+  </footer>
+  <script src="../assets/js/reveal.js" defer></script>
+</body>
+</html>
