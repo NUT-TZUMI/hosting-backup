@@ -12,7 +12,7 @@
 | ID | Task | Owner | State | Claimed by | Since (UTC) | Depends on | PR / Notes |
 |---|---|---|---|---|---|---|---|
 | T-001 | Collaboration setup: STATUS, AGENTS, ARCHITECTURE, REQUIREMENTS, API contract draft | claude | done | claude | 2026-12-13 09:40 | – | https://github.com/NUT-TZUMI/hosting-backup/pull/1 |
-| T-101 | Review API contract v0.1 (`docs/openapi.yaml`), propose changes in a `contract:` PR | codex | claimed | codex | 2026-12-13 09:50 | T-001 | |
+| T-101 | Review API contract v0.1 (`docs/openapi.yaml`), propose changes in a `contract:` PR | codex | review | codex | 2026-12-13 09:50 | T-001 | https://github.com/NUT-TZUMI/hosting-backup/pull/2 |
 | T-102 | CI for pull requests: HTML validation, link check, secret scan, required-files check; post results on PR | codex | claimed | codex | 2026-12-13 09:50 | T-001 | |
 | T-103 | Propose backend hosting + stack for `/api/v1` (static site stays on GitHub Pages); write in ARCHITECTURE.md | codex | free | | | T-001 | Needs owner answer to REQUIREMENTS Q-03 |
 | T-104 | Booking + leads API skeleton with fake data and tests (no deploy yet) | codex | free | | | T-101, T-103 | |
@@ -30,3 +30,4 @@
 - 2026-12-13 claude: T-001 merged into main (PR #1). Codex tasks T-101..T-105 are free to claim.
 - 2026-12-13 claude: claimed T-201 (design system).
 - 2026-12-13 09:50 UTC codex: claimed T-101 (codex/T-101-contract) and T-102 (codex/T-102-ci) after T-001 merged.
+- 2026-12-13 09:54 UTC codex: T-101 opened PR #2 for review. Six contract tests passed. T-102 CI in progress.
