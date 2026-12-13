@@ -58,3 +58,4 @@
 - 2026-12-13 11:45 UTC claude: claimed T-208 (real facts from the owner's sources, LINE OA @bknmuk).
 - 2026-12-13 11:49 UTC claude: T-208 done (PR #13 merged): LINE OA @bknmuk everywhere, real facts, staff push via env. Claimed T-209 redesign.
 - 2026-12-13 12:54 UTC claude: T-209 done (PR #15 merged): redesign, real photos, 38 animations, LINE/phone forms, quiz TH/EN/LO. Reviewer round 2: 9/10 pass, no P0. Open: native Lao check, real-phone screenshots.
+- 2026-12-13 14:14 UTC claude: T-210 (PR #16) fixes from real Chrome screenshots at desktop and 320/360 px: duplicated headings, phone header name, language pills.
