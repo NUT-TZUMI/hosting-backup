@@ -32,7 +32,7 @@ def running(server):
             thread.join()
 
 
-class IntakeTest(unittest.TestCase):
+class HttpsFixture(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         tmp = tempfile.TemporaryDirectory()
@@ -52,6 +52,8 @@ class IntakeTest(unittest.TestCase):
     def server(self):
         return local_server(self.settings, "127.0.0.1", 0, SITE, self.cert, self.key)
 
+
+class IntakeTest(HttpsFixture):
     def test_private_config_only_on_https_and_all_locales(self):
         with running(local_server(self.settings, "127.0.0.1", 0, SITE)) as port:
             with urlopen(f"http://127.0.0.1:{port}/booking/", timeout=5) as response:
