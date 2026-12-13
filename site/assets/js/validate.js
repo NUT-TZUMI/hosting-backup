@@ -1,5 +1,5 @@
 /* validate.js — client-side checks that mirror docs/openapi.yaml v0.2 (BookingRequest, LeadRequest).
-   The backend validates again; this only gives the visitor clear Thai messages before sending.
+   The backend validates again; this only gives the visitor clear messages before sending (th/en/lo via i18n.js).
    Works in the browser (window.BKNValidate) and in Node tests (module.exports).
    Owner: Claude (frontend). Tasks: T-203, T-204. */
 (function (root, factory) {
@@ -117,7 +117,10 @@
     return { payload: payload, errors: errors };
   }
 
+  /* In the browser, i18n.js (window.BKNText) gives the message in the page language (T-207). */
   function message(code) {
+    var T = typeof self !== "undefined" ? self.BKNText : null;
+    if (T && T.has(code)) return T.t(code);
     return MESSAGES[code] || "ข้อมูลไม่ถูกต้อง";
   }
 

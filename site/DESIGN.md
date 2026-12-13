@@ -137,7 +137,14 @@ Rules:
 - Every page header has `.lang-switch` (ไทย / EN / ລາວ) with `aria-current="true"` on the page language.
 - Lao pages: `lang="lo"` on `<html>`; the official clinic name stays in Thai script inside `lang="th"`.
 - Foreign-language pages show and dial the phone in international form (`+66 96 293 2888`, `tel:+66962932888`).
-- Link to a Thai-only page from another language with a short "(in Thai)" / "(ພາສາໄທ)".
+- Link to a Thai-only page from another language with a short "(in Thai)" / "(ພາສາໄທ)". Today only the colorectal quiz is Thai-only.
+- Inner pages (T-207): `booking/`, `contact/` and `privacy/` exist in all three languages. The Thai page is the source:
+  edit it, add any new Thai text to `STRINGS` in `site/i18n/build_pages.py`, then run `python site/i18n/build_pages.py`.
+  The script writes `en/<page>/` and `lo/<page>/`, takes their header and footer from that language's landing page,
+  sets the switcher and `hreflang` links to the same page in each language, and stops if Thai text is left untranslated.
+- Form scripts take their words from `assets/js/i18n.js` (th / en / lo, chosen by `<html lang>`), which every form page loads first.
+  `api.js` sends the page language as `Accept-Language`, and in mock mode reads `mock/services.<lang>.json`.
+- English and Lao text was written by Claude: a native reader should check it before launch. The translated privacy notice says the Thai notice applies.
 
 ## 9. Don't
 
