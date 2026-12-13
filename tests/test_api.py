@@ -239,6 +239,31 @@ class ApiTest(unittest.TestCase):
             st, body, _ = self.call(method, path)
             self.assertEqual((st, body["error"]["code"]), (404, "not_found"))
 
+    def test_line_push_only_with_secrets(self):
+        import api.app as appmod
+        sent = []
+        real = appmod._line_push
+        appmod._line_push = lambda token, to, text, ident: sent.append((token, to, text, ident))
+        try:
+            import os
+            self.assertEqual(self.call("POST", "/api/v1/bookings", self.booking())[0], 201)
+            self.assertEqual(sent, [], "no push without the LINE secrets")
+            os.environ["BKN_LINE_CHANNEL_TOKEN"], os.environ["BKN_LINE_STAFF_TO"] = "test-token", "test-to"
+            body = self.booking()
+            st, res, _ = self.call("POST", "/api/v1/bookings", body)
+            for _ in range(50):
+                if sent:
+                    break
+                threading.Event().wait(0.02)
+            self.assertEqual(len(sent), 1)
+            self.assertIn(res["reference"], sent[0][2])
+            self.assertIn(SECRET_NAME, sent[0][2], "staff see who to call")
+            self.assertNotIn(SECRET_NAME, json.dumps(res), "the visitor's response still has no personal data")
+        finally:
+            appmod._line_push = real
+            os.environ.pop("BKN_LINE_CHANNEL_TOKEN", None)
+            os.environ.pop("BKN_LINE_STAFF_TO", None)
+
     def test_purge_and_migrate_twice(self):
         self.assertEqual(self.call("POST", "/api/v1/bookings", self.booking())[0], 201)
         conn = db.connect(self.settings.db_path)

@@ -131,3 +131,20 @@ test("API down: fallback with phone and LINE, details kept", { skip }, async () 
   assert.ok(fb.querySelector('a[href^="tel:"]'));
   window.close();
 });
+
+test("LINE button opens the clinic's LINE Official Account @bknmuk with the request typed in (T-208)", { skip }, async () => {
+  const ctx = await open();
+  const { document: d, window } = ctx;
+  await chooseService(ctx, "mock-general");
+  details(d);
+  const links = [...d.querySelectorAll('a[href*="line.me"]')];
+  assert.ok(links.length >= 1);
+  for (const a of links) assert.match(a.href, /@bknmuk|%40bknmuk/, "every LINE link goes to @bknmuk");
+  const btn = d.querySelector("a.line-send");
+  btn.dispatchEvent(new window.MouseEvent("click", { bubbles: true, cancelable: true }));
+  assert.match(btn.href, /^https:\/\/line\.me\/R\/oaMessage\/%40bknmuk\/\?/);
+  const text = decodeURIComponent(btn.href.split("?")[1]);
+  assert.match(text, /ทดสอบ/);
+  assert.match(text, /081-234-5678/);
+  window.close();
+});
