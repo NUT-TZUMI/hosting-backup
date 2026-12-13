@@ -93,7 +93,7 @@ class HomePages(unittest.TestCase):
     def test_services_and_referral_wording(self):
         th = HOMES["th"].read_text(encoding="utf-8")
         for name in ("ตรวจสุขภาพ", "ตรวจทางห้องปฏิบัติการ", "แฟกซ์เคลมประกัน", "วัคซีนภูมิคุ้มกันโรค", "อุบัติเหตุฉุกเฉิน"):
-            self.assertIn(f">{name}</a></h3>", th, name)
+            self.assertRegex(th, re.escape(f">{name}") + r"(<span class=\"visually-hidden\">[^<]*</span>)?</a></h3>", name)
         self.assertIn('<h2 id="referral-h" class="m-title-rise">ส่งต่อโรงพยาบาลกรุงเทพขอนแก่น</h2>', th)
         counts = {code: len(parse(p).find("article", "service-card")) for code, p in HOMES.items()}
         self.assertEqual(set(counts.values()), {9}, counts)
