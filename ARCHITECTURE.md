@@ -3,7 +3,15 @@
 > สรุปภาษาไทย: ตอนนี้เว็บเป็นไฟล์ HTML นิ่ง ๆ (static) 2 หน้า ขึ้นเว็บผ่าน GitHub Pages ยังไม่มีหลังบ้าน
 > ส่วนล่างคือโครงที่เสนอสำหรับเพิ่มระบบจองคิว CRM และ API (Codex เป็นเจ้าของ) โดยไม่ทำโปรเจกต์ใหม่ซ้ำ
 
-## 1. Current state (as found in the repo, 13 Dec 2026)
+## Release control (T-109)
+
+A push to main updates the source only. No automatic Pages deployment runs on a push or a PR.
+The owner can publish the static bundle from main through a new manual Pages run with explicit
+public launch approval. A second launch requires a new approval. Merging, choosing a name and
+authorizing public release are separate decisions. This does not change existing hosting or DNS.
+The static bundle includes `site/`, the backup landing and quiz. The API and database stay separate.
+
+## 1. Original state before T-106 (13 Dec 2026)
 
 ```
 /
