@@ -14,10 +14,13 @@
     h.setAttribute("data-m-split", ""); h.classList.add("m-title-rise");
     var txt = h.textContent, box = d.createElement("span"), i = 0;
     A.slice.call(h.childNodes).forEach(function (n) {
-      if (n.nodeType === 3) return n.nodeValue.split(/(\s+)/).forEach(function (t) {
-        if (/^\s*$/.test(t)) return t && box.appendChild(d.createTextNode(t));
-        var s = d.createElement("span"); s.className = "m-w"; s.textContent = t; idx(s, i++); box.appendChild(s);
-      });
+      if (n.nodeType === 3) {
+        n.nodeValue.split(/(\s+)/).forEach(function (t) {
+          if (/^\s*$/.test(t)) return t && box.appendChild(d.createTextNode(t));
+          var s = d.createElement("span"); s.className = "m-w"; s.textContent = t; idx(s, i++); box.appendChild(s);
+        });
+        return h.removeChild(n);   // the words now live in the box; leaving the text node showed the heading twice
+      }
       if (n.nodeType === 1 && n.tagName !== "BR") { n.classList.add("m-w"); idx(n, i++); }
       box.appendChild(n);
     });

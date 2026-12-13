@@ -47,6 +47,13 @@ for (const page of ["index.html", "en/index.html", "lo/index.html", "404.html", 
     assert.ok(words.length >= 2, "title split into chunks");
     const sr = h1.querySelector(".m-sr");
     assert.ok(sr && sr.textContent.trim().length > 3, "screen readers get the whole title once");
+    // every split heading shows its words once: no loose text left beside the animated copy (T-210)
+    for (const h of d.querySelectorAll("[data-m-split]")) {
+      const loose = [...h.childNodes].filter((n) => n.nodeType === 3 && n.nodeValue.trim());
+      assert.deepStrictEqual(loose.map((n) => n.nodeValue.trim()), [], h.id || h.textContent.slice(0, 20));
+      const sr2 = h.querySelector(".m-sr"), box = h.querySelector("[aria-hidden=true]");
+      if (sr2 && box) assert.strictEqual(box.textContent.replace(/\s+/g, " ").trim(), sr2.textContent);
+    }
     // Thai and Lao chunks are whole words: no chunk is a lone combining mark
     words.forEach((w) => assert.ok(!/^[ัิ-ฺ็-๎ັິ-ຼ່-ໍ]/.test(w.textContent), w.textContent));
     const pop = d.querySelector(".m-pop-in");
