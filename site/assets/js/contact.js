@@ -10,7 +10,7 @@
   if (!form) return;
   form.hidden = false;
 
-  /* ?topic=booking (from the booking page when no time is free) preselects the topic */
+  /* ?topic=<one of V.TOPICS> in a link to this page preselects the topic (e.g. contact/?topic=booking) */
   var wanted = new URLSearchParams(location.search).get("topic");
   if (wanted && V.TOPICS.indexOf(wanted) >= 0) form.elements.topic.value = wanted;
 

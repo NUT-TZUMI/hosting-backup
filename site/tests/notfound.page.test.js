@@ -35,6 +35,19 @@ test("404 at a Thai, English or Lao address shows that language's block, with li
   }
 });
 
+test("404 under a host path that holds /en/ or /site/ uses only the part after the last /site/", { skip }, async () => {
+  for (const [url, lang, base] of [
+    ["https://hospital.example/en/khonkaen/site/no-such-page", "th", "https://hospital.example/en/khonkaen/site/"],
+    ["https://hospital.example/site/clinics/site/lo/old/", "lo", "https://hospital.example/site/clinics/site/"],
+    ["https://hospital.example/th/colorectal-risk-quiz/old", "th", "https://hospital.example/th/site/"]
+  ]) {
+    const { document: d, window } = await H.load("404.html", "", { url });
+    assert.deepStrictEqual(shown(d), [lang], url);
+    assert.strictEqual(d.baseURI, base, url);
+    window.close();
+  }
+});
+
 test("404 keeps noindex and adds no endless motion", { skip }, async () => {
   const { document: d, window } = await H.load("404.html", "", { url: at("en/x/") });
   assert.match(d.querySelector('meta[name="robots"]').content, /noindex/);

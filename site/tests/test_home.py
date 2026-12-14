@@ -190,6 +190,18 @@ class HomePages(unittest.TestCase):
             self.assertIn(LINE, data["sameAs"])
             self.assertIn(FACEBOOK, data["sameAs"])
 
+    def test_pages_workflow_rewrites_the_404_base(self):
+        # .github/workflows/pages.yml copies site/404.html to the artifact root with sed; run that same sed here
+        import shutil, subprocess
+        if not shutil.which("sed"):
+            self.skipTest("sed not installed")
+        yml = (SITE.parent / ".github/workflows/pages.yml").read_text(encoding="utf-8")
+        expr = re.search(r"sed '([^']+)' site/404\.html > _site/404\.html", yml).group(1)
+        expr = expr.replace("${{ github.event.repository.name }}", "hosting-backup")
+        out = subprocess.run(["sed", expr, str(SITE / "404.html")], capture_output=True, text=True, check=True).stdout
+        self.assertEqual(out.count('/hosting-backup/site/'), 1)
+        self.assertIn(':"/hosting-backup/site/";document.head.appendChild(b)', out)
+
     def test_404_pages(self):
         for code, path in NOT_FOUND.items():
             d = parse(path)

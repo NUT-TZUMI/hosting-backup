@@ -221,6 +221,9 @@ def sha256(path: Path) -> str:
 
 
 def main(target: Path) -> None:
+    dirty = subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    if dirty.strip():
+        raise SystemExit("commit first: the zip is labelled with the commit and must hold exactly its files\n" + dirty)
     results = checks()
     commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True,
                             text=True, check=True).stdout.strip()

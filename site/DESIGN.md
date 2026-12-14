@@ -1,4 +1,4 @@
-# DESIGN.md — คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร (final spec, as built in T-209, updated T-212 / T-213 / T-218 / T-217 / T-219 round 14, last updated 14 Dec 2026)
+# DESIGN.md — คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร (final spec, as built in T-209, updated T-212 / T-213 / T-218 / T-217 / T-219 round 17, last updated 14 Dec 2026)
 
 > สรุปภาษาไทย: เว็บคลินิกต้องดูเป็น "ครอบครัวเดียวกัน" กับเว็บโรงพยาบาลกรุงเทพขอนแก่น คือแถบบนสีกรมท่าเข้ม (เวลาเปิด สายด่วน 1719 ภาษา)
 > แถวโลโก้สีขาวกับปุ่มโทรสีแดง แถบกรมท่าโค้งลงมา รูปจริงเป็นตัวนำ ไทล์ทางลัดซ้อนบนรอยต่อ การ์ดบริการมีไอคอน แถบส่งต่อโรงพยาบาล 1719
@@ -617,10 +617,11 @@ Decisions taken while building (safe option each time):
   action bar replaces the fixed strip and the floating circle, see 5.9b.)
 - Sticky header: only the white logo row returns (fixed) once the whole header has scrolled away; the band scrolls away.
 - 404 page (`404.html`, one file for every language since T-219 round 9; `en/404.html` and `lo/404.html` are gone): a tiny inline script in `<head>` sets `<base>` to the folder of that
-  404 file (path up to `/site/`), so CSS, images and links work at any depth. The skip link's markup says `404.html#main`, and a
+  404 file (path up to the last `/site/`, or `site/` beside the last `/colorectal-risk-quiz/`), so CSS, images and links work at any depth. The skip link's markup says `404.html#main`, and a
   one-line inline script right after it points it at the page's own address plus `#main`, so under `<base>` it never leaves the
   page (T-219 round 4). GitHub Pages serves only the artifact root `404.html`: `.github/workflows/pages.yml` copies
-  `site/404.html` there with `sed`, setting its base to `/<repo>/site/`, and checks the result with `grep`.
+  `site/404.html` there with `sed` (replacing the fallback `:"/";document.head`), setting its base to `/<repo>/site/`, and checks
+  the result with `grep`; `site/tests/test_home.py` runs the same `sed` on the page.
 - `site/i18n/build_pages.py` copies the header, emergency strip and footer from `en/index.html` and `lo/index.html`; the blocks keep
   `<header class="site-header">`, a single-level `<div class="emergency-bar ...">` and `<ul class="lang-switch" aria-label="...">`
   for its regexes, and the floating LINE button lives inside the footer so inner pages get it too.
@@ -743,9 +744,9 @@ Clean-up:
 - Language switcher: `aria-current="page"` (was "true") on every page, in `build_pages.py`, `components.css` and `motion.css`.
 - `validate.js` cites the real sources of the service list instead of a "facts-ledger" that is not in the repo.
 
-Content Security Policy: not added. A `<meta http-equiv="Content-Security-Policy">` would have to allow (1) the inline `<base>`
-script of the 404 page, which the Pages workflow rewrites with `sed` at deploy time, so a fixed hash would break the deployed
-404 page; (2) the inline `window.QUIZ` data of the three quiz pages (a hash per page, to be redone on every wording change);
+Content Security Policy: no meta tag; the header for hospital IT comes from `tools/handoff.py` (`CSP-header.txt`, inline scripts
+by hash, computed from the files actually shipped). A meta tag in the pages would have to allow (1) the inline `<base>` script of
+the 404 page, which the Pages workflow rewrites with `sed` at deploy time, so a fixed hash would break the Pages 404 page; (2) the inline `window.QUIZ` data of the three quiz pages (a hash per page, to be redone on every wording change);
 and (3) the 15 `style` attributes of each Savannakhet guide page and the style guide's inline styles (`'unsafe-inline'`). The
 site makes no network requests of its own (T-219: no backend), so `connect-src 'none'` fits. Set the CSP at launch, on the
 host that serves the files, preferably as an HTTP header rather than a meta tag (`docs/handoff/SECURITY-TH.md`). The referrer policy is set on every page.
@@ -834,8 +835,8 @@ Tests: `site/tests/test_polish.py`, quiz checks in `tests/test_quiz.py` and `sit
   scroll cue twice, the heartbeat three times); `site/tests/test_motion_time.py` parses the CSS and fails on more.
 - Booking: on the referral path the progress bar gains a "route" step, so its numbers match the step headings
   (1 service, 2 route, 3 day and time, 4 details, 5 send). The date picker allows today to 90 days ahead.
-- Contact: "language for our reply" (TH / EN / LO, page language first) goes into the LINE / WhatsApp text and, in API
-  mode, into `reply_language` (optional in `api/app.py`).
+- Contact: "language for our reply" (TH / EN / LO, page language first) goes into the LINE / WhatsApp text (the unused
+  API also takes it as `reply_language`).
 - 404: `site/404.html` shows an English or Lao block when the missing address is under `/en/` or `/lo/`.
 - One wording per fact: "สายด่วนโรงพยาบาลกรุงเทพ 1719" / "Bangkok Hospital hotline 1719" / "ສາຍດ່ວນໂຮງໝໍກຸງເທບ 1719";
   "ศูนย์รับส่งผู้ป่วยทั่วไป (Referral Center)" and its EN / LO forms; footer "ในเครือ" / "Member of" / "ໃນເຄືອ" BDMS.
@@ -862,6 +863,18 @@ Tests: `site/tests/test_polish.py`, quiz checks in `tests/test_quiz.py` and `sit
 - API sample data (API tests only, not the website): the routed sample service is "referral" (`mock-referral`), not a specialist sample (rule 9.17).
 - API: `set-status` refuses to make a booking active when its slot is full (exit 2); since T-219 `serve` has no
   site option (the website is static). CI's regeneration check also catches untracked files.
+
+### T-219 rounds 10 to 17 (14 Dec 2026): static only, offline hand-off
+
+- Owner's decision (14 Dec): no server. The booking and contact forms check the input on the device and open LINE OA @bknmuk
+  or WhatsApp with the request as prefilled text; the visitor presses Send. `api.js`, the API mode, `site/mock/` and their
+  strings and tests are gone; `api/` and `db/` stay in the repository, unused and unpublished.
+- Offline copy for hospital IT: `tools/package.py` inlines the icons each page uses, embeds the fonts as data URIs and makes
+  folder links name `index.html`, so the folder opens by double-click and drops under any path. `tools/handoff.py` zips it with
+  the one-page security summary, the test report, the CSP header and a Thai README. The 404 page points `#…` icon references
+  at its own address, because under `<base>` they would name the site folder.
+- 404 page: the last `/site/` (or `/colorectal-risk-quiz/`) in the address sets the base and only the part after it can switch
+  the language, so a hospital path such as `/en/khonkaen/` changes neither.
 
 ### T-217 (13 Dec 2026): patient impressions
 

@@ -28,7 +28,7 @@ jobs:
           # robots.txt at the artifact root (Disallow: /) keeps search engines out until launch.
           rsync -a --exclude '*.md' --exclude 'tests/' --exclude 'DESIGN.md' --exclude 'design-system/tools/' --exclude 'design-system/index.html' --exclude 'mock/' --exclude 'i18n/' site/ _site/site/
           # GitHub Pages serves only the top-level 404.html: use the site's, with its base pointing at /<repo>/site/.
-          sed 's#(i<0?"/":#(i<0?"/${{ github.event.repository.name }}/site/":#' site/404.html > _site/404.html
+          sed 's#:"/";document.head#:"/${{ github.event.repository.name }}/site/";document.head#' site/404.html > _site/404.html
           grep -q '/${{ github.event.repository.name }}/site/' _site/404.html
           grep -qx 'Disallow: /' _site/robots.txt
           test -z "$(find _site -name '*.md')"

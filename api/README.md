@@ -18,7 +18,7 @@ Written by Claude on Codex's behalf while Codex was out of quota (owner's reques
 
 ## Try it locally with synthetic data (T-108)
 
-The website accepts an absolute HTTPS API address. To exercise real submissions privately, use
+To exercise the API privately, use
 a development certificate trusted by your browser on this machine with IP SAN `127.0.0.1`.
 Keep both TLS files outside the repository and outside the directory being served. Do not
 bypass certificate warnings. For an automated test that handles its own temporary certificate

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <!-- A 404 page can be served at any address: this points every relative link at this file's own folder.
        Without JS the links still work when the page is opened at its own address. The skip link names 404.html because of the base. -->
-  <script>/* find the site folder from the address: under /site/ itself, or beside it under /colorectal-risk-quiz/ */(function(){var p=location.pathname,i=p.indexOf("/site/"),q=p.indexOf("/colorectal-risk-quiz/"),b=document.createElement("base");b.href=i>=0?p.slice(0,i+6):q>=0?p.slice(0,q+1)+"site/":"/";document.head.appendChild(b);})();</script>
+  <script>/* find the site folder from the address: the last /site/, or beside the last /colorectal-risk-quiz/ (a host path may hold either word earlier). The final "/" is replaced at deploy by .github/workflows/pages.yml */(function(){var p=location.pathname,i=p.lastIndexOf("/site/"),q=p.lastIndexOf("/colorectal-risk-quiz/"),b=document.createElement("base");b.href=i>q?p.slice(0,i+6):q>=0?p.slice(0,q+1)+"site/":"/";document.head.appendChild(b);})();</script>
   <!-- Not launched yet: keep out of search engines until the owner approves going public (and ad approval). Remove at launch. -->
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -170,8 +170,9 @@
       </nav>
     </div>
     <script>/* T-219 round 7: GitHub Pages serves this one file for every missing address. An address under /en/ or /lo/
-       shows the English or Lao block (header and footer stay Thai); anything else keeps the Thai block. No motion is added. */
-    (function(){var m=location.pathname.match(/\/(en|lo)\//);if(!m)return;var t={en:"Page not found · Bangkok Khon Kaen Clinic, Mukdahan Branch",lo:"ບໍ່ພົບໜ້ານີ້ · คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร"};
+       shows the English or Lao block (header and footer stay Thai); anything else keeps the Thai block. No motion is added.
+       Only the part after the last /site/ counts, so a host path such as /en/khonkaen/ does not switch the language. */
+    (function(){var p=location.pathname,i=p.lastIndexOf("/site/"),m=i<0?null:p.slice(i+5).match(/^\/(en|lo)\//);if(!m)return;var t={en:"Page not found · Bangkok Khon Kaen Clinic, Mukdahan Branch",lo:"ບໍ່ພົບໜ້ານີ້ · คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร"};
     document.querySelectorAll("[data-nf-lang]").forEach(function(n){n.hidden=n.getAttribute("data-nf-lang")!==m[1];});
     document.title=t[m[1]];})();</script>
   </main>
