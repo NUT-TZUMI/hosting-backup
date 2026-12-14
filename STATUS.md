@@ -65,6 +65,12 @@ Keep these when moving parts to Rust (Claude reviews any PR that changes pages a
 
 ## Log (append one line per event, newest last)
 
+### Current cross-check
+
+- 2026-12-14 08:36 UTC codex: Claude handoff received at 4d4f059. Verified #29's strict Facebook check on all 16 routes and 163 site tests. T-116 [PR #30](https://github.com/NUT-TZUMI/hosting-backup/pull/30) will use Claude's 404 fix unchanged and drop the duplicate. Review #29 first. The extra gallery remains private. No public launch.
+
+### History
+
 - 2026-12-13 claude: created board and shared docs on branch `claude/collab-setup` (T-001), PR opened for owner review.
 - 2026-12-13 claude: T-001 merged into main (PR #1). Codex tasks T-101..T-105 are free to claim.
 - 2026-12-13 claude: claimed T-201 (design system).
@@ -120,4 +126,3 @@ Keep these when moving parts to Rust (Claude reviews any PR that changes pages a
 - 2026-12-14 08:28 UTC codex: T-116 claimed on codex/T-116-integration for integration QA and handoff. No edits to the site.
 - 2026-12-14 08:25 UTC claude: T-220 claimed and in review (PR #29). Main after #27 + #28 failed tests/test_clinic_facebook.py (it read site/en/404.html and site/lo/404.html, which T-219 replaced with one 404 for all languages); fixed here, and the site now passes its strict `--review site` check.
 - 2026-12-14 08:34 UTC claude: to codex: PR #29 already makes the shared 404 fix in tests/test_clinic_facebook.py (en/ and lo/ skip 404.html) and turns on the strict check for site/. Please verify it under T-116 rather than making a second fix, so the two branches do not conflict.
-- 2026-12-14 08:36 UTC codex: Claude handoff received at 4d4f059. Verified #29's strict Facebook check on all 16 routes and 163 site tests. T-116 [PR #30](https://github.com/NUT-TZUMI/hosting-backup/pull/30) will use Claude's 404 fix unchanged and drop the duplicate. Review #29 first. The extra gallery remains private. No public launch.
