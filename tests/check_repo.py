@@ -21,11 +21,12 @@ SENSITIVE = re.compile(
     rb"|(?:gh[pousr]_|github_pat_|sk-(?:proj-)?)[a-zA-Z0-9_-]{24,}"
     rb"|(?:AKIA|ASIA)[A-Z0-9]{16}"
     rb"|(?:postgres(?:ql)?|mysql|mongodb(?:\+srv)?)://[^/\s:]+:[^@\s]+@"
-    # a key word anywhere in a name (BKN_LINE_CHANNEL_TOKEN, DB_PASSWORD), = or : with or without JSON quotes, then a value
-    # of 16+ characters that ends there (so `token = os.environ.get(...)` is not a value)
-    rb"|(?i:(?:api[_-]?key|password|passwd|secret|token)[\"']?\]?\s*[:=]\s*[\"']?[a-z0-9_./+=-]{16,}(?=[\"'\s,;}&]|$))"
+    # a key word anywhere in a name (BKN_LINE_CHANNEL_TOKEN, DB_PASSWORD, SECRET_KEY), = or : with or without JSON quotes, then a value
+    # of 16+ characters with any symbols (S3cure!Passw0rd#2026, django-insecure-$ab^cd(ef)) that ends there; a function
+    # call such as `token = os.environ.get(...)` is not a value; := counts too (round 34)
+    rb"|(?i:(?:api[_-]?key|password|passwd|secret|token)(?:[_-]?key)?[\"']?\]?\s*(?::=|[:=])\s*[\"']?(?![a-z_][\w.]*\()[^\s\"'`,;{}&<>]{16,}(?=[\"'`\s,;}&]|$))"
     # setenv("LINE_TOKEN", "...") and an Authorization header (the API sends the LINE token as Bearer)
-    rb"|(?i:(?:api[_-]?key|password|passwd|secret|token)[\"']\s*,\s*[\"'][a-z0-9_./+=-]{16,}[\"'])"
+    rb"|(?i:(?:api[_-]?key|password|passwd|secret|token)[\"']\s*,\s*[\"'][^\s\"'`]{16,}[\"'])"
     rb"|(?i:\bbearer\s+[a-z0-9._~+/=-]{20,})",
     re.M,
 )

@@ -58,7 +58,7 @@ class PrivacyNotice(unittest.TestCase):
             self.assertIn(f'id="bk-required">{booking}', read(SITE / f"{lang}booking/index.html"), lang)
             page = read(SITE / f"{lang}contact/index.html")
             self.assertIn(f'id="lead-required">{contact}', page, lang)
-            self.assertIn('id="lead-line" name="line_id" type="text" autocomplete="off" maxlength="50" aria-describedby="lead-phone-hint lead-line-err"', page, lang)
+            self.assertIn('id="lead-line" name="line_id" type="text" autocomplete="off" maxlength="21" spellcheck="false" autocapitalize="none" aria-describedby="lead-phone-hint lead-line-err"', page, lang)
 
     def test_no_claim_that_nothing_is_sent(self):
         en = read(SITE / "en/privacy/index.html")

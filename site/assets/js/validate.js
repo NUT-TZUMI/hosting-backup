@@ -27,13 +27,14 @@
   var WINDOWS = { morning: [8, 12], afternoon: [12, 16], evening: [16, 20] };
   /* T-219 round 7: the date picker and the LINE hand-off accept days up to 90 days ahead (both modes) */
   var MAX_DAYS_AHEAD = 90;
+  var LINE_ID = /^@?[a-z0-9._-]{4,20}$/i;
 
   var MESSAGES = {
     name_required: "กรุณากรอกชื่อ",
     name_too_long: "ชื่อยาวเกิน 100 ตัวอักษร",
     phone_invalid: "เบอร์โทรต้องเป็นตัวเลข 9–15 หลัก เช่น 0812345678",
     contact_required: "กรุณากรอกเบอร์โทรหรือ LINE ID อย่างน้อยหนึ่งช่อง",
-    line_too_long: "LINE ID ยาวเกิน 50 ตัวอักษร",
+    line_invalid: "LINE ID ใช้ได้เฉพาะตัวอักษรอังกฤษ ตัวเลข และ . - _ ยาว 4–20 ตัว",
     topic_required: "กรุณาเลือกเรื่องที่ต้องการติดต่อ",
     date_required: "กรุณาเลือกวันที่",
     date_past: "วันที่เลือกผ่านไปแล้ว กรุณาเลือกวันนี้หรือวันถัดไป",
@@ -83,7 +84,9 @@
       payload.phone = phone;
     }
     if (line) {
-      if (line.length > 50) errors.line_id = "line_too_long";
+      /* T-219 round 34: a LINE ID has a fixed format (4–20 of a-z 0-9 . - _, an @ in front allowed), so the box
+         cannot carry a sentence such as a symptom */
+      if (!LINE_ID.test(line)) errors.line_id = "line_invalid";
       payload.line_id = line;
     }
     var topic = clean(input.topic);

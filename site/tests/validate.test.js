@@ -34,7 +34,7 @@ test("lead: needs name, a contact method, topic and consent", () => {
   const r = V.lead({ name: "  ", phone: "", line_id: " ", topic: "", consent_pdpa: false });
   assert.deepStrictEqual(Object.keys(r.errors).sort(), ["consent_pdpa", "name", "phone", "topic"]);
   assert.strictEqual(r.errors.phone, "contact_required");
-  const lineOnly = V.lead({ name: "ก", line_id: "abc", topic: "booking", consent_pdpa: true });
+  const lineOnly = V.lead({ name: "ก", line_id: "abcd", topic: "booking", consent_pdpa: true });
   assert.deepStrictEqual(lineOnly.errors, {});
   assert.ok(!("phone" in lineOnly.payload));
 });
@@ -42,6 +42,17 @@ test("lead: needs name, a contact method, topic and consent", () => {
 test("lead: length limits", () => {
   const r = V.lead(Object.assign({}, okLead, { name: "ก".repeat(101), line_id: "y".repeat(51) }));
   assert.deepStrictEqual(Object.keys(r.errors).sort(), ["line_id", "name"]);
+});
+
+test("lead: LINE ID takes only the LINE ID format, so it cannot carry a sentence (round 34)", () => {
+  for (const id of ["abcd", "@bknmuk", "Nut.Payakorn_01", "a-b-c-d", "x".repeat(20)]) {
+    const r = V.lead(Object.assign({}, okLead, { line_id: id }));
+    assert.ok(!("line_id" in r.errors), id);
+    assert.strictEqual(r.payload.line_id, id);
+  }
+  for (const id of ["ปวดท้องมาก ถ่ายเป็นเลือด 3 วัน", "abc", "x".repeat(21), "my line id", "line@id", "ໄລນ໌ໄອດີ", "a/b/c/d"]) {
+    assert.strictEqual(V.lead(Object.assign({}, okLead, { line_id: id })).errors.line_id, "line_invalid", id);
+  }
 });
 
 /* ---------- LINE / WhatsApp hand-off (the only way a request leaves the page) ---------- */
@@ -74,7 +85,7 @@ test("handoff: windows stay inside opening hours 08.00–20.00", () => {
 
 test("every error code has a Thai message", () => {
   for (const code of ["name_required", "phone_invalid", "contact_required", "topic_required", "consent_required",
-    "service_required", "visit_mode_required", "line_too_long", "language_invalid", "name_too_long",
+    "service_required", "visit_mode_required", "line_invalid", "language_invalid", "name_too_long",
     "date_required", "date_past", "window_required", "window_past"]) {
     assert.notStrictEqual(V.message(code), "ข้อมูลไม่ถูกต้อง", code);
   }

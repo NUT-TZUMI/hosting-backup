@@ -19,10 +19,19 @@ class Checks(unittest.TestCase):
                      b'curl -H "Authorization: Bearer ' + b"Jx8kQ2mN7pR4sT9v" * 2 + b'"',
                      b'os.environ["BKN_LINE_CHANNEL_TOKEN"] = "' + b"Jx8kQ2mN7pR4sT9v" * 2 + b'"',
                      b'setenv("LINE_TOKEN", "' + b"Jx8kQ2mN7pR4sT9v" * 2 + b'")',
-                     b"token=" + b"Jx8kQ2mN7pR4sT9v" * 2 + b"&x=1"):
+                     b"token=" + b"Jx8kQ2mN7pR4sT9v" * 2 + b"&x=1",
+                     # round 34: values with symbols, SECRET_KEY and :=
+                     b'DB_PASSWORD="' + b"S3cure!Passw0rd#2026" + b'"',
+                     b"password: " + b"Hunter2Hunter2Hunter2!",
+                     b'client_secret = "' + b"p@ssw0rd-p@ssw0rd-1234" + b'"',
+                     b"SECRET_KEY=" + b"django-insecure-$ab^cd(ef)gh*ij",
+                     b'line_token := "' + b"Jx8kQ2mN7pR4sT9v" * 2 + b'"'):
             self.assertTrue(risky_file("notes.md", line), line)
         for line in (b"token = os.environ.get('BKN_LINE_CHANNEL_TOKEN')", b"password: required", b"channel_secret=",
-                     b"BKN_LINE_CHANNEL_TOKEN  | empty | the channel access token, from the host's secret store"):
+                     b"BKN_LINE_CHANNEL_TOKEN  | empty | the channel access token, from the host's secret store",
+                     b'secret_key = os.environ.get("DJANGO_SECRET_KEY_VALUE")',
+                     b"token = load_line_channel_token(settings_path)",
+                     b'SECRET_PHONE = "SYNTHETIC-NAME-1234567"'):
             self.assertFalse(risky_file("notes.md", line), line)
 
     def test_links(self):
