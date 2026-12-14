@@ -4,7 +4,8 @@
     python3 tools/package.py [OUT_DIR]          default OUT_DIR: dist/bkn-mukdahan-website
 
 OUT_DIR is replaced. To keep anything else safe, the build refuses an OUT_DIR that is the repository, holds it, lies inside
-it outside dist/, or already exists without the SHA256SUMS.txt that an earlier build leaves.
+it outside dist/, or already exists and is not an earlier copy (only the copy's own top-level names, and a SHA256SUMS.txt
+that lists site/index.html).
 
 The copy holds only what a visitor's browser needs: the root index.html, robots.txt, site/ and colorectal-risk-quiz/,
 without tests, translation sources, the internal style guide, Markdown notes or the API. It works the same when
@@ -210,9 +211,17 @@ def safe_target(out: Path) -> Path:
         raise SystemExit(f"refusing {out}: it is or holds the repository")
     if out.is_relative_to(root) and not out.is_relative_to(root / "dist"):
         raise SystemExit(f"refusing {out}: inside the repository, only dist/ is for builds")
-    if out.exists() and (not out.is_dir() or any(out.iterdir()) and not (out / "SHA256SUMS.txt").is_file()):
-        raise SystemExit(f"refusing {out}: it exists and is not an earlier copy (no SHA256SUMS.txt); choose a new folder")
+    if out.exists() and not (out.is_dir() and (not any(out.iterdir()) or earlier_copy(out))):
+        raise SystemExit(f"refusing {out}: it exists and is not an earlier copy of the site; choose a new folder")
     return out
+
+
+def earlier_copy(folder: Path) -> bool:
+    """Only what a build writes at the top, and a checksum list that names the site's home page."""
+    names = {p.name for p in folder.iterdir()}
+    sums = folder / "SHA256SUMS.txt"
+    return (names <= {*TOP_FILES, *TREES, "SHA256SUMS.txt"} and sums.is_file()
+            and any(line.endswith("  site/index.html") for line in sums.read_text(encoding="utf-8", errors="replace").splitlines()))
 
 
 def build(out: Path = DEFAULT_OUT) -> Path:

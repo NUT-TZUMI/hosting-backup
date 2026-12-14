@@ -57,10 +57,15 @@ class Package(unittest.TestCase):
             keep = Path(tmp) / "desktop"
             keep.mkdir()
             (keep / "notes.txt").write_text("keep me", encoding="utf-8")
-            for bad in (ROOT, ROOT.parent, ROOT / "docs", keep):
+            unzipped = Path(tmp) / "unzipped"      # the hand-off zip's folder: SHA256SUMS.txt beside PDFs and the site folder
+            unzipped.mkdir()
+            (unzipped / "SHA256SUMS.txt").write_text("0" * 64 + "  REPORT-TH.pdf\n", encoding="utf-8")
+            (unzipped / "REPORT-TH.pdf").write_text("report", encoding="utf-8")
+            for bad in (ROOT, ROOT.parent, ROOT / "docs", keep, unzipped):
                 with self.assertRaises(SystemExit, msg=bad):
                     package.safe_target(bad)
             self.assertEqual((keep / "notes.txt").read_text(encoding="utf-8"), "keep me")
+            self.assertTrue((unzipped / "REPORT-TH.pdf").is_file())
             self.assertTrue((ROOT / "docs").is_dir())
             package.safe_target(ROOT / "dist" / "x")          # dist/ and a new folder are fine
             package.safe_target(self.out)                      # so is an earlier copy
