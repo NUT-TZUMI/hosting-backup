@@ -113,6 +113,31 @@ class Package(unittest.TestCase):
                 self.assertNotRegex(src, r"^(?:[a-z]+:|//)")
 
     @unittest.skipUnless(os.environ.get("JSDOM_PATH"), "set JSDOM_PATH to open the copy from disk in jsdom")
+    def test_404_icons_point_at_the_page_itself(self):
+        # under the 404 page's <base>, "#i-…" would resolve to the site folder: browsers then treat it as another document
+        page = self.out / "site" / "404.html"
+        self.assertIn('<use href="#i-', page.read_text(encoding="utf-8"))
+        script = """
+const {JSDOM} = require(process.env.JSDOM_PATH);
+JSDOM.fromFile(process.argv[1], {runScripts: "dangerously", url: process.argv[2]}).then(dom => {
+  const d = dom.window.document;
+  dom.window.addEventListener("load", () => {
+    const hrefs = [...d.querySelectorAll("use")].map(u => u.getAttribute("href"));
+    console.log(JSON.stringify({hrefs, skip: d.querySelector(".skip-link").href, base: d.baseURI}));
+  });
+});"""
+        url = "file:///srv/clinic/th/khonkaen/mukdahan/site/no-such-page"
+        out = json.loads(subprocess.check_output(["node", "-e", script, str(page), url], timeout=60))
+        self.assertTrue(out["hrefs"])
+        for href in out["hrefs"]:
+            self.assertTrue(href.startswith(url + "#i-"), href)
+        self.assertEqual(out["skip"], url + "#main")
+        self.assertEqual(out["base"], "file:///srv/clinic/th/khonkaen/mukdahan/site/")
+        quiz = json.loads(subprocess.check_output(
+            ["node", "-e", script, str(page), "file:///srv/clinic/colorectal-risk-quiz/x"], timeout=60))
+        self.assertEqual(quiz["base"], "file:///srv/clinic/site/")
+
+    @unittest.skipUnless(os.environ.get("JSDOM_PATH"), "set JSDOM_PATH to open the copy from disk in jsdom")
     def test_copy_works_when_opened_from_disk(self):
         out = subprocess.check_output(["node", str(ROOT / "tests/package_open.cjs"), str(self.out)], timeout=60)
         result = json.loads(out)

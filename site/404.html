@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <!-- A 404 page can be served at any address: this points every relative link at this file's own folder.
        Without JS the links still work when the page is opened at its own address. The skip link names 404.html because of the base. -->
-  <script>(function(){var p=location.pathname,i=p.indexOf("/site/"),b=document.createElement("base");b.href=(i<0?"/":p.slice(0,i+6))+"";document.head.appendChild(b);})();</script>
+  <script>/* find the site folder from the address: under /site/ itself, or beside it under /colorectal-risk-quiz/ */(function(){var p=location.pathname,i=p.indexOf("/site/"),q=p.indexOf("/colorectal-risk-quiz/"),b=document.createElement("base");b.href=i>=0?p.slice(0,i+6):q>=0?p.slice(0,q+1)+"site/":"/";document.head.appendChild(b);})();</script>
   <!-- Not launched yet: keep out of search engines until the owner approves going public (and ad approval). Remove at launch. -->
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -30,7 +30,7 @@
 </head>
 <body class="has-emergency-bar page-404">
   <a class="skip-link" href="404.html#main">ข้ามไปเนื้อหาหลัก</a>
-  <script>/* under <base>, "#main" would leave this page: point the skip link at this very URL */document.querySelector(".skip-link").href=location.href.split("#")[0]+"#main";</script>
+  <script>/* under <base>, "#id" would point at the site folder, not this page: aim the skip link and any in-page icon reference (the offline copy inlines the icons) at this very URL */(function(){var u=location.href.split("#")[0];function fix(){document.querySelector(".skip-link").href=u+"#main";document.querySelectorAll('use[href^="#"]').forEach(function(e){e.setAttribute("href",u+e.getAttribute("href"));});}fix();document.addEventListener("DOMContentLoaded",fix);})();</script>
 
   <header class="site-header">
     <div class="utility-bar">

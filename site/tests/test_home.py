@@ -198,7 +198,9 @@ class HomePages(unittest.TestCase):
             # the base script sits before the first relative URL so CSS and links work from any depth
             self.assertLess(html.index("createElement(\"base\")"), html.index("<link "), path)
             self.assertIn('href="404.html#main"', html, path)   # without JS
-            self.assertIn('document.querySelector(".skip-link").href=location.href.split("#")[0]+"#main"', html, path)
+            self.assertIn('var u=location.href.split("#")[0]', html, path)
+            self.assertIn('document.querySelector(".skip-link").href=u+"#main"', html, path)
+            self.assertIn("document.querySelectorAll('use[href^=\"#\"]')", html, path)   # inlined icons in the offline copy
             self.assertTrue(d.find("a", href="./"), path)
         for code in ("en", "lo"):
             self.assertFalse((SITE / code / "404.html").exists(), f"{code}/404.html: site/404.html serves every language")

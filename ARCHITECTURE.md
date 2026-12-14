@@ -3,9 +3,10 @@
 > สรุปภาษาไทย: เว็บเป็นไฟล์ HTML นิ่ง ๆ (static) ไม่มีขั้นตอน build อยู่ใน `site/` มีหน้าแรก นัดหมาย ติดต่อ นโยบายความเป็นส่วนตัว
 > และคู่มือผู้ป่วยจากสะหวันนะเขต ครบ 3 ภาษา (ไทย อังกฤษ ลาว) กับหน้า 404 หน้าเดียวใช้ทุกภาษา แบบประเมินความเสี่ยงมะเร็งลำไส้ใหญ่
 > อยู่ใน `colorectal-risk-quiz/` ครบ 3 ภาษา คิดคะแนนในเครื่องผู้ใช้ด้วย `quiz.js` (ล็อกกฎด้วย sha256 ในชุดทดสอบ)
-> หลังบ้านเป็น Python + SQLite ใน `api/` และ `db/` ยังไม่ขึ้นออนไลน์ การขึ้น GitHub Pages กดรันด้วยมือเท่านั้น (ยังไม่เปิดเว็บ)
+> ฟอร์มนัดและติดต่อเปิด LINE OA @bknmuk หรือ WhatsApp พร้อมข้อความ เว็บไม่ส่งและไม่เก็บข้อมูลเอง (T-219, 14 ธ.ค. 2026)
+> โค้ดหลังบ้าน Python + SQLite ใน `api/` และ `db/` เก็บไว้เฉย ๆ ไม่ได้ใช้และไม่เผยแพร่ ชุดไฟล์ส่งทีมไอทีสร้างด้วย `tools/handoff.py`
 
-## 1. Current state (checked against the repo, 14 Dec 2026, T-219 round 14)
+## 1. Current state (checked against the repo, 14 Dec 2026, T-219 round 16)
 
 ```
 /
@@ -25,7 +26,9 @@
 │   ├── assets/                     # quiz.css, tokens.css, motion.css, quiz.js, motion.js, fonts, icons, img
 │   └── line-oa-qr.png              # LINE @bknmuk QR code shown on the result screen
 ├── api/, db/migrations/            # Python API (standard library, WSGI) with SQLite; see api/README.md
-├── tests/                          # API, contract, quiz and repo checks
+├── tools/package.py                # builds the offline copy for hospital IT (icons and fonts inside, folder links name index.html)
+├── tools/handoff.py                # runs every check and zips that copy with the security summary, test report, CSP and README
+├── tests/                          # API, contract, quiz, repo and offline-copy checks
 ├── docs/                           # API contract, OpenAPI file, sources, handoff notes, review rubric
 └── .github/workflows/              # pages.yml (deploy, by hand only), pr-checks.yml
 ```
@@ -37,7 +40,7 @@
   SQLite stays in `api/` and `db/` for later, unpublished and not wired to the pages.
 - **Hosting:** GitHub Pages via Actions (`actions/upload-pages-artifact` v3.0.1 and `actions/deploy-pages` v4.0.5, pinned to
   commit SHAs). `.github/workflows/pages.yml` runs **by hand only** (`workflow_dispatch`) until the owner launches the site.
-  It copies `index.html`, `robots.txt`, `colorectal-risk-quiz/` and `site/` (to `_site/site/`, without tests, mock data, i18n
+  It copies `index.html`, `robots.txt`, `colorectal-risk-quiz/` and `site/` (to `_site/site/`, without tests, i18n
   sources, the style guide and Markdown) into `_site`, and uses `site/404.html` as the top-level 404 page, so docs
   (`*.md`, `docs/`) are **not** published. Note: the repository itself is public, so docs are still readable on GitHub.
 - Every page carries `<meta name="robots" content="noindex, nofollow">` until launch.
@@ -56,7 +59,6 @@
 /
 ├── site/                 # FRONTEND (Claude) — static pages, design system, i18n
 │   ├── assets/           #   css (tokens, components), js, fonts, images
-│   ├── mock/             #   fake JSON that follows docs/openapi.yaml
 │   └── ...pages
 ├── index.html, colorectal-risk-quiz/   # kept working; moved under site/ only via a planned task with redirects
 ├── api/                  # BACKEND (Codex) — booking, CRM/leads, integrations
@@ -70,14 +72,15 @@
 ```
 
 ### Boundaries
-- Frontend talks to the backend **only** through `/api/v1/*` as defined in `docs/openapi.yaml`.
+- Since T-219 (owner, 14 Dec 2026) the frontend talks to no backend: it is static files only. If a backend is ever used
+  again, it goes **only** through `/api/v1/*` as defined in `docs/openapi.yaml`.
 - The frontend must work as a static site (GitHub Pages or any static host). Dynamic parts degrade gracefully:
   if the API is down, show the clinic phone / LINE contact instead of a broken form.
 - Backend runtime and hosting are **open questions** (see `REQUIREMENTS.md` Q-03). GitHub Pages cannot run a backend,
   so the API needs a separate host (e.g. a serverless function host). Codex proposes, the owner decides.
 - Secrets (LINE channel secret, DB URL, API keys) live only in the host's secret store / GitHub Actions secrets.
 
-### Data flow (booking, planned)
+### Data flow (booking, shelved by the owner's decision of 14 Dec 2026; the site hands off to LINE / WhatsApp instead)
 1. Visitor picks a service and a time on the site (frontend).
 2. Frontend calls `GET /api/v1/slots`, then `POST /api/v1/bookings` with explicit PDPA consent.
 3. Backend stores the booking, returns a reference code, and notifies staff (channel TBD, e.g. LINE OA). No patient data is written to this repo.

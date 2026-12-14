@@ -706,7 +706,7 @@ Tap targets: the visit card's linked values (`a.info-row__value`: phone, LINE, W
 Copy (English wording from the review; Thai / Lao changed only where they had the same problem, no new facts):
 - EN hero lead (round 5) "A Bangkok Hospital Khon Kaen network clinic with doctors on site and Lao-speaking staff.
   Book ahead on LINE, WhatsApp or by phone." (LO lead now names WhatsApp too, like the Thai). "General medical care" (no "by doctors") on the card,
-  the booking choice and the English mock data. Vaccines (round 5, sourced wording): "Vaccinations to build immunity."
+  and the booking choice. Vaccines (round 5, sourced wording): "Vaccinations to build immunity."
   Anti-aging card: "Anti-aging medicine and preventive care." (round 8: the same meaning as the Thai line and facts.md; US spelling; the Thai line is the
   clinic's own Facebook wording and stays).
 - One English name for the fax-claim service everywhere: "Direct billing to insurers (fax claim)" (home card and meta
@@ -859,9 +859,9 @@ Tests: `site/tests/test_polish.py`, quiz checks in `tests/test_quiz.py` and `sit
 - Booking: no calendar flip on the date field; the confirmation hides the visit-mode term and its value together.
 - One 404 page (`site/404.html`) for all languages; `en/404.html` and `lo/404.html` were deleted.
 - Focus: no `outline: none` except the base `:focus` rule; focus targets keep a transparent outline (tested).
-- Mock data: the routed sample service is "referral" (`mock-referral`), not a specialist sample (rule 9.17).
-- API: `set-status` refuses to make a booking active when its slot is full (exit 2); `serve --site` answers 404 for any
-  path that resolves outside the site folder. CI's regeneration check also catches untracked files.
+- API sample data (API tests only, not the website): the routed sample service is "referral" (`mock-referral`), not a specialist sample (rule 9.17).
+- API: `set-status` refuses to make a booking active when its slot is full (exit 2); since T-219 `serve` has no
+  site option (the website is static). CI's regeneration check also catches untracked files.
 
 ### T-217 (13 Dec 2026): patient impressions
 
@@ -886,5 +886,5 @@ application, as built, in Thai (and the EN / LO pages if they are to be publishe
 If the office asks for changes, change the Thai page first, then EN / LO, and update this table.
 
 On launch day, run `python3 tests/check_launch.py YYYY-MM-DD`: it fails when the review figure is more than 30 days old.
-The consent id is `privacy-bkn-2026-12-13b` since the notice named WhatsApp (T-218); the API still accepts the first id
-for pages cached before that change (`api/app.py`, `BKN_CONSENT_VERSIONS`).
+The privacy notice id is `privacy-bkn-2026-12-13b` since the notice named WhatsApp (T-218). The pages send no consent id
+(T-219: nothing is sent); the unused API still lists both ids in `BKN_CONSENT_VERSIONS`.

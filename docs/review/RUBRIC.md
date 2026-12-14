@@ -119,6 +119,8 @@ with a screen reader or the accessibility tree for the header, forms and 404.
 | `api/`, `db/` stay in the repository, unused and unpublished (round 16) | owner's decision: keep the code, publish only the static files |
 | The hand-off copy is built by `tools/package.py`: icons inlined per page, fonts as data URIs, folder links name `index.html` (round 16) | it must open by double-clicking on a PC (file:// blocks external `<use>`, web fonts and folder links) and drop under any path unchanged; the repository files keep the normal form |
 | Root `index.html` is a link page; the site's home is `site/index.html` (round 16) | README-TH says so; the hospital places the folder where it wants |
+| The 404 page finds its files from `/site/` or `/colorectal-risk-quiz/` in the address; README-TH scopes the server's 404 to those two folders (round 16) | a page served for any address cannot know its own folder otherwise; the hospital keeps its own 404 elsewhere |
+| `robots.txt` matters only when the folder is a domain root; under a hospital path the noindex meta is the guard (round 16) | RFC 9309: crawlers read robots.txt only at the host root |
 
 ## 7. Report format
 

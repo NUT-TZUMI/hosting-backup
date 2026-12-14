@@ -29,22 +29,21 @@ and database, see [the integration test instructions](../docs/handoff/T-108.md).
 unset BKN_LINE_CHANNEL_TOKEN BKN_LINE_STAFF_TO
 export BKN_DB_PATH="$(mktemp -d)/demo.sqlite"
 python -m api seed-demo
-python -m api serve --site site --port 8443 --certfile "$LOCAL_CERT" --keyfile "$LOCAL_KEY"
-# Open https://127.0.0.1:8443/booking/ and /contact/ on this machine.
+python -m api serve --port 8443 --certfile "$LOCAL_CERT" --keyfile "$LOCAL_KEY"
+# Try it on this machine, e.g. curl https://127.0.0.1:8443/api/v1/health
 # Stop the server with Ctrl+C. Inspect the pending requests in this same shell.
 python -m api list
 ```
 
 HTTPS is restricted to 127.0.0.1. Use only synthetic data. Since T-219 the website pages are not served or wired to
 this API.
-Plain `python -m api serve --site site` retains the LINE/phone hand-off. Omitting `--site`
-serves just the API. Neither command configures public hosting.
+`python -m api serve` serves only the API; it does not configure public hosting.
 
 ## Settings (environment variables)
 | name | default | meaning |
 |---|---|---|
 | `BKN_DB_PATH` | `data/private/bkn.sqlite` | database file; keep it off the repo and back it up |
-| `BKN_CONSENT_VERSIONS` | `privacy-bkn-2026-12-13b,privacy-bkn-2026-12-13` | privacy-notice versions accepted (comma list); must match `CONSENT_VERSION` in `site/assets/js/validate.js` |
+| `BKN_CONSENT_VERSIONS` | `privacy-bkn-2026-12-13b,privacy-bkn-2026-12-13` | privacy-notice versions accepted (comma list); must include the id on `site/privacy/` if the API is ever wired to the pages again |
 | `BKN_ALLOWED_ORIGINS` | empty | website origins allowed to call the API from the browser (comma list), e.g. `https://clinic.example` |
 | `BKN_RATE_LIMIT` | `5/60` | form submissions per visitor per seconds (in memory) |
 | `BKN_TRUST_PROXY` | `0` | `1` only behind your own HTTPS proxy, to read the visitor address from `X-Forwarded-For` |

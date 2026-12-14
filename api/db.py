@@ -93,7 +93,7 @@ def open_slots(conn, service_id: str, day: date, start: time, end: time, capacit
 
 
 DEMO_SERVICES = [
-    # Same ids as site/mock/services.json. Clearly marked as samples: real services are owner question Q-04.
+    # Sample services for local API tests only (the website does not use the API). Real services are owner question Q-04.
     ("mock-general", 15, True, (), {
         "th": ("[ตัวอย่าง] ตรวจรักษาโรคทั่วไป", "ข้อมูลทดสอบ รอรายการบริการจริงจากคลินิก"),
         "en": ("[Sample] General consultation", "Test data. Waiting for the clinic's real list of services."),
