@@ -1,0 +1,252 @@
+#!/usr/bin/env python3
+"""Build the offline hand-off zip for hospital IT.
+
+    python3 tools/handoff.py OUT.zip
+
+The zip holds:
+  bkn-mukdahan-website/   the static site, built by tools/package.py (opens from disk, drops under any path)
+  SECURITY-TH.pdf         one-page security summary (docs/handoff/SECURITY-TH.md)
+  REPORT-TH.pdf           this run's checks and test results
+  CSP-header.txt          the Content-Security-Policy header to set at launch
+  README-TH.txt           what is inside and how to put it online
+  SHA256SUMS.txt          checksums of every file in the zip
+
+Needs pandoc and LibreOffice (soffice) with a Thai font for the PDFs. Runs every check first and stops if one fails.
+"""
+from __future__ import annotations
+
+import hashlib
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import zipfile
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+import package  # noqa: E402
+
+SITE = "bkn-mukdahan-website"
+EXTERNAL = re.compile(r'\bhref="(https?://[^/"]+)')
+
+
+def run(label: str, cmd: list[str], env: dict | None = None) -> tuple[str, str]:
+    done = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, env={**os.environ, **(env or {})})
+    out = (done.stdout + done.stderr).strip()
+    if done.returncode:
+        raise SystemExit(f"{label} failed:\n{out[-3000:]}")
+    return label, out
+
+
+def summary_line(out: str) -> str:
+    """The line a test runner ends on (Ran N tests / # pass N / N files, 0 findings)."""
+    lines = [l for l in out.splitlines() if l.strip()]
+    ran = [l for l in lines if l.startswith("Ran ")]
+    passed = [l for l in lines if re.match(r"# (tests|pass|fail) ", l)]
+    if ran:
+        return ran[-1] + " — " + lines[-1]
+    if passed:
+        return ", ".join(passed)
+    return lines[-1] if lines else ""
+
+
+def checks() -> list[tuple[str, str]]:
+    if not os.environ.get("JSDOM_PATH"):
+        raise SystemExit("set JSDOM_PATH to an installed jsdom (as CI does), so the browser tests run")
+    env = {}
+    js_tests = sorted(str(p.relative_to(ROOT)) for p in (ROOT / "site" / "tests").glob("*.test.js"))
+    return [
+        run("สแกนรหัสผ่าน คีย์ โทเคน และข้อมูลอ่อนไหวในไฟล์ทั้งหมด (tests/check_repo.py)",
+            [sys.executable, "tests/check_repo.py"]),
+        run("ทดสอบ Python ทั้งหมด รวมการตรวจชุดไฟล์ออฟไลน์ (tests/)",
+            [sys.executable, "-m", "unittest", "discover", "-s", "tests"], env),
+        run("ทดสอบหน้าเว็บ (site/tests, Python)",
+            [sys.executable, "-m", "unittest", "discover", "-s", "site/tests", "-p", "test_*.py"]),
+        run("ทดสอบ JavaScript ในเบราว์เซอร์จำลอง (site/tests, jsdom)", ["node", "--test", *js_tests], env),
+        run("ตรวจความต่างของสีตัวอักษรกับพื้นหลัง (WCAG AA)",
+            [sys.executable, "site/design-system/tools/check_contrast.py"]),
+    ]
+
+
+def scan(site: Path) -> dict:
+    """Facts about the built copy, read from its files."""
+    files = [p for p in site.rglob("*") if p.is_file()]
+    js = [p for p in files if p.suffix == ".js"]
+    html = [p for p in files if p.suffix == ".html"]
+    code = "\n".join(p.read_text(encoding="utf-8") for p in js + html)
+    forbidden = {name: len(re.findall(pattern, code)) for name, pattern in {
+        "fetch(": r"\bfetch\s*\(", "XMLHttpRequest": r"XMLHttpRequest", "WebSocket": r"WebSocket",
+        "sendBeacon": r"sendBeacon", "localStorage": r"localStorage", "sessionStorage": r"sessionStorage",
+        "document.cookie": r"document\.cookie", "eval(": r"\beval\s*\(", "new Function": r"new\s+Function",
+        "<form action=": r"<form[^>]*\baction=", "<iframe": r"<iframe",
+    }.items()}
+    hosts: dict[str, int] = {}
+    for p in html:
+        for host in EXTERNAL.findall(p.read_text(encoding="utf-8")):
+            hosts[host] = hosts.get(host, 0) + 1
+    loads = [p for p in html if re.search(r'<(?:script|link|img|source)\b[^>]*\b(?:src|href)="(?:https?:)?//',
+                                           p.read_text(encoding="utf-8"))]
+    noindex = sum('content="noindex, nofollow"' in p.read_text(encoding="utf-8") for p in html)
+    return {"files": len(files), "kb": sum(p.stat().st_size for p in files) / 1024, "pages": len(html),
+            "noindex": noindex, "forbidden": forbidden, "hosts": dict(sorted(hosts.items())),
+            "external_loads": [str(p.relative_to(site)) for p in loads]}
+
+
+def report(results: list[tuple[str, str]], facts: dict, commit: str, when: str) -> str:
+    rows = "\n".join(f"| {label} | ผ่าน: {summary_line(out)} |" for label, out in results)
+    forbidden = "\n".join(f"| `{name}` | {n} |" for name, n in facts["forbidden"].items())
+    hosts = "\n".join(f"| {host} | {n} |" for host, n in facts["hosts"].items())
+    return f"""---
+title: "ผลการตรวจความปลอดภัยและผลทดสอบ"
+---
+
+**เว็บไซต์:** คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร\\
+**รุ่นโค้ด:** `{commit}` · **ตรวจเมื่อ:** {when}\\
+**ชุดไฟล์:** {facts['files']} ไฟล์ {facts['kb']:.0f} KB หน้าเว็บ {facts['pages']} หน้า
+
+## 1. ชุดตรวจอัตโนมัติ (ทุกชุดต้องผ่านจึงจะออกชุดไฟล์นี้ได้)
+
+| การตรวจ | ผล |
+|---|---|
+{rows}
+
+## 2. สแกนโค้ดในชุดไฟล์ที่ส่งมอบ
+
+คำสั่งที่ใช้ส่งหรือเก็บข้อมูล นับจากไฟล์ JavaScript และ HTML ทุกไฟล์ (ต้องเป็น 0 ทั้งหมด)
+
+| สิ่งที่ค้นหา | จำนวนที่พบ |
+|---|---|
+{forbidden}
+
+- หน้าที่โหลดสคริปต์ รูป หรือ CSS จากเว็บอื่น: {len(facts['external_loads'])} หน้า
+- หน้าที่มี noindex (ยังไม่ให้ค้นหาเจอ): {facts['noindex']} จาก {facts['pages']} หน้า
+
+## 3. ลิงก์ไปเว็บภายนอก (ผู้ใช้กดเองเท่านั้น ไม่มีการโหลดเนื้อหา)
+
+| เว็บไซต์ | จำนวนลิงก์ |
+|---|---|
+{hosts}
+
+## 4. หมายเหตุ
+
+- ชุดทดสอบเดียวกันนี้รันอัตโนมัติก่อนรวมงานทุกครั้ง
+- การตรวจนี้ไม่แทนการทดสอบเจาะระบบ (penetration test) ของโรงพยาบาลบนเซิร์ฟเวอร์จริง
+"""
+
+
+README = """ชุดไฟล์เว็บไซต์ คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร
+รุ่นโค้ด {commit} สร้างเมื่อ {when}
+
+ในไฟล์ zip นี้
+  {site}/        ไฟล์เว็บไซต์ทั้งหมด (HTML, CSS, JavaScript, รูป)
+  SECURITY-TH.pdf             สรุปความปลอดภัย 1 หน้า
+  REPORT-TH.pdf               ผลการตรวจความปลอดภัยและผลทดสอบ
+  CSP-header.txt              ค่า Content-Security-Policy สำหรับตั้งบนเซิร์ฟเวอร์
+  SHA256SUMS.txt              ค่า SHA-256 ของทุกไฟล์ใน zip นี้
+
+ดูตัวอย่างในเครื่อง (ไม่ต้องใช้อินเทอร์เน็ต)
+  แตกไฟล์ zip แล้วดับเบิลคลิก {site}/site/index.html
+  แบบประเมินความเสี่ยงมะเร็งลำไส้ใหญ่อยู่ที่ {site}/colorectal-risk-quiz/index.html
+
+วางขึ้นเซิร์ฟเวอร์
+  1. คัดลอกโฟลเดอร์ {site} ทั้งโฟลเดอร์ไปไว้ใต้ path ที่ต้องการ เช่น /th/khonkaen/mukdahan/
+     หน้าแรกของเว็บคือ site/index.html (ไฟล์ index.html ชั้นนอกสุดเป็นหน้ารวมลิงก์)
+     ลิงก์ภายในเป็นแบบ relative ทั้งหมด ไม่ต้องแก้ไฟล์
+  2. ให้ชื่อโฟลเดอร์ site คงเดิม เพราะหน้า 404 (site/404.html) ใช้ชื่อนี้หาไฟล์ของตัวเอง
+     ตั้งหน้า error 404 ของเซิร์ฟเวอร์ให้ชี้ไปที่ site/404.html
+  3. เปิดใช้ HTTPS และตั้ง header ตามไฟล์ CSP-header.txt
+     แนะนำเพิ่ม: X-Content-Type-Options: nosniff, Referrer-Policy: strict-origin-when-cross-origin
+  4. ไม่ต้องมีฐานข้อมูล PHP Python หรือโปรแกรมอื่นบนเซิร์ฟเวอร์
+
+ก่อนเปิดให้คนทั่วไปเห็น (หลังได้อนุญาตโฆษณาตามมาตรา 38)
+  - ลบบรรทัด <meta name="robots" content="noindex, nofollow"> ในทุกหน้า
+  - แก้ robots.txt จาก Disallow: / เป็น Allow: /
+
+ตรวจว่าไฟล์ไม่ถูกแก้ระหว่างทาง
+  Linux/macOS: sha256sum -c SHA256SUMS.txt
+  Windows:     certutil -hashfile <ชื่อไฟล์> SHA256 แล้วเทียบกับค่าใน SHA256SUMS.txt
+"""
+
+
+FONTS = ('<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" '
+         'w:eastAsia="Sarabun" w:cs="Sarabun" />')
+
+
+def reference_docx(work: Path) -> Path:
+    """pandoc's default Word template, set to A4 with narrow margins, Sarabun for Thai and Times New Roman for Latin."""
+    ref = work / "reference.docx"
+    ref.write_bytes(subprocess.run(["pandoc", "--print-default-data-file", "reference.docx"],
+                                   capture_output=True, check=True).stdout)
+    with zipfile.ZipFile(ref) as zf:
+        parts = {name: zf.read(name) for name in zf.namelist()}
+    styles = parts["word/styles.xml"].decode("utf-8")
+    styles = re.sub(r"<w:rFonts [^>]*/>", FONTS, styles)
+    styles = styles.replace('<w:lang w:val="en-US" w:eastAsia="en-US" w:bidi="ar-SA" />',
+                            '<w:lang w:val="en-US" w:eastAsia="th-TH" w:bidi="th-TH" />')
+    styles = re.sub(r'<w:sz w:val="(\d+)" />\s*<w:szCs w:val="\d+" />',
+                    lambda m: '<w:sz w:val="{0}" /><w:szCs w:val="{0}" />'.format(
+                        {"24": 21, "32": 26, "28": 24, "36": 30}.get(m.group(1), int(m.group(1)))), styles)
+    styles = styles.replace('<w:spacing w:before="480" w:after="0" />', '<w:spacing w:before="160" w:after="40" />')
+    styles = styles.replace('<w:spacing w:before="200" w:after="0" />', '<w:spacing w:before="140" w:after="40" />')
+    styles = styles.replace('<w:spacing w:before="480" w:after="240" />', '<w:spacing w:before="0" w:after="120" />')
+    styles = styles.replace('<w:spacing w:before="180" w:after="180" />', '<w:spacing w:before="60" w:after="60" />')
+    styles = styles.replace('<w:spacing w:after="200" />', '<w:spacing w:after="60" />')
+    parts["word/styles.xml"] = styles.encode("utf-8")
+    document = parts["word/document.xml"].decode("utf-8")
+    page = ('<w:sectPr><w:pgSz w:w="11906" w:h="16838" /><w:pgMar w:top="850" w:right="964" w:bottom="850" '
+            'w:left="964" w:header="425" w:footer="425" w:gutter="0" /></w:sectPr>')
+    parts["word/document.xml"] = document.replace("</w:body>", page + "</w:body>").encode("utf-8")
+    with zipfile.ZipFile(ref, "w", zipfile.ZIP_DEFLATED) as zf:
+        for name, data in parts.items():
+            zf.writestr(name, data)
+    return ref
+
+
+def to_pdf(md: Path, out_dir: Path) -> Path:
+    docx = md.with_suffix(".docx")
+    subprocess.run(["pandoc", str(md), "--reference-doc", str(reference_docx(out_dir)), "-o", str(docx)], check=True)
+    subprocess.run(["soffice", "--headless", "--convert-to", "pdf", "--outdir", str(out_dir), str(docx)],
+                   check=True, capture_output=True)
+    return out_dir / (md.stem + ".pdf")
+
+
+def sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def main(target: Path) -> None:
+    results = checks()
+    commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True,
+                            text=True, check=True).stdout.strip()
+    when = datetime.now(timezone.utc).astimezone().strftime("%Y-%m-%d %H:%M %Z")
+    with tempfile.TemporaryDirectory() as tmp:
+        stage, work = Path(tmp) / "stage", Path(tmp) / "work"
+        stage.mkdir(), work.mkdir()
+        site = package.build(stage / SITE)
+        facts = scan(site)
+        if any(facts["forbidden"].values()) or facts["external_loads"] or facts["noindex"] != facts["pages"]:
+            raise SystemExit(f"scan failed: {facts}")
+        (stage / "CSP-header.txt").write_text("Content-Security-Policy: " + package.csp(site) + "\n", encoding="utf-8")
+        (stage / "README-TH.txt").write_text(README.format(commit=commit, when=when, site=SITE), encoding="utf-8")
+        shutil.copy(ROOT / "docs" / "handoff" / "SECURITY-TH.md", work / "SECURITY-TH.md")
+        (work / "REPORT-TH.md").write_text(report(results, facts, commit, when), encoding="utf-8")
+        for name in ("SECURITY-TH", "REPORT-TH"):
+            shutil.copy(to_pdf(work / f"{name}.md", work), stage / f"{name}.pdf")
+        files = sorted(p for p in stage.rglob("*") if p.is_file())
+        (stage / "SHA256SUMS.txt").write_text(
+            "".join(f"{sha256(p)}  {p.relative_to(stage).as_posix()}\n" for p in files), encoding="utf-8")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
+            for p in sorted(p for p in stage.rglob("*") if p.is_file()):
+                zf.write(p, p.relative_to(stage).as_posix())
+    print(f"{target} {target.stat().st_size / 1024:.0f} KB sha256 {sha256(target)}")
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 2:
+        raise SystemExit(__doc__)
+    main(Path(sys.argv[1]).resolve())

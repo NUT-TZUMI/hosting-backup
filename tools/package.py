@@ -159,6 +159,31 @@ def checksums(out: Path) -> None:
     (out / "SHA256SUMS.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+INLINE_SCRIPT = re.compile(r"<script>(.*?)</script>", re.S)
+
+
+def csp(out: Path) -> str:
+    """The Content-Security-Policy header for the built copy: own files only, inline scripts allowed by their hashes.
+
+    Styles keep 'unsafe-inline' because pages and scripts set style attributes; fonts and one CSS picture are data: URIs.
+    """
+    hashes = sorted({
+        "'sha256-" + base64.b64encode(hashlib.sha256(m.group(1).encode("utf-8")).digest()).decode("ascii") + "'"
+        for page in out.rglob("*.html") for m in INLINE_SCRIPT.finditer(page.read_text(encoding="utf-8"))})
+    return "; ".join([
+        "default-src 'none'",
+        "script-src 'self' " + " ".join(hashes),
+        "style-src 'self' 'unsafe-inline'",
+        "img-src 'self' data:",
+        "font-src data:",
+        "connect-src 'none'",
+        "form-action 'none'",
+        "base-uri 'self'",
+        "frame-ancestors 'none'",
+        "object-src 'none'",
+    ])
+
+
 def build(out: Path = DEFAULT_OUT) -> Path:
     out = Path(out)
     copy_tree(out)

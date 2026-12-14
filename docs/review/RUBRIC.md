@@ -1,7 +1,9 @@
 # Review rubric (fixed for every reviewer)
 
 Use this file for every strict review of the clinic website (`site/`, `colorectal-risk-quiz/`, root `index.html`) and the
-Python API (`api/`, `db/`). It keeps scores comparable between rounds. Written in T-219 round 7 (14 Dec 2026).
+Python API (`api/`, `db/`), plus the hand-off tools (`tools/package.py`, `tools/handoff.py`, `docs/handoff/SECURITY-TH.md`).
+It keeps scores comparable between rounds. Written in T-219 round 7 (14 Dec 2026). Since T-219 round 16 the website is
+static only: it has no API client, and the API is kept in the repository but not used or published.
 
 ## 1. Score
 
@@ -23,7 +25,7 @@ Python API (`api/`, `db/`). It keeps scores comparable between rounds. Written i
 6. TH / EN / LO say the same thing; one wording per fact in each language (section 6).
 7. `<meta name="robots" content="noindex, nofollow">` on every page until the owner launches. Missing: P0.
 8. No secrets, tokens, patient data or real bookings in the repository (public repo). Any: P0.
-9. No fake success: no "sent" / "booked" screen or reference unless the real API returned one. Any: P0.
+9. No fake success: no "sent" / "booked" screen or reference; the site only opens LINE or WhatsApp. Any: P0.
 10. PDPA: consent never pre-ticked, no free-text or symptom field, minimum fields; the API refuses free text.
 11. `prefers-reduced-motion: reduce` turns every motion off; no animation runs longer than 5 s or loops forever.
 12. Tap targets at least 44 px; text and UI contrast WCAG 2.1 AA; label in name (2.5.3); keyboard and focus visible.
@@ -64,12 +66,13 @@ with a screen reader or the accessibility tree for the header, forms and 404.
 - Permission to quote the Google Maps reviewers; refreshing the rating figure on launch day (`tests/check_launch.py`).
 - Launch decisions: domain, hosting, canonical URLs, sitemap, `og:image`, Content Security Policy and other HTTP
   headers, removing `noindex`, switching on the manual Pages workflow.
-- Backend decisions Q-03 (host), Q-04 (booking rules), Q-05 (staff alerts), Q-06 (retention); the LINE channel token.
+- Hospital IT: where the files go (5LAB under bangkokhospital.com or a separate domain), HTTPS, the CSP header from
+  `tools/handoff.py`, and the 404 setting.
 - Clinic confirmation of: the telemedicine source post (address not recorded), the services taken off for lack of a
   source, the colorectal quiz scoring (doctor sign-off), and the owner-supplied facts in `docs/sources/facts.md`.
 - Whether prefilled LINE `oaMessage` links (and prefilled WhatsApp text) are allowed by the clinic's LINE OA policy.
-- Contract gaps for the other team (Rust / `docs/openapi.yaml`): `reply_language` on leads, the 415 error code, the
-  four contact topics sent as `other`, the status and calendar endpoints (T-110 / T-111 / T-215).
+- Only if a backend is ever used again: backend decisions Q-03 to Q-06, the LINE channel token, and the contract gaps
+  for the other team (`reply_language` on leads, the 415 error code, topics sent as `other`, T-110 / T-111 / T-215).
 
 ## 6. Settled decisions (made on purpose; do not deduct)
 
@@ -82,7 +85,7 @@ with a screen reader or the accessibility tree for the header, forms and 404.
 | Telemedicine is "by video at the clinic" everywhere | That is how the source and the owner describe it |
 | No count-up numbers, no open-now dot, no auto-rotating carousel | They showed wrong values mid-motion or misled ("open now" at night) |
 | Footer shows BDMS once ("ในเครือ" / "Member of" / "ໃນເຄືອ") and Facebook once | Less clutter; one footer per language |
-| No CSP meta tag until the host is known | A meta CSP would need the inline `<base>` script and the unknown API host; headers belong to the host |
+| No CSP meta tag; the CSP is a header from `tools/handoff.py` (`CSP-header.txt`) | headers belong to the host; the header lists the inline scripts by hash and keeps `style-src 'unsafe-inline'` for style attributes |
 | Pages workflow runs only by hand (`workflow_dispatch`) | Publishing is the owner's launch decision |
 | The API refuses free text (`note`, `message`): 400 unless absent or blank | PDPA: no symptoms collected |
 | Consent version `privacy-bkn-2026-12-13b`; the API also accepts the earlier id | The notice now names WhatsApp; cached pages still work |
@@ -107,11 +110,15 @@ with a screen reader or the accessibility tree for the header, forms and 404.
 | Fixed bottom bars reserve `scroll-padding-bottom` (round 10) | WCAG 2.4.11: a focused field is never hidden behind the phone bar or the emergency strip |
 | Footer icon links have no tooltips; their `aria-label` names them (round 11) | WCAG 1.4.13: the hover tip covered the hours line, could not be dismissed with Escape and vanished when hovered |
 | Reply-language options use autonyms only (ไทย / English / ລາວ), each with its own `lang`, no bracketed glosses (round 11) | WCAG 3.1.2: one `<option>` cannot hold two languages |
-| Rate limit 5 posts per 60 s, `Retry-After` = the window (round 12) | matches the pages' "try again in 1 minute" and the 60 s pause in forms.js |
+| API only: rate limit 5 posts per 60 s, `Retry-After` = the window (round 12) | one window everywhere; the website does not use the API |
 | Phone bar 1669 button reads "1669 ฉุกเฉิน" in shown order, no suffix (round 12) | WCAG 2.5.3 |
 | Privacy notice names the right to complain to the PDPC office (round 12) | PDPA s.23(6) and s.73 |
 | Privacy notice id stays `privacy-bkn-2026-12-13b` after the 14 Dec edit (round 13) | the edit only names a right the law already gives; what is collected and consented to did not change, so a new consent id would only break stored consents and the other team's accepted list |
-| No hidden `consent_version` input on the forms (round 14) | `validate.js` sets `CONSENT_VERSION` in every payload, so one place holds the id |
+| No consent id on the forms (round 14, T-219) | the site sends nothing; the consent box only gates opening LINE or WhatsApp, and the privacy notice says what happens after |
+| The website is static only: no API client, no `fetch`, no storage, forms open LINE OA @bknmuk or WhatsApp with prefilled text (round 16) | owner's decision 14 Dec 2026: hospital security must see no server and no stored patient data; the visitor presses Send in the app |
+| `api/`, `db/` stay in the repository, unused and unpublished (round 16) | owner's decision: keep the code, publish only the static files |
+| The hand-off copy is built by `tools/package.py`: icons inlined per page, fonts as data URIs, folder links name `index.html` (round 16) | it must open by double-clicking on a PC (file:// blocks external `<use>`, web fonts and folder links) and drop under any path unchanged; the repository files keep the normal form |
+| Root `index.html` is a link page; the site's home is `site/index.html` (round 16) | README-TH says so; the hospital places the folder where it wants |
 
 ## 7. Report format
 
