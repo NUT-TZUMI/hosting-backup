@@ -276,6 +276,7 @@ class CleanUp(unittest.TestCase):
         dead = {cls: name for cls, name in css_selector_classes() if cls not in added}
         self.assertEqual(dead, {}, msg=f"CSS classes no page or script ever sets: {dead}")
         self.assertNotIn("--dur-reveal", read(SITE / "assets/css/tokens.css"))
+        self.assertNotIn("--dur-reveal", read(QUIZ / "assets/css/tokens.css"))  # round 15: the quiz copy too
         self.assertNotRegex(read(SITE / "assets/js/reveal.js"), r"[\"']\.reveal[\"']|\.add\([\"']js[\"']\)")
 
     def test_quiz_selectors_are_put_on_some_element(self):
