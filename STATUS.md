@@ -41,10 +41,11 @@
 | T-216 | Savannakhet patient guide with maps, verified travel checklist and Lao-speaking callback | claude | done | claude | 2026-12-13 16:40 | T-207 | https://github.com/NUT-TZUMI/hosting-backup/pull/24 (merged, CI passed) |
 | T-217 | Patient impressions section (real public reviews only, service-only, initials, no photos; Thai medical-ad rules checked first) TH/EN/LO | claude | done | claude | 2026-12-13 16:40 | T-212 | https://github.com/NUT-TZUMI/hosting-backup/pull/24 (merged, CI passed) |
 | T-218 | WhatsApp button (+66 96 293 2888, wa.me) beside every LINE @bknmuk button TH/EN/LO, prefilled text | claude | done | claude | 2026-12-13 16:40 | T-213 | https://github.com/NUT-TZUMI/hosting-backup/pull/24 (merged, CI passed) |
+| T-219 | Strict-review polish rounds (accessibility, sourced facts, one wording per fact, honest forms, API hardening) TH/EN/LO | claude | review | claude | 2026-12-13 16:40 | T-212..T-218 | Branch `claude/T-219-polish`, local commits only (no PR yet); review rounds are ongoing; fixed scoring rubric in `docs/review/RUBRIC.md` |
 
 ## Claude handoff for the Rust work (13 Dec 2026)
 
-Delivered by Claude and merged on main (PR #13-#17). Owner checked the preview. Latest strict review: round 4 scored 7/10; its findings are being fixed in T-219 (branch `claude/T-219-polish`, not merged yet).
+Delivered by Claude and merged on main (PR #13-#17). Owner checked the preview. Strict review rounds are ongoing on T-219 (branch `claude/T-219-polish`, not merged yet); each round's findings are fixed there and every reviewer scores against `docs/review/RUBRIC.md`.
 - Pages: home, booking, contact, privacy, 404 in Thai, English and Lao; colorectal risk quiz in Thai, English and Lao.
 - English checked against bangkokhospital.com English terms (105 fixes, two reviewer rounds).
 - Look: Bangkok Hospital Khon Kaen family (BKN logo, 1719 utility bar, navy curve, BDMS footer), real clinic photos (sources in `site/assets/img/SOURCES.md`), Font Awesome Free sprite, 31 distinct animations (T-219 round 4; library of 34 effects) listed in `site/DESIGN.md` section 6.

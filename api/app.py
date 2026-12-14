@@ -32,6 +32,7 @@ MAX_BODY = 16 * 1024
 VISIT_MODES = ("hospital_in_person", "clinic_telemedicine")
 LANGS = ("th", "en", "lo", "zh", "vi")
 TOPICS = ("booking", "checkup-package", "other")
+REPLY_LANGS = ("th", "en", "lo")   # T-219 round 7: optional LeadRequest.reply_language (not yet in docs/openapi.yaml)
 PHONE = re.compile(r"\+?[0-9](?: ?[0-9]){8,14}")
 DAY = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
 REF_ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ"  # no 0/O, 1/I: easy to read over the phone
@@ -338,6 +339,9 @@ class App:
         if phone is None and line_id is None:
             raise ApiError("validation_error", "phone")
         text = _no_free_text(body, "message", 1000)
+        reply_language = body.get("reply_language")
+        if reply_language is not None and reply_language not in REPLY_LANGS:
+            raise ApiError("validation_error", "reply_language")
         source = body.get("source_page")
         if source is not None:
             if not isinstance(source, str) or len(source) > 300 or _has_control(source):
@@ -348,9 +352,9 @@ class App:
         conn = self._conn()
         try:
             conn.execute(
-                "INSERT INTO leads (id, name, phone, line_id, topic, message, source_page, consent_version, created_at) "
-                "VALUES (?,?,?,?,?,?,?,?,?)",
-                (lead_id, name, phone, line_id, topic, text, source, consent_version, db.iso(db.now())))
+                "INSERT INTO leads (id, name, phone, line_id, topic, message, source_page, reply_language, consent_version, "
+                "created_at) VALUES (?,?,?,?,?,?,?,?,?,?)",
+                (lead_id, name, phone, line_id, topic, text, source, reply_language, consent_version, db.iso(db.now())))
         finally:
             conn.close()
         notify("lead", lead_id)

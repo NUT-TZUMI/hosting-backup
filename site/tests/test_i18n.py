@@ -160,8 +160,10 @@ class I18n(unittest.TestCase):
         for lang in ("th", "en", "lo"):
             for key in wanted:
                 self.assertTrue(keys[lang].get(key, "").strip(), f"{lang}.{key}")
+        clinic_th = "คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร"   # round 7: Lao pages name the clinic in Thai, as on every LO page
+        self.assertIn(clinic_th, keys["lo"]["mode_clinic_telemedicine_where"])
         for key in wanted:
-            self.assertIsNone(THAI.search(keys["lo"][key]), f"lo.{key}")
+            self.assertIsNone(THAI.search(keys["lo"][key].replace(clinic_th, "")), f"lo.{key}")
             self.assertTrue(LAO.search(keys["lo"][key]), f"lo.{key}")
             self.assertIsNone(THAI.search(keys["en"][key]), f"en.{key}")
             for lang in ("th", "en", "lo"):

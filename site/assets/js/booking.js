@@ -31,6 +31,7 @@
 
   var today = new Date();
   dateInput.min = V.ymd(today);
+  dateInput.max = V.ymd(new Date(today.getFullYear(), today.getMonth(), today.getDate() + V.MAX_DAYS_AHEAD));  // round 7: 90 days, both modes
   dateInput.value = V.ymd(new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1));
 
   /* ---------- step markers (m-progress-steps) and step numbers ---------- */
@@ -48,13 +49,30 @@
     if (f.length && !f.tagName) { for (var i = 0; i < f.length; i++) if (f[i].checked) return true; return false; }
     return f.type === "checkbox" || f.type === "radio" ? f.checked : !!String(f.value || "").trim();
   }
+  /* round 7: when the route step is shown (referral), the progress bar shows it too, so its numbers match the headings */
+  var routeLi = null;
+  function syncRouteStep() {
+    if (!routeLi) {
+      routeLi = document.createElement("li");
+      routeLi.appendChild(document.createElement("b"));
+      routeLi.appendChild(document.createTextNode(T.t("line_mode")));
+    }
+    if (!stepMode.hidden && !routeLi.parentNode) steps.insertBefore(routeLi, steps.children[1] || null);
+    if (stepMode.hidden && routeLi.parentNode) steps.removeChild(routeLi);
+    Array.prototype.forEach.call(steps.children, function (li, i) {
+      var b = li.querySelector("b");
+      if (b) b.textContent = String(i + 1);
+    });
+  }
   function progress() {
     if (!steps) return;
+    syncRouteStep();
     var timeDone = apiMode ? filled("slot_start") : (filled("date") && filled("window"));
-    var serviceDone = filled("service_id") && (stepMode.hidden || filled("visit_mode"));
-    var done = [serviceDone, timeDone, filled("name") && filled("phone") && filled("consent_pdpa")];
+    var done = [filled("service_id")];
+    if (!stepMode.hidden) done.push(filled("visit_mode"));
+    done.push(timeDone, filled("name") && filled("phone") && filled("consent_pdpa"));
     var current = done.indexOf(false);
-    if (current < 0) current = 3;
+    if (current < 0) current = done.length;
     var items = steps.querySelectorAll("li");
     Array.prototype.forEach.call(items, function (li, i) {
       li.classList.toggle("is-done", i < current);
@@ -73,7 +91,14 @@
     var b = document.createElement("b");
     b.textContent = T.t(key) + ": ";
     r.appendChild(b);
-    r.appendChild(document.createTextNode(value));
+    /* round 7: the clinic's Thai name inside a Lao or English line is marked lang="th", as on the pages */
+    var NAME_TH = "คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร", at = value.indexOf(NAME_TH);
+    if (at < 0 || document.documentElement.lang === "th") { r.appendChild(document.createTextNode(value)); return r; }
+    r.appendChild(document.createTextNode(value.slice(0, at)));
+    var th = document.createElement("span");
+    th.lang = "th"; th.textContent = NAME_TH;
+    r.appendChild(th);
+    r.appendChild(document.createTextNode(value.slice(at + NAME_TH.length)));
     return r;
   }
   function routeDetails(m) {

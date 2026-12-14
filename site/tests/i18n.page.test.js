@@ -166,7 +166,11 @@ test("Lao booking: ?service=referral is pre-selected; note, routes and LINE mess
   assert.match(note, /^ເລືອກບໍລິການ: ສົ່ງຕໍ່ໂຮງໝໍກຸງເທບຂອນແກ່ນ/);
   const mode = d.getElementById("step-mode");
   assert.strictEqual(d.activeElement, mode);
-  const text = mode.textContent.replace(/\s+/g, " ");
+  const th = [...mode.querySelectorAll('[lang="th"]')].map((n) => n.textContent);
+  assert.deepStrictEqual(th, ["คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร"], "round 7: the clinic's Thai name, marked lang=th, as on the LO pages");
+  const copy = mode.cloneNode(true);
+  copy.querySelectorAll('[lang="th"]').forEach((n) => n.remove());
+  const text = copy.textContent.replace(/\s+/g, " ");
   assert.ok(LAO.test(text) && !THAI.test(text), text);
   const form = d.getElementById("booking-form");
   pick(window, d.querySelector('#mode-list input[value="hospital_in_person"]'));

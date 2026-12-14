@@ -20,7 +20,7 @@ Files:
 | `assets/css/base.css` | Reset, element defaults, `.container`, `.section`, `.grid` (4 to 12 columns), helpers, skip link. |
 | `assets/css/components.css` | Shared parts every page uses: icons, buttons (`.btn--line`, `.btn--on-navy`), phone pill, utility bar, header row, menu drawer, navy band and curve, language chips, cards, notices, emergency strip, forms, footer, floating LINE button. Works without motion.css and without JS. |
 | `assets/css/motion.css` | The animation library (34 `m-*` effects since T-219 round 4, see section 6). All off under `prefers-reduced-motion: reduce` and in print. |
-| `assets/css/home.css` | Sections of the home page and the 404 pages; loaded last so it can tune motion.css (loop counts, back-to-top position). |
+| `assets/css/home.css` | Sections of the home page and the 404 pages; loaded last so it can tune motion.css (back-to-top position). |
 | `assets/js/motion.js` | Runs the `m-*` entrances (IntersectionObserver), splits titles into words, ripple, back-to-top (no count-up since T-219 round 4). Loaded in `<head>` without `defer` so hidden-before-entrance states apply before first paint; if it is missing nothing is hidden. |
 | `assets/js/reviews.js` | T-217: previous / next buttons of the reviews row on the home pages (hidden without JS; no autoplay; jumps without smooth scroll under reduced motion). |
 | `assets/js/reveal.js` | Sticky logo row (`.site-header.is-stuck`), menu drawer (Escape / tap outside closes, Tab stays inside while open, closes past 1024 px), floating LINE hides over the LINE band and footer, `aria-current` on the phone action bar (the old `.reveal` fade was removed in T-219 round 4). |
@@ -391,8 +391,8 @@ Principles (the catalogue of 30 to 48 named animations is written by the motion 
    over 800 ms except the one-time curve draw.
 4. Only `transform` and `opacity` (plus SVG stroke-dashoffset for the curve). No layout-shifting animation, no scroll-jacking,
    no parallax on text, no 3D, no autoplay video.
-5. Idle loops (the floating LINE nudge, the open-now dot pulse): at most 2 on screen, at most 3 repeats, then still. Stop when
-   off screen.
+5. Idle motions that start by themselves: at most 2 on screen, and each ends within 5 s (duration x runs + delay, WCAG 2.2.2,
+   checked by `site/tests/test_motion_time.py`), then still. No `infinite` anywhere.
 6. `prefers-reduced-motion: reduce`: tokens drop to 0 ms (in `tokens.css`); the catalogue must also remove transforms so
    elements simply appear. Content never depends on motion.
 7. Slot names: `area-element-verb` in kebab case (e.g. `hero-title-pop`, `card-hover-wiggle`). `page-plan.md` names the slot
@@ -415,7 +415,7 @@ on these pages, `m-line-bubble`, which removed the LINE band's fake typing bubbl
 it is always there). 31 distinct classes from `motion.css` on the home pages (TH / EN / LO), the 404 pages and the shared header and footer
 (allowed: 30 to 48). Checked by `tests/test_home.py`. Every one is off under `prefers-reduced-motion: reduce` (motion.css block D,
 plus motion.js does not split titles, count, ripple or squish), and entrance states only hide content under `html.m-js`, which
-motion.js sets, so the page reads fully without JS. Idle loops are capped at 3 runs in `home.css`.
+motion.js sets, so the page reads fully without JS. Every motion that starts by itself ends within 5 s (T-219 round 7, WCAG 2.2.2), set in `motion.css`.
 
 | # | Class | Where it is used | Trigger |
 |---|---|---|---|
@@ -427,30 +427,30 @@ motion.js sets, so the page reads fully without JS. Idle loops are capped at 3 r
 | 6 | `m-photo-kenburns` | Hero team photo (T-212), visit card door photo | Scroll, once + hover |
 | 7 | `m-photo-reveal-mask` | Feature service card photo (reception), hospital photo in the referral band | Scroll, once |
 | 8 | `m-wave-hand` | Hand icon in the "patients from Laos" heading | Scroll, once + hover |
-| 9 | `m-float` | Mekong doodle in the Lao band; map icon on 404 | Loop, 3 runs |
-| 10 | `m-scroll-cue` | White chevron at the bottom of the navy hero stage, above the tile row (desktop) | Loop, 3 runs |
+| 9 | `m-float` | Mekong doodle in the Lao band; map icon on 404 | Once, 3.2 s |
+| 10 | `m-scroll-cue` | White chevron at the bottom of the navy hero stage, above the tile row (desktop) | Twice, 3.6 s |
 | 11 | `m-bounce-icon` | Service icons (consult, telemedicine, anti-ageing, fax claim, referral center, emergency), language tile, ambulance icon in the referral band, quiz row | Scroll, once + hover |
-| 12 | `m-heartbeat` | Health check-up icon | Loop, 3 runs |
+| 12 | `m-heartbeat` | Health check-up icon | 3 runs, 4.2 s |
 | 13 | `m-stethoscope-swing` | General care icon (feature card) | Scroll, once + hover |
 | 14 | `m-syringe-tap` | Vaccine icon | Scroll, once + hover |
 | 15 | `m-wiggle-hover` | Map tile icon, footer icon links (Facebook, LINE, Maps) | Hover / focus |
 | 16 | `m-hover-lift` | Quick tiles, service cards, quiz row | Hover / focus inside |
 | 17 | ~~`m-card-tilt`~~ | Removed in T-219 (LINE QR card is still) | - |
 | 18 | `m-underline-draw` | Header band links (sun-yellow bar), footer links | Hover / focus |
-| 19 | `m-arrow-nudge` | "นัดบริการนี้" arrows on service cards (T-212; was "ทัก LINE"), quiz row | Loop, 3 runs |
+| 19 | `m-arrow-nudge` | "นัดบริการนี้" arrows on service cards (T-212; was "ทัก LINE"), quiz row | Once, 3 s |
 | 20 | `m-shine` | "เปิดใน Google Maps", hospital website button, 404 home button | Hover / focus |
 | 21 | `m-jelly` | Review previous / next buttons (T-217), header phone pill, LINE buttons, emergency call button, floating LINE | Tap |
 | 22 | `m-ripple` | Hero LINE button, LINE band button, 404 LINE button | Tap |
 | 23 | `m-line-bubble` | T-219: only the LINE send buttons of the booking and contact pages (not counted here); the LINE band bubble is gone | Scroll, once + hover |
 | 24 | ~~`m-typing-dots`~~ | Removed in T-219 with the bubble (it suggested someone was typing) | - |
-| 25 | `m-phone-ring` | Phone icons: header pill, hero "Call" link (`--loop`, 3 runs), call tile, visit card, 404 | Scroll, once + hover |
+| 25 | `m-phone-ring` | Phone icons: header pill, hero "Call" link (`--loop`: once more after 1 s, 5 s in all), call tile, visit card, 404 | Scroll, once + hover |
 | 26 | `m-map-pin-drop` | Address pin in the visit card | Scroll, once |
 | 27 | `m-clock-tick` | Opening-hours clock in the visit card | Scroll, once + hover |
 | 28 | ~~`m-blink-dot`~~ | Removed in T-219 round 4: a blinking dot beside the hours read as "open now" at any hour. A still sun-coloured clock icon (`#i-clock`) sits beside "เปิดทุกวัน 08.00–20.00 น." instead | - |
 | 29 | `m-calendar-flip` | "นัดหมาย" tile icon | Scroll, once + hover |
 | 30 | `m-focus-glow` | Quick tiles (keyboard focus) | Focus |
 | 31 | ~~`m-count-up`~~ | Removed in T-219 round 4: counting "20 minutes" up from 0 showed wrong travel times mid-count (home visit card and the Savannakhet guides). The number is plain text | - |
-| 32 | `m-badge-pulse` | Hotline 1719 card in the referral band | Loop, 3 runs |
+| 32 | `m-badge-pulse` | Hotline 1719 card in the referral band | Once, 2.6 s |
 | 33 | `m-tooltip-pop` | Footer icon-only links | Hover / focus |
 | 34 | `m-sticker-peel` | 404 sticker (T-219: the QR card sticker is gone) | Scroll, once + hover |
 | 35 | `m-lang-switch-flip` | Wrapper of the language chips (ไทย / EN / ລາວ) | Load, once + hover |
@@ -820,6 +820,23 @@ Tests: `site/tests/test_polish.py`, quiz checks in `tests/test_quiz.py` and `sit
   one); `clinic-front.webp` removed. Meta descriptions are at most 155 characters (tested).
 - Code: the overridden first `.emergency-bar` block is gone; `motion.css` and `quiz.css` take every colour from `tokens.css`.
 - Staff CLI: `python -m api set-lead-status ID contacted|closed`; `list` hides closed leads (`list --all` shows everything).
+
+### T-219 round 7 (14 Dec 2026)
+
+- Label in name (WCAG 2.5.3): links and buttons with visible text carry no `aria-label`; extra words for screen readers
+  follow the visible text in a `.visually-hidden` span (header hotline and phone pill, brand link, floating LINE, hero
+  call / WhatsApp links, quiz LINE / WhatsApp). On phones the long words of the header links are clipped, not
+  `display: none`, so the name stays whole. Checked by `site/tests/test_contact_facts.py`.
+- Motion (WCAG 2.2.2): every animation ends within 5 s (float, arrow nudge, badge pulse and the hero ring play once, the
+  scroll cue twice, the heartbeat three times); `site/tests/test_motion_time.py` parses the CSS and fails on more.
+- Booking: on the referral path the progress bar gains a "route" step, so its numbers match the step headings
+  (1 service, 2 route, 3 day and time, 4 details, 5 send). The date picker allows today to 90 days ahead.
+- Contact: "language for our reply" (TH / EN / LO, page language first) goes into the LINE / WhatsApp text and, in API
+  mode, into `reply_language` (optional in `api/app.py`).
+- 404: `site/404.html` shows an English or Lao block when the missing address is under `/en/` or `/lo/`.
+- One wording per fact: "สายด่วนโรงพยาบาลกรุงเทพ 1719" / "Bangkok Hospital hotline 1719" / "ສາຍດ່ວນໂຮງໝໍກຸງເທບ 1719";
+  "ศูนย์รับส่งผู้ป่วยทั่วไป (Referral Center)" and its EN / LO forms; footer "ในเครือ" / "Member of" / "ໃນເຄືອ" BDMS.
+  Contact facts and where each came from: `docs/sources/facts.md`.
 
 ### T-217 (13 Dec 2026): patient impressions
 

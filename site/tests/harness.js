@@ -11,10 +11,11 @@ try { ({ JSDOM } = require(process.env.JSDOM_PATH || "jsdom")); } catch (e) { JS
 
 const SITE = path.resolve(__dirname, "..");
 
-/* options.html: optional function(html) -> html, e.g. to set <meta name="bkn-api-base"> for an API-mode test (T-209) */
+/* options.html: optional function(html) -> html, e.g. to set <meta name="bkn-api-base"> for an API-mode test (T-209).
+   options.url: the address the page is served at (the 404 page is served at any missing address, T-219 round 7). */
 function load(page, query, options) {
   const file = path.join(SITE, page);
-  const url = pathToFileURL(file).href + (query || "");
+  const url = (options && options.url) || pathToFileURL(file).href + (query || "");   // options.url: serve the file at another address (404)
   let html = fs.readFileSync(file, "utf8");
   if (options && typeof options.html === "function") html = options.html(html);
   const calls = [];

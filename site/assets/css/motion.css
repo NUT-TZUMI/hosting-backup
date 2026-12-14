@@ -8,7 +8,8 @@
 
    House rules kept here:
    - movement uses transform and opacity only (GPU friendly);
-   - one run lasts 150–700 ms; loops are only on small accents (icons, dots);
+   - one run lasts 150–700 ms; repeats are only on small accents (icons, dots), and every motion that
+     starts by itself ends within 5 s (duration x runs + delay; WCAG 2.2.2, site/tests/test_motion_time.py);
    - nothing flashes; no parallax on text;
    - every effect is off under prefers-reduced-motion: reduce and in print;
    - entrance effects hide content only after motion.js adds html.m-js,
@@ -213,10 +214,10 @@
   .m-wave-hand.is-in:not(.m-done), .m-wave-hand:hover, .m-host:hover .m-wave-hand { animation: m-wave 700ms ease-in-out; }
 
   /* 09 float (decor only, never text) */
-  .m-float { animation: m-float 3.2s ease-in-out 3; }
+  .m-float { animation: m-float 3.2s ease-in-out 1; }
 
   /* 10 scroll-cue */
-  .m-scroll-cue { animation: m-scroll-cue 1.8s var(--m-ease) 3; }
+  .m-scroll-cue { animation: m-scroll-cue 1.8s var(--m-ease) 2; }
 
   /* 11 bounce-icon */
   .m-bounce-icon { transform-origin: 50% 100%; }
@@ -245,7 +246,7 @@
   .m-underline-draw::after { transition: transform 300ms var(--m-ease); }
 
   /* 19 arrow-nudge (on .link-arrow-style ::after arrows or a child .m-arrow) */
-  .m-arrow-nudge::after, .m-arrow-nudge .m-arrow { animation: m-nudge 3s var(--m-ease) 3; }
+  .m-arrow-nudge::after, .m-arrow-nudge .m-arrow { animation: m-nudge 3s var(--m-ease) 1; }
   .m-arrow-nudge:hover::after, .m-arrow-nudge:hover .m-arrow { animation: none; }
 
   /* 20 shine */
@@ -262,9 +263,9 @@
   .m-line-bubble.is-in:not(.m-done) { animation: m-bubble-in 550ms var(--m-back) backwards; }
   .m-line-bubble.m-done:hover, .m-host:hover .m-line-bubble.m-done { animation: m-bubble-bob 450ms var(--m-ease); }
 
-  /* 25 phone-ring (+ .m-phone-ring--loop rings again every 4 s) */
+  /* 25 phone-ring (+ .m-phone-ring--loop rings once more after 1 s) */
   .m-phone-ring.is-in:not(.m-done), .m-phone-ring:is(:hover, :focus-visible), .m-host:hover .m-phone-ring { animation: m-ring 650ms ease-in-out; }
-  .m-phone-ring.m-phone-ring--loop { animation: m-ring-loop 4s ease-in-out 1s 3; }
+  .m-phone-ring.m-phone-ring--loop { animation: m-ring-loop 4s ease-in-out 1s 1; }
 
   /* 26 map-pin-drop */
   html.m-js .m-map-pin-drop:not(.is-in) > *, html.m-js .m-map-pin-drop:not(.is-in)::after { opacity: 0; }
@@ -293,7 +294,7 @@
   }
 
   /* 38 badge-pulse */
-  .m-badge-pulse { animation: m-swell 2.6s ease-in-out 3; }
+  .m-badge-pulse { animation: m-swell 2.6s ease-in-out 1; }
 
   /* 39 tooltip-pop */
   .m-tooltip-pop:is(:hover, :focus-visible, :focus-within)::after { animation: m-tip-pop 260ms var(--m-back); }

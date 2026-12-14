@@ -231,6 +231,26 @@ class ApiTest(unittest.TestCase):
             self.assertEqual((st, body["error"]["field"]), (400, field), extra)
             self.check("/leads", "post", 400, body)
 
+    def test_lead_reply_language(self):
+        """T-219 round 7: optional reply_language th / en / lo is stored for staff; anything else is refused."""
+        base = dict(name=SECRET_NAME, phone=SECRET_PHONE, topic="other", consent_pdpa=True,
+                    consent_version="privacy-bkn-2026-12-13b")
+        ids = {}
+        for lang in ("th", "en", "lo", None):
+            body = dict(base) if lang is None else dict(base, reply_language=lang)
+            st, out, _ = self.call("POST", "/api/v1/leads", body)
+            self.assertEqual(st, 201, lang)
+            self.assertEqual(list(out), ["id"])                     # never echoed back
+            ids[out["id"]] = lang
+        for bad in ("zh", "TH", "", 1, ["th"], "th\n"):
+            st, out, _ = self.call("POST", "/api/v1/leads", dict(base, reply_language=bad))
+            self.assertEqual((st, out["error"]["field"]), (400, "reply_language"), bad)
+            self.check("/leads", "post", 400, out)
+        conn = db.connect(self.settings.db_path)
+        stored = dict(conn.execute("SELECT id, reply_language FROM leads").fetchall())
+        conn.close()
+        self.assertEqual(stored, ids)
+
     # ---------- cross-cutting ----------
     def test_rate_limit(self):
         app = App(Settings(db_path=self.settings.db_path, rate_limit=2, rate_window=60))
@@ -362,7 +382,7 @@ class ApiTest(unittest.TestCase):
         with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
             run("set-lead-status", "L-SYNTH001", "deleted")      # only contacted | closed
         listed = run("list")
-        self.assertIn("LEAD | L-SYNTH001 | new | other | SYNTHETIC-ONE", listed)
+        self.assertIn("LEAD | L-SYNTH001 | new | other | SYNTHETIC-ONE | +856 20 5555 0000 | - | - | - | ", listed)  # line_id, reply_language, message
         self.assertIn("LEAD | L-SYNTH002 | contacted | other | SYNTHETIC-TWO", listed)
         self.assertNotIn("SYNTHETIC-THREE", listed)
         everything = run("list", "--all")

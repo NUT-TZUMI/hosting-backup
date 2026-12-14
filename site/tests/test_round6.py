@@ -84,7 +84,7 @@ class Wording(unittest.TestCase):
         for path in pages():
             html = read(path)
             self.assertNotRegex(html, r"แอดไลน์|ແອດ LINE|Add LINE @|เพิ่มเพื่อน @bknmuk", msg=str(path))
-        self.assertIn("Add @bknmuk on LINE</a>", read(QUIZ / "en/index.html"))
+        self.assertIn('Add @bknmuk on LINE<span class="visually-hidden"> (opens in a new window)</span></a>', read(QUIZ / "en/index.html"))
         self.assertIn("Add @bknmuk on LINE</a>", read(SITE / "en/404.html"))
         self.assertIn("เพิ่มเพื่อน LINE @bknmuk</a>", read(SITE / "index.html"))
         self.assertIn("เพิ่มเพื่อน LINE @bknmuk</a>", read(SITE / "404.html"))

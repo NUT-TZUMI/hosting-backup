@@ -49,3 +49,25 @@ Recorded on 14 Dec 2026 (T-219 round 6).
 | Item on the site | Source | What the source says |
 |---|---|---|
 | The 8 questions and the scoring rules (which answers give the "blood", "FIT positive", "medium", "age 45+" and "low" results) | The clinic owner's own questionnaire page, added to this repository by the owner on 9 Dec 2026 (commit 0d1713b, "Add colorectal risk quiz backup"); `README.md` calls it the public backup copy of the clinic's quiz | No outside source (guideline or paper) for the criteria is recorded in the repository. The rules are kept exactly as the owner's page had them: `riskLevel()` in `colorectal-risk-quiz/assets/js/quiz.js`, pinned by its sha256 in `tests/test_quiz.py` (checked against the original rules for all 256 answer patterns). Any change needs the clinic doctor's sign-off. |
+
+## Contact facts (every page, TH / EN / LO)
+
+Recorded on 14 Dec 2026 (T-219 round 7). Each value is written the same way on every page; `site/tests/test_contact_facts.py`
+fails if a page shows one of these values (or any `tel:` number) that this table does not hold. "Owner-supplied" means the
+site owner (the clinic's doctor) gave it; no public page was found for it.
+
+| Fact | Value on the pages | Where it came from |
+|---|---|---|
+| Opening hours | เปิดทุกวัน 08.00–20.00 น. / Open every day, 08:00–20:00 / ເປີດທຸກມື້ 08:00–20:00 ໂມງ | https://www.bangkokhospital.com/th/khonkaen/content/1732869908-bkn (updated 11 Jun 2568); also on the owner's quiz page, commit 0d1713b (9 Dec 2026) |
+| Clinic phone, also WhatsApp | 096-293-2888 / +66 96 293 2888 (`tel:0962932888`, `tel:+66962932888`, `https://wa.me/66962932888`) | same hospital page; the owner's quiz page, commit 0d1713b. WhatsApp on the same number: owner request, T-218 (commit 90bba98) |
+| Bangkok Hospital hotline | สายด่วนโรงพยาบาลกรุงเทพ 1719 / Bangkok Hospital hotline 1719 / ສາຍດ່ວນໂຮງໝໍກຸງເທບ 1719 (`tel:1719`) | the hospital page above (docs/handoff/T-208.md); on the pages since commit 77e014b (T-209); one wording since T-219 round 7 |
+| Emergency number | 1669 (`tel:1669`) | Thailand's national emergency medical number (docs/handoff/T-208.md); since commit 93d1cc3 (T-201) |
+| Clinic address | 35 ถนนพิทักษ์พนมเขต ต.เมืองมุกดาหาร อ.เมืองมุกดาหาร จ.มุกดาหาร 49000 / 35 Phithak Phanom Khet Road, Mueang Mukdahan, Mukdahan 49000, Thailand | owner-supplied (the owner's clinic knowledge base, docs/handoff/T-208.md), first in commit db7f58b (T-202); the Savannakhet guide lists it as confirmed by the clinic on 9 Dec 2026 |
+| Map link | https://maps.app.goo.gl/CEeWfKvtxEbkavT38 | owner-supplied (same knowledge base), commit da79242 (T-208) |
+| Lao-speaking staff | มีเจ้าหน้าที่พูดภาษาลาวได้ / Lao-speaking staff / ເວົ້າພາສາລາວໄດ້ | owner-supplied (same knowledge base), commit da79242 (T-208); confirmed by the clinic on 9 Dec 2026 (Savannakhet guide) |
+| Time from the bridge | ประมาณ 20 นาที / about 20 minutes / ປະມານ 20 ນາທີ (from the Second Thai–Lao Friendship Bridge) | owner-supplied (same knowledge base), commit da79242 (T-208); confirmed by the clinic on 9 Dec 2026 |
+| Payment methods | เงินสด (เงินบาท) โอนธนาคารไทย บัตรเครดิต หรือสแกน QR Code / cash (Thai baht), transfer from a Thai bank account, credit card, QR code / ເງິນສົດ (ເງິນບາດ), ໂອນຜ່ານທະນາຄານໄທ, ບັດເຄຣດິດ ຫຼື ສະແກນ QR Code | owner-supplied (same knowledge base), commit da79242 (T-208); confirmed by the clinic on 9 Dec 2026 |
+| Hospital address (data controller) | บริษัท โรงพยาบาลกรุงเทพขอนแก่น จำกัด เลขที่ 888 หมู่ 16 ถนนมะลิวัลย์ ตำบลในเมือง อำเภอเมือง จังหวัดขอนแก่น 40000 | https://www.bangkokhospital.com/th/khonkaen/page/privacy-policy-bkn, commit da79242 (T-208) |
+| Data Protection Officer (DPO) | 043-042-873 (`tel:043042873`, `tel:+6643042873`) | the same privacy policy page, commit da79242 (T-208) |
+| Immigration checkpoint (Savannakhet guide only) | +66 42 674 043 (`tel:+6642674043`), hotline 1178 (`tel:1178`) | https://mukdahan.immigration.go.th/contact.php and https://mukdahan.immigration.go.th/muk_sev.php, commit fcd42bd (T-216) |
+| Referral center wording | ศูนย์รับส่งผู้ป่วยทั่วไป (Referral Center) / general patient referral center (Referral Center) / ສູນຮັບສົ່ງຄົນເຈັບທົ່ວໄປ (Referral Center) | https://www.bangkokhospital.com/th/khonkaen/content/1732869908-bkn says "ศูนย์รับส่งผู้ป่วยทั่วไป (Referral Center)"; on the pages since commit da79242 (T-208); one wording since T-219 round 7 |

@@ -25,6 +25,7 @@
       phone: form.elements.phone.value,
       line_id: form.elements.line_id.value,
       topic: form.elements.topic.value,
+      reply_language: form.elements.reply_language ? form.elements.reply_language.value : "",
       consent_pdpa: form.elements.consent_pdpa.checked
     }, location.pathname);
   }

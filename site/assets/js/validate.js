@@ -28,6 +28,8 @@
   var ROUTED_SERVICES = ["referral"];
   /* time windows inside opening hours 08.00–20.00: [start hour, end hour] */
   var WINDOWS = { morning: [8, 12], afternoon: [12, 16], evening: [16, 20] };
+  /* T-219 round 7: the date picker and the LINE hand-off accept days up to 90 days ahead (both modes) */
+  var MAX_DAYS_AHEAD = 90;
 
   var MESSAGES = {
     name_required: "กรุณากรอกชื่อ",
@@ -38,6 +40,7 @@
     topic_required: "กรุณาเลือกเรื่องที่ต้องการติดต่อ",
     date_required: "กรุณาเลือกวันที่",
     date_past: "วันที่ผ่านไปแล้ว กรุณาเลือกวันนี้หรือวันถัดไป",
+    date_too_far: "กรุณาเลือกวันภายใน 90 วันนับจากวันนี้",
     window_required: "กรุณาเลือกช่วงเวลา",
     window_past: "ช่วงเวลานี้ของวันนี้ผ่านไปแล้ว กรุณาเลือกช่วงอื่นหรือวันอื่น",
     consent_required: "กรุณาติ๊กยินยอมก่อนส่ง",
@@ -91,6 +94,12 @@
     if (TOPICS.indexOf(topic) < 0) errors.topic = "topic_required";
     payload.topic = API_TOPICS.indexOf(topic) >= 0 ? topic : "other";
     if (sourcePath) payload.source_page = String(sourcePath).split(/[?#]/)[0];
+    /* T-219 round 7: language for the clinic's reply (optional in POST /leads, api/app.py REPLY_LANGS) */
+    var reply = clean(input.reply_language);
+    if (reply) {
+      if (LANGS.indexOf(reply) < 0) errors.reply_language = "language_invalid";
+      else payload.reply_language = reply;
+    }
     checkConsent(input.consent_pdpa, errors);
     payload.consent_pdpa = true;
     payload.consent_version = CONSENT_VERSION;
@@ -134,8 +143,10 @@
   function handoff(input, now) {
     var errors = {};
     var payload = {};
-    var today = ymd(now || new Date());
-    var hour = (now || new Date()).getHours();
+    var base = now || new Date();
+    var today = ymd(base);
+    var last = ymd(new Date(base.getFullYear(), base.getMonth(), base.getDate() + MAX_DAYS_AHEAD));
+    var hour = base.getHours();
     var service = clean(input.service);
     if (SERVICES.indexOf(service) < 0) errors.service_id = "service_required";   // same box as API mode
     else payload.service = service;
@@ -147,6 +158,7 @@
     var date = clean(input.date);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) errors.date = "date_required";
     else if (date < today) errors.date = "date_past";
+    else if (date > last) errors.date = "date_too_far";
     else payload.date = date;
     var win = clean(input.window);
     if (!WINDOWS[win]) errors.window = "window_required";
@@ -177,7 +189,7 @@
 
   return {
     PHONE: PHONE, LANGS: LANGS, TOPICS: TOPICS, API_TOPICS: API_TOPICS, VISIT_MODES: VISIT_MODES,
-    SERVICES: SERVICES, ROUTED_SERVICES: ROUTED_SERVICES, WINDOWS: WINDOWS, CONSENT_VERSION: CONSENT_VERSION,
+    SERVICES: SERVICES, ROUTED_SERVICES: ROUTED_SERVICES, WINDOWS: WINDOWS, MAX_DAYS_AHEAD: MAX_DAYS_AHEAD, CONSENT_VERSION: CONSENT_VERSION,
     serviceFromQuery: serviceFromQuery, normalizePhone: normalizePhone, ymd: ymd, handoff: handoff, lead: lead, booking: booking, message: message
   };
 });

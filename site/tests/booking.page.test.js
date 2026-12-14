@@ -344,7 +344,11 @@ test("referral: both routes side by side (where, travel, what happens), no price
   assert.strictEqual(out.prevented, true, "LINE does not open without a route");
   assert.match(mode.querySelector(".field__error").textContent, /เลือกวิธีพบแพทย์/);
   assert.ok(mode.classList.contains("field--invalid"));
-  assert.ok(!d.querySelectorAll("#booking-steps li")[0].classList.contains("is-done"), "step 1 is not done without a route");
+  const bar = [...d.querySelectorAll("#booking-steps li")];
+  assert.strictEqual(bar.length, 5, "round 7: the route step is in the progress bar too");
+  assert.ok(bar[0].classList.contains("is-done"), "service chosen");
+  assert.strictEqual(bar[1].getAttribute("aria-current"), "step", "the route is the step still open");
+  assert.match(bar[1].textContent, /^2วิธีพบแพทย์$/);
   window.close();
 });
 
@@ -432,4 +436,46 @@ test("API mode: a routed service shows the comparison; a route the API does not 
   assert.ok(off.querySelector('a[href="https://line.me/R/ti/p/@bknmuk"]'));
   assert.ok(off.querySelector('a[href="../contact/?topic=referral"]'));
   one.window.close();
+});
+
+test("round 7: progress bar numbers match the step headings, with and without the route step", { skip }, async () => {
+  for (const [q, n] of [["?service=referral", 5], ["?service=vaccine", 4], ["", 4]]) {
+    const { document: d, window } = await H.load("booking/index.html", q);
+    const bar = [...d.querySelectorAll("#booking-steps li")].map((li) => li.querySelector("b").textContent + " " + li.textContent.slice(li.querySelector("b").textContent.length));
+    assert.strictEqual(bar.length, n, q);
+    const headings = [...d.querySelectorAll("#booking-form > fieldset")].filter((fs) => !fs.hidden).map((fs) => fs.querySelector("legend .step-num").textContent);
+    assert.deepStrictEqual(headings, Array.from({ length: n - 1 }, (_, i) => String(i + 1)), q);
+    assert.deepStrictEqual(bar.map((t) => t.split(" ")[0]), Array.from({ length: n }, (_, i) => String(i + 1)), q);
+    if (n === 5) assert.strictEqual(bar[1], "2 วิธีพบแพทย์");
+    window.close();
+  }
+  for (const [page, label] of [["en/booking/index.html", "How to see the doctor"], ["lo/booking/index.html", "ວິທີພົບທ່ານໝໍ"]]) {
+    const { document: d, window } = await H.load(page, "?service=referral");
+    const li = d.querySelectorAll("#booking-steps li")[1];
+    assert.strictEqual(li.textContent, "2" + label, page);
+    assert.strictEqual(d.querySelectorAll("#booking-steps li")[2].querySelector("b").textContent, "3");
+    window.close();
+  }
+  const { document: d, window } = await H.load("booking/index.html", "?service=referral");
+  d.querySelector('input[value="vaccine"]').click();            // the route step goes away again
+  assert.strictEqual(d.querySelectorAll("#booking-steps li").length, 4);
+  window.close();
+});
+
+test("round 7: date picker allows today to 90 days ahead; the LINE hand-off refuses a later day", { skip }, async () => {
+  const { document: d, window } = await H.load("booking/index.html");
+  const input = d.getElementById("booking-date");
+  const now = new window.Date();
+  const ymd = (x) => x.getFullYear() + "-" + String(x.getMonth() + 1).padStart(2, "0") + "-" + String(x.getDate()).padStart(2, "0");
+  assert.strictEqual(input.min, ymd(now));
+  assert.strictEqual(input.max, ymd(new window.Date(now.getFullYear(), now.getMonth(), now.getDate() + 90)));
+  const V = window.BKNValidate;
+  const base = { service: "general", window: "morning", name: "SYNTHETIC", phone: "0812345678", consent_pdpa: true };
+  const fixed = new Date(2026, 11, 14, 9, 0);
+  assert.strictEqual(V.handoff(Object.assign({ date: "2027-03-14" }, base), fixed).errors.date, undefined, "day 90 is fine");
+  assert.strictEqual(V.handoff(Object.assign({ date: "2027-03-15" }, base), fixed).errors.date, "date_too_far", "day 91 is refused");
+  window.close();
+  const api = await H.load("booking/index.html", "?mock=1");
+  assert.ok(api.document.getElementById("booking-date").max, "API mode has the same limit");
+  api.window.close();
 });

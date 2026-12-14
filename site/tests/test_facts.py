@@ -7,6 +7,7 @@ SITE = ROOT / "site"
 FACTS = (ROOT / "docs/sources/facts.md").read_text(encoding="utf-8")
 HOSPITAL_PART, CLINIC_PART = FACTS.split("## Clinic services", 1)
 CLINIC_PART, QUIZ_PART = CLINIC_PART.split("\n## Colorectal cancer risk questionnaire", 1)
+QUIZ_PART = QUIZ_PART.split("\n## Contact facts", 1)[0]   # T-219 round 7: contact facts follow (test_contact_facts.py)
 HOMES = ("site/index.html", "site/en/index.html", "site/lo/index.html")
 
 

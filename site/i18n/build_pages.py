@@ -310,7 +310,7 @@ def build(page: str, lang: str) -> str:
     main = re.sub(r'(href|src)="\.\./assets/', r'\1="../../assets/', main)   # T-218: icons in the page body (WhatsApp button)
     scripts = "\n".join(re.findall(r"  <script src=[^>]*></script>", src.split("</main>", 1)[-1])).replace('src="../assets/', 'src="../../assets/')
     if lang in LANG_OPTIONS:
-        main = re.sub(r'(<select class="select[^"]*" id="bk-lang"[^>]*>).*?(\s*</select>)',
+        main = re.sub(r'(<select class="select[^"]*" id="(?:bk|lead)-lang"[^>]*>).*?(\s*</select>)',
                       lambda m: m.group(1) + "".join("\n                " + o for o in LANG_OPTIONS[lang]) + m.group(2), main, flags=re.S)
     head = translate(head, lang)
     # T-219 round 4: Open Graph. og:title and og:description were translated with the <title> and the description above.

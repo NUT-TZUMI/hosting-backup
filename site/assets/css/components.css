@@ -219,12 +219,15 @@ html[lang="en"] .header-band .m-underline-draw::after { left: var(--space-3); ri
 .utility-bar .lang-switch a[aria-current="page"] { color: var(--c-navy-900); background: var(--c-white); }
 
 @media (max-width: 639px) {
-  .site-header__actions .btn__label-long { display: none; }
+  /* T-219 round 7: the long words leave the screen but stay in the link's name (same clip as .visually-hidden) */
+  .site-header__actions .btn__label-long, .utility-bar__hours-long {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
   .brand__name { font-size: 1rem; line-height: 1.25; }
   .brand__logo { height: 34px; }
   .brand__rule { height: 28px; }
   .phone-pill { padding: 0 .95rem; }
-  .utility-bar__hours-long { display: none; }
   .emergency-bar__more { display: none; }
 }
 @media (max-width: 479px) {

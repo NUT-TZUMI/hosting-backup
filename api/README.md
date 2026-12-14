@@ -78,6 +78,11 @@ Services are added in code for now (`db.add_service`); real services and opening
   sends those four as `other` (`site/assets/js/validate.js`, `API_TOPICS`), so staff see "other" and must ask what it was
   about. This stays until the contract adds the four topics; then add them to `API_TOPICS` and to the API's topic list.
 
+- Reply language (T-219 round 7): POST `/leads` takes an optional `reply_language` (`th`, `en` or `lo`), chosen on the
+  contact page like booking's `preferred_language`. Anything else is 400 `validation_error` with field `reply_language`.
+  It is stored in `leads.reply_language` (migration `002_lead_reply_language.sql`) and shown in `python -m api list`.
+  `docs/openapi.yaml` does not list it yet (LeadRequest allows extra fields): the contract owner adds it there.
+
 ## Before it goes online (owner decisions)
 Q-03 where it runs · Q-04 real services and hours · Q-05 where staff get new bookings · Q-06 how long data is kept.
 Use a production WSGI service behind managed HTTPS. The built-in server is for local testing only.

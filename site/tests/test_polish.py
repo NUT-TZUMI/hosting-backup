@@ -201,7 +201,7 @@ class HomeFacts(unittest.TestCase):
             self.assertIn('href="https://wa.me/66962932888"', line, msg=lang)
             hero = html[html.index('<section class="hero'):html.index("</section>", html.index('<section class="hero'))]
             self.assertEqual(hero.count('class="link-phone'), 2, msg=lang)
-        self.assertIn(">Call</a>", read(HOMES["en"]))
+        self.assertIn('>Call<span class="visually-hidden"> +66 96 293 2888</span></a>', read(HOMES["en"]))   # round 7: name starts with "Call"
         css = read(SITE / "assets/css/home.css")
         self.assertRegex(css, r"\.hero__contact \.link-phone \{[^}]*min-height: var\(--tap\)")
 
@@ -413,9 +413,11 @@ class RoundFour(unittest.TestCase):
             if '<footer class="site-footer">' not in html or "design-system" in path.parts:
                 continue
             footer = re.search(r'<footer class="site-footer">.*?</footer>', html, re.S).group(0)
-            self.assertEqual(footer.count("Member of"), 1, msg=path)
-            self.assertEqual(footer.count('href="https://www.facebook.com/profile.php?id=61561921286725"'), 1, msg=path)
             lang = re.search(r'<html lang="(\w+)"', html).group(1)
+            member = {"th": "ในเครือ <img", "en": "Member of <img", "lo": "ໃນເຄືອ <img"}[lang]   # round 7: TH / LO translated
+            self.assertEqual(footer.count(member), 1, msg=path)
+            self.assertNotIn("Member of", footer.replace("Member of <img", "") if lang == "en" else footer, msg=path)
+            self.assertEqual(footer.count('href="https://www.facebook.com/profile.php?id=61561921286725"'), 1, msg=path)
             footers.setdefault(lang, set()).add(re.sub(r'(href|src)="(\.\./)+', r'\1="', footer))
         for lang, variants in footers.items():
             self.assertEqual(len(variants), 1, msg=f"{lang}: every page has the same footer")

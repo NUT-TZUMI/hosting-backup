@@ -59,6 +59,7 @@
       add("line_name", chosen(form, "name"));
       add("line_phone", chosen(form, "phone"));
       add("line_id", chosen(form, "line_id"));
+      add("line_lang", chosen(form, "reply_language"));    // T-219 round 7: the language for the reply
     }
     return rows.join("\n");
   }

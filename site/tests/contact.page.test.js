@@ -71,7 +71,8 @@ test("default: LINE message carries topic, name, phone and LINE ID only; honest 
     "เรื่อง: แฟกซ์เคลมประกัน",
     "ชื่อ: ทดสอบ",
     "โทร: 096-293-2888",
-    "LINE ID: test-line"
+    "LINE ID: test-line",
+    "ภาษาที่สะดวก: ไทย"
   ]);
   const note = d.getElementById("line-note");
   assert.strictEqual(note.hidden, false);
@@ -106,7 +107,8 @@ test("API: valid form is sent; topics outside the contract go as 'other'", { ski
   H.submit(f);
   await H.until(() => !d.getElementById("lead-done").hidden);
   assert.strictEqual(f.hidden, true);
-  assert.deepStrictEqual(Object.keys(sent).sort(), ["consent_pdpa", "consent_version", "name", "phone", "source_page", "topic"]);
+  assert.deepStrictEqual(Object.keys(sent).sort(), ["consent_pdpa", "consent_version", "name", "phone", "reply_language", "source_page", "topic"]);
+  assert.strictEqual(sent.reply_language, "th");      // round 7: optional in api/app.py (REPLY_LANGS)
   assert.strictEqual(sent.topic, "other");
   assert.strictEqual(sent.phone, "0962932888");
   assert.ok(!sent.source_page.includes("?"));
@@ -135,5 +137,28 @@ test("API: 429: try-again notice and the button pauses", { skip }, async () => {
   const btn = f.querySelector('button[type="submit"]');
   assert.strictEqual(btn.disabled, true);
   assert.match(btn.textContent, /วินาที/);
+  window.close();
+});
+
+test("round 7: reply language on the contact page: page language first, in the LINE message and the API payload", { skip }, async () => {
+  for (const [page, lang, row] of [["en/contact/index.html", "en", "Language: English"], ["lo/contact/index.html", "lo", "ພາສາທີ່ສະດວກ: ລາວ"]]) {
+    const { document: d, window } = await H.load(page);
+    const f = d.getElementById("lead-form");
+    assert.strictEqual(f.elements.reply_language.value, lang, page);
+    assert.deepStrictEqual([...f.elements.reply_language.options].map((o) => o.value).sort(), ["en", "lo", "th"]);
+    fill(d, { topic: "booking", name: "SYNTHETIC", phone: "0812345678", consent_pdpa: true });
+    const out = pressLine(window, d.getElementById("line-main"));
+    assert.ok(decodeURIComponent(out.href.split("?")[1]).split("\n").includes(row), out.href);
+    window.close();
+  }
+  const { document: d, window } = await H.load("contact/index.html", "?mock=1");
+  const f = fill(d, { name: "SYNTHETIC", phone: "0812345678", topic: "booking", consent_pdpa: true });
+  f.elements.reply_language.value = "lo";
+  let sent = null;
+  const orig = window.BKNApi.createLead;
+  window.BKNApi.createLead = (p) => { sent = p; return orig(p); };
+  H.submit(f);
+  await H.until(() => !d.getElementById("lead-done").hidden);
+  assert.strictEqual(sent.reply_language, "lo");
   window.close();
 });

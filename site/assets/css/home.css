@@ -1,7 +1,7 @@
 /* ==========================================================================
    home.css — sections of the home page (TH / EN / LO) and the 404 pages. T-209.
    Load order: tokens, base, components, motion, home (this file last, so it can
-   tune motion.css: loop counts, the back-to-top position, photo crops).
+   tune motion.css: the back-to-top position, photo crops).
    Spec: site/DESIGN.md. Rhythm (T-212): navy band + navy hero stage (one stage) -> tiles -> sky -> photo
    -> navy -> white -> sky -> white -> footer.
    T-217: the white reviews section sits between the services sky and the photo band (sky -> white -> photo). Never two sky or two navy sections in a row.
@@ -12,11 +12,7 @@
 @media (max-width: 1023px) {
   .has-emergency-bar .m-back-to-top-hop { bottom: calc(var(--mbar-h) + var(--float-offset) + env(safe-area-inset-bottom)); }
 }
-/* idle loops play at most 3 times, then rest (DESIGN.md 6.5) */
-@media screen and (prefers-reduced-motion: no-preference) {
-  .m-heartbeat, .m-float, .m-scroll-cue, .m-badge-pulse, .m-phone-ring.m-phone-ring--loop,
-  .m-arrow-nudge .m-arrow, .m-arrow-nudge::after { animation-iteration-count: 3; }
-}
+/* idle motions are set in motion.css: each stops within 5 s (WCAG 2.2.2, DESIGN.md 6.5); no loop count is raised here */
 
 /* ---------- Shared bits ---------- */
 .section-head { max-width: 46rem; margin-bottom: var(--space-7); }

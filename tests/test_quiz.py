@@ -145,7 +145,7 @@ class Quiz(unittest.TestCase):
             wa = [h for h in hrefs if "wa.me" in h or h.lower().startswith(("whatsapp:", "https://api.whatsapp"))]
             self.assertEqual(len(wa), len(line), path)
             self.assertEqual(set(wa), {"https://wa.me/66962932888"}, path)
-            self.assertIn(labels[lang] + "</a>", html)
+            self.assertIn(labels[lang] + '<span class="visually-hidden">', html)   # round 7: name starts with the visible text
             self.assertIn("#i-whatsapp", html)
             self.assertEqual(re.findall(r"wa\.me/[^\s\"'<]*", html), ["wa.me/66962932888"] * len(wa))
 

@@ -182,7 +182,7 @@ def main(argv=None):
         for r in conn.execute("SELECT reference, status, service_id, slot_start, visit_mode, name, phone, "
                               f"preferred_language, note FROM bookings {bookings}ORDER BY slot_start"):
             print("BOOKING", *[shown(v) for v in r], sep=" | ")
-        for r in conn.execute("SELECT id, status, topic, name, phone, line_id, message, created_at FROM leads "
+        for r in conn.execute("SELECT id, status, topic, name, phone, line_id, reply_language, message, created_at FROM leads "
                               f"{leads}ORDER BY created_at"):
             print("LEAD", *[shown(v) for v in r], sep=" | ")
     elif args.cmd == "set-status":
