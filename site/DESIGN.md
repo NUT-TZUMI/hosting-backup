@@ -898,6 +898,7 @@ application, as built, in Thai (and the EN / LO pages if they are to be publishe
 | Patient impressions (T-217) | home pages, section `#reviews` | 5 real Google Maps reviews quoted as written, rating 5.0 from 12 reviews with the date read (13 ธ.ค. 2569) and a link; no images (หมวด ก ข้อ 23), exact count with source (หมวด ร ข้อ 19); one-person-view note. Source file `docs/sources/reviews.md`. |
 | Savannakhet travel guide | `site/savannakhet/` (TH / EN / LO) | Facts and official sources listed on the page. |
 | Booking, contact, privacy pages | `site/booking/`, `site/contact/`, `site/privacy/` | No prices or promotions. |
+| Colorectal risk questionnaire | `colorectal-risk-quiz/` (TH / EN / LO) | Scoring as on the original page (sha256 pinned in `tests/test_quiz.py`); results stay on the device; needs the clinic doctor's sign-off. |
 
 If the office asks for changes, change the Thai page first, then EN / LO, and update this table.
 
