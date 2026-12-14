@@ -134,3 +134,9 @@ test("name: letters, spaces and . ' - only, at most 5 words and 60 characters (r
     assert.ok("name" in V.handoff(Object.assign({}, okHandoff, { name }), NOW).errors, name);
   }
 });
+
+test("name: a pasted no-break or zero-width space does not make a real name fail", () => {
+  for (const name of ["สมชาย\u00a0ใจดี", "สม\u200bชาย ใจดี", "\ufeffJohn Smith"]) {
+    assert.ok(!("name" in V.lead(Object.assign({}, okLead, { name })).errors), name);
+  }
+});

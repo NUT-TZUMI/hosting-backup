@@ -42,12 +42,12 @@
 | T-216 | Savannakhet patient guide with maps, verified travel checklist and Lao-speaking callback | claude | done | claude | 2026-12-13 16:40 | T-207 | https://github.com/NUT-TZUMI/hosting-backup/pull/24 (merged, CI passed) |
 | T-217 | Patient impressions section (real public reviews only, service-only, initials, no photos; Thai medical-ad rules checked first) TH/EN/LO | claude | done | claude | 2026-12-13 16:40 | T-212 | https://github.com/NUT-TZUMI/hosting-backup/pull/24 (merged, CI passed) |
 | T-218 | WhatsApp button (+66 96 293 2888, wa.me) beside every LINE @bknmuk button TH/EN/LO, prefilled text | claude | done | claude | 2026-12-13 16:40 | T-213 | https://github.com/NUT-TZUMI/hosting-backup/pull/24 (merged, CI passed) |
-| T-219 | Polish to a 10/10 harsh review; static-only site (forms open LINE OA / WhatsApp); offline hand-off zip for hospital IT | claude | review | claude | 2026-12-14 03:05 | T-212..T-218 | PR #27; fixed scoring rubric in `docs/review/RUBRIC.md`; hand-off built by `tools/handoff.py` |
+| T-219 | Polish to a 10/10 harsh review; static-only site (forms open LINE OA / WhatsApp); offline hand-off zip for hospital IT | claude | done | claude | 2026-12-14 | T-212..T-218 | PR #27, round 36 scored 10/10; fixed scoring rubric in `docs/review/RUBRIC.md`; hand-off built by `tools/handoff.py` |
 | T-220 | Homepage only, integrate T-114 media on the team image stage with pause, reduced motion and original photo. Preserve booking and all other pages | claude | free | – | – | T-114 | See docs/handoff/T-114.md. No public launch |
 
 ## Claude handoff for the Rust work (13 Dec 2026)
 
-Delivered by Claude and merged on main (PR #13-#17). Owner checked the preview. Strict review rounds are ongoing on T-219 (branch `claude/T-219-polish`, not merged yet); each round's findings are fixed there and every reviewer scores against `docs/review/RUBRIC.md`.
+Delivered by Claude and merged on main (PR #13-#17). Owner checked the preview. Strict review rounds on T-219 (PR #27) ended when round 36 scored 10/10 on 14 Dec 2026; every reviewer scores against `docs/review/RUBRIC.md`.
 - Pages: home, booking, contact, privacy and the Savannakhet guide (patients from Lao PDR) in Thai, English and Lao; one 404 page (`site/404.html`) for all languages, which switches its main block by address (`/en/`, `/lo/`); colorectal risk quiz in Thai, English and Lao.
 - English checked against bangkokhospital.com English terms (105 fixes, two reviewer rounds).
 - Look: Bangkok Hospital Khon Kaen family (BKN logo, 1719 utility bar, navy curve, BDMS footer), real clinic photos (sources in `site/assets/img/SOURCES.md`), Font Awesome Free sprite, 30 distinct animations (T-219 round 11; library of 33 effects) listed in `site/DESIGN.md` section 6.

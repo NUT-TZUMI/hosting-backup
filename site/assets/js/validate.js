@@ -61,7 +61,8 @@
   }
 
   function checkName(name, errors) {
-    var n = clean(name);
+    /* a pasted name can hold a no-break space or a zero-width character: treat them as a space / nothing */
+    var n = clean(typeof name === "string" ? name.replace(/[\u00a0\u2007\u202f]/g, " ").replace(/[\u200b\u200c\u200d\u2060\ufeff]/g, "") : name);
     if (!n) errors.name = "name_required";
     else if (n.length > 60) errors.name = "name_too_long";
     /* T-219 round 35: a name is letters (any script), spaces and . ' - only, at most 5 words, so the box cannot carry
