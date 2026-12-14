@@ -99,6 +99,7 @@ def scan(site: Path) -> dict:
         "localStorage": r"localStorage", "sessionStorage": r"sessionStorage", "indexedDB": r"\bindexedDB\b",
         "document.cookie": r"document\.cookie", "eval(": r"\beval\s*\(", "new Function": r"new\s+Function",
         "<form action=": r"<form[^>]*\baction=", "<iframe": r"<iframe",
+        "<a ping=": r"<a\b[^>]*\bping=", "meta refresh": r"http-equiv=[\"']?refresh",
     }.items()}
     hosts: dict[str, int] = {}
     for p in html:

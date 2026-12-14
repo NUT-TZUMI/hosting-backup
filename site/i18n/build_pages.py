@@ -184,7 +184,7 @@ STRINGS = {
     "<h2>ระยะเวลาเก็บข้อมูล</h2>": ("<h2>How long we keep it</h2>", "<h2>ໄລຍະເວລາເກັບຂໍ້ມູນ</h2>"),
     f'เป็นไปตาม<a href="{POLICY}" rel="noopener">นโยบายความเป็นส่วนตัวของโรงพยาบาลกรุงเทพขอนแก่น</a> ซึ่งใช้มาตรฐานระยะเวลาการเก็บเวชระเบียนตามพระราชบัญญัติสถานพยาบาล พ.ศ. 2541 และฉบับแก้ไขล่าสุด': (
         f'As set in the <a href="{POLICY}" rel="noopener">Bangkok Hospital Khon Kaen privacy policy</a> (in Thai), which follows the medical-record retention periods of Thailand\'s Medical Facilities Act B.E. 2541 (1998) and its latest amendments.',
-        f'ຕາມ<a href="{POLICY}" rel="noopener">ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວຂອງໂຮງໝໍກຸງເທບຂອນແກ່ນ</a> (ພາສາໄທ) ເຊິ່ງໃຊ້ມາດຕະຖານໄລຍະເວລາເກັບເວດລະບຽນຕາມກົດໝາຍສະຖານພະຍາບານຂອງໄທ ພ.ສ. 2541 ແລະ ສະບັບແກ້ໄຂລ່າສຸດ'),
+        f'ຕາມ<a href="{POLICY}" rel="noopener">ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວຂອງໂຮງໝໍກຸງເທບຂອນແກ່ນ</a> (ພາສາໄທ) ເຊິ່ງໃຊ້ມາດຕະຖານໄລຍະເວລາເກັບເວດລະບຽນຕາມກົດໝາຍສະຖານພະຍາບານຂອງໄທ ພ.ສ. 2541 (ຄ.ສ. 1998) ແລະ ສະບັບແກ້ໄຂລ່າສຸດ'),
     "<h2>สิทธิของคุณ</h2>": ("<h2>Your rights</h2>", "<h2>ສິດຂອງທ່ານ</h2>"),
     "<li>ถอนความยินยอม</li>": ("<li>Withdraw your consent</li>", "<li>ຖອນຄວາມຍິນຍອມ</li>"),
     "<li>ขอเข้าถึงข้อมูลส่วนบุคคลของคุณ</li>": ("<li>Access your personal data</li>", "<li>ຂໍເຂົ້າເຖິງຂໍ້ມູນສ່ວນບຸກຄົນຂອງທ່ານ</li>"),

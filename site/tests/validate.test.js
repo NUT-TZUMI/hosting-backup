@@ -40,7 +40,7 @@ test("lead: needs name, a contact method, topic and consent", () => {
 });
 
 test("lead: length limits", () => {
-  const r = V.lead(Object.assign({}, okLead, { name: "ก".repeat(101), line_id: "y".repeat(51) }));
+  const r = V.lead(Object.assign({}, okLead, { name: "ก".repeat(61), line_id: "y".repeat(51) }));
   assert.deepStrictEqual(Object.keys(r.errors).sort(), ["line_id", "name"]);
 });
 
@@ -85,7 +85,7 @@ test("handoff: windows stay inside opening hours 08.00–20.00", () => {
 
 test("every error code has a Thai message", () => {
   for (const code of ["name_required", "phone_invalid", "contact_required", "topic_required", "consent_required",
-    "service_required", "visit_mode_required", "line_invalid", "language_invalid", "name_too_long",
+    "service_required", "visit_mode_required", "line_invalid", "name_invalid", "language_invalid", "name_too_long",
     "date_required", "date_past", "window_required", "window_past"]) {
     assert.notStrictEqual(V.message(code), "ข้อมูลไม่ถูกต้อง", code);
   }
@@ -119,4 +119,18 @@ test("handoff: referral needs an explicit route; other services ignore it", () =
   const plain = V.handoff(Object.assign({ service: "vaccine", visit_mode: "hospital_in_person" }, base), now);
   assert.deepStrictEqual(plain.errors, {});
   assert.ok(!("visit_mode" in plain.payload), "a route is only kept for the referral path");
+});
+
+test("name: letters, spaces and . ' - only, at most 5 words and 60 characters (round 35)", () => {
+  for (const name of ["ทดสอบ ระบบ", "นางสาว สมใจ ใจดี", "ທ້າວ ສົມສັກ ພົມມະວົງ", "Mary-Jane O'Neil", "Dr. John Paul Smith Jr.", "ก".repeat(60)]) {
+    assert.ok(!("name" in V.lead(Object.assign({}, okLead, { name })).errors), name);
+    assert.ok(!("name" in V.handoff(Object.assign({}, okHandoff, { name }), NOW).errors), name);
+  }
+  const bad = ["ปวดท้องถ่ายเป็นเลือด 3 วัน ไข้ 39.5 องศา กินยา paracetamol แล้วไม่ดีขึ้น", "สมชาย 0812345678",
+               "a b c d e f", "ปวดท้อง, ไข้สูง", "<b>x</b>", "- dash first", "ก".repeat(61)];
+  for (const name of bad) {
+    const code = V.lead(Object.assign({}, okLead, { name })).errors.name;
+    assert.ok(code === "name_invalid" || code === "name_too_long", name);
+    assert.ok("name" in V.handoff(Object.assign({}, okHandoff, { name }), NOW).errors, name);
+  }
 });

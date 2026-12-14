@@ -107,7 +107,7 @@
             <li><b>4</b>ສົ່ງຄຳຂໍ</li>
           </ol>
 
-          <fieldset class="fieldset field m-shake-error" data-field="service_id">
+          <fieldset class="fieldset field m-shake-error" data-field="service_id" aria-describedby="bk-service-err">
             <legend><span class="step-num" aria-hidden="true">1</span>ເລືອກບໍລິການ</legend>
             <div class="choices" id="service-list">
               <label class="choice m-ripple"><input type="radio" name="service_id" value="general" id="svc-general"><span class="choice__title">ກວດປິ່ນປົວພະຍາດທົ່ວໄປໂດຍທ່ານໝໍ</span></label>
@@ -121,18 +121,18 @@
               <label class="choice m-ripple"><input type="radio" name="service_id" value="other" id="svc-other"><span class="choice__title">ເລື່ອງອື່ນ ຫຼື ຍັງບໍ່ແນ່ໃຈ</span></label>
             </div>
             <p class="field__hint">ອາການສຸກເສີນ ເຊັ່ນ ເຈັບໜ້າເອິກ ຫາຍໃຈຍາກ ສະຫຼົບ ບໍ່ຕ້ອງນັດ ໂທ <a href="tel:1669">1669</a> ທັນທີ (ໃນປະເທດໄທ)</p>
-            <p class="field__error"></p>
+            <p class="field__error" id="bk-service-err"></p>
           </fieldset>
 
           <!-- T-214: ?service=<id> from the home page pre-selects a service (whitelist in validate.js); this note says which -->
           <p class="notice notice--info" id="service-picked" role="status" hidden><span></span> <a href="#service-list">ປ່ຽນບໍລິການ</a></p>
 
           <!-- T-214: route for the referral path: both ways side by side, one must be chosen -->
-          <fieldset class="fieldset field m-shake-error" data-field="visit_mode" id="step-mode" hidden>
+          <fieldset class="fieldset field m-shake-error" data-field="visit_mode" id="step-mode" aria-describedby="mode-intro bk-mode-err" hidden>
             <legend><span class="step-num" aria-hidden="true">2</span>ເລືອກວິທີພົບທ່ານໝໍ</legend>
             <p class="field__hint" id="mode-intro">ສອງທາງນີ້ຕ່າງກັນທີ່ສະຖານທີ່ ແລະ ການເດີນທາງ ເລືອກໜຶ່ງທາງ ພະນັກງານຈະຕອບກັບເພື່ອຢືນຢັນ</p>
             <div class="choices grid route-compare" id="mode-list"></div>
-            <p class="field__error"></p>
+            <p class="field__error" id="bk-mode-err"></p>
           </fieldset>
 
           <fieldset class="fieldset" id="step-time">
@@ -142,14 +142,14 @@
               <input class="input m-focus-glow" id="booking-date" name="date" type="date" aria-describedby="booking-date-err">
               <p class="field__error" id="booking-date-err"></p>
             </div>
-            <fieldset class="fieldset field m-shake-error" data-field="window" id="window-field">
+            <fieldset class="fieldset field m-shake-error" data-field="window" id="window-field" aria-describedby="bk-window-err">
               <legend><svg class="m-clock-tick" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path class="m-hand" d="M12 12V6"/><path d="M12 12h4"/></svg> ຊ່ວງເວລາທີ່ສະດວກ (ເປີດທຸກມື້ 08:00–20:00 ໂມງ)</legend>
               <div class="choices" id="window-list">
                 <label class="choice m-ripple"><input type="radio" name="window" value="morning" id="win-morning"><span class="choice__title">ຕອນເຊົ້າ 08:00–12:00 ໂມງ</span></label>
                 <label class="choice m-ripple"><input type="radio" name="window" value="afternoon" id="win-afternoon"><span class="choice__title">ຕອນບ່າຍ 12:00–16:00 ໂມງ</span></label>
                 <label class="choice m-ripple"><input type="radio" name="window" value="evening" id="win-evening"><span class="choice__title">ຕອນແລງ 16:00–20:00 ໂມງ</span></label>
               </div>
-              <p class="field__error"></p>
+              <p class="field__error" id="bk-window-err"></p>
             </fieldset>
           </fieldset>
 
@@ -157,7 +157,7 @@
             <legend><span class="step-num" aria-hidden="true">3</span>ຂໍ້ມູນສຳລັບຕິດຕໍ່</legend>
             <div class="field m-shake-error" data-field="name">
               <label class="field__label" for="bk-name">ຊື່ ແລະ ນາມສະກຸນ</label>
-              <input class="input m-focus-glow" id="bk-name" name="name" type="text" autocomplete="name" maxlength="100" aria-describedby="bk-name-err">
+              <input class="input m-focus-glow" id="bk-name" name="name" type="text" autocomplete="name" maxlength="60" aria-describedby="bk-name-err">
               <p class="field__error" id="bk-name-err"></p>
             </div>
             <div class="field m-shake-error" data-field="phone">

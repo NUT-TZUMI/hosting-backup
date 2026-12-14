@@ -106,7 +106,7 @@
             <li><b>4</b>Send</li>
           </ol>
 
-          <fieldset class="fieldset field m-shake-error" data-field="service_id">
+          <fieldset class="fieldset field m-shake-error" data-field="service_id" aria-describedby="bk-service-err">
             <legend><span class="step-num" aria-hidden="true">1</span>Choose a service</legend>
             <div class="choices" id="service-list">
               <label class="choice m-ripple"><input type="radio" name="service_id" value="general" id="svc-general"><span class="choice__title">General medical care</span></label>
@@ -120,18 +120,18 @@
               <label class="choice m-ripple"><input type="radio" name="service_id" value="other" id="svc-other"><span class="choice__title">Something else, or not sure</span></label>
             </div>
             <p class="field__hint">For an emergency such as chest pain, difficulty breathing or loss of consciousness, do not book: call <a href="tel:1669">1669</a> immediately (in Thailand).</p>
-            <p class="field__error"></p>
+            <p class="field__error" id="bk-service-err"></p>
           </fieldset>
 
           <!-- T-214: ?service=<id> from the home page pre-selects a service (whitelist in validate.js); this note says which -->
           <p class="notice notice--info" id="service-picked" role="status" hidden><span></span> <a href="#service-list">Change service</a></p>
 
           <!-- T-214: route for the referral path: both ways side by side, one must be chosen -->
-          <fieldset class="fieldset field m-shake-error" data-field="visit_mode" id="step-mode" hidden>
+          <fieldset class="fieldset field m-shake-error" data-field="visit_mode" id="step-mode" aria-describedby="mode-intro bk-mode-err" hidden>
             <legend><span class="step-num" aria-hidden="true">2</span>Choose how to see the doctor</legend>
             <p class="field__hint" id="mode-intro">The two options differ in where you go and whether you travel to Khon Kaen. Choose one, and our staff will reply to confirm.</p>
             <div class="choices grid route-compare" id="mode-list"></div>
-            <p class="field__error"></p>
+            <p class="field__error" id="bk-mode-err"></p>
           </fieldset>
 
           <fieldset class="fieldset" id="step-time">
@@ -141,14 +141,14 @@
               <input class="input m-focus-glow" id="booking-date" name="date" type="date" aria-describedby="booking-date-err">
               <p class="field__error" id="booking-date-err"></p>
             </div>
-            <fieldset class="fieldset field m-shake-error" data-field="window" id="window-field">
+            <fieldset class="fieldset field m-shake-error" data-field="window" id="window-field" aria-describedby="bk-window-err">
               <legend><svg class="m-clock-tick" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path class="m-hand" d="M12 12V6"/><path d="M12 12h4"/></svg> Preferred time of day (open every day, 08:00–20:00)</legend>
               <div class="choices" id="window-list">
                 <label class="choice m-ripple"><input type="radio" name="window" value="morning" id="win-morning"><span class="choice__title">Morning, 08:00–12:00</span></label>
                 <label class="choice m-ripple"><input type="radio" name="window" value="afternoon" id="win-afternoon"><span class="choice__title">Afternoon, 12:00–16:00</span></label>
                 <label class="choice m-ripple"><input type="radio" name="window" value="evening" id="win-evening"><span class="choice__title">Evening, 16:00–20:00</span></label>
               </div>
-              <p class="field__error"></p>
+              <p class="field__error" id="bk-window-err"></p>
             </fieldset>
           </fieldset>
 
@@ -156,7 +156,7 @@
             <legend><span class="step-num" aria-hidden="true">3</span>Your contact details</legend>
             <div class="field m-shake-error" data-field="name">
               <label class="field__label" for="bk-name">Full name</label>
-              <input class="input m-focus-glow" id="bk-name" name="name" type="text" autocomplete="name" maxlength="100" aria-describedby="bk-name-err">
+              <input class="input m-focus-glow" id="bk-name" name="name" type="text" autocomplete="name" maxlength="60" aria-describedby="bk-name-err">
               <p class="field__error" id="bk-name-err"></p>
             </div>
             <div class="field m-shake-error" data-field="phone">

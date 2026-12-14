@@ -25,13 +25,27 @@ class Checks(unittest.TestCase):
                      b"password: " + b"Hunter2Hunter2Hunter2!",
                      b'client_secret = "' + b"p@ssw0rd-p@ssw0rd-1234" + b'"',
                      b"SECRET_KEY=" + b"django-insecure-$ab^cd(ef)gh*ij",
-                     b'line_token := "' + b"Jx8kQ2mN7pR4sT9v" * 2 + b'"'):
+                     b'line_token := "' + b"Jx8kQ2mN7pR4sT9v" * 2 + b'"',
+                     # round 35: common key formats, a password in a URL, Basic auth and more key words
+                     b"MAPS_KEY=" + b"AIza" + b"SyA1b2C3d4E5f6G7h8I9j0K1l2M3n4O5p6Q7",
+                     b"sk_" + b"live_" + b"Jx8kQ2mN7pR4sT9v" * 2,
+                     b"xo" + b"xb-1234567890-" + b"Jx8kQ2mN7pR4sT9v",
+                     b"https://admin:" + b"S3cret!pw@example.com",
+                     b"Authorization: Basic " + b"YWRtaW46UzNjcmV0IXB3MTIzNDU2",
+                     b"DB_PASS=" + b"Jx8kQ2mN7pR4sT9v" * 2,
+                     b"PGPASS=" + b"Jx8kQ2mN7pR4sT9v" * 2,
+                     b"credentials: " + b"Jx8kQ2mN7pR4sT9v" * 2,
+                     b"auth_key = " + b"Jx8kQ2mN7pR4sT9v" * 2,
+                     b"ey" + b"JhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dozjgNryP4J3jVmNHl0w5N_XgL0n3I9PlFUP0THsR8U"):
             self.assertTrue(risky_file("notes.md", line), line)
         for line in (b"token = os.environ.get('BKN_LINE_CHANNEL_TOKEN')", b"password: required", b"channel_secret=",
                      b"BKN_LINE_CHANNEL_TOKEN  | empty | the channel access token, from the host's secret store",
                      b'secret_key = os.environ.get("DJANGO_SECRET_KEY_VALUE")',
                      b"token = load_line_channel_token(settings_path)",
-                     b'SECRET_PHONE = "SYNTHETIC-NAME-1234567"'):
+                     b'SECRET_PHONE = "SYNTHETIC-NAME-1234567"',
+                     b"https://line.me/R/ti/p/@bknmuk", b"mailto:someone@example.com", b"bypass: none",
+                     b"credentials: stored in the host's secret store only", b"Basic information about the clinic",
+                     b"git@github.com:NUT-TZUMI/hosting-backup.git"):
             self.assertFalse(risky_file("notes.md", line), line)
 
     def test_links(self):

@@ -28,13 +28,15 @@
   /* T-219 round 7: the date picker and the LINE hand-off accept days up to 90 days ahead (both modes) */
   var MAX_DAYS_AHEAD = 90;
   var LINE_ID = /^@?[a-z0-9._-]{4,20}$/i;
+  var NAME = /^[\p{L}\p{M}][\p{L}\p{M} .'’-]*$/u;
 
   var MESSAGES = {
     name_required: "กรุณากรอกชื่อ",
-    name_too_long: "ชื่อยาวเกิน 100 ตัวอักษร",
+    name_too_long: "ชื่อยาวเกิน 60 ตัวอักษร",
+    name_invalid: "ชื่อใช้ได้เฉพาะตัวอักษร เว้นวรรค และ . ' - ไม่เกิน 5 คำ",
     phone_invalid: "เบอร์โทรต้องเป็นตัวเลข 9–15 หลัก เช่น 0812345678",
     contact_required: "กรุณากรอกเบอร์โทรหรือ LINE ID อย่างน้อยหนึ่งช่อง",
-    line_invalid: "LINE ID ใช้ได้เฉพาะตัวอักษรอังกฤษ ตัวเลข และ . - _ ยาว 4–20 ตัว",
+    line_invalid: "LINE ID ใช้ได้เฉพาะตัวอักษรอังกฤษ ตัวเลข และ . - _ ยาว 4–20 ตัว (ขึ้นต้นด้วย @ ได้)",
     topic_required: "กรุณาเลือกเรื่องที่ต้องการติดต่อ",
     date_required: "กรุณาเลือกวันที่",
     date_past: "วันที่เลือกผ่านไปแล้ว กรุณาเลือกวันนี้หรือวันถัดไป",
@@ -61,7 +63,10 @@
   function checkName(name, errors) {
     var n = clean(name);
     if (!n) errors.name = "name_required";
-    else if (n.length > 100) errors.name = "name_too_long";
+    else if (n.length > 60) errors.name = "name_too_long";
+    /* T-219 round 35: a name is letters (any script), spaces and . ' - only, at most 5 words, so the box cannot carry
+       numbers or a long symptom sentence */
+    else if (!NAME.test(n) || n.split(/\s+/).length > 5) errors.name = "name_invalid";
     return n;
   }
 

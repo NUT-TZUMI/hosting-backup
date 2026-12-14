@@ -60,6 +60,19 @@ class PrivacyNotice(unittest.TestCase):
             self.assertIn(f'id="lead-required">{contact}', page, lang)
             self.assertIn('id="lead-line" name="line_id" type="text" autocomplete="off" maxlength="21" spellcheck="false" autocapitalize="none" aria-describedby="lead-phone-hint lead-line-err"', page, lang)
 
+    def test_radio_group_errors_are_tied_to_their_group(self):
+        # round 35: a screen reader hears the error when it enters the group, not only in the summary
+        for lang in ("", "en/", "lo/"):
+            page = read(SITE / f"{lang}booking/index.html")
+            for field, ids in (("service_id", "bk-service-err"), ("visit_mode", "mode-intro bk-mode-err"),
+                               ("window", "bk-window-err")):
+                tag = re.search(r'<fieldset[^>]*data-field="%s"[^>]*>' % field, page).group(0)
+                self.assertIn(f'aria-describedby="{ids}"', tag, (lang, field))
+                for one in ids.split():
+                    self.assertEqual(page.count(f'id="{one}"'), 1, (lang, one))
+            for name_box in (page, read(SITE / f"{lang}contact/index.html")):
+                self.assertIn('autocomplete="name" maxlength="60"', name_box, lang)
+
     def test_no_claim_that_nothing_is_sent(self):
         en = read(SITE / "en/privacy/index.html")
         self.assertNotIn("Nothing is sent", en)
