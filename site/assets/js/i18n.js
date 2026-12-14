@@ -94,7 +94,7 @@
       contact_back: "ask us to call you back",
       word_or: " or ", word_or_last: ", or ", sentence_end: ".",
       service_picked: "Service selected: {service}",
-      service_not_online: "This service can't be booked online yet. Message us on"
+      service_not_online: "“{service}” can't be booked online yet. Message us on"
     },
     lo: {
       line_booking_title: "ຂໍນັດພົບທ່ານໝໍ (ສົ່ງຈາກເວັບໄຊ)",

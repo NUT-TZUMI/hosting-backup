@@ -15,9 +15,9 @@
 └── README.md
 ```
 
-- **Type:** static website, no build step, no framework, no backend, no database.
+- **Type:** static website (no build step, no framework); a small optional Python API with SQLite lives in `api/` and `db/` (see `api/README.md`).
 - **Hosting:** GitHub Pages via Actions (`actions/upload-pages-artifact` v3.0.1 and `actions/deploy-pages` v4.0.5, pinned to commit SHAs; run by hand only).
-  The workflow copies only `index.html` and `colorectal-risk-quiz/` into `_site`, so docs (`*.md`, `docs/`) are **not** published to the site.
+  The workflow copies `index.html`, `robots.txt`, `colorectal-risk-quiz/` and `site/` (to `_site/site/`, without tests, mock data, i18n sources and the style guide) into `_site`, so docs (`*.md`, `docs/`) are **not** published to the site.
   Note: the repository itself is public, so docs are still readable on GitHub.
 - **Quiz page (`colorectal-risk-quiz/index.html`):**
   - One HTML file with inline CSS and one inline `<script>`. Since T-206 the LINE QR code is a separate `line-qr.png` (was a 180 KB base64 JPEG), and a small second script only helps screen readers; `tests/test_quiz.py` pins the scoring script byte for byte.

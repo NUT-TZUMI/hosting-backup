@@ -1,5 +1,5 @@
 /* ==========================================================================
-   home.css — sections of the home page (TH / EN / LO) and the 404 pages. T-209.
+   home.css — sections of the home page (TH / EN / LO) and the 404 page. T-209.
    Load order: tokens, base, components, motion, home (this file last, so it can
    tune motion.css: the back-to-top position, photo crops).
    Spec: site/DESIGN.md. Rhythm (T-212): navy band + navy hero stage (one stage) -> tiles -> sky -> photo

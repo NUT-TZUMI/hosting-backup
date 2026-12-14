@@ -147,7 +147,7 @@ def main(argv=None):
     status.add_argument("reference")
     status.add_argument("status", choices=["confirmed", "cancelled"])
     lead_status = sub.add_parser("set-lead-status")
-    lead_status.add_argument("lead_id", help="L-XXXXXXXX, as `list` shows it")
+    lead_status.add_argument("lead_id", help="L-XXXXXXXXXX, as `list` shows it")
     lead_status.add_argument("status", choices=["contacted", "closed"])
     purge = sub.add_parser("purge")
     purge.add_argument("--days", type=int, required=True)

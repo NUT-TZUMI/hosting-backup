@@ -103,6 +103,8 @@ with a screen reader or the accessibility tree for the header, forms and 404.
 | One 404 page, `site/404.html`, for all languages; no `en/404.html` or `lo/404.html` (round 9) | Pages serves only the root 404; copies drifted |
 | No calendar flip on the booking date field; the flip stays on the "นัดหมาย" tile only (round 9) | Form fields do not move |
 | `python -m api set-status` refuses (exit 2) to make a booking active when its slot is full (round 9) | Staff can never overbook a slot |
+| Lead ids are `L-` + 10 hex characters (round 10) | 40 bits keeps collisions negligible; docs say `L-XXXXXXXXXX` |
+| Fixed bottom bars reserve `scroll-padding-bottom` (round 10) | WCAG 2.4.11: a focused field is never hidden behind the phone bar or the emergency strip |
 
 ## 7. Report format
 

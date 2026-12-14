@@ -20,7 +20,7 @@ Files:
 | `assets/css/base.css` | Reset, element defaults, `.container`, `.section`, `.grid` (4 to 12 columns), helpers, skip link. |
 | `assets/css/components.css` | Shared parts every page uses: icons, buttons (`.btn--line`, `.btn--on-navy`), phone pill, utility bar, header row, menu drawer, navy band and curve, language chips, cards, notices, emergency strip, forms, footer, floating LINE button. Works without motion.css and without JS. |
 | `assets/css/motion.css` | The animation library (34 `m-*` effects since T-219 round 4, see section 6). All off under `prefers-reduced-motion: reduce` and in print. |
-| `assets/css/home.css` | Sections of the home page and the 404 pages; loaded last so it can tune motion.css (back-to-top position). |
+| `assets/css/home.css` | Sections of the home page and the 404 page; loaded last so it can tune motion.css (back-to-top position). |
 | `assets/js/motion.js` | Runs the `m-*` entrances (IntersectionObserver), splits titles into words, ripple, back-to-top (no count-up since T-219 round 4). Loaded in `<head>` without `defer` so hidden-before-entrance states apply before first paint; if it is missing nothing is hidden. |
 | `assets/js/reviews.js` | T-217: previous / next buttons of the reviews row on the home pages (hidden without JS; no autoplay; jumps without smooth scroll under reduced motion). |
 | `assets/js/reveal.js` | Sticky logo row (`.site-header.is-stuck`), menu drawer (Escape / tap outside closes, Tab stays inside while open, closes past 1024 px), floating LINE hides over the LINE band and footer, `aria-current` on the phone action bar (the old `.reveal` fade was removed in T-219 round 4). |
@@ -28,9 +28,9 @@ Files:
 | `assets/img/` | Real photos (WebP, each under 120 KB), BKN and BDMS logos, LINE QR. Sources in `assets/img/SOURCES.md`. |
 | `assets/fonts/` | Self-hosted WOFF2 (Noto Sans Thai, Noto Sans Thai Looped, Noto Sans Lao; SIL OFL 1.1). |
 | `design-system/index.html` | Living style guide, now with the T-209 parts. |
-| `tests/test_home.py`, `tests/home.page.test.js` | Checks for the home and 404 pages (facts, photos, animation count, scripts in jsdom). |
+| `tests/test_home.py`, `tests/home.page.test.js` | Checks for the home and 404 page (facts, photos, animation count, scripts in jsdom). |
 
-Load order on the home and 404 pages:
+Load order on the home and 404 page:
 
 ```html
 <link rel="preload" href="assets/fonts/NotoSansThai.woff2" as="font" type="font/woff2" crossorigin>
@@ -358,7 +358,7 @@ language chips are pills.
 - White section right after the services sky and before the first-aid photo band (sky -> white -> photo, so no two sky
   sections touch). `id="reviews"` on all three home pages.
 - Head: h2 "ความประทับใจของผู้รับบริการ" / "What patients say" / "ຄວາມປະທັບໃຈຂອງຜູ້ມາໃຊ້ບໍລິການ"; the rating line "5.0 ★★★★★ เฉลี่ยจาก 12 รีวิวบน
-  Google Maps (ข้อมูล ณ 13 ธ.ค. 2569)" (EN "average from 12 Google Maps reviews (as of 13 December 2026)" since T-219, LO "13 ທັນວາ 2026", AD like the Lao guide). The stars are
+  Google Maps (ข้อมูล ณ 13 ธ.ค. 2569)" (EN "average of 12 Google Maps reviews (as of December 13, 2026)" since T-219, LO "13 ທັນວາ 2026", AD like the Lao guide). The stars are
   decorative (`aria-hidden`, amber-700, 6.16:1); screen readers get "คะแนน 5.0 จาก 5" / "Rated 5.0 out of 5" / "ຄະແນນ 5.0 ຈາກ 5".
   Link "อ่านรีวิวทั้งหมดบน Google Maps" to the clinic listing (`rel="noopener"`, same tab). Under the row, one line:
   "ความเห็นจากผู้รับบริการแต่ละราย ประสบการณ์ของแต่ละคนอาจแตกต่างกัน".
@@ -412,7 +412,7 @@ Slots used in `page-plan.md` (the catalogue must cover at least these):
 
 **31** distinct animations after T-219 round 4 (T-212 / T-213 / T-217 added or dropped none; round 4 dropped `m-blink-dot` and `m-count-up`; T-219 dropped `m-card-tilt`, `m-typing-dots` and,
 on these pages, `m-line-bubble`, which removed the LINE band's fake typing bubble, its sticker and the card tilt; the phone action bar has no motion so
-it is always there). 31 distinct classes from `motion.css` on the home pages (TH / EN / LO), the 404 pages and the shared header and footer
+it is always there). 31 distinct classes from `motion.css` on the home pages (TH / EN / LO), the 404 page and the shared header and footer
 (allowed: 30 to 48). Checked by `tests/test_home.py`. Every one is off under `prefers-reduced-motion: reduce` (motion.css block D,
 plus motion.js does not split titles, count, ripple or squish), and entrance states only hide content under `html.m-js`, which
 motion.js sets, so the page reads fully without JS. Every motion that starts by itself ends within 5 s (T-219 round 7, WCAG 2.2.2), set in `motion.css`.
@@ -686,7 +686,7 @@ WhatsApp on the colorectal quiz (TH / EN / LO): a white "แชท WhatsApp" / "
 (`.btn--wa`, navy text, navy-500 border, glyph `--c-wa-600`) beside "เพิ่มเพื่อน LINE @bknmuk" in the result screen; the quiz
 sprite got the same `i-whatsapp` symbol (FA Free 6.7.2 brands, noted in its `LICENSE-icons.txt`). The quiz English page calls
 "+66 96 293 2888" like the English site, its footer also shows "Bangkok Khon Kaen Clinic, Mukdahan Branch", and its privacy line
-reads "Your answers are scored on your own device and are not sent or stored anywhere." The 404 pages also got the WhatsApp
+reads "Your answers are scored on your own device and are not sent or stored anywhere." The 404 page also got the WhatsApp
 button beside their LINE button.
 
 Privacy and consent:
@@ -740,7 +740,7 @@ Clean-up:
 - `validate.js` cites the real sources of the service list instead of a "facts-ledger" that is not in the repo.
 
 Content Security Policy: not added. A `<meta http-equiv="Content-Security-Policy">` would have to allow (1) the inline `<base>`
-script of the 404 pages, which the Pages workflow rewrites with `sed` at deploy time, so a fixed hash would break the deployed
+script of the 404 page, which the Pages workflow rewrites with `sed` at deploy time, so a fixed hash would break the deployed
 404 page; (2) the inline `window.QUIZ` data of the three quiz pages (a hash per page, to be redone on every wording change);
 (3) the 15 `style` attributes of each Savannakhet guide page and the style guide's inline styles (`'unsafe-inline'`); and (4) the
 booking and contact API host in `connect-src`, which is only set at launch (`bkn-api-base`). Set the CSP at launch, when the

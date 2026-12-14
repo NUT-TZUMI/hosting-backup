@@ -52,7 +52,7 @@ python -m api open-slots SERVICE_ID 2030-01-07 09:00 12:00 [--capacity 2]
 python -m api list                      # pending bookings + open leads, new or contacted (personal data: staff only)
 python -m api list --all                # also confirmed / cancelled bookings and closed leads
 python -m api set-status BKN-7Q4K2 confirmed  # refused (exit 2, nothing changed) if the slot is already full
-python -m api set-lead-status L-XXXXXXXX contacted   # or closed: closed leads drop out of `list`
+python -m api set-lead-status L-XXXXXXXXXX contacted   # or closed: closed leads drop out of `list`
 python -m api purge --days N            # delete records older than N days (retention, Q-06)
 ```
 Services are added in code for now (`db.add_service`); real services and opening hours are owner question Q-04.

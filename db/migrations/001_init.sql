@@ -52,7 +52,7 @@ CREATE INDEX bookings_by_slot ON bookings (slot_id, status);
 CREATE INDEX bookings_by_created ON bookings (created_at);
 
 CREATE TABLE leads (
-  id              TEXT PRIMARY KEY,                -- L-XXXXXXXX
+  id              TEXT PRIMARY KEY,                -- L-XXXXXXXXXX
   name            TEXT NOT NULL,
   phone           TEXT,
   line_id         TEXT,

@@ -10,6 +10,13 @@ html {
   text-size-adjust: 100%;
   scroll-padding-top: calc(var(--header-h) + var(--space-4));
 }
+/* WCAG 2.4.11: keep a focused field clear of the fixed bars at the bottom (emergency strip under 1024 px, phone bar under 768 px) */
+@media (max-width: 1023px) {
+  html { scroll-padding-bottom: calc(4.25rem + env(safe-area-inset-bottom, 0px) + var(--space-3)); }
+}
+@media (max-width: 767px) {
+  html { scroll-padding-bottom: calc(var(--mbar-h) + env(safe-area-inset-bottom, 0px) + var(--space-3)); }
+}
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }
