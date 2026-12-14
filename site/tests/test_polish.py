@@ -343,7 +343,10 @@ class CleanUp(unittest.TestCase):
     def test_validate_cites_real_sources(self):
         js = read(SITE / "assets/js/validate.js")
         self.assertNotIn("facts-ledger", js)
-        self.assertIn("1732869908-bkn", js)
+        # round 9: the comment points at the one sources table, which names the clinic's page
+        self.assertIn("docs/sources/facts.md", js)
+        facts = read(SITE.parent / "docs/sources/facts.md")
+        self.assertIn("1732869908-bkn", facts[facts.index("## Clinic services"):])
 
     def test_design_system_has_no_placeholders(self):
         html = read(SITE / "design-system/index.html")

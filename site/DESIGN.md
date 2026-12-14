@@ -1,4 +1,4 @@
-# DESIGN.md — คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร (final spec, as built in T-209, updated T-212 / T-213 / T-218 / T-217 / T-219 round 5, 13 Dec 2026)
+# DESIGN.md — คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร (final spec, as built in T-209, updated T-212 / T-213 / T-218 / T-217 / T-219 round 9, last updated 14 Dec 2026)
 
 > สรุปภาษาไทย: เว็บคลินิกต้องดูเป็น "ครอบครัวเดียวกัน" กับเว็บโรงพยาบาลกรุงเทพขอนแก่น คือแถบบนสีกรมท่าเข้ม (เวลาเปิด สายด่วน 1719 ภาษา)
 > แถวโลโก้สีขาวกับปุ่มโทรสีแดง แถบกรมท่าโค้งลงมา รูปจริงเป็นตัวนำ ไทล์ทางลัดซ้อนบนรอยต่อ การ์ดบริการมีไอคอน แถบส่งต่อโรงพยาบาล 1719
@@ -447,7 +447,7 @@ motion.js sets, so the page reads fully without JS. Every motion that starts by 
 | 26 | `m-map-pin-drop` | Address pin in the visit card | Scroll, once |
 | 27 | `m-clock-tick` | Opening-hours clock in the visit card | Scroll, once + hover |
 | 28 | ~~`m-blink-dot`~~ | Removed in T-219 round 4: a blinking dot beside the hours read as "open now" at any hour. A still sun-coloured clock icon (`#i-clock`) sits beside "เปิดทุกวัน 08.00–20.00 น." instead | - |
-| 29 | `m-calendar-flip` | "นัดหมาย" tile icon | Scroll, once + hover |
+| 29 | `m-calendar-flip` | "นัดหมาย" tile icon only (round 9: not on the booking date field, so the form does not move) | Scroll, once + hover |
 | 30 | `m-focus-glow` | Quick tiles (keyboard focus) | Focus |
 | 31 | ~~`m-count-up`~~ | Removed in T-219 round 4: counting "20 minutes" up from 0 showed wrong travel times mid-count (home visit card and the Savannakhet guides). The number is plain text | - |
 | 32 | `m-badge-pulse` | Hotline 1719 card in the referral band | Once, 2.6 s |
@@ -567,7 +567,8 @@ no doctor list of its own; doctors' Mukdahan schedules stay on the hospital site
 - Every page header has `.lang-switch` (ไทย / EN / ລາວ) with `aria-current="page"` on the page language (T-219; was "true").
 - Lao pages: `lang="lo"` on `<html>`; the official clinic name stays in Thai script inside `lang="th"`.
 - Foreign-language pages show and dial the phone in international form (`+66 96 293 2888`, `tel:+66962932888`).
-- Link to a Thai-only page from another language with a short "(in Thai)" / "(ພາສາໄທ)". Today only the colorectal quiz is Thai-only.
+- Link to a Thai-only page from another language with a short "(in Thai)" / "(ພາສາໄທ)". No page of this site is Thai-only today
+  (the colorectal quiz has TH / EN / LO since T-219 round 6); the marker is used for the hospital's Thai website.
 - Inner pages (T-207): `booking/`, `contact/` and `privacy/` exist in all three languages. The Thai page is the source:
   edit it, add any new Thai text to `STRINGS` in `site/i18n/build_pages.py`, then run `python site/i18n/build_pages.py`.
   The script writes `en/<page>/` and `lo/<page>/`, takes their header and footer from that language's landing page,
@@ -610,7 +611,7 @@ Decisions taken while building (safe option each time):
   phone pill is in the sticky logo row, the LINE button is the first thing under the headline. (T-213: under 768 px the phone
   action bar replaces the fixed strip and the floating circle, see 5.9b.)
 - Sticky header: only the white logo row returns (fixed) once the whole header has scrolled away; the band scrolls away.
-- 404 pages (`404.html`, `en/404.html`, `lo/404.html`): a tiny inline script in `<head>` sets `<base>` to the folder of that
+- 404 page (`404.html`, one file for every language since T-219 round 9; `en/404.html` and `lo/404.html` are gone): a tiny inline script in `<head>` sets `<base>` to the folder of that
   404 file (path up to `/site/`), so CSS, images and links work at any depth. The skip link's markup says `404.html#main`, and a
   one-line inline script right after it points it at the page's own address plus `#main`, so under `<base>` it never leaves the
   page (T-219 round 4). GitHub Pages serves only the artifact root `404.html`: `.github/workflows/pages.yml` copies
@@ -837,6 +838,28 @@ Tests: `site/tests/test_polish.py`, quiz checks in `tests/test_quiz.py` and `sit
 - One wording per fact: "สายด่วนโรงพยาบาลกรุงเทพ 1719" / "Bangkok Hospital hotline 1719" / "ສາຍດ່ວນໂຮງໝໍກຸງເທບ 1719";
   "ศูนย์รับส่งผู้ป่วยทั่วไป (Referral Center)" and its EN / LO forms; footer "ในเครือ" / "Member of" / "ໃນເຄືອ" BDMS.
   Contact facts and where each came from: `docs/sources/facts.md`.
+
+### T-219 round 8 (14 Dec 2026)
+
+- Hero photo caption sits on its own navy backing (`rgba(6, 26, 71, .88)`), so its contrast no longer depends on the photo.
+- Lao address: one form, without the sub-district word "ຕາແສງເມືອງມຸກດາຫານ"; English anti-aging card "Anti-aging medicine and preventive care.";
+  "call 1669 (in Thailand)". New `docs/sources/facts.md` rows: clinic Facebook page, retention of personal data.
+- Focus: `:focus-visible` keeps a 2 px transparent outline beside the box-shadow ring, so forced-colors mode shows focus.
+- CI regenerates the EN / LO inner pages and fails when they differ from the committed files.
+
+### T-219 round 9 (14 Dec 2026)
+
+- Screen readers: a split heading's hidden text treats `<br>` as a space ("See a doctor in Mukdahan town"; Thai / Lao lines
+  also get a space), in `site/assets/js/motion.js` and the quiz copy (WCAG 1.3.1, tested with the literal titles).
+- Wording: the empty-day note and the past-date error say "the chosen day" in TH / EN / LO; the Savannakhet guides use the
+  home page's referral-center sentence and "เปิดใน Google Maps" / "ເປີດໃນ Google Maps". Every 1719 link on EN / LO pages
+  (header, menu, footer, body) carries "(from Thai phones)" / "(ໂທຈາກເບີໄທ)", visually hidden where it is not printed.
+- Booking: no calendar flip on the date field; the confirmation hides the visit-mode term and its value together.
+- One 404 page (`site/404.html`) for all languages; `en/404.html` and `lo/404.html` were deleted.
+- Focus: no `outline: none` except the base `:focus` rule; focus targets keep a transparent outline (tested).
+- Mock data: the routed sample service is "referral" (`mock-referral`), not a specialist sample (rule 9.17).
+- API: `set-status` refuses to make a booking active when its slot is full (exit 2); `serve --site` answers 404 for any
+  path that resolves outside the site folder. CI's regeneration check also catches untracked files.
 
 ### T-217 (13 Dec 2026): patient impressions
 

@@ -27,7 +27,7 @@ html[lang="lo"] h1, html[lang="lo"] h2, html[lang="lo"] h3 { font-family: var(--
 a { color: var(--color-link); text-underline-offset: 3px; }
 a:hover { color: var(--color-link-hover); }
 :focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
-[tabindex="-1"]:focus { outline: none; }
+[tabindex="-1"]:focus { outline: 2px solid transparent; }   /* no ring for script focus; forced colors still show one */
 /* screen-reader-only words (the rest of a link's name after its visible text; WCAG 2.5.3) */
 .visually-hidden {
   position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;

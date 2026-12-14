@@ -68,16 +68,16 @@ def site_app(api: App, root: Path, https_port: int | None = None):
         path = environ.get("PATH_INFO", "/")
         if path.startswith(PREFIX + "/") or environ.get("REQUEST_METHOD") not in ("GET", "HEAD"):
             return api(environ, start_response)
-        target = (root / path.lstrip("/")).resolve()
-        if root not in target.parents and target != root:
-            target = root / "404.html"
-        if target.is_dir():
+        target = (root / path.lstrip("/")).resolve()   # resolve() follows ".." and symlinks
+        if not target.is_relative_to(root):          # round 9: anything outside the site folder is a plain 404
+            target = None
+        elif target.is_dir():
             if not path.endswith("/"):
                 start_response("301 Moved Permanently", [("Location", path + "/")])
                 return [b""]
             target = target / "index.html"
         status = "200 OK"
-        if not target.is_file():
+        if target is None or not target.is_file():
             target, status = root / "404.html", "404 Not Found"
         data = target.read_bytes()
         kind = mimetypes.guess_type(target.name)[0] or "application/octet-stream"
@@ -186,9 +186,12 @@ def main(argv=None):
                               f"{leads}ORDER BY created_at"):
             print("LEAD", *[shown(v) for v in r], sep=" | ")
     elif args.cmd == "set-status":
-        n = conn.execute("UPDATE bookings SET status = ?, updated_at = ? WHERE reference = ?",
-                         (args.status, db.iso(db.now()), args.reference)).rowcount
-        print("updated" if n else "no booking with that reference")
+        result = db.set_booking_status(conn, args.reference, args.status)
+        if result == "full":   # round 9: never overbook a slot by confirming a booking again
+            conn.close()
+            print("refused: the slot is already full with other active bookings; nothing changed", file=sys.stderr)
+            sys.exit(2)
+        print("updated" if result == "updated" else "no booking with that reference")
     elif args.cmd == "set-lead-status":
         n = conn.execute("UPDATE leads SET status = ? WHERE id = ?", (args.status, args.lead_id)).rowcount
         print("updated" if n else "no lead with that id")

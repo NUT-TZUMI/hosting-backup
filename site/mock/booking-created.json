@@ -1,7 +1,7 @@
 {
   "reference": "MOCK-7Q4K2",
   "status": "pending",
-  "service_id": "mock-specialist",
+  "service_id": "mock-referral",
   "slot_start": "2030-01-07T10:00:00+07:00",
   "visit_mode": "clinic_telemedicine"
 }

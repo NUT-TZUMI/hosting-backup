@@ -99,10 +99,10 @@ DEMO_SERVICES = [
         "en": ("[Sample] General consultation", "Test data. Waiting for the clinic's real list of services."),
         "lo": ("[ຕົວຢ່າງ] ກວດປິ່ນປົວພະຍາດທົ່ວໄປ", "ຂໍ້ມູນທົດສອບ ລໍຖ້າລາຍການບໍລິການແທ້ຈາກຄລີນິກ"),
     }),
-    ("mock-specialist", 30, True, ("clinic_telemedicine", "hospital_in_person"), {
-        "th": ("[ตัวอย่าง] ปรึกษาแพทย์เฉพาะทาง", "ข้อมูลทดสอบ เลือกได้ว่าจะไปโรงพยาบาลหรือพบแพทย์ผ่านวิดีโอที่คลินิก"),
-        "en": ("[Sample] Specialist consultation", "Test data. Go to the hospital, or see the doctor by video at the clinic."),
-        "lo": ("[ຕົວຢ່າງ] ປຶກສາແພດຊ່ຽວຊານ", "ຂໍ້ມູນທົດສອບ ເລືອກໄປໂຮງໝໍ ຫຼື ພົບແພດຜ່ານວິດີໂອທີ່ຄລີນິກ"),
+    ("mock-referral", 30, True, ("clinic_telemedicine", "hospital_in_person"), {
+        "th": ("[ตัวอย่าง] ส่งต่อโรงพยาบาลกรุงเทพขอนแก่น", "ข้อมูลทดสอบ เลือกได้ว่าจะไปโรงพยาบาลหรือพบแพทย์ผ่านวิดีโอที่คลินิก"),
+        "en": ("[Sample] Referral to Bangkok Hospital Khon Kaen", "Test data. Go to the hospital, or see the doctor by video at the clinic."),
+        "lo": ("[ຕົວຢ່າງ] ສົ່ງຕໍ່ໂຮງໝໍກຸງເທບຂອນແກ່ນ", "ຂໍ້ມູນທົດສອບ ເລືອກໄປໂຮງໝໍ ຫຼື ພົບທ່ານໝໍຜ່ານວິດີໂອທີ່ຄລີນິກ"),
     }),
     ("mock-phone-only", 60, False, (), {
         "th": ("[ตัวอย่าง] บริการที่นัดทางโทรศัพท์", "ข้อมูลทดสอบ บริการนี้ไม่เปิดจองออนไลน์"),
@@ -124,10 +124,37 @@ def seed_demo(conn, days: int = 14, today: date | None = None) -> None:
             day = today + timedelta(days=n)
             if day.weekday() == 6:  # sample: closed on Sunday
                 continue
-            for sid in ("mock-general", "mock-specialist"):
+            for sid in ("mock-general", "mock-referral"):
                 open_slots(conn, sid, day, time(9, 0), time(12, 0))
                 open_slots(conn, sid, day, time(13, 0), time(16, 0))
         conn.execute("COMMIT")
+    except Exception:
+        conn.execute("ROLLBACK")
+        raise
+
+
+def set_booking_status(conn, reference: str, status: str) -> str:
+    """Staff change a booking's status (T-219 round 9). Returns "updated", "missing" or "full".
+    A booking that becomes or stays active (pending / confirmed) must still fit its slot: the other active bookings
+    on that slot are counted inside one write transaction, so the slot is never overbooked."""
+    if status not in ("pending", "confirmed", "cancelled"):
+        raise ValueError("status must be pending, confirmed or cancelled")
+    conn.execute("BEGIN IMMEDIATE")
+    try:
+        row = conn.execute("SELECT id, slot_id FROM bookings WHERE reference = ?", (reference,)).fetchone()
+        if row is None:
+            conn.execute("ROLLBACK")
+            return "missing"
+        if status != "cancelled":
+            slot = conn.execute(
+                "SELECT s.capacity, (SELECT COUNT(*) FROM bookings b WHERE b.slot_id = s.id AND b.status != 'cancelled' "
+                "AND b.id != ?) AS taken FROM slots s WHERE s.id = ?", (row["id"], row["slot_id"])).fetchone()
+            if slot is None or slot["taken"] >= slot["capacity"]:
+                conn.execute("ROLLBACK")
+                return "full"
+        conn.execute("UPDATE bookings SET status = ?, updated_at = ? WHERE id = ?", (status, iso(now()), row["id"]))
+        conn.execute("COMMIT")
+        return "updated"
     except Exception:
         conn.execute("ROLLBACK")
         raise

@@ -59,7 +59,7 @@ class EveryLinePageHasWhatsApp(unittest.TestCase):
                 u = urlsplit(h)
                 self.assertEqual((u.scheme, u.netloc, u.path), ("https", "wa.me", "/66962932888"), f"{path}: {h}")
                 self.assertIn(u.query.split("=", 1)[0], ("", "text"), h)
-        self.assertGreaterEqual(with_line, 19, "home, 404, booking, contact, privacy, guide in 3 languages + style guide")
+        self.assertGreaterEqual(with_line, 17, "home, booking, contact, privacy, guide in 3 languages, the one 404 page + style guide")
 
     def test_quiz_pages_have_the_clinic_whatsapp_too(self):
         # T-219: the colorectal quiz (TH / EN / LO) lives beside site/ and also offers LINE, so it offers WhatsApp too.

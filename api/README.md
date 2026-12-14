@@ -51,7 +51,7 @@ serves just the API. Neither command configures public hosting.
 python -m api open-slots SERVICE_ID 2030-01-07 09:00 12:00 [--capacity 2]
 python -m api list                      # pending bookings + open leads, new or contacted (personal data: staff only)
 python -m api list --all                # also confirmed / cancelled bookings and closed leads
-python -m api set-status BKN-7Q4K2 confirmed
+python -m api set-status BKN-7Q4K2 confirmed  # refused (exit 2, nothing changed) if the slot is already full
 python -m api set-lead-status L-XXXXXXXX contacted   # or closed: closed leads drop out of `list`
 python -m api purge --days N            # delete records older than N days (retention, Q-06)
 ```
@@ -59,6 +59,8 @@ Services are added in code for now (`db.add_service`); real services and opening
 
 ## Rules this code keeps
 - POST `/bookings` returns only `pending`; staff confirm later. The reference never means a confirmed slot.
+- `set-status` never overbooks: making a booking active (pending / confirmed) counts the slot's other active
+  bookings in one write transaction and refuses when the slot is full (T-219 round 9).
 - Responses and logs never contain name, phone, LINE id, note or message. No IP address is stored.
 - One booking per place: the check and the insert run in one write transaction (`BEGIN IMMEDIATE`).
 - Errors use the contract codes with messages in th / en / lo (zh and vi fall back to Thai, as the contract says).

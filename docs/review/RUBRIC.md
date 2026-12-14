@@ -98,6 +98,11 @@ with a screen reader or the accessibility tree for the header, forms and 404.
 | Lao pages name the clinic in Thai (`lang="th"`) | The clinic has no official Lao name |
 | Quiz scoring rules unchanged (sha256 pinned in `tests/test_quiz.py`) | Clinical rules need the doctor's sign-off |
 | English hospital site is not linked; the Thai one is, marked "(in Thai)" | No English page was confirmed |
+| Hero photo caption on its own navy backing (round 8) | Contrast does not depend on the photo behind it |
+| Lao address without the sub-district word "ຕາແສງເມືອງມຸກດາຫານ": one form, "35 ຖະໜົນພິທັກພະນົມເຂດ ເມືອງມຸກດາຫານ ແຂວງມຸກດາຫານ 49000 ປະເທດໄທ" (round 8) | One wording per fact; matches `docs/sources/facts.md` |
+| One 404 page, `site/404.html`, for all languages; no `en/404.html` or `lo/404.html` (round 9) | Pages serves only the root 404; copies drifted |
+| No calendar flip on the booking date field; the flip stays on the "นัดหมาย" tile only (round 9) | Form fields do not move |
+| `python -m api set-status` refuses (exit 2) to make a booking active when its slot is full (round 9) | Staff can never overbook a slot |
 
 ## 7. Report format
 

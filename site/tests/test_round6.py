@@ -85,7 +85,7 @@ class Wording(unittest.TestCase):
             html = read(path)
             self.assertNotRegex(html, r"แอดไลน์|ແອດ LINE|Add LINE @|เพิ่มเพื่อน @bknmuk", msg=str(path))
         self.assertIn('Add @bknmuk on LINE<span class="visually-hidden"> (opens in a new window)</span></a>', read(QUIZ / "en/index.html"))
-        self.assertIn("Add @bknmuk on LINE</a>", read(SITE / "en/404.html"))
+        self.assertIn("Add @bknmuk on LINE</a>", read(SITE / "404.html"))   # English block of the one 404 page
         self.assertIn("เพิ่มเพื่อน LINE @bknmuk</a>", read(SITE / "index.html"))
         self.assertIn("เพิ่มเพื่อน LINE @bknmuk</a>", read(SITE / "404.html"))
         self.assertIn("ເພີ່ມໝູ່ LINE @bknmuk</a>", read(SITE / "lo/index.html"))
@@ -121,7 +121,7 @@ class Layout(unittest.TestCase):
         css = read(SITE / "assets/css/home.css")
         self.assertRegex(css, r"\.tile__hint--phone \{ white-space: nowrap;")
         for code, base in LANGS.items():
-            for page in ("index.html", "404.html"):
+            for page in ("index.html", "404.html") if code == "th" else ("index.html",):   # one 404 page (round 9)
                 self.assertRegex(read(base / page), r'<span class="tile__hint tile__hint--phone">(096-293-2888|\+66 96 293 2888)</span>',
                                  msg=f"{code} {page}")
 

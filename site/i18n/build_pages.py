@@ -114,9 +114,9 @@ STRINGS = {
     'choice__title">เย็น 16.00–20.00 น.<': ('choice__title">Evening, 16:00–20:00<', 'choice__title">ຕອນແລງ 16:00–20:00 ໂມງ<'),
     "กำลังโหลดเวลาว่าง…": ("Loading available times…", "ກຳລັງໂຫຼດເວລາວ່າງ…"),
     'aria-label="เวลาที่จองได้"': ('aria-label="Times you can book"', 'aria-label="ເວລາທີ່ຈອງໄດ້"'),
-    'วันนี้ไม่มีเวลาว่าง เลือกวันอื่น หรือ <a href="../contact/?topic=booking">ฝากให้เจ้าหน้าที่ติดต่อกลับเพื่อหาเวลานัด</a>': (
-        'No available times on this day. Choose another day, or <a href="../contact/?topic=booking">ask our staff to contact you to find a time</a>.',
-        'ມື້ນີ້ບໍ່ມີເວລາວ່າງ ເລືອກມື້ອື່ນ ຫຼື <a href="../contact/?topic=booking">ຝາກໃຫ້ພະນັກງານຕິດຕໍ່ກັບເພື່ອຫາເວລານັດ</a>'),
+    'วันที่เลือกไม่มีเวลาว่าง เลือกวันอื่น หรือ <a href="../contact/?topic=booking">ฝากให้เจ้าหน้าที่ติดต่อกลับเพื่อหาเวลานัด</a>': (
+        'No available times on the chosen day. Choose another day, or <a href="../contact/?topic=booking">ask our staff to contact you to find a time</a>.',
+        'ມື້ທີ່ເລືອກບໍ່ມີເວລາວ່າງ ເລືອກມື້ອື່ນ ຫຼື <a href="../contact/?topic=booking">ຝາກໃຫ້ພະນັກງານຕິດຕໍ່ກັບເພື່ອຫາເວລານັດ</a>'),
     "ข้อมูลสำหรับติดต่อ</legend>": ("Your contact details</legend>", "ຂໍ້ມູນສຳລັບຕິດຕໍ່</legend>"),
     "ภาษาที่สะดวกให้ติดต่อกลับ": ("Language for our reply", "ພາສາທີ່ສະດວກໃຫ້ຕິດຕໍ່ກັບ"),
     'ยินยอมให้คลินิกใช้ชื่อและเบอร์โทรนี้ เพื่อติดต่อยืนยันหรือเปลี่ยนแปลงนัดหมาย ตาม <a href="../privacy/">ประกาศความเป็นส่วนตัว</a> และให้ส่งคำขอผ่าน LINE หรือ WhatsApp หากใช้ปุ่มเหล่านั้น': (

@@ -71,7 +71,7 @@ test("English booking (API mode): services, routes, errors and the result are in
   const ctx = await openBooking("en");
   const { document: d, window, calls } = ctx;
   assert.ok(calls.some((c) => c.url.endsWith("/mock/services.en.json")), "English sample services");
-  pick(window, d.querySelector('#service-list input[value="mock-specialist"]'));
+  pick(window, d.querySelector('#service-list input[value="mock-referral"]'));
   await H.until(() => d.querySelectorAll('#slot-list input').length > 0);
   const modes = [...d.querySelectorAll("#mode-list .choice__title")].map((n) => n.textContent);
   assert.ok(modes.length === 2 && modes.every((t) => !THAI.test(t)), modes.join(" | "));

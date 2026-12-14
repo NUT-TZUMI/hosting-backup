@@ -19,10 +19,8 @@
   var API_TOPICS = ["booking", "checkup-package", "other"];
   var VISIT_MODES = ["hospital_in_person", "clinic_telemedicine"];
   var CONSENT_VERSION = "privacy-bkn-2026-12-13b";      // id of the privacy notice text on site/privacy/ (sent with consent)
-  /* services the clinic itself offers. Sources (listed in site/DESIGN.md 5.4 and 12, and on the Savannakhet guide):
-     the clinic's page on the Bangkok Hospital Khon Kaen website, bangkokhospital.com/th/khonkaen/content/1732869908-bkn,
-     its fax-claim page .../content/1729064437-bkn, the clinic Facebook post of 5 May 2026 (consultation, anti-ageing)
-     and its banner of 19 May 2026 (telemedicine). Emergencies are not booked: they call 1669 */
+  /* services the clinic itself offers. Each one and its source page is listed in docs/sources/facts.md, section
+     "Clinic services" (one source of truth; update that table before this list). Emergencies are not booked: they call 1669 */
   var SERVICES = ["general", "checkup", "vaccine", "consult", "anti-ageing", "telemedicine", "insurance-claim", "referral", "other"];
   /* T-214: in the LINE hand-off, the referral path needs an explicit route (travel to Khon Kaen, or video at the clinic) */
   var ROUTED_SERVICES = ["referral"];
@@ -39,7 +37,7 @@
     line_too_long: "LINE ID ยาวเกิน 50 ตัวอักษร",
     topic_required: "กรุณาเลือกเรื่องที่ต้องการติดต่อ",
     date_required: "กรุณาเลือกวันที่",
-    date_past: "วันที่ผ่านไปแล้ว กรุณาเลือกวันนี้หรือวันถัดไป",
+    date_past: "วันที่เลือกผ่านไปแล้ว กรุณาเลือกวันนี้หรือวันถัดไป",
     date_too_far: "กรุณาเลือกวันภายใน 90 วันนับจากวันนี้",
     window_required: "กรุณาเลือกช่วงเวลา",
     window_past: "ช่วงเวลานี้ของวันนี้ผ่านไปแล้ว กรุณาเลือกช่วงอื่นหรือวันอื่น",

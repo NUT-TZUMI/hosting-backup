@@ -8,7 +8,8 @@ from pathlib import Path
 
 SITE = Path(__file__).resolve().parents[1]
 HOMES = {"th": SITE / "index.html", "en": SITE / "en/index.html", "lo": SITE / "lo/index.html"}
-NOT_FOUND = {"th": SITE / "404.html", "en": SITE / "en/404.html", "lo": SITE / "lo/404.html"}
+# T-219 round 9: one 404 page for every language (its main block switches by address); en/404 and lo/404 are gone
+NOT_FOUND = {"th": SITE / "404.html"}
 PAGES = list(HOMES.values()) + list(NOT_FOUND.values())
 LINE = "https://line.me/R/ti/p/@bknmuk"
 FACEBOOK = "https://www.facebook.com/profile.php?id=61561921286725"
@@ -193,6 +194,8 @@ class HomePages(unittest.TestCase):
             self.assertIn('href="404.html#main"', html, path)   # without JS
             self.assertIn('document.querySelector(".skip-link").href=location.href.split("#")[0]+"#main"', html, path)
             self.assertTrue(d.find("a", href="./"), path)
+        for code in ("en", "lo"):
+            self.assertFalse((SITE / code / "404.html").exists(), f"{code}/404.html: site/404.html serves every language")
 
     def test_chrome_blocks_stay_copyable(self):
         """site/i18n/build_pages.py copies these blocks with non-greedy regexes."""

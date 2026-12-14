@@ -99,7 +99,7 @@ class ApiTest(unittest.TestCase):
             st, body, _ = self.call("GET", "/api/v1/services", headers={"Accept-Language": lang})
             self.assertEqual(st, 200)
             self.check("/services", "get", 200, body)
-            self.assertEqual([s["id"] for s in body], ["mock-general", "mock-specialist", "mock-phone-only"])
+            self.assertEqual([s["id"] for s in body], ["mock-general", "mock-referral", "mock-phone-only"])
         st, en, _ = self.call("GET", "/api/v1/services", headers={"Accept-Language": "en"})
         st, zh, _ = self.call("GET", "/api/v1/services", headers={"Accept-Language": "zh"})
         self.assertTrue(en[0]["name"].startswith("[Sample]"))
@@ -167,9 +167,9 @@ class ApiTest(unittest.TestCase):
         self.assertEqual(sorted(results), [201] + [409] * 7)
 
     def test_visit_modes(self):
-        st, body, _ = self.call("POST", "/api/v1/bookings", self.booking(service="mock-specialist"))
+        st, body, _ = self.call("POST", "/api/v1/bookings", self.booking(service="mock-referral"))
         self.assertEqual((st, body["error"]["field"]), (400, "visit_mode"))
-        st, body, _ = self.call("POST", "/api/v1/bookings", self.booking(service="mock-specialist", visit_mode="clinic_telemedicine"))
+        st, body, _ = self.call("POST", "/api/v1/bookings", self.booking(service="mock-referral", visit_mode="clinic_telemedicine"))
         self.assertEqual(st, 201)
         self.check("/bookings", "post", 201, body)
         self.assertEqual(body["visit_mode"], "clinic_telemedicine")
@@ -392,6 +392,77 @@ class ApiTest(unittest.TestCase):
         rows = dict(conn.execute("SELECT id, status FROM leads").fetchall())
         conn.close()
         self.assertEqual(rows, {"L-SYNTH001": "new", "L-SYNTH002": "contacted", "L-SYNTH003": "closed"})
+
+    def test_staff_status_never_overbooks(self):
+        """T-219 round 9: a cancelled booking cannot be confirmed again once its capacity-1 slot is taken. Synthetic data."""
+        import contextlib
+        from api.__main__ import main
+
+        def run(*argv):
+            out, err = io.StringIO(), io.StringIO()
+            code = 0
+            with patch.dict(os.environ, BKN_DB_PATH=self.settings.db_path), contextlib.redirect_stdout(out), \
+                    contextlib.redirect_stderr(err):
+                try:
+                    main(list(argv))
+                except SystemExit as e:
+                    code = e.code
+            return code, out.getvalue(), err.getvalue()
+
+        body = self.booking()
+        st, first, _ = self.call("POST", "/api/v1/bookings", body)
+        self.assertEqual(st, 201)
+        conn = db.connect(self.settings.db_path)
+        self.assertEqual(conn.execute("SELECT s.capacity FROM slots s JOIN bookings b ON b.slot_id = s.id "
+                                      "WHERE b.reference = ?", (first["reference"],)).fetchone()[0], 1)
+        conn.close()
+        self.assertEqual(run("set-status", first["reference"], "cancelled"), (0, "updated\n", ""))
+        st, second, _ = self.call("POST", "/api/v1/bookings", body)          # the freed place is taken again
+        self.assertEqual(st, 201)
+        code, out, err = run("set-status", first["reference"], "confirmed")
+        self.assertEqual((code, out), (2, ""))
+        self.assertIn("slot is already full", err)
+        self.assertEqual(run("set-status", second["reference"], "confirmed"), (0, "updated\n", ""))
+        self.assertEqual(run("set-status", "BKN-NOPE0", "confirmed"), (0, "no booking with that reference\n", ""))
+        conn = db.connect(self.settings.db_path)
+        rows = dict(conn.execute("SELECT reference, status FROM bookings").fetchall())
+        conn.close()
+        self.assertEqual(rows, {first["reference"]: "cancelled", second["reference"]: "confirmed"})
+        self.assertEqual(sum(v != "cancelled" for v in rows.values()), 1, "never more active bookings than capacity")
+
+    def test_dev_server_never_serves_outside_the_site_folder(self):
+        """T-219 round 9: `serve --site` answers 404 for any path that resolves outside the site folder."""
+        from api.__main__ import site_app
+        base = Path(self.tmp.name)
+        site = base / "site"
+        (site / "inner").mkdir(parents=True)
+        (site / "index.html").write_text("HOME", encoding="utf-8")
+        (site / "404.html").write_text("NOT FOUND PAGE", encoding="utf-8")
+        (site / "inner" / "a.txt").write_text("INSIDE", encoding="utf-8")
+        (base / "private").mkdir()
+        (base / "private" / "secret.txt").write_text("SYNTHETIC-SECRET", encoding="utf-8")
+        (base / "site-evil").mkdir()
+        (base / "site-evil" / "x.txt").write_text("SYNTHETIC-SECRET", encoding="utf-8")
+        try:
+            (site / "link").symlink_to(base / "private", target_is_directory=True)
+        except OSError:
+            pass
+        handler = site_app(self.app, site)
+
+        def get(path):
+            out = {}
+            body = b"".join(handler({"REQUEST_METHOD": "GET", "PATH_INFO": path},
+                                    lambda status, headers: out.update(status=status)))
+            return out["status"], body.decode()
+
+        self.assertEqual(get("/inner/a.txt"), ("200 OK", "INSIDE"))
+        self.assertEqual(get("/"), ("200 OK", "HOME"))
+        for path in ("/../private/secret.txt", "/inner/../../private/secret.txt", "/../site-evil/x.txt",
+                     "/link/secret.txt", "/missing.html", str(base / "private" / "secret.txt")):
+            status, text = get(path)
+            self.assertEqual(status, "404 Not Found", path)
+            self.assertEqual(text, "NOT FOUND PAGE", path)
+            self.assertNotIn("SYNTHETIC-SECRET", text)
 
     def test_json_content_type_is_required(self):
         """Writes must say they are JSON: anything else (a plain HTML form post, no header) gets 415."""

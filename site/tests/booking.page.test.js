@@ -174,7 +174,7 @@ test("API: only online-bookable services are offered; phone-only ones are named"
   const { document: d, window } = await openApi();
   assert.strictEqual(window.BKNApi.mode, "mock");
   const ids = [...d.querySelectorAll('#service-list input')].map((i) => i.value);
-  assert.deepStrictEqual(ids, ["mock-general", "mock-specialist"]);
+  assert.deepStrictEqual(ids, ["mock-general", "mock-referral"]);
   assert.strictEqual(d.getElementById("phone-only").hidden, false);
   assert.strictEqual(d.getElementById("step-time").hidden, true, "later steps wait for a service");
   assert.strictEqual(d.getElementById("window-field"), null, "time windows belong to the LINE mode");
@@ -201,6 +201,10 @@ test("API: plain service: no route step; full slots are disabled; booking ends p
   assert.strictEqual(sent.consent_version, "privacy-bkn-2026-12-13b");
   assert.match(d.getElementById("done-ref").textContent, /^MOCK-[A-Z0-9]{5}$/, "mock reference only under ?mock=");
   assert.match(d.getElementById("booking-done").textContent, /รอยืนยัน/);
+  // round 9: no route, so the "how you see the doctor" term and its empty value are both hidden
+  assert.strictEqual(d.getElementById("done-mode-row").hidden, true);
+  assert.strictEqual(d.getElementById("done-mode").hidden, true);
+  assert.strictEqual(d.getElementById("done-mode").textContent, "");
   assert.doesNotMatch(d.getElementById("booking-done").textContent, /ยืนยันแล้ว/);
   window.close();
 });
@@ -208,7 +212,7 @@ test("API: plain service: no route step; full slots are disabled; booking ends p
 test("API: routed service: route must be chosen, then it is sent and shown", { skip }, async () => {
   const ctx = await openApi();
   const { document: d, window } = ctx;
-  await chooseService(ctx, "mock-specialist");
+  await chooseService(ctx, "mock-referral");
   assert.strictEqual(d.getElementById("step-mode").hidden, false);
   pick(window, d.querySelector('#slot-list input:not([disabled])'));
   const f = details(d);
@@ -219,6 +223,7 @@ test("API: routed service: route must be chosen, then it is sent and shown", { s
   await H.until(() => !d.getElementById("booking-done").hidden);
   assert.strictEqual(d.getElementById("done-mode-row").hidden, false);
   assert.match(d.getElementById("done-mode").textContent, /วิดีโอ/);
+  assert.strictEqual(d.getElementById("done-mode").hidden, false);
   window.close();
 });
 
@@ -310,13 +315,13 @@ test("?service=vaccine: pre-selected, short note, focus moves to the day-and-tim
 });
 
 test("?service= that is not on the list is ignored and never shown or injected", { skip }, async () => {
-  for (const q of ["?service=%3Cimg%20src%3Dx%20onerror%3Dalert(1)%3E", "?service=VACCINE", "?service=mock-specialist", "?service="]) {
+  for (const q of ["?service=%3Cimg%20src%3Dx%20onerror%3Dalert(1)%3E", "?service=VACCINE", "?service=mock-referral", "?service="]) {
     const { document: d, window } = await H.load("booking/index.html", q);
     assert.strictEqual(d.querySelector('input[name="service_id"]:checked'), null, q);
     assert.strictEqual(d.getElementById("service-picked").hidden, true, q);
     assert.strictEqual(d.getElementById("step-mode").hidden, true, q);
     assert.strictEqual(d.querySelector("main img"), null, q);
-    assert.doesNotMatch(d.body.innerHTML, /onerror|VACCINE|mock-specialist/, q);
+    assert.doesNotMatch(d.body.innerHTML, /onerror|VACCINE|mock-referral/, q);
     assert.notStrictEqual(d.activeElement, d.getElementById("step-time"), "normal start: focus not moved");
     window.close();
   }
@@ -412,7 +417,7 @@ test("API mode: ?service= that the API does not list goes to LINE or the call-ba
 
 test("API mode: a routed service shows the comparison; a route the API does not list falls back to LINE / call-back", { skip }, async () => {
   const ctx = await openApi();
-  await chooseService(ctx, "mock-specialist");
+  await chooseService(ctx, "mock-referral");
   let cards = [...ctx.document.querySelectorAll("#mode-list > label.choice")];
   assert.deepStrictEqual(cards.map((c) => c.querySelector("input").value), ["hospital_in_person", "clinic_telemedicine"]);
   assert.ok(cards.every((c) => /ที่ไหน: .+ต้องเดินทางไปขอนแก่น: .+สิ่งที่เกิดขึ้น: /.test(c.textContent.replace(/\s+/g, " "))));
@@ -426,7 +431,7 @@ test("API mode: a routed service shows the comparison; a route the API does not 
   const one = await H.load("booking/index.html", "?mock=1", { html: (h) => h.replace('  <script src="../assets/js/i18n.js">', onlyVideo + '  <script src="../assets/js/i18n.js">') });
   const d = one.document;
   await H.until(() => d.querySelectorAll('#service-list input').length > 0);
-  await chooseService(one, "mock-specialist");
+  await chooseService(one, "mock-referral");
   const radios = [...d.querySelectorAll('#mode-list input[name="visit_mode"]')].map((i) => i.value);
   assert.deepStrictEqual(radios, ["clinic_telemedicine"], "only the route the API supports can be chosen");
   const off = d.querySelector("#mode-list .route-off");

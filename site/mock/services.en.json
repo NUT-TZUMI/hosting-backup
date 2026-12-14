@@ -7,9 +7,9 @@
     "bookable_online": true
   },
   {
-    "id": "mock-specialist",
-    "name": "Specialist consultation, Bangkok Hospital Khon Kaen",
-    "description": "See a specialist by video at the clinic, or be referred to Bangkok Hospital Khon Kaen",
+    "id": "mock-referral",
+    "name": "Referral to Bangkok Hospital Khon Kaen",
+    "description": "The clinic coordinates your referral. See a doctor by video at the clinic, or at Bangkok Hospital Khon Kaen.",
     "duration_minutes": 30,
     "bookable_online": true,
     "visit_modes": [

@@ -179,7 +179,7 @@ test("API mode: a route the API does not list offers LINE, WhatsApp and the call
   const ctx = await H.load("booking/index.html", "?mock=1", { html: (h) => h.replace('  <script src="../assets/js/i18n.js">', onlyVideo + '  <script src="../assets/js/i18n.js">') });
   const d = ctx.document;
   await H.until(() => d.querySelectorAll('#service-list input').length > 0);
-  pick(ctx.window, d.querySelector('#service-list input[value="mock-specialist"]'));
+  pick(ctx.window, d.querySelector('#service-list input[value="mock-referral"]'));
   await H.until(() => d.querySelector("#mode-list .route-off"));
   const off = d.querySelector("#mode-list .route-off");
   const hrefs = [...off.querySelectorAll("a")].map((a) => a.getAttribute("href"));

@@ -48,7 +48,7 @@ test("lead: length limits", () => {
 });
 
 const plain = { id: "mock-general", bookable_online: true };
-const routed = { id: "mock-specialist", bookable_online: true, visit_modes: ["clinic_telemedicine", "hospital_in_person"] };
+const routed = { id: "mock-referral", bookable_online: true, visit_modes: ["clinic_telemedicine", "hospital_in_person"] };
 const okBooking = { slot_start: "2030-01-07T09:00:00+07:00", name: "ทดสอบ", phone: "0812345678", consent_pdpa: true };
 
 test("booking: plain service needs no visit_mode and never sends one (nor a note)", () => {

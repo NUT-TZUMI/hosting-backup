@@ -142,7 +142,7 @@
 
           <fieldset class="fieldset" id="step-time" data-step="2">
             <legend><span class="step-num" aria-hidden="true">2</span>เลือกวันและเวลา</legend>
-            <div class="field m-shake-error m-calendar-flip" data-field="date">
+            <div class="field m-shake-error" data-field="date">
               <label class="field__label" for="booking-date">วันที่</label>
               <input class="input m-focus-glow" id="booking-date" name="date" type="date" aria-describedby="booking-date-err">
               <p class="field__error" id="booking-date-err"></p>
@@ -159,7 +159,7 @@
             <div class="field m-shake-error" data-field="slot_start" data-mode="api">
               <p class="muted" id="slot-loading" role="status" hidden>กำลังโหลดเวลาว่าง…</p>
               <ul class="slots" id="slot-list" aria-label="เวลาที่จองได้"></ul>
-              <p class="notice notice--info" id="slot-note" hidden>วันนี้ไม่มีเวลาว่าง เลือกวันอื่น หรือ <a href="../contact/?topic=booking">ฝากให้เจ้าหน้าที่ติดต่อกลับเพื่อหาเวลานัด</a></p>
+              <p class="notice notice--info" id="slot-note" hidden>วันที่เลือกไม่มีเวลาว่าง เลือกวันอื่น หรือ <a href="../contact/?topic=booking">ฝากให้เจ้าหน้าที่ติดต่อกลับเพื่อหาเวลานัด</a></p>
               <p class="field__error"></p>
             </div>
           </fieldset>
@@ -214,7 +214,7 @@
           <p class="reference" id="done-ref"></p>
           <dl class="summary-list">
             <dt>บริการ</dt><dd id="done-service"></dd>
-            <dt id="done-mode-row" hidden>วิธีพบแพทย์</dt><dd id="done-mode"></dd>
+            <dt id="done-mode-row" hidden>วิธีพบแพทย์</dt><dd id="done-mode" hidden></dd>
             <dt>วันเวลาที่ขอ</dt><dd id="done-time"></dd>
           </dl>
           <div class="notice notice--warning" role="status">

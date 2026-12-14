@@ -127,7 +127,7 @@ HOMES = {"th": SITE / "index.html", "en": SITE / "en/index.html", "lo": SITE / "
 PRIVACY = [SITE / "privacy/index.html", SITE / "en/privacy/index.html", SITE / "lo/privacy/index.html"]
 CHROME = [SITE / f for f in ("index.html", "404.html", "booking/index.html", "contact/index.html", "privacy/index.html",
                               "savannakhet/index.html")]
-CHROME += [SITE / c / f.relative_to(SITE) for c in ("en", "lo") for f in list(CHROME)]
+CHROME += [SITE / c / f.relative_to(SITE) for c in ("en", "lo") for f in list(CHROME) if f.name != "404.html"]   # one 404 (round 9)
 
 
 def block(html, start, end):

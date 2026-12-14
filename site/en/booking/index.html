@@ -64,7 +64,7 @@
                   <a class="btn btn--line btn--block" href="https://line.me/R/ti/p/@bknmuk" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-line"/></svg>Chat on LINE @bknmuk</a>
                   <a class="btn btn--wa btn--block" href="https://wa.me/66962932888" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-whatsapp"/></svg>Chat on WhatsApp</a>
                   <a class="btn btn--outline btn--block" href="tel:+66962932888"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-phone"/></svg>Call +66 96 293 2888</a>
-                  <a class="link-phone" href="tel:1719"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-hospital"/></svg>Bangkok Hospital hotline 1719</a>
+                  <a class="link-phone" href="tel:1719"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-hospital"/></svg>Bangkok Hospital hotline 1719<span class="visually-hidden"> (from Thai phones)</span></a>
                 </div>
               </div>
             </details>
@@ -142,7 +142,7 @@
 
           <fieldset class="fieldset" id="step-time" data-step="2">
             <legend><span class="step-num" aria-hidden="true">2</span>Choose a day and time</legend>
-            <div class="field m-shake-error m-calendar-flip" data-field="date">
+            <div class="field m-shake-error" data-field="date">
               <label class="field__label" for="booking-date">Date</label>
               <input class="input m-focus-glow" id="booking-date" name="date" type="date" aria-describedby="booking-date-err">
               <p class="field__error" id="booking-date-err"></p>
@@ -159,7 +159,7 @@
             <div class="field m-shake-error" data-field="slot_start" data-mode="api">
               <p class="muted" id="slot-loading" role="status" hidden>Loading available times…</p>
               <ul class="slots" id="slot-list" aria-label="Times you can book"></ul>
-              <p class="notice notice--info" id="slot-note" hidden>No available times on this day. Choose another day, or <a href="../contact/?topic=booking">ask our staff to contact you to find a time</a>.</p>
+              <p class="notice notice--info" id="slot-note" hidden>No available times on the chosen day. Choose another day, or <a href="../contact/?topic=booking">ask our staff to contact you to find a time</a>.</p>
               <p class="field__error"></p>
             </div>
           </fieldset>
@@ -214,7 +214,7 @@
           <p class="reference" id="done-ref"></p>
           <dl class="summary-list">
             <dt>Service</dt><dd id="done-service"></dd>
-            <dt id="done-mode-row" hidden>How you will see the doctor</dt><dd id="done-mode"></dd>
+            <dt id="done-mode-row" hidden>How you will see the doctor</dt><dd id="done-mode" hidden></dd>
             <dt>Requested time</dt><dd id="done-time"></dd>
           </dl>
           <div class="notice notice--warning" role="status">
@@ -245,7 +245,7 @@
       </div>
       <div class="span-4">
         <h2>Contact</h2>
-        <ul class="site-footer__list m-stagger"><li><a href="tel:+66962932888"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-phone"/></svg><span>Phone +66 96 293 2888</span></a></li><li><a href="tel:1719"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-hospital"/></svg><span>Bangkok Hospital hotline 1719</span></a></li><li><a href="https://line.me/R/ti/p/@bknmuk" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-line"/></svg><span>LINE @bknmuk</span></a></li><li><a href="https://wa.me/66962932888" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-whatsapp"/></svg><span>Chat on WhatsApp</span></a></li><li><a href="tel:1669"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-truck-medical"/></svg><span>Emergency in Thailand 1669</span></a></li><li><a href="https://maps.app.goo.gl/CEeWfKvtxEbkavT38" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-map-location-dot"/></svg><span>Open in Google Maps</span></a></li></ul>
+        <ul class="site-footer__list m-stagger"><li><a href="tel:+66962932888"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-phone"/></svg><span>Phone +66 96 293 2888</span></a></li><li><a href="tel:1719"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-hospital"/></svg><span>Bangkok Hospital hotline 1719</span><span class="visually-hidden"> (from Thai phones)</span></a></li><li><a href="https://line.me/R/ti/p/@bknmuk" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-line"/></svg><span>LINE @bknmuk</span></a></li><li><a href="https://wa.me/66962932888" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-whatsapp"/></svg><span>Chat on WhatsApp</span></a></li><li><a href="tel:1669"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-truck-medical"/></svg><span>Emergency in Thailand 1669</span></a></li><li><a href="https://maps.app.goo.gl/CEeWfKvtxEbkavT38" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-map-location-dot"/></svg><span>Open in Google Maps</span></a></li></ul>
       </div>
       <div class="span-3">
         <h2>Links</h2>

@@ -52,7 +52,7 @@ async function run() {
   const refs = [];
   for (const [prefix, mode] of [["/", "hospital_in_person"], ["/lo/", "clinic_telemedicine"]]) {
     const ref = await visit(prefix + "booking/", async (d) => {
-      const service = '#service-list input[value="mock-specialist"]';
+      const service = '#service-list input[value="mock-referral"]';
       await until(() => d.querySelector(service));
       d.getElementById("booking-date").value = day;
       d.querySelector(service).click();

@@ -377,7 +377,9 @@
         el("done-ref").textContent = b.reference;
         el("done-service").textContent = chosen.name;
         el("done-time").textContent = T.t("at_time", { date: T.date(b.slot_start.slice(0, 10)), time: b.slot_start.slice(11, 16) });
-        if (b.visit_mode && MODES[b.visit_mode]) { el("done-mode").textContent = MODES[b.visit_mode].title; el("done-mode-row").hidden = false; }
+        var hasMode = !!(b.visit_mode && MODES[b.visit_mode]);   // the term and its value show or hide together
+        el("done-mode").textContent = hasMode ? MODES[b.visit_mode].title : "";
+        el("done-mode-row").hidden = el("done-mode").hidden = !hasMode;
         form.hidden = true;
         var done = el("booking-done");
         done.hidden = false;
