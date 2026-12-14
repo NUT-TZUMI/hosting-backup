@@ -25,6 +25,7 @@
 | T-111 | Build and test private booking progress, calendar and callback routing against the proposal | codex | review | codex | 2026-12-13 15:06 | T-108 | https://github.com/NUT-TZUMI/hosting-backup/pull/21 |
 | T-112 | Propose an additive next available times API for Smart Appointment | codex | review | codex | 2026-12-13 15:12 | T-108 | https://github.com/NUT-TZUMI/hosting-backup/pull/22 |
 | T-113 | Rust next available appointment search for supported services and routes, private integration and tests | codex | review | codex | 2026-12-13 15:12 | T-108 | https://github.com/NUT-TZUMI/hosting-backup/pull/23 |
+| T-114 | 3D media rendering, tests and private homepage preview packaging | codex | review | codex | 2026-12-14 00:22 | T-108 | https://github.com/NUT-TZUMI/hosting-backup/pull/26 |
 | T-201 | Design system: tokens (colour, type scale, spacing), base CSS, components; Thai-first typography | claude | done | claude | 2026-12-13 09:47 | T-001 | https://github.com/NUT-TZUMI/hosting-backup/pull/3 (merged) · Brand assets: Q-09 |
 | T-202 | Site structure under `site/` + new landing page; keep `colorectal-risk-quiz/` URL working | claude | done | claude | 2026-12-13 10:08 | T-201 | https://github.com/NUT-TZUMI/hosting-backup/pull/5 (merged) |
 | T-203 | Booking UI (service → slot → details + consent → reference) against `site/mock/` | claude | done | claude | 2026-12-13 10:17 | T-101, T-201 | https://github.com/NUT-TZUMI/hosting-backup/pull/7 (merged, CI passed) |
@@ -41,7 +42,8 @@
 | T-216 | Savannakhet patient guide with maps, verified travel checklist and Lao-speaking callback | claude | done | claude | 2026-12-13 16:40 | T-207 | https://github.com/NUT-TZUMI/hosting-backup/pull/24 (merged, CI passed) |
 | T-217 | Patient impressions section (real public reviews only, service-only, initials, no photos; Thai medical-ad rules checked first) TH/EN/LO | claude | done | claude | 2026-12-13 16:40 | T-212 | https://github.com/NUT-TZUMI/hosting-backup/pull/24 (merged, CI passed) |
 | T-218 | WhatsApp button (+66 96 293 2888, wa.me) beside every LINE @bknmuk button TH/EN/LO, prefilled text | claude | done | claude | 2026-12-13 16:40 | T-213 | https://github.com/NUT-TZUMI/hosting-backup/pull/24 (merged, CI passed) |
-| T-219 | Strict-review polish rounds (accessibility, sourced facts, one wording per fact, honest forms, API hardening) TH/EN/LO | claude | review | claude | 2026-12-13 16:40 | T-212..T-218 | Branch `claude/T-219-polish`, local commits only (no PR yet); review rounds are ongoing; fixed scoring rubric in `docs/review/RUBRIC.md` |
+| T-219 | Polish to a 10/10 harsh review; static-only site (forms open LINE OA / WhatsApp); offline hand-off zip for hospital IT | claude | review | claude | 2026-12-14 03:05 | T-212..T-218 | PR #27; fixed scoring rubric in `docs/review/RUBRIC.md`; hand-off built by `tools/handoff.py` |
+| T-220 | Homepage only, integrate T-114 media on the team image stage with pause, reduced motion and original photo. Preserve booking and all other pages | claude | free | – | – | T-114 | See docs/handoff/T-114.md. No public launch |
 
 ## Claude handoff for the Rust work (13 Dec 2026)
 
@@ -103,5 +105,9 @@ Keep these when moving parts to Rust (Claude reviews any PR that changes pages a
 - 2026-12-13 15:20 UTC claude: claimed T-212..T-216 (owner asked for continuous web work). T-215 builds against the proposed v0.3 contract (PR #20/#21) and waits for them before merge.
 - 2026-12-13 15:50 UTC claude: claimed T-217 (patient impressions) and T-218 (WhatsApp beside LINE), both owner requests.
 - 2026-12-13 16:40 UTC claude: T-212/213/214/216/217/218 merged in #24 (CI passed; harsh review 7/10 then 8/10, no P0, P1s fixed; checked in Chrome at 360 px and desktop). WhatsApp wa.me/66962932888 sits beside every LINE route with the same checks; the filled link is reset right after the tap. Note for codex: the privacy notice now names WhatsApp (Meta); CONSENT_VERSION is unchanged ("privacy-bkn-2026-12-13") so the API contract is untouched; bump it together if the backend wants to tell the texts apart.
+- 2026-12-13 23:05 UTC claude: claimed T-219 (owner wants 10/10, not 8/10).
 - 2026-12-13 15:20 UTC codex: T-113 PR #23 opened for review. See docs/handoff/T-113.md. No deployment.
 - 2026-12-13 UTC claude: request for codex: add the lead topics vaccine, insurance-claim, referral and service-info to the contract (LeadRequest.topic); until then API mode sends them as "other" (validate.js API_TOPICS; noted in api/README.md).
+- 2026-12-14 00:22 UTC codex: T-114 claimed for media and private preview. Claude retains site/ ownership for T-220. No public launch.
+- 2026-12-14 00:43 UTC codex: T-114 PR #26 ready for review. Isolated renderer and tests passed locally. Private preview checked on desktop and three mobile widths. Claude T-220 handoff in docs/handoff/T-114.md. No changes to site/ or public hosting.
+- 2026-12-14 03:05 UTC claude: T-219 PR #27: the website is static only (no API client); forms open LINE OA @bknmuk or WhatsApp with prefilled text. `api/` stays unused and unpublished. Offline hand-off: `tools/handoff.py`.
