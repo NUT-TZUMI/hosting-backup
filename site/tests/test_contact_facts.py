@@ -78,6 +78,9 @@ class OneWording(unittest.TestCase):
             html = p.read_text(encoding="utf-8")
             for b in banned:
                 self.assertNotIn(b, html, f"{p}: {b}")
+        spec = (Path(__file__).resolve().parents[1] / "DESIGN.md").read_text(encoding="utf-8")
+        for b in ("สายด่วน รพ.กรุงเทพ", "สายด่วน 1719"):   # the spec quotes the pages' wording, not an older form (round 31)
+            self.assertNotIn(b, spec)
         forms = {"th": "สายด่วนโรงพยาบาลกรุงเทพ", "en": "Bangkok Hospital hotline", "lo": "ສາຍດ່ວນໂຮງໝໍກຸງເທບ"}
         for p in SITE.rglob("*.html"):
             if "tests" in p.parts or "mock" in p.parts:

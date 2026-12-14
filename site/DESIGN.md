@@ -1,6 +1,6 @@
 # DESIGN.md — คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร (final spec, as built in T-209, updated T-212 / T-213 / T-218 / T-217 / T-219 round 17, last updated 14 Dec 2026)
 
-> สรุปภาษาไทย: เว็บคลินิกต้องดูเป็น "ครอบครัวเดียวกัน" กับเว็บโรงพยาบาลกรุงเทพขอนแก่น คือแถบบนสีกรมท่าเข้ม (เวลาเปิด สายด่วน 1719 ภาษา)
+> สรุปภาษาไทย: เว็บคลินิกต้องดูเป็น "ครอบครัวเดียวกัน" กับเว็บโรงพยาบาลกรุงเทพขอนแก่น คือแถบบนสีกรมท่าเข้ม (เวลาเปิด สายด่วนโรงพยาบาลกรุงเทพ 1719 ภาษา)
 > แถวโลโก้สีขาวกับปุ่มโทรสีแดง แถบกรมท่าโค้งลงมา รูปจริงเป็นตัวนำ ไทล์ทางลัดซ้อนบนรอยต่อ การ์ดบริการมีไอคอน แถบส่งต่อโรงพยาบาล 1719
 > แถบผู้ป่วยลาว แถบ LINE @bknmuk พร้อม QR การ์ดแผนที่ ส่วนท้ายกรมท่าพร้อมโลโก้ BKN และ BDMS ปุ่ม LINE ลอยมุมขวาล่าง
 > (T-218) ทุกจุดที่มี LINE @bknmuk มี WhatsApp ของคลินิกอยู่ข้างกัน เบอร์เดียวกับโทรศัพท์ 096-293-2888 (wa.me/66962932888)
@@ -547,7 +547,7 @@ written, with the source, the date read and an exact count, and on the approval 
 |---|---|---|
 | Curved blue header | `blue-header-curve.svg` ("CTA Curve") under the header on every page | Navy band + inline SVG curve (our own path), `--curve-h`; reused at hero photo, referral band, footer |
 | Red phone call-to-action | `phone-solid-red.svg` + "โทร 1719" in the header | Red phone pill "โทร 096-293-2888" in header row 1; 1719 shown in referral band and footer |
-| Quick links with icons | Header row: ค้นหาแพทย์ / ทำนัด / ติดต่อ | Quick-action tiles overlapping the curve: นัดหมายทาง LINE / โทรคลินิก / เส้นทาง / ผู้ป่วยจาก สปป.ลาว |
+| Quick links with icons | Header row: ค้นหาแพทย์ / ทำนัด / ติดต่อ | Quick-action tiles overlapping the curve: นัดหมาย / โทรคลินิก / เส้นทางมาคลินิก / ผู้ป่วยจาก สปป.ลาว |
 | Menu (bars) and search icons | `bars-regular.svg`, `magnifying-glass-solid.svg` | FA Free `bars` for the mobile drawer; no search (one small site) |
 | Solid Font Awesome icon style | `/images/fa/*.svg` (FA Pro solid/regular) | FA Free 6 solid as self-hosted SVG sprite |
 | Floating chat button | Bottom-right chat button (per owner brief; it is a script widget, not in the fetched markup) | Floating LINE button, pill on desktop, circle on mobile |
@@ -557,7 +557,7 @@ written, with the source, the date read and an exact count, and on the approval 
 | Grouped lists under headings, no tabs | Package page "รายการตรวจสุขภาพ", "คำแนะนำและการเตรียมตัว" | What-to-bring list, privacy page sections, booking steps |
 | Footer: ติดต่อเรา / Google Maps / privacy / "MEMBER OF" BDMS | Footer of every page | Navy-950 footer with curve, logo pair, contact, links, "Member of" + BDMS logo |
 | Light-blue section backgrounds | `banner-gradient.webp`, `about-gradient.webp` behind hero and contact | Flat sky-050 / sky-100 sections (no gradient image behind text) |
-| Thin utility bar | Top bar with hotline, search and contact icons | Navy-950 utility bar: hours with a still clock icon, "สายด่วน รพ.กรุงเทพ 1719", language chips |
+| Thin utility bar | Top bar with hotline, search and contact icons | Navy-950 utility bar: hours with a still clock icon, "สายด่วนโรงพยาบาลกรุงเทพ 1719", language chips |
 | Logo top left | Bangkok Hospital Khon Kaen B+ logo in the white header | The hospital's own `bkn.svg` (self-hosted) + thin rule + clinic name; white version in the footer |
 | Navy + red brand | Bangkok Hospital B+ mark (red top, navy bottom) | `--c-navy-900` `#092C74` + `--c-red-600` `#B31C27` (owner's BDMS design system); eyedrop to confirm |
 

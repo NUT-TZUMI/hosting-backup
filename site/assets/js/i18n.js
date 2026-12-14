@@ -93,7 +93,7 @@
       visit_mode_required: "ກະລຸນາເລືອກວິທີພົບທ່ານໝໍ",
       language_invalid: "ກະລຸນາເລືອກພາສາ",
       mode_clinic_telemedicine: "ພົບທ່ານໝໍຜ່ານວິດີໂອທີ່ຄລີນິກມຸກດາຫານ (Telemedicine)",
-      mode_clinic_telemedicine_where: "คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร ຖະໜົນພິທັກພະນົມເຂດ ຕົວເມືອງມຸກດາຫານ",
+      mode_clinic_telemedicine_where: "คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร ຖະໜົນພິທັກພະນົມເຂດ",
       mode_clinic_telemedicine_travel: "ບໍ່ຕ້ອງ ມາທີ່ຄລີນິກໃນຕົວເມືອງມຸກດາຫານ",
       mode_clinic_telemedicine_what: "ທ່ານພົບທ່ານໝໍຜ່ານວິດີໂອທີ່ຄລີນິກ",
       mode_hospital_in_person: "ໄປພົບທ່ານໝໍທີ່ໂຮງໝໍກຸງເທບຂອນແກ່ນ",
