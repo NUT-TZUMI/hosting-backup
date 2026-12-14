@@ -143,50 +143,6 @@ test("booking, Lao page: the WhatsApp message is in Lao, like the LINE one", { s
   window.close();
 });
 
-test("API mode down: the fallback offers WhatsApp beside LINE, with the same message and the same checks", { skip }, async () => {
-  const ctx = await H.load("booking/index.html", "?mock=500");
-  const { document: d, window } = ctx;
-  await H.until(() => d.querySelectorAll('#service-list input[name="service_id"]').length > 0);
-  pick(window, d.querySelector('#service-list input[value="mock-general"]'));
-  await H.until(() => d.querySelectorAll('#slot-list input:not([disabled])').length > 0);
-  pick(window, d.querySelector('#slot-list input:not([disabled])'));
-  const f = d.getElementById("booking-form");
-  f.elements.name.value = "Test";
-  f.elements.phone.value = "081-234-5678";
-  f.elements.consent_pdpa.checked = true;
-  H.submit(f);
-  const box = f.querySelector(".fallback");
-  await H.until(() => !box.hidden);
-  const wa = box.querySelector("a.wa-send");
-  assert.ok(wa, "WhatsApp in the fallback");
-  assert.strictEqual(wa.getAttribute("data-form"), "booking-form");
-  const line = press(window, box.querySelector("a.line-send"));
-  const out = press(window, wa);
-  assert.strictEqual(out.prevented, false);
-  assert.strictEqual(waText(out.href), lineText(line.href));
-  f.elements.consent_pdpa.checked = false;
-  const blocked = press(window, wa);
-  assert.strictEqual(blocked.prevented, true, "no consent: stays closed, like LINE");
-  assert.strictEqual(blocked.href, WA);
-  ctx.window.close();
-});
-
-test("API mode: a route the API does not list offers LINE, WhatsApp and the call-back page", { skip }, async () => {
-  const onlyVideo = '<script>(function () { var f = window.fetch; window.fetch = function (u, i) { return f(u, i).then(function (r) {' +
-    ' if (String(u).indexOf("/mock/services") < 0) return r;' +
-    ' return { ok: true, status: 200, json: function () { return r.json().then(function (l) {' +
-    ' l.forEach(function (s) { if (s.visit_modes) s.visit_modes = ["clinic_telemedicine"]; }); return l; }); } }; }); }; })();</script>\n';
-  const ctx = await H.load("booking/index.html", "?mock=1", { html: (h) => h.replace('  <script src="../assets/js/i18n.js">', onlyVideo + '  <script src="../assets/js/i18n.js">') });
-  const d = ctx.document;
-  await H.until(() => d.querySelectorAll('#service-list input').length > 0);
-  pick(ctx.window, d.querySelector('#service-list input[value="mock-referral"]'));
-  await H.until(() => d.querySelector("#mode-list .route-off"));
-  const off = d.querySelector("#mode-list .route-off");
-  const hrefs = [...off.querySelectorAll("a")].map((a) => a.getAttribute("href"));
-  assert.deepStrictEqual(hrefs, ["https://line.me/R/ti/p/@bknmuk", WA, "../contact/?topic=referral"]);
-  ctx.window.close();
-});
-
 test("Savannakhet guides: the WhatsApp call-back carries the same prefilled text as the LINE one", { skip }, async () => {
   for (const page of ["savannakhet/index.html", "en/savannakhet/index.html", "lo/savannakhet/index.html"]) {
     const { document: d, window } = await H.load(page);

@@ -1,8 +1,9 @@
 /* validate.js — client-side checks for the booking and contact forms (th/en/lo messages via i18n.js).
-   handoff(): the default LINE / phone request (no backend): service, route (referral only, T-214), day, time window,
-   name, phone, consent.
-   booking() / lead(): mirror docs/openapi.yaml v0.2 (BookingRequest, LeadRequest) for API mode; the backend validates again.
-   No free-text field exists on the site any more (PDPA: no symptoms in forms), so none is checked or sent.
+   The site has no backend: these checks gate the LINE / WhatsApp hand-off (line.js), which opens the app with the
+   choices filled in; nothing is sent or stored by the site.
+   handoff(): booking request: service, route (referral only, T-214), day, time window, name, phone, consent.
+   lead(): contact request: topic, name, phone or LINE ID, reply language, consent.
+   No free-text field exists on the site (PDPA: no symptoms in forms), so none is checked or sent.
    Works in the browser (window.BKNValidate) and in Node tests (module.exports).
    Owner: Claude (frontend). Tasks: T-203, T-204. */
 (function (root, factory) {
@@ -12,13 +13,11 @@
 })(typeof self !== "undefined" ? self : this, function () {
   "use strict";
 
-  var PHONE = /^\+?[0-9](?: ?[0-9]){8,14}$/;          // same pattern as components.schemas.Phone
+  var PHONE = /^\+?[0-9](?: ?[0-9]){8,14}$/;          // 9 to 15 digits, optional leading +
   var LANGS = ["th", "en", "lo"];
-  /* contact topics shown on the page; the API contract knows only booking / checkup-package / other */
+  /* contact topics shown on the page */
   var TOPICS = ["booking", "service-info", "vaccine", "checkup-package", "insurance-claim", "referral", "other"];
-  var API_TOPICS = ["booking", "checkup-package", "other"];
   var VISIT_MODES = ["hospital_in_person", "clinic_telemedicine"];
-  var CONSENT_VERSION = "privacy-bkn-2026-12-13b";      // id of the privacy notice text on site/privacy/ (sent with consent)
   /* services the clinic itself offers. Each one and its source page is listed in docs/sources/facts.md, section
      "Clinic services" (one source of truth; update that table before this list). Emergencies are not booked: they call 1669 */
   var SERVICES = ["general", "checkup", "vaccine", "consult", "anti-ageing", "telemedicine", "insurance-claim", "referral", "other"];
@@ -44,7 +43,6 @@
     consent_required: "กรุณาติ๊กยินยอมก่อนส่ง",
     service_required: "กรุณาเลือกบริการ",
     visit_mode_required: "กรุณาเลือกวิธีพบแพทย์",
-    slot_required: "กรุณาเลือกเวลา",
     language_invalid: "กรุณาเลือกภาษาที่ต้องการ"
   };
 
@@ -70,9 +68,9 @@
     if (consent !== true) errors.consent_pdpa = "consent_required";
   }
 
-  /* Returns { payload, errors }. payload is only safe to send when errors is empty.
-     Empty optional fields are omitted, never sent as "" (contract v0.2). */
-  function lead(input, sourcePath) {
+  /* Contact request (the visitor sends it themselves in LINE or WhatsApp). Returns { payload, errors }: payload holds
+     only the checked fields, never free text; nothing is sent by the site. */
+  function lead(input) {
     var errors = {};
     var payload = { name: checkName(input.name, errors) };
     var phone = normalizePhone(input.phone);
@@ -90,43 +88,14 @@
     }
     var topic = clean(input.topic);
     if (TOPICS.indexOf(topic) < 0) errors.topic = "topic_required";
-    payload.topic = API_TOPICS.indexOf(topic) >= 0 ? topic : "other";
-    if (sourcePath) payload.source_page = String(sourcePath).split(/[?#]/)[0];
-    /* T-219 round 7: language for the clinic's reply (optional in POST /leads, api/app.py REPLY_LANGS) */
+    else payload.topic = topic;
+    /* T-219 round 7: language for the clinic's reply */
     var reply = clean(input.reply_language);
     if (reply) {
       if (LANGS.indexOf(reply) < 0) errors.reply_language = "language_invalid";
       else payload.reply_language = reply;
     }
     checkConsent(input.consent_pdpa, errors);
-    payload.consent_pdpa = true;
-    payload.consent_version = CONSENT_VERSION;
-    return { payload: payload, errors: errors };
-  }
-
-  /* service: the Service object the visitor picked (needs visit_modes to decide if a mode is required). */
-  function booking(input, service) {
-    var errors = {};
-    var payload = {};
-    if (!service || !clean(service.id)) errors.service_id = "service_required";
-    else payload.service_id = service.id;
-    var modes = service && Array.isArray(service.visit_modes) ? service.visit_modes : [];
-    if (modes.length) {
-      if (modes.indexOf(input.visit_mode) < 0 || VISIT_MODES.indexOf(input.visit_mode) < 0) errors.visit_mode = "visit_mode_required";
-      else payload.visit_mode = input.visit_mode;
-    }
-    if (!clean(input.slot_start)) errors.slot_start = "slot_required";
-    else payload.slot_start = input.slot_start;
-    payload.name = checkName(input.name, errors);
-    var phone = normalizePhone(input.phone);
-    if (!PHONE.test(phone)) errors.phone = "phone_invalid";
-    payload.phone = phone;
-    var lang = clean(input.preferred_language) || "th";
-    if (LANGS.indexOf(lang) < 0) errors.preferred_language = "language_invalid";
-    payload.preferred_language = lang;
-    checkConsent(input.consent_pdpa, errors);
-    payload.consent_pdpa = true;
-    payload.consent_version = CONSENT_VERSION;
     return { payload: payload, errors: errors };
   }
 
@@ -135,7 +104,7 @@
     return d.getFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (day < 10 ? "0" : "") + day;
   }
 
-  /* Default mode: the request the visitor sends themselves in LINE (or reads out on the phone).
+  /* Booking request: the visitor sends it themselves in LINE or WhatsApp (or reads it out on the phone).
      input: { service, visit_mode (referral only), date (YYYY-MM-DD), window, name, phone, consent_pdpa }; now: Date (for tests).
      Returns { payload, errors }; payload never holds free text. */
   function handoff(input, now) {
@@ -146,7 +115,7 @@
     var last = ymd(new Date(base.getFullYear(), base.getMonth(), base.getDate() + MAX_DAYS_AHEAD));
     var hour = base.getHours();
     var service = clean(input.service);
-    if (SERVICES.indexOf(service) < 0) errors.service_id = "service_required";   // same box as API mode
+    if (SERVICES.indexOf(service) < 0) errors.service_id = "service_required";   // shown in the service_id box
     else payload.service = service;
     if (ROUTED_SERVICES.indexOf(service) >= 0) {
       var mode = clean(input.visit_mode);
@@ -186,8 +155,8 @@
   }
 
   return {
-    PHONE: PHONE, LANGS: LANGS, TOPICS: TOPICS, API_TOPICS: API_TOPICS, VISIT_MODES: VISIT_MODES,
-    SERVICES: SERVICES, ROUTED_SERVICES: ROUTED_SERVICES, WINDOWS: WINDOWS, MAX_DAYS_AHEAD: MAX_DAYS_AHEAD, CONSENT_VERSION: CONSENT_VERSION,
-    serviceFromQuery: serviceFromQuery, normalizePhone: normalizePhone, ymd: ymd, handoff: handoff, lead: lead, booking: booking, message: message
+    PHONE: PHONE, LANGS: LANGS, TOPICS: TOPICS, VISIT_MODES: VISIT_MODES,
+    SERVICES: SERVICES, ROUTED_SERVICES: ROUTED_SERVICES, WINDOWS: WINDOWS, MAX_DAYS_AHEAD: MAX_DAYS_AHEAD,
+    serviceFromQuery: serviceFromQuery, normalizePhone: normalizePhone, ymd: ymd, handoff: handoff, lead: lead, message: message
   };
 });

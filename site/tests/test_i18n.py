@@ -130,7 +130,7 @@ class I18n(unittest.TestCase):
                     self.assertNotIn(word, html, f"{path}: {word}")
                 self.assertIn("https://line.me/R/ti/p/@bknmuk", html, path)
                 if page != "privacy":
-                    self.assertIn('<meta name="bkn-api-base" content="">', html, path)
+                    self.assertNotIn("bkn-api-base", html, path)   # T-219: no backend, nothing to configure
                     self.assertIn('id="line-main"', html, path)
                     self.assertRegex(html, r'href="tel:(0962932888|\+66962932888)"', path)
 
@@ -156,7 +156,7 @@ class I18n(unittest.TestCase):
         self.assertEqual(sorted(blocks), ["en", "lo", "th"])
         keys = {lang: dict(re.findall(r'(\w+): "([^"]*)"', body)) for lang, body in blocks.items()}
         wanted = [f"mode_{m}{part}" for m in ("hospital_in_person", "clinic_telemedicine") for part in ("", "_where", "_travel", "_what")]
-        wanted += ["route_where", "route_travel", "route_what", "route_not_online", "contact_back", "service_picked", "service_not_online"]
+        wanted += ["route_where", "route_travel", "route_what", "service_picked"]
         for lang in ("th", "en", "lo"):
             for key in wanted:
                 self.assertTrue(keys[lang].get(key, "").strip(), f"{lang}.{key}")

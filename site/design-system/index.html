@@ -199,19 +199,7 @@
         <div class="stack" style="max-width:48rem">
           <div class="notice notice--info" role="note">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
-            <p>ตอนนี้ยังไม่มีบริการที่จองออนไลน์ได้ กรุณาโทร 096-293-2888</p>
-          </div>
-          <div class="notice notice--warning" role="status">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7v5l3 2"/></svg>
-            <p><strong>นัดนี้ยังรอยืนยัน</strong> เจ้าหน้าที่จะโทรหรือส่งข้อความยืนยันเวลาอีกครั้ง ถ้าเวลาไม่ว่างจะเสนอเวลาใหม่ให้</p>
-          </div>
-          <div class="notice notice--success" role="status">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>
-            <p><strong>ได้รับข้อมูลแล้ว</strong> เจ้าหน้าที่จะติดต่อกลับตามช่องทางที่ให้ไว้ ถ้าต้องการคุยทันที โทร <a href="tel:0962932888">096-293-2888</a></p>
-          </div>
-          <div class="notice notice--warning" role="note">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
-            <p><strong>ระบบนัดออนไลน์ขัดข้องชั่วคราว</strong> ข้อมูลที่กรอกยังอยู่ ลองอีกครั้ง โทร <a href="tel:0962932888">096-293-2888</a> หรือ <a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">ส่งคำขอทาง LINE @bknmuk</a> หรือ <a href="https://wa.me/66962932888" rel="noopener">WhatsApp</a></p>
+            <p>กดส่งในแอป LINE หรือ WhatsApp เพื่อส่งคำขอ เจ้าหน้าที่จะตอบกลับเพื่อยืนยันเวลา</p>
           </div>
           <div class="notice notice--danger" role="alert">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
@@ -228,7 +216,7 @@
           <div class="span-5">
             <h2 id="forms-h">ฟอร์ม</h2>
             <p class="lead">ป้ายชื่ออยู่เหนือช่อง ตัวหนังสือ 18 px ข้อผิดพลาดบอกเป็นคำ ช่องยินยอม PDPA ไม่ติ๊กไว้ก่อน เก็บข้อมูลเท่าที่จำเป็น ไม่มีช่องให้พิมพ์อาการ</p>
-            <p class="muted text-small">ฟอร์มนี้เป็นตัวอย่างหน้าตา ไม่ส่งข้อมูลไปที่ใด การส่งจริงทำใน T-203 / T-204 ตาม <code>docs/openapi.yaml</code></p>
+            <p class="muted text-small">ฟอร์มนี้เป็นตัวอย่างหน้าตา ไม่ส่งข้อมูลไปที่ใด บนหน้าจริง ปุ่มจะเปิดแอป LINE หรือ WhatsApp พร้อมข้อมูลที่เลือก เว็บไซต์ไม่ส่งและไม่เก็บข้อมูล</p>
           </div>
           <form class="span-7 card" action="#" onsubmit="return false" novalidate aria-label="ตัวอย่างฟอร์มขอนัด">
             <div class="field">
@@ -253,7 +241,7 @@
               <input type="checkbox" name="consent" required>
               <span>ยินยอมให้คลินิกใช้ชื่อและเบอร์โทรนี้ เพื่อติดต่อยืนยันหรือเปลี่ยนแปลงนัดหมาย ตาม <a href="../privacy/">ประกาศความเป็นส่วนตัว</a> และให้ส่งคำขอผ่าน LINE หรือ WhatsApp หากใช้ปุ่มเหล่านั้น</span>
             </label>
-            <button class="btn btn--primary btn--block" type="submit" style="margin-top:var(--space-4)">ส่งคำขอนัด</button>
+            <button class="btn btn--line btn--block" type="button" style="margin-top:var(--space-4)">ส่งคำขอนัดทาง LINE @bknmuk</button>
           </form>
         </div>
       </div>

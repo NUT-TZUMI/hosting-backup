@@ -242,16 +242,5 @@ class ReviewFixes(unittest.TestCase):
                     self.assertNotIn(words, d, (code, d))
 
 
-    def test_english_booking_wording(self):
-        js = (SITE / "assets/js/i18n.js").read_text(encoding="utf-8")
-        self.assertIn('contact_back: "ask our staff to contact you"', js)   # T-219 wording
-        self.assertIn('route_not_online: "This option can\'t be booked online yet. Message us on"', js)
-        html = (SITE / "en/booking/index.html").read_text(encoding="utf-8")
-        self.assertIn("<span>This service can't be booked online yet. Message us on</span>", html)
-        self.assertIn('LINE @bknmuk</a> or <a href="https://wa.me/66962932888" rel="noopener">WhatsApp</a>, or '
-                      '<a id="service-offline-contact" href="../contact/?topic=booking">ask our staff to contact you</a>.</p>', html)
-        self.assertNotIn("T-215 status page", (SITE / "assets/css/components.css").read_text(encoding="utf-8"))
-
-
 if __name__ == "__main__":
     unittest.main()

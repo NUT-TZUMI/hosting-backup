@@ -2,7 +2,6 @@
 Run: python -m unittest discover -s site/tests -p 'test_*.py'"""
 from __future__ import annotations
 
-import json
 import re
 import unittest
 from pathlib import Path
@@ -94,35 +93,13 @@ class Booking(unittest.TestCase):
             self.assertNotIn("m-calendar-flip", field, code)
         self.assertIn("m-calendar-flip", read(HOMES["th"]), "the booking tile keeps its flip")
 
-    def test_no_slots_note_and_past_date_say_the_chosen_day(self):
-        want = {"th": "วันที่เลือกไม่มีเวลาว่าง", "en": "No available times on the chosen day.", "lo": "ມື້ທີ່ເລືອກບໍ່ມີເວລາວ່າງ"}
-        for code, p in self.PAGES.items():
-            note = re.search(r'<p class="notice notice--info" id="slot-note" hidden>(.*?)</p>', read(p), re.S).group(1)
-            self.assertTrue(text_of(note).startswith(want[code]), f"{code}: {note}")
+    def test_past_date_says_the_chosen_day(self):
         js = read(SITE / "assets/js/i18n.js")
         past = dict(re.findall(r'\n    (th|en|lo): \{.*?date_past: "([^"]*)"', js, re.S))
         self.assertEqual(past, {"th": "วันที่เลือกผ่านไปแล้ว กรุณาเลือกวันนี้หรือวันถัดไป",
                                 "en": "The chosen day has passed. Please choose today or a later day.",
                                 "lo": "ມື້ທີ່ເລືອກຜ່ານໄປແລ້ວ ກະລຸນາເລືອກມື້ນີ້ ຫຼື ມື້ຕໍ່ໄປ"})
         self.assertNotIn("ມື້ນີ້", past["lo"].split()[0], "'today has passed' would contradict 'choose today'")
-
-    def test_confirmation_mode_term_and_value_start_hidden_together(self):
-        for code, p in self.PAGES.items():
-            self.assertRegex(read(p), r'<dt id="done-mode-row" hidden>[^<]+</dt><dd id="done-mode" hidden></dd>', code)
-
-
-class MockServices(unittest.TestCase):
-    def test_samples_are_clinic_services_not_hospital_specialists(self):
-        """DESIGN 9.17: hospital-only services never appear as clinic services, not even in mock data."""
-        for name in ("services.json", "services.en.json", "services.lo.json"):
-            data = json.loads(read(SITE / "mock" / name))
-            self.assertEqual([s["id"] for s in data], ["mock-general", "mock-referral", "mock-phone-only"], name)
-            text = json.dumps(data, ensure_ascii=False)
-            self.assertNotRegex(text, r"(?i)specialist|เฉพาะทาง|ຊ່ຽວຊານ", name)
-            routed = data[1]
-            self.assertEqual(routed["visit_modes"], ["clinic_telemedicine", "hospital_in_person"], name)
-        for p in (ROOT / "api/db.py", SITE / "mock/booking-created.json", SITE / "mock/slots.json"):
-            self.assertNotIn("mock-specialist", read(p), p)
 
 
 if __name__ == "__main__":

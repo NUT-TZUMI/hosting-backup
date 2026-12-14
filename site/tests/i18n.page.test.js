@@ -1,5 +1,5 @@
 /* Page tests for the English and Lao form pages (T-207, T-209) in jsdom.
-   Default mode (LINE hand-off) and API mode (?mock=1, site/mock/ answers). Run: node --test site/tests/*.test.js */
+   LINE / WhatsApp hand-off in each language. Run: node --test site/tests/*.test.js */
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert");
@@ -7,12 +7,6 @@ const H = require("./harness.js");
 const skip = !H.available && "jsdom not installed";
 const THAI = /[\u0E00-\u0E7F]/;
 const LAO = /[\u0E80-\u0EFF]/;
-
-async function openBooking(lang) {
-  const ctx = await H.load(lang + "/booking/index.html", "?mock=1");
-  await H.until(() => ctx.document.querySelectorAll('#service-list input[name="service_id"]').length > 0);
-  return ctx;
-}
 
 function pick(window, input) {
   input.checked = true;
@@ -67,30 +61,6 @@ test("Lao booking (default): errors and LINE labels are in Lao", { skip }, async
   window.close();
 });
 
-test("English booking (API mode): services, routes, errors and the result are in English", { skip }, async () => {
-  const ctx = await openBooking("en");
-  const { document: d, window, calls } = ctx;
-  assert.ok(calls.some((c) => c.url.endsWith("/mock/services.en.json")), "English sample services");
-  pick(window, d.querySelector('#service-list input[value="mock-referral"]'));
-  await H.until(() => d.querySelectorAll('#slot-list input').length > 0);
-  const modes = [...d.querySelectorAll("#mode-list .choice__title")].map((n) => n.textContent);
-  assert.ok(modes.length === 2 && modes.every((t) => !THAI.test(t)), modes.join(" | "));
-  const form = d.getElementById("booking-form");
-  H.submit(form);
-  const errors = [...d.querySelectorAll(".error-summary li")].map((n) => n.textContent);
-  assert.ok(errors.length >= 3 && errors.every((t) => !THAI.test(t)), errors.join(" | "));
-  pick(window, d.querySelector('#mode-list input'));
-  pick(window, d.querySelector('#slot-list input:not([disabled])'));
-  form.elements.name.value = "Test Person";
-  form.elements.phone.value = "+856 20 5555 0000";
-  form.elements.consent_pdpa.checked = true;
-  H.submit(form);
-  await H.until(() => !d.getElementById("booking-done").hidden);
-  assert.match(d.getElementById("done-time").textContent, / at \d\d:\d\d$/);
-  assert.ok(!THAI.test(d.getElementById("done-mode").textContent));
-  window.close();
-});
-
 test("Lao contact: validation messages are in Lao and the switcher links to the same page", { skip }, async () => {
   const { document: d, window } = await H.load("lo/contact/index.html");
   const form = d.getElementById("lead-form");
@@ -100,18 +70,6 @@ test("Lao contact: validation messages are in Lao and the switcher links to the 
   const links = [...d.querySelectorAll(".lang-switch a")].map((a) => new URL(a.href).pathname.replace(/.*\/site\//, ""));
   assert.deepStrictEqual(links, ["contact/", "en/contact/", "lo/contact/"]);
   window.close();
-});
-
-test("Lao booking asks the API in Lao (Accept-Language) and Thai pages stay Thai", { skip }, async () => {
-  const lo = await openBooking("lo");
-  assert.strictEqual(lo.window.BKNApi.isMock, true);
-  assert.strictEqual(lo.window.BKNText.lang, "lo");
-  assert.ok(lo.calls.some((c) => c.url.endsWith("/mock/services.lo.json")));
-  lo.window.close();
-  const th = await openBooking("");
-  assert.strictEqual(th.window.BKNText.lang, "th");
-  assert.ok(th.calls.some((c) => c.url.endsWith("/mock/services.json")));
-  th.window.close();
 });
 
 test("privacy pages: no draft text in any language", { skip }, async () => {
@@ -182,17 +140,6 @@ test("Lao booking: ?service=referral is pre-selected; note, routes and LINE mess
   assert.ok(msg.split("\n").includes("ວິທີພົບທ່ານໝໍ: ໄປພົບທ່ານໝໍທີ່ໂຮງໝໍກຸງເທບຂອນແກ່ນ"), msg);
   assert.ok(msg.split("\n").every((r) => LAO.test(r) && !THAI.test(r)), msg);
   window.close();
-});
-
-test("Lao and English API mode: a service the API does not book is explained in the page language", { skip }, async () => {
-  for (const [lang, re] of [["en", /can.t be booked online yet\. Message us on/], ["lo", /ຍັງນັດຜ່ານເວັບໄຊບໍ່ໄດ້/]]) {
-    const { document: d, window } = await H.load(lang + "/booking/index.html", "?mock=1&service=telemedicine");
-    await H.until(() => !d.getElementById("service-offline").hidden);
-    const t = d.getElementById("service-offline").textContent;
-    assert.match(t, re);
-    assert.ok(!THAI.test(t), t);
-    window.close();
-  }
 });
 
 test("Booking: the ?service= note goes away once the person picks another service", { skip }, async () => {

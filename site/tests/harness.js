@@ -1,17 +1,18 @@
-/* Loads a site page in jsdom with its own scripts, and a fetch that serves site/mock/ from disk.
+/* Loads a site page in jsdom with its own scripts, and a fetch that records every call and answers none
+   (the site fetches nothing: tests assert calls is empty).
    jsdom is a dev-only dependency: if it is not installed, page tests are skipped.
    Install once: npm install --no-save jsdom@25   (or set JSDOM_PATH to an installed copy) */
 "use strict";
 const fs = require("node:fs");
 const path = require("node:path");
-const { pathToFileURL, fileURLToPath } = require("node:url");
+const { pathToFileURL } = require("node:url");
 
 let JSDOM = null;
 try { ({ JSDOM } = require(process.env.JSDOM_PATH || "jsdom")); } catch (e) { JSDOM = null; }
 
 const SITE = path.resolve(__dirname, "..");
 
-/* options.html: optional function(html) -> html, e.g. to set <meta name="bkn-api-base"> for an API-mode test (T-209).
+/* options.html: optional function(html) -> html, to change the page before it loads.
    options.url: the address the page is served at (the 404 page is served at any missing address, T-219 round 7). */
 function load(page, query, options) {
   const file = path.join(SITE, page);
@@ -23,13 +24,8 @@ function load(page, query, options) {
     url, runScripts: "dangerously", resources: "usable", pretendToBeVisual: true,
     beforeParse(window) {
       window.fetch = (input, init) => {
-        const u = new URL(String(input), window.location.href);
-        calls.push({ url: u.href, init });
-        if (u.protocol !== "file:") return Promise.reject(new TypeError("network"));
-        const p = fileURLToPath(u);
-        if (!fs.existsSync(p)) return Promise.resolve({ ok: false, status: 404, json: () => Promise.resolve(null) });
-        const body = JSON.parse(fs.readFileSync(p, "utf8"));
-        return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(body) });
+        calls.push({ url: new URL(String(input), window.location.href).href, init });
+        return Promise.reject(new TypeError("network"));
       };
       window.HTMLElement.prototype.scrollIntoView = function () {};
     }

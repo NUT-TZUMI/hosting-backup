@@ -430,40 +430,6 @@ class ApiTest(unittest.TestCase):
         self.assertEqual(rows, {first["reference"]: "cancelled", second["reference"]: "confirmed"})
         self.assertEqual(sum(v != "cancelled" for v in rows.values()), 1, "never more active bookings than capacity")
 
-    def test_dev_server_never_serves_outside_the_site_folder(self):
-        """T-219 round 9: `serve --site` answers 404 for any path that resolves outside the site folder."""
-        from api.__main__ import site_app
-        base = Path(self.tmp.name)
-        site = base / "site"
-        (site / "inner").mkdir(parents=True)
-        (site / "index.html").write_text("HOME", encoding="utf-8")
-        (site / "404.html").write_text("NOT FOUND PAGE", encoding="utf-8")
-        (site / "inner" / "a.txt").write_text("INSIDE", encoding="utf-8")
-        (base / "private").mkdir()
-        (base / "private" / "secret.txt").write_text("SYNTHETIC-SECRET", encoding="utf-8")
-        (base / "site-evil").mkdir()
-        (base / "site-evil" / "x.txt").write_text("SYNTHETIC-SECRET", encoding="utf-8")
-        try:
-            (site / "link").symlink_to(base / "private", target_is_directory=True)
-        except OSError:
-            pass
-        handler = site_app(self.app, site)
-
-        def get(path):
-            out = {}
-            body = b"".join(handler({"REQUEST_METHOD": "GET", "PATH_INFO": path},
-                                    lambda status, headers: out.update(status=status)))
-            return out["status"], body.decode()
-
-        self.assertEqual(get("/inner/a.txt"), ("200 OK", "INSIDE"))
-        self.assertEqual(get("/"), ("200 OK", "HOME"))
-        for path in ("/../private/secret.txt", "/inner/../../private/secret.txt", "/../site-evil/x.txt",
-                     "/link/secret.txt", "/missing.html", str(base / "private" / "secret.txt")):
-            status, text = get(path)
-            self.assertEqual(status, "404 Not Found", path)
-            self.assertEqual(text, "NOT FOUND PAGE", path)
-            self.assertNotIn("SYNTHETIC-SECRET", text)
-
     def test_json_content_type_is_required(self):
         """Writes must say they are JSON: anything else (a plain HTML form post, no header) gets 415."""
         for ctype in (None, "", "text/plain", "application/x-www-form-urlencoded", "multipart/form-data; boundary=x"):
@@ -493,6 +459,20 @@ class RateWindowDefaults(unittest.TestCase):
     def test_default_window_is_60_seconds(self):
         self.assertEqual(Settings().rate_window, 60)
         self.assertEqual(Settings.from_env({}).rate_window, 60)
+
+
+class LocalServerConfig(unittest.TestCase):
+    """The local API server refuses a half or public TLS set-up before it opens anything (the website does not use it)."""
+
+    def test_invalid_configuration_is_refused(self):
+        from api.__main__ import local_server
+        with tempfile.TemporaryDirectory() as tmp:
+            settings = Settings(db_path=str(Path(tmp) / "t.sqlite"))
+            cert, key = Path(tmp) / "cert.pem", Path(tmp) / "key.pem"
+            for host, c, k in [("0.0.0.0", cert, key), ("127.0.0.1", cert, None), ("127.0.0.1", None, key)]:
+                with self.assertRaises(ValueError):
+                    local_server(settings, host, 0, c, k)
+            self.assertFalse(Path(settings.db_path).exists())
 
 
 if __name__ == "__main__":

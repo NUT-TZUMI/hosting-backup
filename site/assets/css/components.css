@@ -262,7 +262,6 @@ html[lang="en"] .header-band .m-underline-draw::after { left: var(--space-3); ri
 .notice p { margin: 0; max-width: none; color: var(--color-text); }
 .notice strong { color: inherit; }
 .notice--info    { color: var(--color-info-text);    background: var(--color-info-bg); }
-.notice--success { color: var(--color-success-text); background: var(--color-success-bg); }
 .notice--warning { color: var(--color-warning-text); background: var(--color-warning-bg); }
 .notice--danger  { color: var(--color-danger-text);  background: var(--color-danger-bg); }
 
@@ -416,7 +415,7 @@ html[lang="en"] .header-band .m-underline-draw::after { left: var(--space-3); ri
 /* ---------- Added in T-203 / T-204: forms that talk to the API ---------- */
 .form-wrap { max-width: 44rem; }
 /* round 9: a transparent outline, never none, so forced-colors mode (which drops box-shadow) still shows focus */
-.error-summary:focus, .fallback:focus, .form-done h2:focus { outline: 2px solid transparent; outline-offset: 2px; box-shadow: var(--focus-ring); }
+.error-summary:focus { outline: 2px solid transparent; outline-offset: 2px; box-shadow: var(--focus-ring); }
 .error-summary ul { margin: var(--space-2) 0 0; padding-left: 1.25em; }
 .error-summary a { color: var(--color-danger-text); font-weight: var(--fw-semibold); }
 .fieldset { margin: 0 0 var(--space-6); padding: 0; border: 0; min-width: 0; }
@@ -438,25 +437,6 @@ html[lang="en"] .header-band .m-underline-draw::after { left: var(--space-3); ri
 .choice:hover { border-color: var(--c-navy-500); }
 .choice:has(input:checked) { border-color: var(--color-primary); background: var(--color-bg-tint); }
 .choice:has(input:focus-visible) { box-shadow: var(--focus-ring); }
-
-/* Time slots: a wrap of buttons-as-radios */
-.slots { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
-.slots li { margin: 0; }
-.slot { position: relative; }
-.slot input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-.slot span {
-  display: grid; place-items: center; min-width: 5.5rem; min-height: var(--tap);
-  padding: 0 var(--space-4); border: 1.5px solid var(--color-line-strong); border-radius: var(--radius-sm);
-  background: var(--c-white); font-weight: var(--fw-semibold);
-}
-.slot input:checked + span { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-primary-text); }
-.slot input:focus-visible + span { box-shadow: var(--focus-ring); }
-.slot input:disabled + span { color: var(--color-text-muted); background: var(--color-bg-alt); text-decoration: line-through; cursor: not-allowed; }
-
-.summary-list { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-2) var(--space-5); margin: 0 0 var(--space-5); }
-.summary-list dt { color: var(--color-text-muted); }
-.summary-list dd { margin: 0; font-weight: var(--fw-semibold); }
-.reference { font-family: var(--font-heading); font-size: var(--fs-h2); letter-spacing: .04em; color: var(--color-heading); }
 
 /* LINE send button on the forms (T-208): the green .btn--line, with room above it */
 .line-send, .wa-send { margin-top: var(--space-3); }  /* T-218: WhatsApp button under the LINE button */
@@ -552,7 +532,6 @@ html[lang="en"] .header-band .m-underline-draw::after { left: var(--space-3); ri
 .route-compare .choice { align-content: start; }
 .route-compare .choice__desc { line-height: 1.6; }
 .route-row b { color: var(--color-heading); }
-.route-off.notice { grid-template-columns: 1fr; }
 #service-picked { scroll-margin-top: 6rem; }
 #service-picked a { display: inline-flex; align-items: center; min-height: 44px; }
 /* the page moves focus to the next step: ring the step's heading, not the fieldset box (its border cuts through the legend) */

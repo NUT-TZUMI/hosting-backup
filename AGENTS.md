@@ -70,7 +70,7 @@ Write as if your conversation will be lost and the other AI must continue tomorr
 - `docs/API_CONTRACT.md` and `docs/openapi.yaml` are the single agreement between frontend and backend.
 - Changing the contract = its own PR titled `contract: ...`, describing the change and the impact on the other side.
   Breaking changes need a new version (`/api/v2`) or the other agent's agreement written in the PR.
-- Frontend may build against mock data that follows the contract before the backend exists. Mocks live in `site/mock/`.
+- Since T-219 (14 Dec 2026) the website has no backend: forms hand off to LINE @bknmuk or WhatsApp. `site/mock/` was removed.
 
 ## 7. Hard rules — never commit these
 

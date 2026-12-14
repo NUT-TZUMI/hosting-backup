@@ -1,4 +1,8 @@
-# api/ — clinic website API (backend)
+# api/ — clinic website API (backend, not used by the website)
+
+> **T-219 (14 Dec 2026): the website does not use this API.** The booking and contact forms open LINE @bknmuk or WhatsApp
+> with the visitor's choices filled in; the site has no backend and stores nothing. This code is kept in the repository for
+> later, unpublished (the Pages workflow and the handoff package copy only the static site).
 
 > สรุปภาษาไทย: หลังบ้านของระบบจองคิวและฟอร์มติดต่อ เขียนด้วย Python มาตรฐาน + SQLite ไม่ต้องติดตั้งแพ็กเกจ
 > ไม่ต้องสมัครบริการใด ๆ รันบนเครื่องไหนก็ได้ที่มี Python 3.10 ขึ้นไป ยังไม่ได้ขึ้นออนไลน์ (รอเจ้าของเลือกที่วาง Q-03)
@@ -31,9 +35,8 @@ python -m api serve --site site --port 8443 --certfile "$LOCAL_CERT" --keyfile "
 python -m api list
 ```
 
-HTTPS preview is restricted to 127.0.0.1. It fills the existing empty `bkn-api-base` meta tag
-in the response using the actual port. Source pages stay unchanged. Use only synthetic data,
-choose an open demo day and submit via the form. Do not send test requests via LINE.
+HTTPS is restricted to 127.0.0.1. Use only synthetic data. Since T-219 the website pages are not served or wired to
+this API.
 Plain `python -m api serve --site site` retains the LINE/phone hand-off. Omitting `--site`
 serves just the API. Neither command configures public hosting.
 
@@ -76,9 +79,8 @@ Services are added in code for now (`db.add_service`); real services and opening
 - Rate limit key: with `BKN_TRUST_PROXY` on, the rightmost `X-Forwarded-For` entry (the one your own proxy adds);
   the entries before it come from the client and are never trusted.
 - Lead topics (known loss, T-219 round 5): the contract's `LeadRequest.topic` knows only `booking`, `checkup-package` and
-  `other`. The contact page also offers `vaccine`, `insurance-claim`, `referral` and `service-info`; in API mode the site
-  sends those four as `other` (`site/assets/js/validate.js`, `API_TOPICS`), so staff see "other" and must ask what it was
-  about. This stays until the contract adds the four topics; then add them to `API_TOPICS` and to the API's topic list.
+  `other`. The contact page also offers `vaccine`, `insurance-claim`, `referral` and `service-info`. If this API is ever
+  wired to the site again, add those four to the contract and to the API's topic list first.
 
 - Reply language (T-219 round 7): POST `/leads` takes an optional `reply_language` (`th`, `en` or `lo`), chosen on the
   contact page like booking's `preferred_language`. Anything else is 400 `validation_error` with field `reply_language`.

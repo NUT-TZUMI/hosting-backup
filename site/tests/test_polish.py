@@ -46,8 +46,6 @@ class LaunchHygiene(unittest.TestCase):
 
 class PrivacyNotice(unittest.TestCase):
     def test_notice_id_printed_and_matches_the_consent_version(self):
-        js = read(SITE / "assets/js/validate.js")
-        self.assertIn(f'CONSENT_VERSION = "{NOTICE_ID}"', js)
         for lang, label in (("", "ฉบับของประกาศ:"), ("en/", "Version:"), ("lo/", "ສະບັບຂອງປະກາດ:")):
             self.assertIn(f"{label} {NOTICE_ID}", read(SITE / f"{lang}privacy/index.html"))
 
@@ -108,20 +106,16 @@ class EnglishCopy(unittest.TestCase):
                              html.count("Fax claims at the clinic, with no upfront payment (subject to your policy terms)."), msg=page)
             self.assertIn("Direct billing to insurers (fax claim)", html, msg=page)
 
-    def test_failure_and_offline_lines(self):
-        booking, contact = read(SITE / "en/booking/index.html"), read(SITE / "en/contact/index.html")
+    def test_no_backend_lines_on_the_forms(self):
+        """T-219: the site has no backend, so the forms carry no "system down", "received" or "try again" lines."""
         strip = lambda h: re.sub(r"<[^>]+>", "", h)
-        self.assertIn("Try again, call +66 96 293 2888, or send the request on LINE @bknmuk or WhatsApp.", strip(booking))
-        self.assertIn("Not sent: the system is down right now. What you typed is still here. Try again, call "
-                      "+66 96 293 2888, or send it on LINE @bknmuk or WhatsApp.", strip(contact))
-        self.assertIn("This service can't be booked online yet. Message us on LINE @bknmuk or WhatsApp, or ask our "
-                      "staff to contact you.", strip(booking))
-        self.assertIn(">Request received</h2>", contact)
         for lang in ("", "en/", "lo/"):
             for page in ("booking", "contact"):
-                fallback = re.search(r'<div class="notice notice--warning fallback".*?</div>',
-                                     read(SITE / f"{lang}{page}/index.html"), re.S).group(0)
-                self.assertNotIn("</a> / <a", fallback, msg=f"{lang}{page}: no slash lists")
+                html = read(SITE / f"{lang}{page}/index.html")
+                for gone in ('class="notice notice--warning fallback"', 'rate-limit', 'type="submit"', 'form-done',
+                             'id="slot-list"', 'service-offline', 'bkn-api-base', 'assets/js/api.js'):
+                    self.assertNotIn(gone, html, f"{lang}{page}: {gone}")
+        self.assertNotIn("Request received", strip(read(SITE / "en/contact/index.html")))
 
     def test_savannakhet_wording(self):
         html = read(SITE / "en/savannakhet/index.html")
@@ -173,13 +167,6 @@ class EnglishCopy(unittest.TestCase):
             self.assertNotRegex(read(path), r"นัดก่อนมาช่วยให้รอน้อยลง|shorten your wait|ລໍຖ້າໜ້ອຍລົງ|นัดหมายออนไลน์|Book online|ນັດໝາຍອອນລາຍ", msg=lang)
         self.assertIn('<p><a href="booking/">นัดหมาย</a> หรือ <a href="contact/">ฝากให้คลินิกติดต่อกลับ</a></p>', read(HOMES["th"]))
         self.assertIn(">แฟกซ์เคลมประกัน</option>", read(SITE / "contact/index.html"))
-
-    def test_i18n_plural_and_full(self):
-        js = read(SITE / "assets/js/i18n.js")
-        self.assertIn('retry_in_one: "Try again in 1 second"', js)
-        self.assertIn('full: "(full)"', js)
-        self.assertEqual(js.count("retry_in_one:"), 3)
-        self.assertIn('"retry_in_one"', read(SITE / "assets/js/forms.js"))
 
 
 class HomeFacts(unittest.TestCase):

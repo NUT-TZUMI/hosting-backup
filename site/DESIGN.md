@@ -579,7 +579,7 @@ no doctor list of its own; doctors' Mukdahan schedules stay on the hospital site
   The script writes `en/<page>/` and `lo/<page>/`, takes their header and footer from that language's landing page,
   sets the switcher and `hreflang` links to the same page in each language, and stops if Thai text is left untranslated.
 - Form scripts take their words from `assets/js/i18n.js` (th / en / lo, chosen by `<html lang>`), which every form page loads first.
-  `api.js` sends the page language as `Accept-Language`, and in mock mode reads `mock/services.<lang>.json`.
+  The forms have no backend (T-219): `line.js` builds the LINE / WhatsApp message in the page language.
 - English and Lao text was written by Claude: a native reader should check it before launch. The translated privacy notice says the Thai notice applies.
 - T-209 home pages: the three languages carry the same sections, cards, rows and animations (checked by `tests/test_home.py`).
   New Lao and English lines written in T-209 (telemedicine, consult and anti-ageing lines, referral coordination line, LINE band rows,
@@ -660,8 +660,7 @@ Contact routes now (every page in TH / EN / LO):
 | Menu drawer, footer list and footer icon row | yes | yes ("แชท WhatsApp" / "Chat on WhatsApp" / "ແຊັດ WhatsApp") |
 | Phone bar (under 768 px) | in the chat sheet | in the chat sheet (5.9b) |
 | Home: hero, Lao band, visit card | hero, visit card (the Lao band has no LINE button since T-219 round 4: the LINE band follows it) | hero: "WhatsApp" link in the contact line under LINE (T-219); Lao band: the white WhatsApp button; visit card row with the number |
-| Booking and contact hand-off | `#line-main`, `a.line-send` | `#wa-main` and the API-down fallback link, `a.wa-send` |
-| Booking API mode, a route or service not bookable online | link | link beside it (`booking.js`) |
+| Booking and contact hand-off | `#line-main`, `a.line-send` | `#wa-main`, `a.wa-send` |
 | Savannakhet guide, callback section | prefilled `oaMessage` (the extra outline "Add @bknmuk" button is gone since T-219 round 4) | the same prefilled text, `wa.me/66962932888?text=` |
 | Privacy notice | paragraph | paragraph on WhatsApp added (TH source, EN / LO in `build_pages.py`) |
 | Style guide | sample | sample |
@@ -747,9 +746,9 @@ Clean-up:
 Content Security Policy: not added. A `<meta http-equiv="Content-Security-Policy">` would have to allow (1) the inline `<base>`
 script of the 404 page, which the Pages workflow rewrites with `sed` at deploy time, so a fixed hash would break the deployed
 404 page; (2) the inline `window.QUIZ` data of the three quiz pages (a hash per page, to be redone on every wording change);
-(3) the 15 `style` attributes of each Savannakhet guide page and the style guide's inline styles (`'unsafe-inline'`); and (4) the
-booking and contact API host in `connect-src`, which is only set at launch (`bkn-api-base`). Set the CSP at launch, when the
-API host is known, preferably as an HTTP header from the host rather than a meta tag. The referrer policy is set on every page.
+and (3) the 15 `style` attributes of each Savannakhet guide page and the style guide's inline styles (`'unsafe-inline'`). The
+site makes no network requests of its own (T-219: no backend), so `connect-src 'none'` fits. Set the CSP at launch, on the
+host that serves the files, preferably as an HTTP header rather than a meta tag (`docs/handoff/SECURITY-TH.md`). The referrer policy is set on every page.
 
 Tests: `site/tests/test_polish.py`, quiz checks in `tests/test_quiz.py` and `site/tests/test_whatsapp.py`.
 
@@ -807,8 +806,6 @@ Tests: `site/tests/test_polish.py`, quiz checks in `tests/test_quiz.py` and `sit
   stagger, heartbeat, hover-lift, jelly, ripple, line-bubble, phone-ring); no `infinite` loop is left (the heartbeat runs
   3 times, like the site's idle loops); `--fw-heavy` is 700 in its `tokens.css`. `site/tests/test_polish.py` runs the
   dead-selector check over the quiz too. The scoring block of `quiz.js` is unchanged (sha256-pinned in `tests/test_quiz.py`).
-- API mode, contact page: the topics vaccine, insurance-claim, referral and service-info are sent as "other" until the
-  contract adds them (`validate.js` `API_TOPICS`; noted in `api/README.md` and asked of the contract owner in `STATUS.md`).
 - `.github/workflows/pages.yml`: the stale "no recorded SHA" comment is gone (every action is pinned).
 
 ### T-219 round 6 (14 Dec 2026): one wording per fact

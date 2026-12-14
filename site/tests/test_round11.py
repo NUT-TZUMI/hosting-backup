@@ -105,13 +105,14 @@ class DocsAndStyleGuide(unittest.TestCase):
 
     def test_style_guide_copy_matches_the_site(self):
         guide = read(SITE / "design-system/index.html")
-        for stale in ("9–10 หลัก", "หายใจไม่ออก", "ส่งคำขอนัดแล้ว", "[บริการ", "brand__mark", "#0B2A4A", "ดูวิธีเตรียมตัว"):
+        for stale in ("9–10 หลัก", "หายใจไม่ออก", "ส่งคำขอนัดแล้ว", "[บริการ", "brand__mark", "#0B2A4A", "ดูวิธีเตรียมตัว",
+                      "รอยืนยัน", "ขัดข้อง", "ได้รับข้อมูลแล้ว", "openapi"):   # T-219: no backend, no such states
             self.assertNotIn(stale, guide, stale)
         messages = read(SITE / "assets/js/validate.js")
         phone = re.search(r'phone_invalid: "([^"]+)"', messages).group(1)
         self.assertIn(phone, guide)
         booking = read(SITE / "booking/index.html")
-        for live in ("นัดนี้ยังรอยืนยัน</strong> เจ้าหน้าที่จะโทรหรือส่งข้อความยืนยันเวลาอีกครั้ง ถ้าเวลาไม่ว่างจะเสนอเวลาใหม่ให้",
+        for live in ("กดส่งในแอป LINE หรือ WhatsApp เพื่อส่งคำขอ เจ้าหน้าที่จะตอบกลับเพื่อยืนยันเวลา",
                      "เจ็บหน้าอก หายใจลำบาก หมดสติ"):
             self.assertIn(live, booking)
             self.assertIn(live, guide)

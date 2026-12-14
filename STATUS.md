@@ -49,7 +49,7 @@ Delivered by Claude and merged on main (PR #13-#17). Owner checked the preview. 
 - Pages: home, booking, contact, privacy and the Savannakhet guide (patients from Lao PDR) in Thai, English and Lao; one 404 page (`site/404.html`) for all languages, which switches its main block by address (`/en/`, `/lo/`); colorectal risk quiz in Thai, English and Lao.
 - English checked against bangkokhospital.com English terms (105 fixes, two reviewer rounds).
 - Look: Bangkok Hospital Khon Kaen family (BKN logo, 1719 utility bar, navy curve, BDMS footer), real clinic photos (sources in `site/assets/img/SOURCES.md`), Font Awesome Free sprite, 30 distinct animations (T-219 round 11; library of 33 effects) listed in `site/DESIGN.md` section 6.
-- Booking and contact: hand off to LINE Official Account @bknmuk or a phone call when no API is set; API mode only with a real `bkn-api-base`.
+- Booking and contact: hand off to LINE Official Account @bknmuk, WhatsApp or a phone call, with the visitor's choices filled in. Since T-219 the site has no backend and no API client; it sends and stores nothing.
 
 Keep these when moving parts to Rust (Claude reviews any PR that changes pages and comments in the PR):
 1. LINE: only `https://line.me/R/ti/p/@bknmuk` and `line.me/R/oaMessage/%40bknmuk/`. The old personal link was removed from all history; never add it back.

@@ -36,7 +36,7 @@ PAIRS = [
     ("--c-white", "--c-red-700", 4.5, "emergency button hover"),
     ("--c-red-700", "--c-white", 4.5, "error text"),
     ("--c-red-700", "--c-red-050", 4.5, "danger notice / emergency bar"),
-    ("--c-green-700", "--c-green-050", 4.5, "success notice"),
+    ("--c-green-700", "--c-green-050", 4.5, "success colours (the quiz low-risk result uses the same pair)"),
     ("--c-amber-700", "--c-amber-050", 4.5, "warning notice / placeholder"),
     ("--c-navy-700", "--c-blue-050", 4.5, "info notice"),
     ("--c-gray-900", "--c-amber-050", 4.5, "body text inside warning notice"),

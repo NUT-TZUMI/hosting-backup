@@ -46,8 +46,6 @@ STRINGS = {
     "<strong>กรุณาแก้ข้อมูลต่อไปนี้</strong>": ("<strong>Please correct the following</strong>", "<strong>ກະລຸນາແກ້ຂໍ້ມູນຕໍ່ໄປນີ້</strong>"),
     "ชื่อ – นามสกุล": ("Full name", "ຊື່ ແລະ ນາມສະກຸນ"),
     ">เบอร์โทรศัพท์</label>": (">Phone number</label>", ">ເບີໂທລະສັບ</label>"),
-    "ส่งถี่เกินไป กรุณาลองใหม่ในอีก 1 นาที": ("Too many attempts. Please try again in 1 minute.", "ສົ່ງເລື້ອຍເກີນໄປ ກະລຸນາລອງໃໝ່ໃນອີກ 1 ນາທີ"),
-    "กลับหน้าแรก": ("Back to the home page", "ກັບໜ້າຫຼັກ"),
     f'<strong>เบราว์เซอร์ปิด JavaScript อยู่</strong> โทร {TEL_TH} <a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">แชท LINE @bknmuk</a> หรือ {WA_A}WhatsApp</a> เพื่อนัดหมายแทนได้เลย': (
         f'<strong>JavaScript is turned off in your browser.</strong> Call {TEL}, <a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">chat on LINE @bknmuk</a> or {WA_A}WhatsApp</a> to book instead.',
         f'<strong>ບຣາວເຊີປິດ JavaScript ຢູ່</strong> ໂທ {TEL} <a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">ແຊັດ LINE @bknmuk</a> ຫຼື {WA_A}WhatsApp</a> ເພື່ອນັດໝາຍແທນໄດ້'),
@@ -58,7 +56,6 @@ STRINGS = {
         '<span class="visually-hidden"> (opens in a new window)</span>', '<span class="visually-hidden"> (ເປີດໜ້າຕ່າງໃໝ່)</span>'),
     "ส่งคำขอนัดทาง LINE @bknmuk": ("Send the request on LINE @bknmuk", "ສົ່ງຄຳຂໍນັດທາງ LINE @bknmuk"),
     "ส่งข้อความทาง LINE @bknmuk": ("Send a message on LINE @bknmuk", "ສົ່ງຂໍ້ຄວາມທາງ LINE @bknmuk"),
-    "ส่งคำขอทาง LINE @bknmuk": ("send the request on LINE @bknmuk", "ສົ່ງຄຳຂໍທາງ LINE @bknmuk"),
     "ส่งคำขอนัดทาง WhatsApp": ("Send the request on WhatsApp", "ສົ່ງຄຳຂໍນັດທາງ WhatsApp"),
     "ส่งข้อความทาง WhatsApp": ("Send a message on WhatsApp", "ສົ່ງຂໍ້ຄວາມທາງ WhatsApp"),
     "เปิดแอป LINE หรือ WhatsApp พร้อมข้อมูลที่เลือกไว้ ข้อมูลจะถึงคลินิกเมื่อคุณกดส่งในแอปนั้น": (
@@ -93,15 +90,6 @@ STRINGS = {
         f"No service can be booked online yet. Please call {PHONE_INTL}.", f"ຕອນນີ້ຍັງບໍ່ມີບໍລິການທີ່ຈອງອອນລາຍໄດ້ ກະລຸນາໂທ {PHONE_INTL}"),
     # ---------- booking: T-214 service carried from the home page, route comparison ----------
     '<a href="#service-list">เปลี่ยนบริการ</a>': ('<a href="#service-list">Change service</a>', '<a href="#service-list">ປ່ຽນບໍລິການ</a>'),
-    "<span>บริการนี้ยังนัดผ่านเว็บไซต์ไม่ได้ ติดต่อทาง</span>": (
-        "<span>This service can't be booked online yet. Message us on</span>",
-        "<span>ບໍລິການນີ້ຍັງນັດຜ່ານເວັບໄຊບໍ່ໄດ້ ຕິດຕໍ່ທາງ</span>"),
-    '</a> หรือ <a href="https://wa.me/66962932888" rel="noopener">WhatsApp</a> หรือ <a id="service-offline-contact"': (
-        '</a> or <a href="https://wa.me/66962932888" rel="noopener">WhatsApp</a>, or <a id="service-offline-contact"',
-        '</a> ຫຼື <a href="https://wa.me/66962932888" rel="noopener">WhatsApp</a> ຫຼື <a id="service-offline-contact"'),
-    '<a id="service-offline-contact" href="../contact/?topic=booking">ฝากให้เจ้าหน้าที่ติดต่อกลับ</a></p>': (
-        '<a id="service-offline-contact" href="../contact/?topic=booking">ask our staff to contact you</a>.</p>',
-        '<a id="service-offline-contact" href="../contact/?topic=booking">ຝາກໃຫ້ພະນັກງານຕິດຕໍ່ກັບ</a></p>'),
     "สองทางนี้ต่างกันที่สถานที่และการเดินทาง เลือกหนึ่งทาง เจ้าหน้าที่จะตอบกลับเพื่อยืนยัน": (
         "The two options differ in where you go and whether you travel to Khon Kaen. Choose one, and our staff will reply to confirm.",
         "ສອງທາງນີ້ຕ່າງກັນທີ່ສະຖານທີ່ ແລະ ການເດີນທາງ ເລືອກໜຶ່ງທາງ ພະນັກງານຈະຕອບກັບເພື່ອຢືນຢັນ"),
@@ -112,11 +100,6 @@ STRINGS = {
     'choice__title">เช้า 08.00–12.00 น.<': ('choice__title">Morning, 08:00–12:00<', 'choice__title">ຕອນເຊົ້າ 08:00–12:00 ໂມງ<'),
     'choice__title">บ่าย 12.00–16.00 น.<': ('choice__title">Afternoon, 12:00–16:00<', 'choice__title">ຕອນບ່າຍ 12:00–16:00 ໂມງ<'),
     'choice__title">เย็น 16.00–20.00 น.<': ('choice__title">Evening, 16:00–20:00<', 'choice__title">ຕອນແລງ 16:00–20:00 ໂມງ<'),
-    "กำลังโหลดเวลาว่าง…": ("Loading available times…", "ກຳລັງໂຫຼດເວລາວ່າງ…"),
-    'aria-label="เวลาที่จองได้"': ('aria-label="Times you can book"', 'aria-label="ເວລາທີ່ຈອງໄດ້"'),
-    'วันที่เลือกไม่มีเวลาว่าง เลือกวันอื่น หรือ <a href="../contact/?topic=booking">ฝากให้เจ้าหน้าที่ติดต่อกลับเพื่อหาเวลานัด</a>': (
-        'No available times on the chosen day. Choose another day, or <a href="../contact/?topic=booking">ask our staff to contact you to find a time</a>.',
-        'ມື້ທີ່ເລືອກບໍ່ມີເວລາວ່າງ ເລືອກມື້ອື່ນ ຫຼື <a href="../contact/?topic=booking">ຝາກໃຫ້ພະນັກງານຕິດຕໍ່ກັບເພື່ອຫາເວລານັດ</a>'),
     "ข้อมูลสำหรับติดต่อ</legend>": ("Your contact details</legend>", "ຂໍ້ມູນສຳລັບຕິດຕໍ່</legend>"),
     "ภาษาที่สะดวกให้ติดต่อกลับ": ("Language for our reply", "ພາສາທີ່ສະດວກໃຫ້ຕິດຕໍ່ກັບ"),
     'ยินยอมให้คลินิกใช้ชื่อและเบอร์โทรนี้ เพื่อติดต่อยืนยันหรือเปลี่ยนแปลงนัดหมาย ตาม <a href="../privacy/">ประกาศความเป็นส่วนตัว</a> และให้ส่งคำขอผ่าน LINE หรือ WhatsApp หากใช้ปุ่มเหล่านั้น': (
@@ -125,19 +108,9 @@ STRINGS = {
     f"<strong>ระบบนัดออนไลน์ขัดข้องชั่วคราว</strong> ข้อมูลที่กรอกยังอยู่ ลองอีกครั้ง โทร {TEL_TH} หรือ ": (
         f"<strong>Online booking is not working right now.</strong> What you typed is still here. Try again, call {TEL}, or ",
         f"<strong>ລະບົບນັດອອນລາຍຂັດຂ້ອງຊົ່ວຄາວ</strong> ຂໍ້ມູນທີ່ໃສ່ຍັງຢູ່ ລອງອີກຄັ້ງ ໂທ {TEL} ຫຼື "),
-    '</a> หรือ <a class="wa-send" data-form="booking-form" href="https://wa.me/66962932888" rel="noopener">WhatsApp</a></p>': ('</a> or <a class="wa-send" data-form="booking-form" href="https://wa.me/66962932888" rel="noopener">WhatsApp</a>.</p>', '</a> ຫຼື <a class="wa-send" data-form="booking-form" href="https://wa.me/66962932888" rel="noopener">WhatsApp</a></p>'),
-    "ส่งคำขอนัด</button>": ("Send appointment request</button>", "ສົ່ງຄຳຂໍນັດ</button>"),
     "กดส่งในแอป LINE หรือ WhatsApp เพื่อส่งคำขอ เจ้าหน้าที่จะตอบกลับเพื่อยืนยันเวลา": (
         "Press Send in LINE or WhatsApp to send your request. Our staff will reply to confirm the time.",
         "ກົດສົ່ງໃນແອັບ LINE ຫຼື WhatsApp ເພື່ອສົ່ງຄຳຂໍ ພະນັກງານຈະຕອບກັບເພື່ອຢືນຢັນເວລາ"),
-    "รับคำขอนัดแล้ว รอเจ้าหน้าที่ยืนยัน</h2>": ("Request received: waiting for our staff to confirm</h2>", "ຮັບຄຳຂໍນັດແລ້ວ ລໍຖ້າພະນັກງານຢືນຢັນ</h2>"),
-    ">เลขอ้างอิง<": (">Reference number<", ">ເລກອ້າງອີງ<"),
-    "<dt>บริการ</dt>": ("<dt>Service</dt>", "<dt>ບໍລິການ</dt>"),
-    ">วิธีพบแพทย์</dt>": (">How you will see the doctor</dt>", ">ວິທີພົບທ່ານໝໍ</dt>"),
-    "<dt>วันเวลาที่ขอ</dt>": ("<dt>Requested time</dt>", "<dt>ມື້ ແລະ ເວລາທີ່ຂໍ</dt>"),
-    "<strong>นัดนี้ยังรอยืนยัน</strong> เจ้าหน้าที่จะโทรหรือส่งข้อความยืนยันเวลาอีกครั้ง ถ้าเวลาไม่ว่างจะเสนอเวลาใหม่ให้": (
-        "<strong>This appointment is not confirmed yet.</strong> Our staff will call or message you to confirm the time. If that time is not available, they will offer you another one.",
-        "<strong>ນັດນີ້ຍັງລໍຖ້າຢືນຢັນ</strong> ພະນັກງານຈະໂທ ຫຼື ສົ່ງຂໍ້ຄວາມຢືນຢັນເວລາອີກຄັ້ງ ຖ້າເວລາບໍ່ວ່າງຈະສະເໜີເວລາໃໝ່ໃຫ້"),
     # ---------- contact ----------
     "<h1>ฝากให้คลินิกติดต่อกลับ</h1>": ("<h1>Ask the clinic to contact you</h1>", "<h1>ຝາກໃຫ້ຄລີນິກຕິດຕໍ່ກັບ</h1>"),
     f"เลือกเรื่องที่ต้องการ ใส่ชื่อและช่องทางติดต่อ แล้วส่งข้อความทาง LINE @bknmuk หรือ WhatsApp เจ้าหน้าที่จะตอบกลับ หรือโทร {TEL_TH} เปิดทุกวัน 08.00–20.00 น.": (
@@ -159,13 +132,9 @@ STRINGS = {
     f"<strong>ส่งไม่สำเร็จ ระบบขัดข้องชั่วคราว</strong> ข้อมูลที่กรอกยังอยู่ กดส่งอีกครั้ง โทร {TEL_TH} หรือ ": (
         f"<strong>Not sent: the system is down right now.</strong> What you typed is still here. Try again, call {TEL}, or ",
         f"<strong>ສົ່ງບໍ່ສຳເລັດ ລະບົບຂັດຂ້ອງຊົ່ວຄາວ</strong> ຂໍ້ມູນທີ່ໃສ່ຍັງຢູ່ ກົດສົ່ງອີກຄັ້ງ ໂທ {TEL} ຫຼື "),
-    "ส่งทาง LINE @bknmuk": ("send it on LINE @bknmuk", "ສົ່ງທາງ LINE @bknmuk"),
-    '</a> หรือ <a class="wa-send" data-form="lead-form" href="https://wa.me/66962932888" rel="noopener">WhatsApp</a></p>': ('</a> or <a class="wa-send" data-form="lead-form" href="https://wa.me/66962932888" rel="noopener">WhatsApp</a>.</p>', '</a> ຫຼື <a class="wa-send" data-form="lead-form" href="https://wa.me/66962932888" rel="noopener">WhatsApp</a></p>'),
-    "ส่งให้คลินิกติดต่อกลับ": ("Ask the clinic to contact me", "ສົ່ງໃຫ້ຄລີນິກຕິດຕໍ່ກັບ"),
     "กดส่งในแอป LINE หรือ WhatsApp เพื่อส่งข้อความ เจ้าหน้าที่จะตอบกลับทางแอปเดียวกัน": (
         "Press Send in LINE or WhatsApp to send your message. Our staff will reply in the same app.",
         "ກົດສົ່ງໃນແອັບ LINE ຫຼື WhatsApp ເພື່ອສົ່ງຂໍ້ຄວາມ ພະນັກງານຈະຕອບກັບທາງແອັບດຽວກັນ"),
-    "ได้รับข้อมูลแล้ว": ("Request received", "ໄດ້ຮັບຂໍ້ມູນແລ້ວ"),
     f"เจ้าหน้าที่จะติดต่อกลับตามช่องทางที่ให้ไว้ ถ้าต้องการคุยทันที โทร {TEL_TH}": (
         f"Our staff will contact you through the channel you gave. To talk now, call {TEL}.",
         f"ພະນັກງານຈະຕິດຕໍ່ກັບຕາມຊ່ອງທາງທີ່ໃຫ້ໄວ້ ຖ້າຕ້ອງການລົມທັນທີ ໂທ {TEL}"),

@@ -1,5 +1,5 @@
 /* Page tests for site/contact/ (T-204, T-209) in jsdom. Run: node --test site/tests/*.test.js
-   Default mode: LINE @bknmuk + phone hand-off. API mode: ?mock=<scenario> (site/mock/ answers). */
+   LINE @bknmuk / WhatsApp / phone hand-off; the site sends and stores nothing (T-219). */
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert");
@@ -96,51 +96,7 @@ test("?topic=booking preselects the topic", { skip }, async () => {
   window.close();
 });
 
-/* ---------------- API mode ---------------- */
-
-test("API: valid form is sent; topics outside the contract go as 'other'", { skip }, async () => {
-  const { document: d, window } = await H.load("contact/index.html", "?mock=1");
-  const f = fill(d, { name: "ทดสอบ", phone: "096-293-2888", topic: "vaccine", consent_pdpa: true });
-  let sent = null;
-  const orig = window.BKNApi.createLead;
-  window.BKNApi.createLead = (p) => { sent = p; return orig(p); };
-  H.submit(f);
-  await H.until(() => !d.getElementById("lead-done").hidden);
-  assert.strictEqual(f.hidden, true);
-  assert.deepStrictEqual(Object.keys(sent).sort(), ["consent_pdpa", "consent_version", "name", "phone", "reply_language", "source_page", "topic"]);
-  assert.strictEqual(sent.reply_language, "th");      // round 7: optional in api/app.py (REPLY_LANGS)
-  assert.strictEqual(sent.topic, "other");
-  assert.strictEqual(sent.phone, "0962932888");
-  assert.ok(!sent.source_page.includes("?"));
-  window.close();
-});
-
-test("API: down: fallback with phone and LINE, typed data kept", { skip }, async () => {
-  const { document: d, window } = await H.load("contact/index.html", "?mock=offline");
-  const f = fill(d, { name: "ทดสอบ", line_id: "test-line", topic: "booking", consent_pdpa: true });
-  H.submit(f);
-  const fb = f.querySelector(".fallback");
-  await H.until(() => !fb.hidden);
-  assert.ok(fb.querySelector('a[href^="tel:"]') && fb.querySelector('a[href*="line.me"]'));
-  assert.strictEqual(f.hidden, false);
-  assert.strictEqual(f.elements.name.value, "ทดสอบ");
-  assert.strictEqual(f.querySelector('button[type="submit"]').disabled, false);
-  window.close();
-});
-
-test("API: 429: try-again notice and the button pauses", { skip }, async () => {
-  const { document: d, window } = await H.load("contact/index.html", "?mock=429");
-  const f = fill(d, { name: "ทดสอบ", phone: "0812345678", topic: "other", consent_pdpa: true });
-  H.submit(f);
-  const rate = f.querySelector(".rate-limit");
-  await H.until(() => !rate.hidden);
-  const btn = f.querySelector('button[type="submit"]');
-  assert.strictEqual(btn.disabled, true);
-  assert.match(btn.textContent, /วินาที/);
-  window.close();
-});
-
-test("round 7: reply language on the contact page: page language first, in the LINE message and the API payload", { skip }, async () => {
+test("round 7: reply language on the contact page: page language first, and in the LINE message", { skip }, async () => {
   for (const [page, lang, row] of [["en/contact/index.html", "en", "Language: English"], ["lo/contact/index.html", "lo", "ພາສາທີ່ສະດວກ: ລາວ"]]) {
     const { document: d, window } = await H.load(page);
     const f = d.getElementById("lead-form");
@@ -151,14 +107,4 @@ test("round 7: reply language on the contact page: page language first, in the L
     assert.ok(decodeURIComponent(out.href.split("?")[1]).split("\n").includes(row), out.href);
     window.close();
   }
-  const { document: d, window } = await H.load("contact/index.html", "?mock=1");
-  const f = fill(d, { name: "SYNTHETIC", phone: "0812345678", topic: "booking", consent_pdpa: true });
-  f.elements.reply_language.value = "lo";
-  let sent = null;
-  const orig = window.BKNApi.createLead;
-  window.BKNApi.createLead = (p) => { sent = p; return orig(p); };
-  H.submit(f);
-  await H.until(() => !d.getElementById("lead-done").hidden);
-  assert.strictEqual(sent.reply_language, "lo");
-  window.close();
 });
