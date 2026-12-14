@@ -241,6 +241,9 @@ def main(target: Path) -> None:
         (work / "REPORT-TH.md").write_text(report(results, facts, commit, when), encoding="utf-8")
         for name in ("SECURITY-TH", "REPORT-TH"):
             shutil.copy(to_pdf(work / f"{name}.md", work), stage / f"{name}.pdf")
+        pages = subprocess.run(["pdfinfo", str(stage / "SECURITY-TH.pdf")], capture_output=True, text=True, check=True).stdout
+        if re.search(r"^Pages:\s+(\d+)", pages, re.M).group(1) != "1":
+            raise SystemExit("SECURITY-TH.pdf must stay one page: shorten docs/handoff/SECURITY-TH.md")
         files = sorted(p for p in stage.rglob("*") if p.is_file())
         (stage / "SHA256SUMS.txt").write_text(
             "".join(f"{sha256(p)}  {p.relative_to(stage).as_posix()}\n" for p in files), encoding="utf-8")
