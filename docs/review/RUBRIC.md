@@ -110,6 +110,7 @@ with a screen reader or the accessibility tree for the header, forms and 404.
 | Rate limit 5 posts per 60 s, `Retry-After` = the window (round 12) | matches the pages' "try again in 1 minute" and the 60 s pause in forms.js |
 | Phone bar 1669 button reads "1669 ฉุกเฉิน" in shown order, no suffix (round 12) | WCAG 2.5.3 |
 | Privacy notice names the right to complain to the PDPC office (round 12) | PDPA s.23(6) and s.73 |
+| Privacy notice id stays `privacy-bkn-2026-12-13b` after the 14 Dec edit (round 13) | the edit only names a right the law already gives; what is collected and consented to did not change, so a new consent id would only break stored consents and the other team's accepted list |
 
 ## 7. Report format
 

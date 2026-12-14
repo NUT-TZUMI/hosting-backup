@@ -462,9 +462,9 @@ class RoundFour(unittest.TestCase):
         self.assertIn("test -z \"$(find _site -name '*.md')\"", wf)
 
     def test_privacy_shows_its_date(self):
-        for lang, date in (("", "13 ธ.ค. 2569"), ("en/", "December 13, 2026"), ("lo/", "13 ທັນວາ 2026")):
+        for lang, date in (("", "14 ธ.ค. 2569"), ("en/", "December 14, 2026"), ("lo/", "14 ທັນວາ 2026")):
             html = read(SITE / f"{lang}privacy/index.html")
-            self.assertIn(f'<time datetime="2026-12-13">{date}</time><br>', html, msg=lang)
+            self.assertIn(f'<time datetime="2026-12-14">{date}</time><br>', html, msg=lang)  # round 12: PDPC complaint right added
             self.assertIn(NOTICE_ID, html, msg=lang)
 
     def test_brand_lockup_reads_as_one_name(self):

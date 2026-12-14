@@ -194,8 +194,8 @@ STRINGS = {
         "Nothing reaches the clinic until you press Send. If the app is not installed, the link opens LINE's or WhatsApp's website, which receives the filled-in text.",
         "ຂໍ້ມູນຈະຍັງບໍ່ເຖິງຄລີນິກຈົນກວ່າທ່ານຈະກົດສົ່ງ. ຖ້າເຄື່ອງບໍ່ມີແອັບ ລິ້ງຈະເປີດເວັບໄຊຂອງ LINE ຫຼື WhatsApp ເຊິ່ງຈະໄດ້ຮັບຂໍ້ຄວາມທີ່ໃສ່ໄວ້."),
     "ฉบับของประกาศ:": ("Version:", "ສະບັບຂອງປະກາດ:"),
-    'ปรับปรุงล่าสุด <time datetime="2026-12-13">13 ธ.ค. 2569</time>': (
-        'Updated <time datetime="2026-12-13">December 13, 2026</time>', 'ປັບປຸງລ່າສຸດ <time datetime="2026-12-13">13 ທັນວາ 2026</time>'),
+    'ปรับปรุงล่าสุด <time datetime="2026-12-14">14 ธ.ค. 2569</time>': (
+        'Updated <time datetime="2026-12-14">December 14, 2026</time>', 'ປັບປຸງລ່າສຸດ <time datetime="2026-12-14">14 ທັນວາ 2026</time>'),
     "เมื่อกดปุ่ม LINE เว็บไซต์จะเปิดแอป LINE พร้อมข้อมูลที่คุณเลือกไว้ เมื่อส่งแล้ว ข้อความจะไปถึงบัญชี LINE Official Account @bknmuk ของคลินิก และอยู่ภายใต้ข้อกำหนดการใช้งานและนโยบายความเป็นส่วนตัวของ LINE ด้วย": (
         "When you press a LINE button, the website opens the LINE app with your choices filled in. Once sent, the message goes to the clinic's LINE Official Account @bknmuk and is also covered by LINE's terms of use and privacy policy.",
         "ເມື່ອກົດປຸ່ມ LINE ເວັບໄຊຈະເປີດແອັບ LINE ພ້ອມຂໍ້ມູນທີ່ທ່ານເລືອກໄວ້. ເມື່ອສົ່ງແລ້ວ ຂໍ້ຄວາມຈະໄປເຖິງບັນຊີ LINE Official Account @bknmuk ຂອງຄລີນິກ ແລະ ຢູ່ພາຍໃຕ້ຂໍ້ກຳນົດການນຳໃຊ້ ແລະ ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວຂອງ LINE ນຳ"),

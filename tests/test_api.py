@@ -487,5 +487,13 @@ class ApiTest(unittest.TestCase):
         conn.close()
 
 
+class RateWindowDefaults(unittest.TestCase):
+    """T-219 round 13: one default window everywhere, matching the pages' "try again in 1 minute"."""
+
+    def test_default_window_is_60_seconds(self):
+        self.assertEqual(Settings().rate_window, 60)
+        self.assertEqual(Settings.from_env({}).rate_window, 60)
+
+
 if __name__ == "__main__":
     unittest.main()

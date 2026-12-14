@@ -67,8 +67,6 @@ class Mocks(unittest.TestCase):
                     self.assertNotIn(key, text, f.name)
 
 
-if __name__ == "__main__":
-    unittest.main()
 
 
 class MockOnlyLocal(unittest.TestCase):
@@ -78,3 +76,7 @@ class MockOnlyLocal(unittest.TestCase):
         self.assertIn('root.location.protocol === "file:"', api)
         self.assertIn("!LOCAL ? null", api, "?mock= must do nothing on the published site")
         self.assertIn("--exclude 'mock/'", (root / ".github/workflows/pages.yml").read_text(encoding="utf-8"))
+
+
+if __name__ == "__main__":
+    unittest.main()

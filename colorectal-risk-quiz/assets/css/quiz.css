@@ -137,6 +137,7 @@ html[lang="lo"] .choice { font-family: var(--font-lao); }
 /* ---------- Footer ---------- */
 .foot { text-align: left; color: var(--color-text-muted); padding: 8px var(--gutter) 40px; max-width: 44rem; margin: 0 auto; }
 .foot p { margin: 4px 0; }
+.foot a { display: inline-flex; align-items: center; min-height: var(--tap); }  /* standalone link: 44 px tap target */
 
 @media (min-width: 768px) {
   .card { padding: 36px 40px; }

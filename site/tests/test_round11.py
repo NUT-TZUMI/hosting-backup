@@ -120,8 +120,6 @@ class DocsAndStyleGuide(unittest.TestCase):
             self.assertRegex(tokens, rf"--c-{name}:\s*{value};", name)
 
 
-if __name__ == "__main__":
-    unittest.main()
 
 
 class EmergencyButtonName(unittest.TestCase):
@@ -134,3 +132,7 @@ class EmergencyButtonName(unittest.TestCase):
             t = p.read_text(encoding="utf-8")
             self.assertNotIn('mobile-bar__num" aria-hidden', t, p)
             self.assertNotRegex(t, r'mobile-bar__num">1669</span><span>[^<]*<span class="visually-hidden">', str(p))
+
+
+if __name__ == "__main__":
+    unittest.main()

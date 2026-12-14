@@ -313,8 +313,9 @@ Rules:
 ### 5.9b Phone action bar (`.mobile-bar`, T-213, chat sheet T-218)
 - Under 768 px, a white bar fixed to the bottom with 4 equal buttons, each 68 px tall (`--mbar-h`, plus the safe-area inset
   under it): นัดหมาย (booking page), โทร (096-293-2888; +66 on en / lo), แชท / Chat / ແຊັດ (LINE + WhatsApp, see below), and a
-  red 1669 button ("ฉุกเฉิน", white on red-600). Labels 16 px bold (15 px under 360 px); the phone number, "LINE หรือ WhatsApp"
-  and "โทร 1669" are in visually-hidden text so every button has a full name.
+  red 1669 button ("1669" over "ฉุกเฉิน", white on red-600, read as "1669 ฉุกเฉิน" in shown order with no hidden suffix, round 12).
+  Labels 16 px bold (15 px under 360 px); the phone number and "LINE หรือ WhatsApp" are in visually-hidden text so every button
+  has a full name.
 - T-218 chat button: five buttons do not fit a 320 px phone with visible labels ("WhatsApp" and "Emergency" need about 80 px
   each; five columns give 64 px), so LINE and WhatsApp share one button. It is a `<details class="mobile-bar__chat">`: the
   `summary` is the bar button (comment-dots icon), and a small white sheet opens above the bar with two full-width 48 px
