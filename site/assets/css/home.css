@@ -221,8 +221,13 @@ html[lang="en"] .hero__title { font-size: max(1.8125rem, min(var(--fs-display), 
   height: clamp(15rem, 34vw, 28.25rem); object-fit: cover; object-position: 50% 40%;
 }
 @media (min-width: 1040px) { .photo-band img { border-radius: var(--radius-lg) var(--radius-lg) 0 0; } }
-.photo-band figcaption { position: absolute; left: 0; right: 0; bottom: calc(var(--curve-h) + var(--space-4)); z-index: 1; }
-.photo-band figcaption.container { max-width: 1000px; }
+/* the image's alt is empty: the caption inside the same link names it (WCAG H2) */
+.photo-band__link { display: block; max-width: 1000px; margin-inline: auto; color: inherit; text-decoration: none; }
+.photo-band__text { position: absolute; left: 0; right: 0; bottom: calc(var(--curve-h) + var(--space-4)); z-index: 1; }
+.photo-band__text.container { max-width: 1000px; }
+/* T-220: the whole photo is a link to the clinic's Facebook page; the caption shows hover and keyboard focus */
+.photo-band__link:hover .photo-band__caption small, .photo-band__link:focus-visible .photo-band__caption small { text-decoration: underline; }
+.photo-band__link:focus-visible .photo-band__caption { outline: 3px solid var(--c-white); outline-offset: 3px; }
 .photo-band__caption {
   display: inline-grid; gap: .1rem; max-width: 30rem;
   padding: var(--space-3) var(--space-4); border-radius: var(--radius-sm);

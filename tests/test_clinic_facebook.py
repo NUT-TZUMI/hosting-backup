@@ -44,6 +44,8 @@ def audit(folder, require_activity):
     errors = []
     for lang in ("", "en", "lo"):
         for route in sorted(ROUTES):
+            if lang and route == "404.html":
+                continue  # one 404 page serves every language (T-219; it switches language by address)
             path = folder / lang / route
             parsed = ClinicLinks()
             parsed.feed(path.read_text(encoding="utf-8"))
@@ -59,8 +61,8 @@ def audit(folder, require_activity):
 
 class FacebookTests(unittest.TestCase):
     def test_existing_clinic_footer_routes(self):
-        # The stricter homepage check is for the review build until T-220 lands.
-        self.assertEqual(audit(Path(__file__).resolve().parents[1] / "site", False), [])
+        # T-220 landed: the site itself now passes the strict check (both footer links, linked activity photo and caption).
+        self.assertEqual(audit(Path(__file__).resolve().parents[1] / "site", True), [])
 
     def test_text_or_an_unrelated_link_does_not_count(self):
         p = ClinicLinks()
@@ -87,6 +89,6 @@ if __name__ == "__main__":
         failures = audit(Path(sys.argv[2]), True)
         if failures:
             raise SystemExit("\n".join(failures))
-        print("Clinic Facebook links OK in all 18 route files")
+        print("Clinic Facebook links OK in all 16 route files (one 404 page serves every language)")
     else:
         unittest.main()
