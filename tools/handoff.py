@@ -9,7 +9,8 @@ The zip holds:
   REPORT-TH.pdf           this run's checks and test results
   CSP-header.txt          the Content-Security-Policy header to set at launch
   README-TH.txt           what is inside and how to put it online
-  SHA256SUMS.txt          checksums of every file in the zip
+  SHA256SUMS.txt          checksums of every file in the zip (completeness only: it travels inside the zip)
+and writes OUT.zip.sha256 beside the zip: send that value to IT by another channel, so they can check the zip itself.
 
 Needs pandoc, LibreOffice (soffice) and poppler-utils (pdfinfo), with the Sarabun font, for the PDFs. Runs every check first and stops if one fails.
 """
@@ -60,7 +61,7 @@ def checks() -> list[tuple[str, str]]:
     env = {}
     js_tests = sorted(str(p.relative_to(ROOT)) for p in (ROOT / "site" / "tests").glob("*.test.js"))
     return [
-        run("สแกนรหัสผ่าน คีย์ โทเคน และข้อมูลอ่อนไหวในไฟล์ทั้งหมด (tests/check_repo.py)",
+        run("สแกนรหัสผ่าน คีย์ โทเคน และไฟล์ฐานข้อมูลในไฟล์ทั้งหมด (tests/check_repo.py)",
             [sys.executable, "tests/check_repo.py"]),
         run("ทดสอบ Python ทั้งหมด รวมการตรวจชุดไฟล์ออฟไลน์ (tests/)",
             [sys.executable, "-m", "unittest", "discover", "-s", "tests"], env),
@@ -158,7 +159,7 @@ README = """ชุดไฟล์เว็บไซต์ คลินิกเ�
   SECURITY-TH.pdf             สรุปความปลอดภัย 1 หน้า
   REPORT-TH.pdf               ผลการตรวจความปลอดภัยและผลทดสอบ
   CSP-header.txt              ค่า Content-Security-Policy สำหรับตั้งบนเซิร์ฟเวอร์
-  SHA256SUMS.txt              ค่า SHA-256 ของทุกไฟล์ใน zip นี้
+  SHA256SUMS.txt              ค่า SHA-256 ของทุกไฟล์ใน zip นี้ (ตรวจว่าไฟล์ครบ)
 
 ดูตัวอย่างในเครื่อง (ไม่ต้องใช้อินเทอร์เน็ต)
   แตกไฟล์ zip แล้วดับเบิลคลิก {site}/site/index.html
@@ -177,12 +178,15 @@ README = """ชุดไฟล์เว็บไซต์ คลินิกเ�
 
 ก่อนเปิดให้คนทั่วไปเห็น (หลังได้อนุญาตโฆษณาตามมาตรา 38)
   - ลบบรรทัด <meta name="robots" content="noindex, nofollow"> ในทุกหน้า
-  - robots.txt มีผลเฉพาะเมื่อโฟลเดอร์นี้เป็นรากของโดเมน (เช่นใช้โดเมนแยก) ถ้าเป็นเช่นนั้นให้แก้จาก Disallow: / เป็น Allow: /
+  - robots.txt (ไฟล์ชั้นนอกสุดของโฟลเดอร์ {site}) มีผลเฉพาะเมื่อโฟลเดอร์นี้เป็นรากของโดเมน (เช่นใช้โดเมนแยก) ถ้าเป็นเช่นนั้นให้แก้จาก Disallow: / เป็น Allow: /
     ถ้าวางใต้ path ของเว็บโรงพยาบาล ให้ใช้ robots.txt ของโรงพยาบาลตามเดิม ตัวกันการค้นหาคือ noindex ในแต่ละหน้า
 
-ตรวจว่าไฟล์ไม่ถูกแก้ระหว่างทาง
-  Linux/macOS: sha256sum -c SHA256SUMS.txt
-  Windows:     certutil -hashfile <ชื่อไฟล์> SHA256 แล้วเทียบกับค่าใน SHA256SUMS.txt
+ตรวจไฟล์
+  ไฟล์ครบและไม่เสียหาย: Linux/macOS: sha256sum -c SHA256SUMS.txt (ในโฟลเดอร์ที่แตก zip)
+  ไม่ถูกแก้ระหว่างทาง: เทียบค่า SHA-256 ของไฟล์ zip ทั้งไฟล์ กับค่าที่ผู้ส่งแจ้งแยกทางอื่น (เช่น อีเมลหรือ LINE)
+    Windows PowerShell: Get-FileHash -Algorithm SHA256 <ชื่อไฟล์ zip>
+    Linux/macOS:        sha256sum <ชื่อไฟล์ zip>
+  (SHA256SUMS.txt อยู่ใน zip เดียวกัน จึงยืนยันได้แค่ว่าไฟล์ครบ ไม่ใช่ว่าไม่มีใครแก้)
 """
 
 
@@ -266,7 +270,9 @@ def main(target: Path) -> None:
         with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
             for p in sorted(p for p in stage.rglob("*") if p.is_file()):
                 zf.write(p, p.relative_to(stage).as_posix())
-    print(f"{target} {target.stat().st_size / 1024:.0f} KB sha256 {sha256(target)}")
+    digest = sha256(target)
+    target.with_name(target.name + ".sha256").write_text(f"{digest}  {target.name}\n", encoding="utf-8")
+    print(f"{target} {target.stat().st_size / 1024:.0f} KB sha256 {digest}")
 
 
 if __name__ == "__main__":

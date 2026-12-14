@@ -747,7 +747,7 @@ Clean-up:
 Content Security Policy: no meta tag; the header for hospital IT comes from `tools/handoff.py` (`CSP-header.txt`, inline scripts
 by hash, computed from the files actually shipped). A meta tag in the pages would have to allow (1) the inline `<base>` script of
 the 404 page, which the Pages workflow rewrites with `sed` at deploy time, so a fixed hash would break the Pages 404 page; (2) the inline `window.QUIZ` data of the three quiz pages (a hash per page, to be redone on every wording change);
-and (3) the 15 `style` attributes of each Savannakhet guide page and the style guide's inline styles (`'unsafe-inline'`). The
+and (3) the 14 `style` attributes of each Savannakhet guide page and the style guide's inline styles (`'unsafe-inline'`). The
 site makes no network requests of its own (T-219: no backend), so `connect-src 'none'` fits. Set the CSP at launch, on the
 host that serves the files, preferably as an HTTP header rather than a meta tag (`docs/handoff/SECURITY-TH.md`). The referrer policy is set on every page.
 
