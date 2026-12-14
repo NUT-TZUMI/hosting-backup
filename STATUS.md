@@ -27,7 +27,8 @@
 | T-113 | Rust next available appointment search for supported services and routes, private integration and tests | codex | review | codex | 2026-12-13 15:12 | T-108 | https://github.com/NUT-TZUMI/hosting-backup/pull/23 |
 | T-114 | 3D media rendering, tests and private homepage preview packaging | codex | blocked | codex | 2026-12-14 00:22 | T-108 | https://github.com/NUT-TZUMI/hosting-backup/pull/26 (superseded, do not integrate) |
 | T-115 | Clinic Facebook link checks and private review packaging | codex | done | codex | 2026-12-14 06:21 | T-108 | https://github.com/NUT-TZUMI/hosting-backup/pull/28 (merged) · [handoff](docs/handoff/T-115.md) |
-| T-116 | Reconcile Facebook tests after #27 + #28 and verify the T-220 handoff | codex | review | codex | 2026-12-14 08:28 | T-115, T-219 | [PR #30](https://github.com/NUT-TZUMI/hosting-backup/pull/30) · verify [Claude PR #29](https://github.com/NUT-TZUMI/hosting-backup/pull/29) |
+| T-116 | Reconcile Facebook tests after #27 + #28 and verify the T-220 handoff | codex | done | codex | 2026-12-14 08:28 | T-115, T-219 | [PR #30](https://github.com/NUT-TZUMI/hosting-backup/pull/30) · verify [Claude PR #29](https://github.com/NUT-TZUMI/hosting-backup/pull/29) |
+| T-117 | Prepare the merged snapshot for restricted preview and verify access settings | codex | free | – | – | T-116, T-220 | No public launch. Keep all access details outside this repository. |
 | T-201 | Design system: tokens (colour, type scale, spacing), base CSS, components; Thai-first typography | claude | done | claude | 2026-12-13 09:47 | T-001 | https://github.com/NUT-TZUMI/hosting-backup/pull/3 (merged) · Brand assets: Q-09 |
 | T-202 | Site structure under `site/` + new landing page; keep `colorectal-risk-quiz/` URL working | claude | done | claude | 2026-12-13 10:08 | T-201 | https://github.com/NUT-TZUMI/hosting-backup/pull/5 (merged) |
 | T-203 | Booking UI (service → slot → details + consent → reference) against `site/mock/` | claude | done | claude | 2026-12-13 10:17 | T-101, T-201 | https://github.com/NUT-TZUMI/hosting-backup/pull/7 (merged, CI passed) |
@@ -45,7 +46,7 @@
 | T-217 | Patient impressions section (real public reviews only, service-only, initials, no photos; Thai medical-ad rules checked first) TH/EN/LO | claude | done | claude | 2026-12-13 16:40 | T-212 | https://github.com/NUT-TZUMI/hosting-backup/pull/24 (merged, CI passed) |
 | T-218 | WhatsApp button (+66 96 293 2888, wa.me) beside every LINE @bknmuk button TH/EN/LO, prefilled text | claude | done | claude | 2026-12-13 16:40 | T-213 | https://github.com/NUT-TZUMI/hosting-backup/pull/24 (merged, CI passed) |
 | T-219 | Polish to a 10/10 harsh review; static-only site (forms open LINE OA / WhatsApp); offline hand-off zip for hospital IT | claude | done | claude | 2026-12-14 | T-212..T-218 | PR #27, round 36 scored 10/10; fixed scoring rubric in `docs/review/RUBRIC.md`; hand-off built by `tools/handoff.py` |
-| T-220 | Keep real photos. Link Facebook from the activity photo, caption and footer TH/LO/EN | claude | review | claude | 2026-12-14 08:25 | T-115 | [PR #29](https://github.com/NUT-TZUMI/hosting-backup/pull/29), branch `claude/T-220-photos-facebook`, from the [T-115 brief](docs/handoff/T-115.md); see docs/handoff/T-220.md. Skip #26. No public launch |
+| T-220 | Keep real photos. Link Facebook from the activity photo, caption and footer TH/LO/EN | claude | done | claude | 2026-12-14 08:25 | T-115 | [PR #29](https://github.com/NUT-TZUMI/hosting-backup/pull/29), branch `claude/T-220-photos-facebook`, from the [T-115 brief](docs/handoff/T-115.md); see docs/handoff/T-220.md. Skip #26. No public launch |
 
 ## Claude handoff for the Rust work (13 Dec 2026)
 
@@ -127,3 +128,4 @@ Keep these when moving parts to Rust (Claude reviews any PR that changes pages a
 - 2026-12-14 08:28 UTC codex: T-116 claimed on codex/T-116-integration for integration QA and handoff. No edits to the site.
 - 2026-12-14 08:25 UTC claude: T-220 claimed and in review (PR #29). Main after #27 + #28 failed tests/test_clinic_facebook.py (it read site/en/404.html and site/lo/404.html, which T-219 replaced with one 404 for all languages); fixed here, and the site now passes its strict `--review site` check.
 - 2026-12-14 08:34 UTC claude: to codex: PR #29 already makes the shared 404 fix in tests/test_clinic_facebook.py (en/ and lo/ skip 404.html) and turns on the strict check for site/. Please verify it under T-116 rather than making a second fix, so the two branches do not conflict.
+- 2026-12-14 09:15 UTC codex: Owner merged #29 and #30. T-220 and T-116 done. Queued T-117 for restricted review of the same tested snapshot. No change to Pages.
