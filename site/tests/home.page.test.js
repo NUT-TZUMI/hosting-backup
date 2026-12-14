@@ -37,7 +37,10 @@ function open(page, { reduce = false } = {}) {
     resolve({ window: dom.window, document: dom.window.document, fireAll, errors })));
 }
 
-for (const page of ["index.html", "en/index.html", "lo/index.html", "404.html", "en/404.html", "lo/404.html"]) {
+const spoken = (n) => n.nodeType === 3 ? n.nodeValue : n.nodeType !== 1 ? "" : n.tagName === "BR" ? " " :
+  [...n.childNodes].map(spoken).join("");
+
+for (const page of ["index.html", "en/index.html", "lo/index.html", "404.html"]) {
   test(`${page}: animation scripts run, headings stay readable`, { skip }, async () => {
     const { window, document: d, fireAll, errors } = await open(page);
     assert.deepStrictEqual(errors, []);
@@ -52,13 +55,32 @@ for (const page of ["index.html", "en/index.html", "lo/index.html", "404.html", 
       const loose = [...h.childNodes].filter((n) => n.nodeType === 3 && n.nodeValue.trim());
       assert.deepStrictEqual(loose.map((n) => n.nodeValue.trim()), [], h.id || h.textContent.slice(0, 20));
       const sr2 = h.querySelector(".m-sr"), box = h.querySelector("[aria-hidden=true]");
-      if (sr2 && box) assert.strictEqual(box.textContent.replace(/\s+/g, " ").trim(), sr2.textContent);
+      if (sr2 && box) assert.strictEqual(spoken(box).replace(/\s+/g, " ").trim(), sr2.textContent);
     }
     // Thai and Lao chunks are whole words: no chunk is a lone combining mark
     words.forEach((w) => assert.ok(!/^[ัิ-ฺ็-๎ັິ-ຼ່-ໍ]/.test(w.textContent), w.textContent));
     const pop = d.querySelector(".m-pop-in");
     fireAll(pop, true);
     assert.ok(pop.classList.contains("is-in"), "entrance plays when it comes into view");
+    window.close();
+  });
+}
+
+// WCAG 1.3.1 (T-219 round 9): a <br> between title lines is a space for screen readers, never a glued word
+for (const [page, title] of [
+  ["en/index.html", "See a doctor in Mukdahan town"],
+  ["index.html", "พบแพทย์ ในตัวเมือง มุกดาหาร"],
+  ["lo/index.html", "ພົບທ່ານໝໍ ໃນຕົວເມືອງ ມຸກດາຫານ"],
+  ["../colorectal-risk-quiz/en/index.html", "Colorectal cancer risk questionnaire"],
+  ["../colorectal-risk-quiz/index.html", "แบบประเมินความเสี่ยง มะเร็งลำไส้ใหญ่และไส้ตรง"]
+]) {
+  test(`${page}: the screen-reader title reads "${title}" with motion on`, { skip }, async () => {
+    const { window, document: d, errors } = await open(page);
+    assert.deepStrictEqual(errors, []);
+    assert.ok(d.documentElement.classList.contains("m-js"), "motion switched on");
+    const h1 = d.querySelector("h1");
+    assert.ok(h1.hasAttribute("data-m-split"), "title was split");
+    assert.strictEqual(h1.querySelector(".m-sr").textContent, title);
     window.close();
   });
 }
@@ -70,9 +92,10 @@ test("reduced motion: nothing is split or hidden", { skip }, async () => {
   window.close();
 });
 
-test("count-up only counts to the number printed in the page", { skip }, async () => {
+test("facts never count up: the printed number is the only number shown (T-219 round 4)", { skip }, async () => {
   const { window, document: d } = await open("index.html");
-  d.querySelectorAll("[data-count-to]").forEach((el) => assert.strictEqual(el.textContent.trim(), el.getAttribute("data-count-to")));
+  assert.strictEqual(d.querySelectorAll("[data-count-to], .m-count-up").length, 0);
+  assert.match(d.body.textContent, /20 นาที/);
   window.close();
 });
 

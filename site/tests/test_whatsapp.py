@@ -59,7 +59,22 @@ class EveryLinePageHasWhatsApp(unittest.TestCase):
                 u = urlsplit(h)
                 self.assertEqual((u.scheme, u.netloc, u.path), ("https", "wa.me", "/66962932888"), f"{path}: {h}")
                 self.assertIn(u.query.split("=", 1)[0], ("", "text"), h)
-        self.assertGreaterEqual(with_line, 19, "home, 404, booking, contact, privacy, guide in 3 languages + style guide")
+        self.assertGreaterEqual(with_line, 17, "home, booking, contact, privacy, guide in 3 languages, the one 404 page + style guide")
+
+    def test_quiz_pages_have_the_clinic_whatsapp_too(self):
+        # T-219: the colorectal quiz (TH / EN / LO) lives beside site/ and also offers LINE, so it offers WhatsApp too.
+        quiz = SITE.parent / "colorectal-risk-quiz"
+        pages = [quiz / "index.html", quiz / "en" / "index.html", quiz / "lo" / "index.html"]
+        for path in pages:
+            hrefs = links(path).hrefs
+            line = [h for h in hrefs if "line.me" in h]
+            wa = [h for h in hrefs if "wa.me" in h]
+            self.assertTrue(line, path)
+            self.assertEqual(wa, [WA] * len(line), path)
+        for path in quiz.rglob("*"):
+            if path.suffix in (".html", ".js", ".css"):
+                for m in re.finditer(r"wa\.me/[^\s\"'?<)]*|api\.whatsapp\.com|whatsapp://", path.read_text(encoding="utf-8")):
+                    self.assertEqual(m.group(0), "wa.me/66962932888", f"{path}: {m.group(0)}")
 
     def test_no_other_whatsapp_number_anywhere(self):
         files = [p for p in SITE.rglob("*") if p.suffix in (".html", ".js", ".css", ".json", ".py") and "tests" not in p.parts]

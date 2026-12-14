@@ -84,8 +84,10 @@ class Reviews(unittest.TestCase):
             sec = section(HOMES[code].read_text(encoding="utf-8"))
             self.assertEqual(sec.count('<li class="review-card"'), 5, code)
             self.assertEqual(len(parse(sec).quotes), 5, code)
-            note = "Translated from a Thai review" if code == "en" else "ແປຈາກຣີວິວພາສາໄທ"
-            self.assertEqual(sec.count(note), 5, code)
+            note = "Translated from Thai reviews." if code == "en" else "ແປຈາກຣີວິວພາສາໄທ."
+            self.assertEqual(sec.count(note), 1, code)            # T-219 round 4: once under the heading
+            self.assertIn(f'<p class="reviews__tr">{note}</p>', sec, code)
+            self.assertNotIn("review-card__tr", sec, code)
             md = SOURCES.read_text(encoding="utf-8")
             for q in parse(sec).quotes:
                 self.assertIn(q.strip(), md, (code, q))   # translations are recorded in the sources file too
@@ -112,8 +114,13 @@ class Reviews(unittest.TestCase):
             self.assertIn('<time datetime="2026-12-13">', sec)
             stars = re.search(r'<span class="reviews__score" aria-hidden="true">[^<]*<span class="reviews__stars">★★★★★</span></span>', sec)
             self.assertTrue(stars, code)
-            sr = {"th": "คะแนน 5.0 จาก 5", "en": "Rated 5.0 out of 5", "lo": "ຄະແນນ 5.0 ຈາກ 5"}[code]
-            self.assertIn(f'<span class="visually-hidden">{sr}</span>', sec)
+            # T-219 round 6: what a screen reader says (the stars are hidden) reads as one sentence
+            rating = re.search(r'<p class="reviews__rating[^"]*">(.*?)</p>', sec).group(1)
+            spoken = re.sub(r"<[^>]+>", "", re.sub(r'<span class="reviews__score" aria-hidden="true">.*?</span></span>', "", rating))
+            said = {"th": "คะแนน 5.0 จาก 5 เฉลี่ยจาก 12 รีวิวบน Google Maps (ข้อมูล ณ 13 ธ.ค. 2569)",
+                    "en": "Rated 5.0 out of 5, the average of 12 Google Maps reviews (as of December 13, 2026)",
+                    "lo": "ຄະແນນ 5.0 ຈາກ 5 ສະເລ່ຍຈາກ 12 ຣີວິວໃນ Google Maps (ຂໍ້ມູນ ວັນທີ 13 ທັນວາ 2026)"}[code]
+            self.assertEqual(spoken, said, code)
         th = section(HOMES["th"].read_text(encoding="utf-8"))
         self.assertIn("จาก 12 รีวิวบน Google Maps (ข้อมูล ณ", th)
         self.assertIn("อ่านรีวิวทั้งหมดบน Google Maps", th)

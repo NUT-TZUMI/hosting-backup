@@ -127,7 +127,7 @@ HOMES = {"th": SITE / "index.html", "en": SITE / "en/index.html", "lo": SITE / "
 PRIVACY = [SITE / "privacy/index.html", SITE / "en/privacy/index.html", SITE / "lo/privacy/index.html"]
 CHROME = [SITE / f for f in ("index.html", "404.html", "booking/index.html", "contact/index.html", "privacy/index.html",
                               "savannakhet/index.html")]
-CHROME += [SITE / c / f.relative_to(SITE) for c in ("en", "lo") for f in list(CHROME)]
+CHROME += [SITE / c / f.relative_to(SITE) for c in ("en", "lo") for f in list(CHROME) if f.name != "404.html"]   # one 404 (round 9)
 
 
 def block(html, start, end):
@@ -155,9 +155,9 @@ class ReviewFixes(unittest.TestCase):
             self.assertIn('href="tel:+6642674043"', block(check, '<div class="notice notice--warning', "</div>"), path)
 
     def test_visa_and_bus_rows(self):
-        visa = {"th": "หนังสือเดินทางธรรมดาของ สปป.ลาว: ไม่ต้องขอวีซ่า", "en": "Lao ordinary passport: no visa needed",
+        visa = {"th": "หนังสือเดินทางธรรมดาของ สปป.ลาว: ไม่ต้องขอวีซ่า", "en": "Lao ordinary passport holders don't need a visa (",
                 "lo": "ໜັງສືຜ່ານແດນທຳມະດາຂອງ ສປປ ລາວ: ບໍ່ຕ້ອງຂໍວີຊາ"}
-        bus = {"th": "(ข้อมูลปี 2564)</span>", "en": "(2021 data)</span>", "lo": "(ຂໍ້ມູນປີ 2021)</span>"}
+        bus = {"th": "(ข้อมูลปี 2564)</span>", "en": "(2021 data).</span>", "lo": "(ຂໍ້ມູນປີ 2021).</span>"}
         for code, path in GUIDES.items():
             html = path.read_text(encoding="utf-8")
             self.assertIn(visa[code], html, path)
@@ -235,20 +235,11 @@ class ReviewFixes(unittest.TestCase):
         for code, path in HOMES.items():
             grid = block(path.read_text(encoding="utf-8"), '<ul class="service-grid">', "</ul>")
             descs = re.findall(r'<p class="service-card__desc">(.*?)</p>', grid, re.S)[:-1]  # the last card calls 1669
-            self.assertEqual(len(descs), 8, code)
+            # T-219 round 6: general, check-up, vaccine and consultation have no line (it only repeated the name)
+            self.assertEqual(len(descs), 4, code)
             for d in descs:
                 for words in ("LINE", "โทรนัด", "สอบถาม", "Call to book", "Ask on", "Contact us", "ໂທນັດ", "ສອບຖາມ"):
                     self.assertNotIn(words, d, (code, d))
-
-
-    def test_english_booking_wording(self):
-        js = (SITE / "assets/js/i18n.js").read_text(encoding="utf-8")
-        self.assertIn('contact_back: "request a call-back"', js)
-        self.assertIn('route_not_online: "This option can\'t be booked online yet. Message us on"', js)
-        html = (SITE / "en/booking/index.html").read_text(encoding="utf-8")
-        self.assertIn("<span>This service can't be booked online yet. Message us on</span>", html)
-        self.assertIn('id="service-offline-contact" href="../contact/?topic=booking">request a call-back</a>', html)
-        self.assertNotIn("T-215 status page", (SITE / "assets/css/components.css").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

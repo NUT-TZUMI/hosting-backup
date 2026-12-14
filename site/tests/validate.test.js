@@ -14,21 +14,18 @@ test("phone: what people type becomes the contract form", () => {
   for (const p of ["12345678", "0".repeat(16), "+++++++++", "abc0962932888"]) assert.ok(!V.PHONE.test(V.normalizePhone(p)), p);
 });
 
-test("lead: valid input gives a clean payload, empty optional fields omitted, never free text", () => {
-  const r = V.lead(Object.assign({ message: "ปวดหัว" }, okLead), "/site/contact/?topic=booking#x");
+test("lead: valid input gives only the checked fields, empty optional fields omitted, never free text", () => {
+  const r = V.lead(Object.assign({ message: "ปวดหัว" }, okLead));
   assert.deepStrictEqual(r.errors, {});
-  assert.deepStrictEqual(r.payload, {
-    name: "ทดสอบ", phone: "0962932888", topic: "other", source_page: "/site/contact/",
-    consent_pdpa: true, consent_version: V.CONSENT_VERSION
-  });
+  assert.deepStrictEqual(r.payload, { name: "ทดสอบ", phone: "0962932888", topic: "other" });
   assert.ok(!("line_id" in r.payload) && !("message" in r.payload));
 });
 
-test("lead: page topics are accepted; ones the API does not know go as 'other'", () => {
+test("lead: every page topic is accepted as it is; anything else is refused", () => {
   for (const t of V.TOPICS) {
     const r = V.lead(Object.assign({}, okLead, { topic: t }));
     assert.deepStrictEqual(r.errors, {}, t);
-    assert.strictEqual(r.payload.topic, V.API_TOPICS.includes(t) ? t : "other", t);
+    assert.strictEqual(r.payload.topic, t, t);
   }
   assert.strictEqual(V.lead(Object.assign({}, okLead, { topic: "symptoms" })).errors.topic, "topic_required");
 });
@@ -37,43 +34,28 @@ test("lead: needs name, a contact method, topic and consent", () => {
   const r = V.lead({ name: "  ", phone: "", line_id: " ", topic: "", consent_pdpa: false });
   assert.deepStrictEqual(Object.keys(r.errors).sort(), ["consent_pdpa", "name", "phone", "topic"]);
   assert.strictEqual(r.errors.phone, "contact_required");
-  const lineOnly = V.lead({ name: "ก", line_id: "abc", topic: "booking", consent_pdpa: true });
+  const lineOnly = V.lead({ name: "ก", line_id: "abcd", topic: "booking", consent_pdpa: true });
   assert.deepStrictEqual(lineOnly.errors, {});
   assert.ok(!("phone" in lineOnly.payload));
 });
 
 test("lead: length limits", () => {
-  const r = V.lead(Object.assign({}, okLead, { name: "ก".repeat(101), line_id: "y".repeat(51) }));
+  const r = V.lead(Object.assign({}, okLead, { name: "ก".repeat(61), line_id: "y".repeat(51) }));
   assert.deepStrictEqual(Object.keys(r.errors).sort(), ["line_id", "name"]);
 });
 
-const plain = { id: "mock-general", bookable_online: true };
-const routed = { id: "mock-specialist", bookable_online: true, visit_modes: ["clinic_telemedicine", "hospital_in_person"] };
-const okBooking = { slot_start: "2030-01-07T09:00:00+07:00", name: "ทดสอบ", phone: "0812345678", consent_pdpa: true };
-
-test("booking: plain service needs no visit_mode and never sends one (nor a note)", () => {
-  const r = V.booking(Object.assign({ visit_mode: "clinic_telemedicine", note: "ไอ" }, okBooking), plain);
-  assert.deepStrictEqual(r.errors, {});
-  assert.ok(!("visit_mode" in r.payload) && !("note" in r.payload));
-  assert.strictEqual(r.payload.preferred_language, "th");
-  assert.strictEqual(r.payload.consent_version, "privacy-bkn-2026-12-13");
+test("lead: LINE ID takes only the LINE ID format, so it cannot carry a sentence (round 34)", () => {
+  for (const id of ["abcd", "@bknmuk", "Nut.Payakorn_01", "a-b-c-d", "x".repeat(20)]) {
+    const r = V.lead(Object.assign({}, okLead, { line_id: id }));
+    assert.ok(!("line_id" in r.errors), id);
+    assert.strictEqual(r.payload.line_id, id);
+  }
+  for (const id of ["ปวดท้องมาก ถ่ายเป็นเลือด 3 วัน", "abc", "x".repeat(21), "my line id", "line@id", "ໄລນ໌ໄອດີ", "a/b/c/d"]) {
+    assert.strictEqual(V.lead(Object.assign({}, okLead, { line_id: id })).errors.line_id, "line_invalid", id);
+  }
 });
 
-test("booking: routed service requires a supported visit_mode", () => {
-  assert.strictEqual(V.booking(okBooking, routed).errors.visit_mode, "visit_mode_required");
-  assert.strictEqual(V.booking(Object.assign({ visit_mode: "home_visit" }, okBooking), routed).errors.visit_mode, "visit_mode_required");
-  const r = V.booking(Object.assign({ visit_mode: "hospital_in_person" }, okBooking), routed);
-  assert.deepStrictEqual(r.errors, {});
-  assert.strictEqual(r.payload.visit_mode, "hospital_in_person");
-});
-
-test("booking: missing pieces are reported field by field", () => {
-  const r = V.booking({ name: "", phone: "12", preferred_language: "fr", consent_pdpa: false }, null);
-  assert.deepStrictEqual(Object.keys(r.errors).sort(),
-    ["consent_pdpa", "name", "phone", "preferred_language", "service_id", "slot_start"]);
-});
-
-/* ---------- default LINE hand-off ---------- */
+/* ---------- LINE / WhatsApp hand-off (the only way a request leaves the page) ---------- */
 const NOW = new Date(2030, 0, 7, 13, 30);                 // 7 Jan 2030, 13:30 local
 const okHandoff = { service: "checkup", date: "2030-01-08", window: "morning", name: " ทดสอบ ", phone: "081-234-5678", consent_pdpa: true };
 
@@ -103,7 +85,7 @@ test("handoff: windows stay inside opening hours 08.00–20.00", () => {
 
 test("every error code has a Thai message", () => {
   for (const code of ["name_required", "phone_invalid", "contact_required", "topic_required", "consent_required",
-    "service_required", "visit_mode_required", "slot_required", "line_too_long", "language_invalid", "name_too_long",
+    "service_required", "visit_mode_required", "line_invalid", "name_invalid", "language_invalid", "name_too_long",
     "date_required", "date_past", "window_required", "window_past"]) {
     assert.notStrictEqual(V.message(code), "ข้อมูลไม่ถูกต้อง", code);
   }
@@ -115,10 +97,10 @@ test("serviceFromQuery: only an exact known id comes back, anything else is igno
   assert.strictEqual(V.serviceFromQuery("?service=vaccine"), "vaccine");
   assert.strictEqual(V.serviceFromQuery("service=referral&x=1"), "referral");
   for (const q of ["", "?", "?service=", "?service=VACCINE", "?service=vaccine%20", "?service=%3Cscript%3E",
-                   "?service=mock-general", "?service=__proto__", "?service=toString", "?srv=vaccine", null, undefined]) {
+                   "?service=__proto__", "?service=toString", "?srv=vaccine", null, undefined]) {
     assert.strictEqual(V.serviceFromQuery(q), "", String(q));
   }
-  assert.strictEqual(V.serviceFromQuery("?service=mock-general", ["mock-general"]), "mock-general", "API list can be given");
+  assert.strictEqual(V.serviceFromQuery("?service=x-test", ["x-test"]), "x-test", "a list can be given");
 });
 
 test("handoff: referral needs an explicit route; other services ignore it", () => {
@@ -137,4 +119,24 @@ test("handoff: referral needs an explicit route; other services ignore it", () =
   const plain = V.handoff(Object.assign({ service: "vaccine", visit_mode: "hospital_in_person" }, base), now);
   assert.deepStrictEqual(plain.errors, {});
   assert.ok(!("visit_mode" in plain.payload), "a route is only kept for the referral path");
+});
+
+test("name: letters, spaces and . ' - only, at most 5 words and 60 characters (round 35)", () => {
+  for (const name of ["ทดสอบ ระบบ", "นางสาว สมใจ ใจดี", "ທ້າວ ສົມສັກ ພົມມະວົງ", "Mary-Jane O'Neil", "Dr. John Paul Smith Jr.", "ก".repeat(60)]) {
+    assert.ok(!("name" in V.lead(Object.assign({}, okLead, { name })).errors), name);
+    assert.ok(!("name" in V.handoff(Object.assign({}, okHandoff, { name }), NOW).errors), name);
+  }
+  const bad = ["ปวดท้องถ่ายเป็นเลือด 3 วัน ไข้ 39.5 องศา กินยา paracetamol แล้วไม่ดีขึ้น", "สมชาย 0812345678",
+               "a b c d e f", "ปวดท้อง, ไข้สูง", "<b>x</b>", "- dash first", "ก".repeat(61)];
+  for (const name of bad) {
+    const code = V.lead(Object.assign({}, okLead, { name })).errors.name;
+    assert.ok(code === "name_invalid" || code === "name_too_long", name);
+    assert.ok("name" in V.handoff(Object.assign({}, okHandoff, { name }), NOW).errors, name);
+  }
+});
+
+test("name: a pasted no-break or zero-width space does not make a real name fail", () => {
+  for (const name of ["สมชาย\u00a0ใจดี", "สม\u200bชาย ใจดี", "\ufeffJohn Smith"]) {
+    assert.ok(!("name" in V.lead(Object.assign({}, okLead, { name })).errors), name);
+  }
 });

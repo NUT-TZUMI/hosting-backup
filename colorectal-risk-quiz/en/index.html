@@ -5,14 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <!-- Not launched yet: keep out of search engines until the owner approves going public. -->
   <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="theme-color" content="#092C74">
   <title>Colorectal cancer risk questionnaire</title>
-  <meta name="description" content="An 8-question colorectal cancer risk questionnaire from Bangkok Khon Kaen Clinic, Mukdahan Branch. It runs on your device; your answers are not sent anywhere.">
+  <meta name="description" content="An 8-question colorectal cancer risk questionnaire from Bangkok Khon Kaen Clinic, Mukdahan Branch. It runs on your device; answers are not sent anywhere.">
   <link rel="preload" href="../assets/fonts/NotoSansThaiLooped.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/NotoSansThai.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="alternate" hreflang="th" href="../">
   <link rel="alternate" hreflang="en" href="./">
   <link rel="alternate" hreflang="lo" href="../lo/">
+  <link rel="alternate" hreflang="x-default" href="../">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bangkok Khon Kaen Clinic, Mukdahan Branch">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Colorectal cancer risk questionnaire">
+  <meta property="og:description" content="An 8-question colorectal cancer risk questionnaire from Bangkok Khon Kaen Clinic, Mukdahan Branch. It runs on your device; answers are not sent anywhere.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/css/tokens.css">
   <link rel="stylesheet" href="../assets/css/quiz.css">
   <link rel="stylesheet" href="../assets/css/motion.css">
@@ -52,7 +60,7 @@
         <li><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-mobile-screen"></use></svg>Works on your phone</li>
       </ul>
       <p class="notice notice--warn"><strong>Important:</strong> this questionnaire is not a diagnosis. If you are passing bloody or black stools now, feel faint, have palpitations, feel very weak or have severe abdominal pain, go to a hospital immediately or call 1669 (in Thailand).</p>
-      <p class="notice notice--ok"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-shield-heart"></use></svg><span>Your result is calculated on your own device. They are not sent or stored anywhere.</span></p>
+      <p class="notice notice--ok"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-shield-heart"></use></svg><span>Your answers are scored on your own device and are not sent or stored anywhere.</span></p>
       <div class="actions">
         <button type="button" id="startBtn" class="btn btn--primary m-ripple">Start the questionnaire<svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-arrow-right"></use></svg></button>
       </div>
@@ -101,10 +109,10 @@
       <div class="contact">
         <h3>Ask us or book an appointment</h3>
         <div class="contact-links">
-          <a class="btn btn--line m-hover-lift" href="https://line.me/R/ti/p/@bknmuk" target="_blank" rel="noopener" aria-label="Add the clinic, @bknmuk, on LINE (opens in a new window)"><span class="m-line-bubble"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-line"></use></svg></span>Add LINE @bknmuk</a>
-          <a class="btn btn--call m-hover-lift" href="tel:0962932888"><span class="m-phone-ring"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-phone"></use></svg></span>Call 096-293-2888</a>
+          <a class="btn btn--line m-hover-lift" href="https://line.me/R/ti/p/@bknmuk" target="_blank" rel="noopener"><span class="m-line-bubble"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-line"></use></svg></span>Add @bknmuk on LINE<span class="visually-hidden"> (opens in a new window)</span></a>
+          <a class="btn btn--wa m-hover-lift" href="https://wa.me/66962932888" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-whatsapp"></use></svg>Chat on WhatsApp<span class="visually-hidden"> with the clinic, +66 96 293 2888 (opens in a new window)</span></a>
+          <a class="btn btn--call m-hover-lift" href="tel:+66962932888"><span class="m-phone-ring"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-phone"></use></svg></span>Call +66 96 293 2888</a>
         </div>
-        <p class="alt-call"><a href="tel:+66962932888">From outside Thailand: +66 96 293 2888</a></p>
         <div class="qr">
           <img src="../line-oa-qr.png" width="240" height="240" loading="lazy" alt="QR code to add the clinic's LINE Official Account @bknmuk">
           <strong>Scan the QR code to add @bknmuk on LINE</strong>
@@ -119,6 +127,7 @@
 <footer class="foot">
   <p>Open every day, 08:00–20:00</p>
   <p lang="th">คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร</p>
+  <p>Bangkok Khon Kaen Clinic, Mukdahan Branch</p>
   <p><a href="../../site/en/">Back to the clinic home page</a></p>
 </footer>
 
@@ -126,8 +135,8 @@
 window.QUIZ = {
  "counter": "Question {n} of {total}",
  "qnum": "Question {n}",
- "yesTitle": "You answered “yes” to:",
- "allNo": "You answered “no” to every question.",
+ "yesTitle": "You answered \"yes\" to:",
+ "allNo": "You answered \"no\" to every question.",
  "copyHeader": "Colorectal cancer risk questionnaire result (Bangkok Khon Kaen Clinic, Mukdahan Branch)",
  "copyFooter": "This is a preliminary assessment, not a diagnosis.",
  "copyDone": "Result copied. Keep it for yourself or show it to the doctor at your visit.",

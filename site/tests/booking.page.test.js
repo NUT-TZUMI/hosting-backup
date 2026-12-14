@@ -1,6 +1,5 @@
 /* Page tests for site/booking/ (T-203, T-209) in jsdom. Run: node --test site/tests/*.test.js
-   Default mode (no API base): a LINE @bknmuk + phone hand-off, nothing sent by the site, no mock data.
-   API mode: ?mock=1 (site/mock/ answers) or a real base in <meta name="bkn-api-base">. */
+   The only mode: a LINE @bknmuk / WhatsApp / phone hand-off; the site sends and stores nothing (T-219). */
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert");
@@ -41,16 +40,16 @@ function lineText(href) {
   return decodeURIComponent(href.split("?")[1]);
 }
 
-/* ---------------- default mode: LINE + phone hand-off ---------------- */
+/* ---------------- LINE / WhatsApp / phone hand-off ---------------- */
 
 test("default: real services, LINE and call buttons, no mock data, no free text, nothing fetched", { skip }, async () => {
   const { document: d, window, calls } = await H.load("booking/index.html");
   const f = d.getElementById("booking-form");
   assert.strictEqual(f.hidden, false);
-  assert.strictEqual(window.BKNApi.mode, "off");
-  assert.strictEqual(calls.length, 0, "no API or mock file is read");
+  assert.strictEqual(window.BKNApi, undefined, "no API client on the page");
+  assert.strictEqual(calls.length, 0, "nothing is fetched");
   const ids = [...d.querySelectorAll('#service-list input[name="service_id"]')].map((i) => i.value);
-  assert.deepStrictEqual(ids, ["general", "checkup", "vaccine", "lab", "consult", "anti-ageing", "telemedicine", "insurance-claim", "referral", "other"]);
+  assert.deepStrictEqual(ids, ["general", "checkup", "vaccine", "consult", "anti-ageing", "telemedicine", "insurance-claim", "referral", "other"]);
   assert.deepStrictEqual([...d.querySelectorAll('input[name="window"]')].map((i) => i.value), ["morning", "afternoon", "evening"]);
   assert.strictEqual(d.querySelectorAll("textarea").length, 0, "no free-text box");
   assert.strictEqual(f.querySelector('button[type="submit"]'), null, "no 'send' button that pretends to send");
@@ -67,7 +66,7 @@ test("default: real services, LINE and call buttons, no mock data, no free text,
   const date = d.getElementById("booking-date");
   assert.strictEqual(date.min, window.BKNValidate.ymd(new Date()), "today or later");
   assert.ok(!f.elements.consent_pdpa.checked, "consent never pre-ticked");
-  assert.strictEqual(f.elements.consent_version.value, window.BKNValidate.CONSENT_VERSION);
+  assert.ok(!f.elements.consent_version, "no hidden consent id: nothing is sent by the site");
   window.close();
 });
 
@@ -119,8 +118,10 @@ test("default: empty form lists every missing piece; Enter runs the same checks"
   const f = d.getElementById("booking-form");
   const caught = [];
   window.addEventListener("click", (ev) => { caught.push(ev.defaultPrevented); ev.preventDefault(); });
-  H.submit(f);
+  assert.strictEqual(f.querySelector('button[type="submit"], input[type="submit"]'), null, "no submit button: Enter never submits");
+  assert.strictEqual(H.enter(d.getElementById("bk-name")), true, "Enter in the name field is caught");
   assert.deepStrictEqual(caught, [true], "Enter presses the LINE button, which stays closed");
+  assert.strictEqual(H.submit(f), true, "a submit, if any, never sends the details in the address");
   const summary = f.querySelector(".error-summary");
   assert.strictEqual(summary.hidden, false);
   assert.strictEqual(d.activeElement, summary);
@@ -155,144 +156,6 @@ test("default: every LINE link goes to @bknmuk only", { skip }, async () => {
   window.close();
 });
 
-/* ---------------- API mode (?mock=1 test switch, or a real base) ---------------- */
-
-async function openApi(query) {
-  const ctx = await H.load("booking/index.html", query || "?mock=1");
-  const d = ctx.document;
-  await H.until(() => d.querySelectorAll('#service-list input[name="service_id"]').length > 0);
-  return ctx;
-}
-
-async function chooseService(ctx, id) {
-  const { document: d, window } = ctx;
-  pick(window, d.querySelector(`#service-list input[value="${id}"]`));
-  await H.until(() => d.querySelectorAll('#slot-list input[name="slot_start"]').length > 0 || !d.getElementById("slot-note").hidden);
-}
-
-test("API: only online-bookable services are offered; phone-only ones are named", { skip }, async () => {
-  const { document: d, window } = await openApi();
-  assert.strictEqual(window.BKNApi.mode, "mock");
-  const ids = [...d.querySelectorAll('#service-list input')].map((i) => i.value);
-  assert.deepStrictEqual(ids, ["mock-general", "mock-specialist"]);
-  assert.strictEqual(d.getElementById("phone-only").hidden, false);
-  assert.strictEqual(d.getElementById("step-time").hidden, true, "later steps wait for a service");
-  assert.strictEqual(d.getElementById("window-field"), null, "time windows belong to the LINE mode");
-  window.close();
-});
-
-test("API: plain service: no route step; full slots are disabled; booking ends pending (รอยืนยัน)", { skip }, async () => {
-  const ctx = await openApi();
-  const { document: d, window } = ctx;
-  await chooseService(ctx, "mock-general");
-  assert.strictEqual(d.getElementById("step-mode").hidden, true);
-  const slots = [...d.querySelectorAll('#slot-list input')];
-  assert.ok(slots.some((s) => s.disabled) && slots.some((s) => !s.disabled));
-  assert.strictEqual(slots[0].value.slice(0, 10), d.getElementById("booking-date").value, "slots moved to the chosen day");
-  pick(window, slots.find((s) => !s.disabled));
-  let sent = null;
-  const orig = window.BKNApi.createBooking;
-  window.BKNApi.createBooking = (p) => { sent = p; return orig(p); };
-  H.submit(details(d));
-  await H.until(() => !d.getElementById("booking-done").hidden);
-  assert.ok(!("visit_mode" in sent));
-  assert.ok(!("note" in sent), "no free text");
-  assert.strictEqual(sent.phone, "0812345678");
-  assert.strictEqual(sent.consent_version, "privacy-bkn-2026-12-13");
-  assert.match(d.getElementById("done-ref").textContent, /^MOCK-[A-Z0-9]{5}$/, "mock reference only under ?mock=");
-  assert.match(d.getElementById("booking-done").textContent, /รอยืนยัน/);
-  assert.doesNotMatch(d.getElementById("booking-done").textContent, /ยืนยันแล้ว/);
-  window.close();
-});
-
-test("API: routed service: route must be chosen, then it is sent and shown", { skip }, async () => {
-  const ctx = await openApi();
-  const { document: d, window } = ctx;
-  await chooseService(ctx, "mock-specialist");
-  assert.strictEqual(d.getElementById("step-mode").hidden, false);
-  pick(window, d.querySelector('#slot-list input:not([disabled])'));
-  const f = details(d);
-  H.submit(f);
-  assert.ok(f.querySelector('[data-field="visit_mode"]').classList.contains("field--invalid"));
-  pick(window, d.querySelector('#mode-list input[value="clinic_telemedicine"]'));
-  H.submit(f);
-  await H.until(() => !d.getElementById("booking-done").hidden);
-  assert.strictEqual(d.getElementById("done-mode-row").hidden, false);
-  assert.match(d.getElementById("done-mode").textContent, /วิดีโอ/);
-  window.close();
-});
-
-test("API: missing slot, name, phone and consent are reported in words", { skip }, async () => {
-  const ctx = await openApi();
-  const { document: d } = ctx;
-  await chooseService(ctx, "mock-general");
-  const f = d.getElementById("booking-form");
-  H.submit(f);
-  assert.strictEqual(f.querySelectorAll(".error-summary li").length, 4);
-  for (const name of ["slot_start", "name", "phone", "consent_pdpa"]) {
-    assert.ok(f.querySelector(`[data-field="${name}"]`).classList.contains("field--invalid"), name);
-  }
-  ctx.window.close();
-});
-
-test("API: no free time: callback offer, no invented slot", { skip }, async () => {
-  const ctx = await openApi("?mock=empty");
-  const { document: d, window } = ctx;
-  await chooseService(ctx, "mock-general");
-  const note = d.getElementById("slot-note");
-  assert.strictEqual(note.hidden, false);
-  assert.ok(note.querySelector('a[href*="contact/?topic=booking"]'));
-  assert.strictEqual(d.querySelectorAll("#slot-list input").length, 0);
-  window.close();
-});
-
-test("API: 409: slots reload and the visitor is asked to pick again", { skip }, async () => {
-  const ctx = await openApi("?mock=409");
-  const { document: d, window } = ctx;
-  await chooseService(ctx, "mock-general");
-  pick(window, d.querySelector('#slot-list input:not([disabled])'));
-  H.submit(details(d));
-  const box = d.querySelector('[data-field="slot_start"]');
-  await H.until(() => box.classList.contains("field--invalid"));
-  assert.match(box.querySelector(".field__error").textContent, /เลือกเวลาใหม่/);
-  assert.strictEqual(d.querySelector('#slot-list input:checked'), null, "old choice cleared");
-  assert.strictEqual(d.getElementById("booking-form").hidden, false);
-  window.close();
-});
-
-test("API: down: fallback with phone and LINE, details kept, LINE message has no free text", { skip }, async () => {
-  const ctx = await openApi("?mock=500");
-  const { document: d, window } = ctx;
-  await chooseService(ctx, "mock-general");
-  pick(window, d.querySelector('#slot-list input:not([disabled])'));
-  const f = details(d);
-  H.submit(f);
-  const fb = f.querySelector(".fallback");
-  await H.until(() => !fb.hidden);
-  assert.strictEqual(f.elements.name.value, "ทดสอบ");
-  assert.ok(fb.querySelector('a[href^="tel:"]'));
-  const out = pressLine(window, fb.querySelector("a.line-send"));
-  const rows = lineText(out.href).split("\n");
-  assert.ok(rows.includes("ชื่อ: ทดสอบ") && rows.includes("โทร: 081-234-5678"), rows.join(" | "));
-  assert.ok(rows.every((r, i) => i === 0 || /^(บริการ|วันเวลาที่สะดวก|ชื่อ|โทร|ภาษาที่สะดวก): /.test(r)), rows.join(" | "));
-  window.close();
-});
-
-test("API: a real base in <meta name=\"bkn-api-base\"> switches to the server, never to mock files", { skip }, async () => {
-  const base = "https://api.example.test/api/v1";
-  const { document: d, window, calls } = await H.load("booking/index.html", "?mock=1", {
-    html: (h) => h.replace('<meta name="bkn-api-base" content="">', `<meta name="bkn-api-base" content="${base}">`)
-  });
-  assert.strictEqual(window.BKNApi.mode, "live", "a real base wins over ?mock=");
-  const fb = d.querySelector(".fallback");
-  await H.until(() => !fb.hidden);                      // the test fetch refuses the network: phone + LINE fallback
-  assert.ok(calls.length >= 1 && calls.every((c) => c.url.startsWith(base)), calls.map((c) => c.url).join(" "));
-  assert.doesNotMatch(d.body.textContent, /MOCK-/);
-  window.close();
-});
-
-/* ---------------- T-214: service carried from the home page, route comparison ---------------- */
-
 test("?service=vaccine: pre-selected, short note, focus moves to the day-and-time step", { skip }, async () => {
   const { document: d, window } = await H.load("booking/index.html", "?service=vaccine");
   const radio = d.querySelector('#service-list input[value="vaccine"]');
@@ -310,13 +173,13 @@ test("?service=vaccine: pre-selected, short note, focus moves to the day-and-tim
 });
 
 test("?service= that is not on the list is ignored and never shown or injected", { skip }, async () => {
-  for (const q of ["?service=%3Cimg%20src%3Dx%20onerror%3Dalert(1)%3E", "?service=VACCINE", "?service=mock-specialist", "?service="]) {
+  for (const q of ["?service=%3Cimg%20src%3Dx%20onerror%3Dalert(1)%3E", "?service=VACCINE", "?service=x-referral", "?service="]) {
     const { document: d, window } = await H.load("booking/index.html", q);
     assert.strictEqual(d.querySelector('input[name="service_id"]:checked'), null, q);
     assert.strictEqual(d.getElementById("service-picked").hidden, true, q);
     assert.strictEqual(d.getElementById("step-mode").hidden, true, q);
     assert.strictEqual(d.querySelector("main img"), null, q);
-    assert.doesNotMatch(d.body.innerHTML, /onerror|VACCINE|mock-specialist/, q);
+    assert.doesNotMatch(d.body.innerHTML, /onerror|VACCINE|x-referral/, q);
     assert.notStrictEqual(d.activeElement, d.getElementById("step-time"), "normal start: focus not moved");
     window.close();
   }
@@ -335,7 +198,7 @@ test("referral: both routes side by side (where, travel, what happens), no price
   assert.match(hosp, /ไปพบแพทย์ที่โรงพยาบาลกรุงเทพขอนแก่น/);
   assert.match(hosp, /ที่ไหน: โรงพยาบาลกรุงเทพขอนแก่น ถนนมะลิวัลย์/);
   assert.match(hosp, /ต้องเดินทางไปขอนแก่น: ใช่/);
-  assert.match(tele, /พบแพทย์ผ่านวิดีโอ \(Telemedicine\) ที่คลินิกมุกดาหาร/);
+  assert.match(tele, /พบแพทย์ผ่านวิดีโอที่คลินิกมุกดาหาร \(Telemedicine\)/);
   assert.match(tele, /ต้องเดินทางไปขอนแก่น: ไม่ต้อง/);
   assert.doesNotMatch(hosp + tele, /บาท|฿|ราคา|ค่าใช้จ่าย|รับรอง|ทันที|Teams/, "no prices, promises or unsourced tools");
   pick(window, d.querySelector('input[value="morning"]'));
@@ -344,7 +207,11 @@ test("referral: both routes side by side (where, travel, what happens), no price
   assert.strictEqual(out.prevented, true, "LINE does not open without a route");
   assert.match(mode.querySelector(".field__error").textContent, /เลือกวิธีพบแพทย์/);
   assert.ok(mode.classList.contains("field--invalid"));
-  assert.ok(!d.querySelectorAll("#booking-steps li")[0].classList.contains("is-done"), "step 1 is not done without a route");
+  const bar = [...d.querySelectorAll("#booking-steps li")];
+  assert.strictEqual(bar.length, 5, "round 7: the route step is in the progress bar too");
+  assert.ok(bar[0].classList.contains("is-done"), "service chosen");
+  assert.strictEqual(bar[1].getAttribute("aria-current"), "step", "the route is the step still open");
+  assert.match(bar[1].textContent, /^2วิธีพบแพทย์$/);
   window.close();
 });
 
@@ -361,7 +228,7 @@ test("referral: the chosen route goes into the LINE message in words", { skip },
   assert.ok(rows.every((r) => !/ที่ไหน|ต้องเดินทาง|สิ่งที่เกิดขึ้น/.test(r)), "only the route name, no extra text");
   pick(window, d.querySelector('#mode-list input[value="clinic_telemedicine"]'));
   const rows2 = lineText(pressLine(window, d.getElementById("line-main")).href).split("\n");
-  assert.strictEqual(rows2[2], "วิธีพบแพทย์: พบแพทย์ผ่านวิดีโอ (Telemedicine) ที่คลินิกมุกดาหาร");
+  assert.strictEqual(rows2[2], "วิธีพบแพทย์: พบแพทย์ผ่านวิดีโอที่คลินิกมุกดาหาร (Telemedicine)");
   window.close();
 });
 
@@ -379,9 +246,8 @@ test("switching from referral to another service hides the route and drops it fr
 });
 
 test("emergency line 1669 stays on the booking page in every state", { skip }, async () => {
-  for (const q of ["", "?service=referral", "?service=vaccine", "?mock=1&service=referral"]) {
+  for (const q of ["", "?service=referral", "?service=vaccine"]) {
     const { document: d, window } = await H.load("booking/index.html", q);
-    await new Promise((r) => setTimeout(r, q.includes("mock") ? 600 : 0));
     const bar = d.querySelector(".emergency-bar");
     assert.ok(bar && !bar.hidden && !bar.closest("[hidden]"), q);
     assert.match(bar.textContent, /อาการฉุกเฉิน/, q);
@@ -391,45 +257,41 @@ test("emergency line 1669 stays on the booking page in every state", { skip }, a
   }
 });
 
-test("API mode: ?service= that the API does not list goes to LINE or the call-back page, never guessed", { skip }, async () => {
-  const ctx = await openApi("?mock=1&service=referral");
-  const { document: d, window } = ctx;
-  await H.until(() => !d.getElementById("service-offline").hidden);
-  const off = d.getElementById("service-offline");
-  assert.match(off.textContent, /“ส่งต่อโรงพยาบาลกรุงเทพขอนแก่น” ยังนัดผ่านเว็บไซต์ไม่ได้/);
-  assert.ok(off.querySelector('a[href="https://line.me/R/ti/p/@bknmuk"]'));
-  assert.strictEqual(d.getElementById("service-offline-contact").getAttribute("href"), "../contact/?topic=referral");
-  assert.strictEqual(d.querySelector('input[name="service_id"]:checked'), null, "no API service is picked for it");
-  assert.strictEqual(d.getElementById("service-picked").hidden, true);
-  pick(window, d.querySelector('#service-list input[value="mock-general"]'));
-  assert.strictEqual(off.hidden, true, "the note goes once a service is chosen");
+test("round 7: progress bar numbers match the step headings, with and without the route step", { skip }, async () => {
+  for (const [q, n] of [["?service=referral", 5], ["?service=vaccine", 4], ["", 4]]) {
+    const { document: d, window } = await H.load("booking/index.html", q);
+    const bar = [...d.querySelectorAll("#booking-steps li")].map((li) => li.querySelector("b").textContent + " " + li.textContent.slice(li.querySelector("b").textContent.length));
+    assert.strictEqual(bar.length, n, q);
+    const headings = [...d.querySelectorAll("#booking-form > fieldset")].filter((fs) => !fs.hidden).map((fs) => fs.querySelector("legend .step-num").textContent);
+    assert.deepStrictEqual(headings, Array.from({ length: n - 1 }, (_, i) => String(i + 1)), q);
+    assert.deepStrictEqual(bar.map((t) => t.split(" ")[0]), Array.from({ length: n }, (_, i) => String(i + 1)), q);
+    if (n === 5) assert.strictEqual(bar[1], "2 วิธีพบแพทย์");
+    window.close();
+  }
+  for (const [page, label] of [["en/booking/index.html", "How to see the doctor"], ["lo/booking/index.html", "ວິທີພົບທ່ານໝໍ"]]) {
+    const { document: d, window } = await H.load(page, "?service=referral");
+    const li = d.querySelectorAll("#booking-steps li")[1];
+    assert.strictEqual(li.textContent, "2" + label, page);
+    assert.strictEqual(d.querySelectorAll("#booking-steps li")[2].querySelector("b").textContent, "3");
+    window.close();
+  }
+  const { document: d, window } = await H.load("booking/index.html", "?service=referral");
+  d.querySelector('input[value="vaccine"]').click();            // the route step goes away again
+  assert.strictEqual(d.querySelectorAll("#booking-steps li").length, 4);
   window.close();
 });
 
-test("API mode: a routed service shows the comparison; a route the API does not list falls back to LINE / call-back", { skip }, async () => {
-  const ctx = await openApi();
-  await chooseService(ctx, "mock-specialist");
-  let cards = [...ctx.document.querySelectorAll("#mode-list > label.choice")];
-  assert.deepStrictEqual(cards.map((c) => c.querySelector("input").value), ["hospital_in_person", "clinic_telemedicine"]);
-  assert.ok(cards.every((c) => /ที่ไหน: .+ต้องเดินทางไปขอนแก่น: .+สิ่งที่เกิดขึ้น: /.test(c.textContent.replace(/\s+/g, " "))));
-  ctx.window.close();
-
-  /* same sample data, but the routed service lists only clinic_telemedicine (as a real API may) */
-  const onlyVideo = '<script>(function () { var f = window.fetch; window.fetch = function (u, i) { return f(u, i).then(function (r) {' +
-    ' if (String(u).indexOf("/mock/services") < 0) return r;' +
-    ' return { ok: true, status: 200, json: function () { return r.json().then(function (l) {' +
-    ' l.forEach(function (s) { if (s.visit_modes) s.visit_modes = ["clinic_telemedicine"]; }); return l; }); } }; }); }; })();</script>\n';
-  const one = await H.load("booking/index.html", "?mock=1", { html: (h) => h.replace('  <script src="../assets/js/i18n.js">', onlyVideo + '  <script src="../assets/js/i18n.js">') });
-  const d = one.document;
-  await H.until(() => d.querySelectorAll('#service-list input').length > 0);
-  await chooseService(one, "mock-specialist");
-  const radios = [...d.querySelectorAll('#mode-list input[name="visit_mode"]')].map((i) => i.value);
-  assert.deepStrictEqual(radios, ["clinic_telemedicine"], "only the route the API supports can be chosen");
-  const off = d.querySelector("#mode-list .route-off");
-  assert.ok(off, "the other route is still shown for comparison");
-  assert.match(off.textContent, /ไปพบแพทย์ที่โรงพยาบาลกรุงเทพขอนแก่น/);
-  assert.match(off.textContent, /ยังนัดผ่านเว็บไซต์ไม่ได้/);
-  assert.ok(off.querySelector('a[href="https://line.me/R/ti/p/@bknmuk"]'));
-  assert.ok(off.querySelector('a[href="../contact/?topic=referral"]'));
-  one.window.close();
+test("round 7: date picker allows today to 90 days ahead; the LINE hand-off refuses a later day", { skip }, async () => {
+  const { document: d, window } = await H.load("booking/index.html");
+  const input = d.getElementById("booking-date");
+  const now = new window.Date();
+  const ymd = (x) => x.getFullYear() + "-" + String(x.getMonth() + 1).padStart(2, "0") + "-" + String(x.getDate()).padStart(2, "0");
+  assert.strictEqual(input.min, ymd(now));
+  assert.strictEqual(input.max, ymd(new window.Date(now.getFullYear(), now.getMonth(), now.getDate() + 90)));
+  const V = window.BKNValidate;
+  const base = { service: "general", window: "morning", name: "SYNTHETIC", phone: "0812345678", consent_pdpa: true };
+  const fixed = new Date(2026, 11, 14, 9, 0);
+  assert.strictEqual(V.handoff(Object.assign({ date: "2027-03-14" }, base), fixed).errors.date, undefined, "day 90 is fine");
+  assert.strictEqual(V.handoff(Object.assign({ date: "2027-03-15" }, base), fixed).errors.date, "date_too_far", "day 91 is refused");
+  window.close();
 });

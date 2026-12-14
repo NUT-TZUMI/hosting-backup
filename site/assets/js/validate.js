@@ -1,8 +1,9 @@
 /* validate.js — client-side checks for the booking and contact forms (th/en/lo messages via i18n.js).
-   handoff(): the default LINE / phone request (no backend): service, route (referral only, T-214), day, time window,
-   name, phone, consent.
-   booking() / lead(): mirror docs/openapi.yaml v0.2 (BookingRequest, LeadRequest) for API mode; the backend validates again.
-   No free-text field exists on the site any more (PDPA: no symptoms in forms), so none is checked or sent.
+   The site has no backend: these checks gate the LINE / WhatsApp hand-off (line.js), which opens the app with the
+   choices filled in; nothing is sent or stored by the site.
+   handoff(): booking request: service, route (referral only, T-214), day, time window, name, phone, consent.
+   lead(): contact request: topic, name, phone or LINE ID, reply language, consent.
+   No free-text field exists on the site (PDPA: no symptoms in forms), so none is checked or sent.
    Works in the browser (window.BKNValidate) and in Node tests (module.exports).
    Owner: Claude (frontend). Tasks: T-203, T-204. */
 (function (root, factory) {
@@ -12,36 +13,39 @@
 })(typeof self !== "undefined" ? self : this, function () {
   "use strict";
 
-  var PHONE = /^\+?[0-9](?: ?[0-9]){8,14}$/;          // same pattern as components.schemas.Phone
+  var PHONE = /^\+?[0-9](?: ?[0-9]){8,14}$/;          // 9 to 15 digits, optional leading +
   var LANGS = ["th", "en", "lo"];
-  /* contact topics shown on the page; the API contract knows only booking / checkup-package / other */
+  /* contact topics shown on the page */
   var TOPICS = ["booking", "service-info", "vaccine", "checkup-package", "insurance-claim", "referral", "other"];
-  var API_TOPICS = ["booking", "checkup-package", "other"];
   var VISIT_MODES = ["hospital_in_person", "clinic_telemedicine"];
-  var CONSENT_VERSION = "privacy-bkn-2026-12-13";      // id of the privacy notice text on site/privacy/ (sent with consent)
-  /* services the clinic itself offers (content/copy.*.md, facts-ledger F-20..F-34; telemedicine: clinic Facebook
-     banner 19 May 2026); emergencies are not booked: they call 1669 */
-  var SERVICES = ["general", "checkup", "vaccine", "lab", "consult", "anti-ageing", "telemedicine", "insurance-claim", "referral", "other"];
+  /* services the clinic itself offers. Each one and its source page is listed in docs/sources/facts.md, section
+     "Clinic services" (one source of truth; update that table before this list). Emergencies are not booked: they call 1669 */
+  var SERVICES = ["general", "checkup", "vaccine", "consult", "anti-ageing", "telemedicine", "insurance-claim", "referral", "other"];
   /* T-214: in the LINE hand-off, the referral path needs an explicit route (travel to Khon Kaen, or video at the clinic) */
   var ROUTED_SERVICES = ["referral"];
   /* time windows inside opening hours 08.00–20.00: [start hour, end hour] */
   var WINDOWS = { morning: [8, 12], afternoon: [12, 16], evening: [16, 20] };
+  /* T-219 round 7: the date picker and the LINE hand-off accept days up to 90 days ahead (both modes) */
+  var MAX_DAYS_AHEAD = 90;
+  var LINE_ID = /^@?[a-z0-9._-]{4,20}$/i;
+  var NAME = /^[\p{L}\p{M}][\p{L}\p{M} .'’-]*$/u;
 
   var MESSAGES = {
     name_required: "กรุณากรอกชื่อ",
-    name_too_long: "ชื่อยาวเกิน 100 ตัวอักษร",
+    name_too_long: "ชื่อยาวเกิน 60 ตัวอักษร",
+    name_invalid: "ชื่อใช้ได้เฉพาะตัวอักษร เว้นวรรค และ . ' - ไม่เกิน 5 คำ",
     phone_invalid: "เบอร์โทรต้องเป็นตัวเลข 9–15 หลัก เช่น 0812345678",
     contact_required: "กรุณากรอกเบอร์โทรหรือ LINE ID อย่างน้อยหนึ่งช่อง",
-    line_too_long: "LINE ID ยาวเกิน 50 ตัวอักษร",
+    line_invalid: "LINE ID ใช้ได้เฉพาะตัวอักษรอังกฤษ ตัวเลข และ . - _ ยาว 4–20 ตัว (ขึ้นต้นด้วย @ ได้)",
     topic_required: "กรุณาเลือกเรื่องที่ต้องการติดต่อ",
     date_required: "กรุณาเลือกวันที่",
-    date_past: "วันที่ผ่านไปแล้ว กรุณาเลือกวันนี้หรือวันถัดไป",
+    date_past: "วันที่เลือกผ่านไปแล้ว กรุณาเลือกวันนี้หรือวันถัดไป",
+    date_too_far: "กรุณาเลือกวันภายใน 90 วันนับจากวันนี้",
     window_required: "กรุณาเลือกช่วงเวลา",
     window_past: "ช่วงเวลานี้ของวันนี้ผ่านไปแล้ว กรุณาเลือกช่วงอื่นหรือวันอื่น",
     consent_required: "กรุณาติ๊กยินยอมก่อนส่ง",
     service_required: "กรุณาเลือกบริการ",
     visit_mode_required: "กรุณาเลือกวิธีพบแพทย์",
-    slot_required: "กรุณาเลือกเวลา",
     language_invalid: "กรุณาเลือกภาษาที่ต้องการ"
   };
 
@@ -57,9 +61,13 @@
   }
 
   function checkName(name, errors) {
-    var n = clean(name);
+    /* a pasted name can hold a no-break space or a zero-width character: treat them as a space / nothing */
+    var n = clean(typeof name === "string" ? name.replace(/[\u00a0\u2007\u202f]/g, " ").replace(/[\u200b\u200c\u200d\u2060\ufeff]/g, "") : name);
     if (!n) errors.name = "name_required";
-    else if (n.length > 100) errors.name = "name_too_long";
+    else if (n.length > 60) errors.name = "name_too_long";
+    /* T-219 round 35: a name is letters (any script), spaces and . ' - only, at most 5 words, so the box cannot carry
+       numbers or a long symptom sentence */
+    else if (!NAME.test(n) || n.split(/\s+/).length > 5) errors.name = "name_invalid";
     return n;
   }
 
@@ -67,9 +75,9 @@
     if (consent !== true) errors.consent_pdpa = "consent_required";
   }
 
-  /* Returns { payload, errors }. payload is only safe to send when errors is empty.
-     Empty optional fields are omitted, never sent as "" (contract v0.2). */
-  function lead(input, sourcePath) {
+  /* Contact request (the visitor sends it themselves in LINE or WhatsApp). Returns { payload, errors }: payload holds
+     only the checked fields, never free text; nothing is sent by the site. */
+  function lead(input) {
     var errors = {};
     var payload = { name: checkName(input.name, errors) };
     var phone = normalizePhone(input.phone);
@@ -82,42 +90,21 @@
       payload.phone = phone;
     }
     if (line) {
-      if (line.length > 50) errors.line_id = "line_too_long";
+      /* T-219 round 34: a LINE ID has a fixed format (4–20 of a-z 0-9 . - _, an @ in front allowed), so the box
+         cannot carry a sentence such as a symptom */
+      if (!LINE_ID.test(line)) errors.line_id = "line_invalid";
       payload.line_id = line;
     }
     var topic = clean(input.topic);
     if (TOPICS.indexOf(topic) < 0) errors.topic = "topic_required";
-    payload.topic = API_TOPICS.indexOf(topic) >= 0 ? topic : "other";
-    if (sourcePath) payload.source_page = String(sourcePath).split(/[?#]/)[0];
-    checkConsent(input.consent_pdpa, errors);
-    payload.consent_pdpa = true;
-    payload.consent_version = CONSENT_VERSION;
-    return { payload: payload, errors: errors };
-  }
-
-  /* service: the Service object the visitor picked (needs visit_modes to decide if a mode is required). */
-  function booking(input, service) {
-    var errors = {};
-    var payload = {};
-    if (!service || !clean(service.id)) errors.service_id = "service_required";
-    else payload.service_id = service.id;
-    var modes = service && Array.isArray(service.visit_modes) ? service.visit_modes : [];
-    if (modes.length) {
-      if (modes.indexOf(input.visit_mode) < 0 || VISIT_MODES.indexOf(input.visit_mode) < 0) errors.visit_mode = "visit_mode_required";
-      else payload.visit_mode = input.visit_mode;
+    else payload.topic = topic;
+    /* T-219 round 7: language for the clinic's reply */
+    var reply = clean(input.reply_language);
+    if (reply) {
+      if (LANGS.indexOf(reply) < 0) errors.reply_language = "language_invalid";
+      else payload.reply_language = reply;
     }
-    if (!clean(input.slot_start)) errors.slot_start = "slot_required";
-    else payload.slot_start = input.slot_start;
-    payload.name = checkName(input.name, errors);
-    var phone = normalizePhone(input.phone);
-    if (!PHONE.test(phone)) errors.phone = "phone_invalid";
-    payload.phone = phone;
-    var lang = clean(input.preferred_language) || "th";
-    if (LANGS.indexOf(lang) < 0) errors.preferred_language = "language_invalid";
-    payload.preferred_language = lang;
     checkConsent(input.consent_pdpa, errors);
-    payload.consent_pdpa = true;
-    payload.consent_version = CONSENT_VERSION;
     return { payload: payload, errors: errors };
   }
 
@@ -126,16 +113,18 @@
     return d.getFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (day < 10 ? "0" : "") + day;
   }
 
-  /* Default mode: the request the visitor sends themselves in LINE (or reads out on the phone).
+  /* Booking request: the visitor sends it themselves in LINE or WhatsApp (or reads it out on the phone).
      input: { service, visit_mode (referral only), date (YYYY-MM-DD), window, name, phone, consent_pdpa }; now: Date (for tests).
      Returns { payload, errors }; payload never holds free text. */
   function handoff(input, now) {
     var errors = {};
     var payload = {};
-    var today = ymd(now || new Date());
-    var hour = (now || new Date()).getHours();
+    var base = now || new Date();
+    var today = ymd(base);
+    var last = ymd(new Date(base.getFullYear(), base.getMonth(), base.getDate() + MAX_DAYS_AHEAD));
+    var hour = base.getHours();
     var service = clean(input.service);
-    if (SERVICES.indexOf(service) < 0) errors.service_id = "service_required";   // same box as API mode
+    if (SERVICES.indexOf(service) < 0) errors.service_id = "service_required";   // shown in the service_id box
     else payload.service = service;
     if (ROUTED_SERVICES.indexOf(service) >= 0) {
       var mode = clean(input.visit_mode);
@@ -145,6 +134,7 @@
     var date = clean(input.date);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) errors.date = "date_required";
     else if (date < today) errors.date = "date_past";
+    else if (date > last) errors.date = "date_too_far";
     else payload.date = date;
     var win = clean(input.window);
     if (!WINDOWS[win]) errors.window = "window_required";
@@ -174,8 +164,8 @@
   }
 
   return {
-    PHONE: PHONE, LANGS: LANGS, TOPICS: TOPICS, API_TOPICS: API_TOPICS, VISIT_MODES: VISIT_MODES,
-    SERVICES: SERVICES, ROUTED_SERVICES: ROUTED_SERVICES, WINDOWS: WINDOWS, CONSENT_VERSION: CONSENT_VERSION,
-    serviceFromQuery: serviceFromQuery, normalizePhone: normalizePhone, ymd: ymd, handoff: handoff, lead: lead, booking: booking, message: message
+    PHONE: PHONE, LANGS: LANGS, TOPICS: TOPICS, VISIT_MODES: VISIT_MODES,
+    SERVICES: SERVICES, ROUTED_SERVICES: ROUTED_SERVICES, WINDOWS: WINDOWS, MAX_DAYS_AHEAD: MAX_DAYS_AHEAD,
+    serviceFromQuery: serviceFromQuery, normalizePhone: normalizePhone, ymd: ymd, handoff: handoff, lead: lead, message: message
   };
 });

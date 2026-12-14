@@ -20,9 +20,21 @@ SENSITIVE = re.compile(
     rb"-----BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY-----"
     rb"|(?:gh[pousr]_|github_pat_|sk-(?:proj-)?)[a-zA-Z0-9_-]{24,}"
     rb"|(?:AKIA|ASIA)[A-Z0-9]{16}"
-    rb"|(?:postgres(?:ql)?|mysql|mongodb(?:\+srv)?)://[^/\s:]+:[^@\s]+@"
-    rb"|(?i:\b(?:api[_-]?key|password|access_token|channel_secret|client_secret)"
-    rb"\s*[:=]\s*[\"']?[a-z0-9_./+=-]{12,})"
+    # round 35: user:password inside any URL, Google / Stripe / Slack keys, JWTs and Basic auth
+    rb"|\b[a-z][a-z0-9+.-]*://[^/\s:@\"'<>]+:[^@\s/\"'<>]+@"
+    rb"|\bAIza[0-9A-Za-z_-]{35}"
+    rb"|\b(?:sk|rk)_live_[0-9a-zA-Z]{16,}"
+    rb"|\bxox[abprs]-[0-9A-Za-z-]{10,}"
+    rb"|\beyJ[A-Za-z0-9_-]{8,}\.eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}"
+    rb"|(?i:\bbasic\s+[a-z0-9+/]{16,}={0,2})"
+    # a key word anywhere in a name (BKN_LINE_CHANNEL_TOKEN, DB_PASSWORD, PGPASS, SECRET_KEY, auth_key), = or : with or without JSON quotes, then a value
+    # of 16+ characters with any symbols (S3cure!Passw0rd#2026, django-insecure-$ab^cd(ef)) that ends there; a function
+    # call such as `token = os.environ.get(...)` is not a value; := counts too (round 34)
+    rb"|(?i:(?:api[_-]?key|auth[_-]?key|password|passwd|pass|pwd|credentials?|secret|token)(?:[_-]?key)?[\"']?\]?\s*(?::=|[:=])\s*[\"']?(?![a-z_][\w.]*\()[^\s\"'`,;{}&<>]{16,}(?=[\"'`\s,;}&]|$))"
+    # setenv("LINE_TOKEN", "...") and an Authorization header (the API sends the LINE token as Bearer)
+    rb"|(?i:(?:api[_-]?key|password|passwd|secret|token)[\"']\s*,\s*[\"'][^\s\"'`]{16,}[\"'])"
+    rb"|(?i:\bbearer\s+[a-z0-9._~+/=-]{20,})",
+    re.M,
 )
 
 

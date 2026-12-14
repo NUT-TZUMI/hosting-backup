@@ -8,7 +8,8 @@ from pathlib import Path
 
 SITE = Path(__file__).resolve().parents[1]
 HOMES = {"th": SITE / "index.html", "en": SITE / "en/index.html", "lo": SITE / "lo/index.html"}
-NOT_FOUND = {"th": SITE / "404.html", "en": SITE / "en/404.html", "lo": SITE / "lo/404.html"}
+# T-219 round 9: one 404 page for every language (its main block switches by address); en/404 and lo/404 are gone
+NOT_FOUND = {"th": SITE / "404.html"}
 PAGES = list(HOMES.values()) + list(NOT_FOUND.values())
 LINE = "https://line.me/R/ti/p/@bknmuk"
 FACEBOOK = "https://www.facebook.com/profile.php?id=61561921286725"
@@ -92,7 +93,7 @@ class HomePages(unittest.TestCase):
 
     def test_services_and_referral_wording(self):
         th = HOMES["th"].read_text(encoding="utf-8")
-        for name in ("ตรวจสุขภาพ", "ตรวจทางห้องปฏิบัติการ", "แฟกซ์เคลมประกัน", "วัคซีนภูมิคุ้มกันโรค", "อุบัติเหตุฉุกเฉิน"):
+        for name in ("ตรวจสุขภาพ", "ส่งต่อโรงพยาบาลกรุงเทพขอนแก่น", "แฟกซ์เคลมประกัน", "วัคซีนภูมิคุ้มกันโรค", "อุบัติเหตุฉุกเฉิน"):
             self.assertRegex(th, re.escape(f">{name}") + r"(<span class=\"visually-hidden\">[^<]*</span>)?</a></h3>", name)
         self.assertIn('<h2 id="referral-h" class="m-title-rise">ส่งต่อโรงพยาบาลกรุงเทพขอนแก่น</h2>', th)
         counts = {code: len(parse(p).find("article", "service-card")) for code, p in HOMES.items()}
@@ -104,7 +105,7 @@ class HomePages(unittest.TestCase):
         self.assertEqual(ids(HOMES["th"]), ["services", "reviews", "referral", "lao", "line", "visit"])
         for code in ("en", "lo"):
             self.assertEqual(ids(HOMES[code]), ids(HOMES["th"]), code)
-            for cls in ("info-row", "tile", "service-card", "m-count-up"):
+            for cls in ("info-row", "tile", "service-card"):
                 self.assertEqual(len(parse(HOMES[code]).find(cls=cls)), len(parse(HOMES["th"]).find(cls=cls)), (code, cls))
 
     def test_at_most_two_small_labels(self):
@@ -159,14 +160,20 @@ class HomePages(unittest.TestCase):
 
     def test_animations(self):
         css = CATALOGUE.read_text(encoding="utf-8")
-        known = set(re.findall(r"^\s*\.?(m-[a-z0-9-]+)[ ,:.{]", css, re.M))
+        known = set(re.findall(r"\.(m-[a-z0-9-]+)", css))  # every class selector, also inside selector lists (m-ripple)
         used = set()
         for path in PAGES:
             for a in parse(path).find():
                 used |= {c for c in a.get("class", "").split() if c in known}
-        used -= {"m-sr", "m-w", "m-host", "m-arrow", "m-hand", "m-done", "m-play", "m-ripple__wave", "m-phone-ring--loop", "m-toggle-squish__track"}
+        used -= {"m-sr", "m-w", "m-host", "m-arrow", "m-hand", "m-done", "m-play", "m-ripple__wave", "m-phone-ring--loop"}
         self.assertGreaterEqual(len(used), 30, sorted(used))
         self.assertLessEqual(len(used), 48, sorted(used))
+        # round 11: the count the docs state is the count the pages use
+        design = (SITE / "DESIGN.md").read_text(encoding="utf-8")
+        self.assertIn(f"**{len(used)}** distinct animations", design)
+        self.assertIn(f"Total: **{len(used)}** distinct animations", design)
+        status = (SITE.parent / "STATUS.md").read_text(encoding="utf-8")
+        self.assertIn(f"{len(used)} distinct animations", status)
         self.assertIn("prefers-reduced-motion: reduce", css)
         for path in PAGES:
             html = path.read_text(encoding="utf-8")
@@ -183,6 +190,18 @@ class HomePages(unittest.TestCase):
             self.assertIn(LINE, data["sameAs"])
             self.assertIn(FACEBOOK, data["sameAs"])
 
+    def test_pages_workflow_rewrites_the_404_base(self):
+        # .github/workflows/pages.yml copies site/404.html to the artifact root with sed; run that same sed here
+        import shutil, subprocess
+        if not shutil.which("sed"):
+            self.skipTest("sed not installed")
+        yml = (SITE.parent / ".github/workflows/pages.yml").read_text(encoding="utf-8")
+        expr = re.search(r"sed '([^']+)' site/404\.html > _site/404\.html", yml).group(1)
+        expr = expr.replace("${{ github.event.repository.name }}", "hosting-backup")
+        out = subprocess.run(["sed", expr, str(SITE / "404.html")], capture_output=True, text=True, check=True).stdout
+        self.assertEqual(out.count('/hosting-backup/site/'), 1)
+        self.assertIn(':"/hosting-backup/site/";document.head.appendChild(b)', out)
+
     def test_404_pages(self):
         for code, path in NOT_FOUND.items():
             d = parse(path)
@@ -190,8 +209,13 @@ class HomePages(unittest.TestCase):
             self.assertEqual(d.tags[0][1].get("lang"), code, path)
             # the base script sits before the first relative URL so CSS and links work from any depth
             self.assertLess(html.index("createElement(\"base\")"), html.index("<link "), path)
-            self.assertIn('href="404.html#main"', html, path)
+            self.assertIn('href="404.html#main"', html, path)   # without JS
+            self.assertIn('var u=location.href.split("#")[0]', html, path)
+            self.assertIn('document.querySelector(".skip-link").href=u+"#main"', html, path)
+            self.assertIn("document.querySelectorAll('use[href^=\"#\"]')", html, path)   # inlined icons in the offline copy
             self.assertTrue(d.find("a", href="./"), path)
+        for code in ("en", "lo"):
+            self.assertFalse((SITE / code / "404.html").exists(), f"{code}/404.html: site/404.html serves every language")
 
     def test_chrome_blocks_stay_copyable(self):
         """site/i18n/build_pages.py copies these blocks with non-greedy regexes."""
@@ -206,7 +230,7 @@ class HomePages(unittest.TestCase):
 
 
 # ---------- T-212 / T-213 ----------
-SERVICE_IDS = ["general", "checkup", "vaccine", "lab", "consult", "telemedicine", "anti-ageing", "insurance-claim"]
+SERVICE_IDS = ["general", "checkup", "vaccine", "consult", "telemedicine", "anti-ageing", "insurance-claim", "referral"]
 BOOK_WORDS = {"th": "นัดบริการนี้", "en": "Book this service", "lo": "ນັດບໍລິການນີ້"}
 CHROME_PAGES = {  # every page that carries the shared header and footer -> its language
     **{p: c for c, p in HOMES.items()}, **{p: c for c, p in NOT_FOUND.items()},

@@ -26,14 +26,14 @@ added, cut or corrected. The relative date is the one Google Maps showed on 13 D
 | 4 | คุณ จ. | about 2 years before | คุณหมอน่ารักมากค่ะ พนักงานบริการดีมากค่ะ | Google Maps listing above |
 | 5 | คุณ A. | about 2 years before | เป็นอีกหนึ่งทางเลือกที่น่าสนใจและแนะนำบอกต่อกันค่ะ | Google Maps listing above |
 
-English and Lao pages show a translation of each quote with the line "Translated from a Thai review" /
-"ແປຈາກຣີວິວພາສາໄທ". The initials there are P., C., A., J., A. (English) and ປ., C., A., ຈ., A. (Lao).
+English and Lao pages show a translation of each quote; one line under the rating says "Translated from Thai reviews." /
+"ແປຈາກຣີວິວພາສາໄທ." (T-219 round 4: once for the section, not on every card). The initials there are P., C., A., J., A. (English) and ປ., C., A., ຈ., A. (Lao).
 The translations were written by Claude and kept plain and close to the Thai; a native English and Lao reader should
 check them before launch.
 
 | # | English | Lao |
 |---|---|---|
-| 1 | Good service, quick, and friendly staff. | ບໍລິການດີ ໄວ ພະນັກງານເປັນກັນເອງ |
+| 1 | Good, quick service and friendly staff. | ບໍລິການດີ ໄວ ພະນັກງານເປັນກັນເອງ |
 | 2 | The staff are lovely and gave really good advice. | ພະນັກງານໜ້າຮັກຫຼາຍ ໃຫ້ຄຳແນະນຳດີຫຼາຍ |
 | 3 | The doctor is kind, friendly and really nice. | ທ່ານໝໍໃຈດີ ເປັນກັນເອງ ໜ້າຮັກຫຼາຍ |
 | 4 | The doctor is really nice. The staff give great service. | ທ່ານໝໍໜ້າຮັກຫຼາຍ ພະນັກງານບໍລິການດີຫຼາຍ |
@@ -58,7 +58,7 @@ https://hss.moph.go.th/fileupload/2568-A00369.pdf (checked by Claude on 13 Dec 2
   long after treatment it was taken. This section therefore has no images at all: no photos, no screenshots of reviews,
   no reviewer avatars (the initial is a plain letter in a circle).
 - หมวด ร ข้อ 19: claiming numbers such as "รีวิวเพียบกว่า 10000 เคส" is not allowed without evidence. The page states the count
-  exactly ("5.0 ... จาก 12 รีวิวบน Google Maps (ข้อมูล ณ 13 ธ.ค. 2569)") with a link to the listing, and uses no "many" or
+  exactly ("5.0 ... เฉลี่ยจาก 12 รีวิวบน Google Maps (ข้อมูล ณ 13 ธ.ค. 2569)") with a link to the listing, and uses no "many" or
   "lots of reviews" wording.
 - Each quote is one person's view; the section carries the line "ความเห็นจากผู้รับบริการแต่ละราย ประสบการณ์ของแต่ละคนอาจแตกต่างกัน"
   (EN / LO equivalents) so no result is promised.

@@ -18,12 +18,12 @@ The human owner (Nut) approves and merges.
 
 - Do not edit files in the other agent's area. If you need a change there, add a task to `STATUS.md`
   assigned to the other agent and describe exactly what you need.
-- Frontend lives under the site folders (today: `index.html`, `colorectal-risk-quiz/`; later `site/`).
-  Backend will live under `api/` (and `db/`, `tests/`). `.github/workflows/` belongs to Codex.
+- Frontend lives in `site/`, `colorectal-risk-quiz/` and the root `index.html` (link page).
+  Backend lives in `api/` and `db/` (with its tests in `tests/`). `.github/workflows/` belongs to Codex.
 
 ## 2. Branches
 
-- `main` — only reviewed code that passed its tests. Deployed to GitHub Pages on every push (`.github/workflows/pages.yml`).
+- `main` — only reviewed code that passed its tests. Not deployed on push: the GitHub Pages workflow (`.github/workflows/pages.yml`) runs by hand only (`workflow_dispatch`) until the owner launches the site.
 - `claude/<task-id>-<short-name>` — Claude's work, e.g. `claude/T-201-design-tokens`.
 - `codex/<task-id>-<short-name>` — Codex's work, e.g. `codex/T-301-booking-api`.
 - Never push to the other agent's branches. Never rebase or rewrite a branch you did not create.
@@ -70,7 +70,7 @@ Write as if your conversation will be lost and the other AI must continue tomorr
 - `docs/API_CONTRACT.md` and `docs/openapi.yaml` are the single agreement between frontend and backend.
 - Changing the contract = its own PR titled `contract: ...`, describing the change and the impact on the other side.
   Breaking changes need a new version (`/api/v2`) or the other agent's agreement written in the PR.
-- Frontend may build against mock data that follows the contract before the backend exists. Mocks live in `site/mock/`.
+- Since T-219 (14 Dec 2026) the website has no backend: forms hand off to LINE @bknmuk or WhatsApp. `site/mock/` was removed.
 
 ## 7. Hard rules — never commit these
 

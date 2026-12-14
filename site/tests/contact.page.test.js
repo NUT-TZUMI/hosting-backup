@@ -1,5 +1,5 @@
 /* Page tests for site/contact/ (T-204, T-209) in jsdom. Run: node --test site/tests/*.test.js
-   Default mode: LINE @bknmuk + phone hand-off. API mode: ?mock=<scenario> (site/mock/ answers). */
+   LINE @bknmuk / WhatsApp / phone hand-off; the site sends and stores nothing (T-219). */
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert");
@@ -68,14 +68,29 @@ test("default: LINE message carries topic, name, phone and LINE ID only; honest 
   const rows = decodeURIComponent(out.href.split("?")[1]).split("\n");
   assert.deepStrictEqual(rows, [
     "ขอให้คลินิกติดต่อกลับ (ส่งจากเว็บไซต์)",
-    "เรื่อง: ประกัน / แฟกซ์เคลม",
+    "เรื่อง: แฟกซ์เคลมประกัน",
     "ชื่อ: ทดสอบ",
     "โทร: 096-293-2888",
-    "LINE ID: test-line"
+    "LINE ID: test-line",
+    "ภาษาที่สะดวก: ไทย"
   ]);
   const note = d.getElementById("line-note");
   assert.strictEqual(note.hidden, false);
   assert.match(note.textContent, /กดส่งในแอป LINE/);
+  window.close();
+});
+
+test("Enter in a field presses the LINE button with the same checks; Enter while composing text does not", { skip }, async () => {
+  const { document: d, window } = await H.load("contact/index.html");
+  const f = d.getElementById("lead-form");
+  const caught = [];
+  window.addEventListener("click", (ev) => { caught.push(ev.defaultPrevented); ev.preventDefault(); });
+  const composing = new window.KeyboardEvent("keydown", { key: "Enter", isComposing: true, bubbles: true, cancelable: true });
+  d.getElementById("lead-name").dispatchEvent(composing);
+  assert.deepStrictEqual(caught, [], "an input method's Enter only ends composing");
+  assert.strictEqual(H.enter(d.getElementById("lead-phone")), true);
+  assert.deepStrictEqual(caught, [true], "LINE button pressed and kept closed: the form is empty");
+  assert.strictEqual(f.querySelector(".error-summary").hidden, false);
   window.close();
 });
 
@@ -95,45 +110,15 @@ test("?topic=booking preselects the topic", { skip }, async () => {
   window.close();
 });
 
-/* ---------------- API mode ---------------- */
-
-test("API: valid form is sent; topics outside the contract go as 'other'", { skip }, async () => {
-  const { document: d, window } = await H.load("contact/index.html", "?mock=1");
-  const f = fill(d, { name: "ทดสอบ", phone: "096-293-2888", topic: "vaccine", consent_pdpa: true });
-  let sent = null;
-  const orig = window.BKNApi.createLead;
-  window.BKNApi.createLead = (p) => { sent = p; return orig(p); };
-  H.submit(f);
-  await H.until(() => !d.getElementById("lead-done").hidden);
-  assert.strictEqual(f.hidden, true);
-  assert.deepStrictEqual(Object.keys(sent).sort(), ["consent_pdpa", "consent_version", "name", "phone", "source_page", "topic"]);
-  assert.strictEqual(sent.topic, "other");
-  assert.strictEqual(sent.phone, "0962932888");
-  assert.ok(!sent.source_page.includes("?"));
-  window.close();
-});
-
-test("API: down: fallback with phone and LINE, typed data kept", { skip }, async () => {
-  const { document: d, window } = await H.load("contact/index.html", "?mock=offline");
-  const f = fill(d, { name: "ทดสอบ", line_id: "test-line", topic: "booking", consent_pdpa: true });
-  H.submit(f);
-  const fb = f.querySelector(".fallback");
-  await H.until(() => !fb.hidden);
-  assert.ok(fb.querySelector('a[href^="tel:"]') && fb.querySelector('a[href*="line.me"]'));
-  assert.strictEqual(f.hidden, false);
-  assert.strictEqual(f.elements.name.value, "ทดสอบ");
-  assert.strictEqual(f.querySelector('button[type="submit"]').disabled, false);
-  window.close();
-});
-
-test("API: 429: try-again notice and the button pauses", { skip }, async () => {
-  const { document: d, window } = await H.load("contact/index.html", "?mock=429");
-  const f = fill(d, { name: "ทดสอบ", phone: "0812345678", topic: "other", consent_pdpa: true });
-  H.submit(f);
-  const rate = f.querySelector(".rate-limit");
-  await H.until(() => !rate.hidden);
-  const btn = f.querySelector('button[type="submit"]');
-  assert.strictEqual(btn.disabled, true);
-  assert.match(btn.textContent, /วินาที/);
-  window.close();
+test("round 7: reply language on the contact page: page language first, and in the LINE message", { skip }, async () => {
+  for (const [page, lang, row] of [["en/contact/index.html", "en", "Language: English"], ["lo/contact/index.html", "lo", "ພາສາທີ່ສະດວກ: ລາວ"]]) {
+    const { document: d, window } = await H.load(page);
+    const f = d.getElementById("lead-form");
+    assert.strictEqual(f.elements.reply_language.value, lang, page);
+    assert.deepStrictEqual([...f.elements.reply_language.options].map((o) => o.value).sort(), ["en", "lo", "th"]);
+    fill(d, { topic: "booking", name: "SYNTHETIC", phone: "0812345678", consent_pdpa: true });
+    const out = pressLine(window, d.getElementById("line-main"));
+    assert.ok(decodeURIComponent(out.href.split("?")[1]).split("\n").includes(row), out.href);
+    window.close();
+  }
 });

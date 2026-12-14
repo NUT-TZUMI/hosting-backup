@@ -1,4 +1,4 @@
-/* motion.js, see catalogue.md. No library. Without it all content stays visible. */
+/* motion.js, effects listed in site/DESIGN.md section 6. No library. Without it all content stays visible. */
 (function (w, d) {
   var R = d.documentElement, A = Array.prototype, F = w.requestAnimationFrame.bind(w),
     mq = w.matchMedia && w.matchMedia("(prefers-reduced-motion: reduce)"),
@@ -8,11 +8,18 @@
   function each(s, c, f) { A.forEach.call((c || d).querySelectorAll(s), f); }
   function idx(e, i) { e.style.setProperty("--m-i", Math.min(i, 8)); }
   function near(t, s) { return t.closest ? t.closest(s) : null; }
+  // The words a screen reader should hear: a <br> counts as a space (Thai and Lao lines too), spaces collapse.
+  function words(n) {
+    if (n.nodeType === 3) return n.nodeValue;
+    if (n.nodeType !== 1) return "";
+    if (n.tagName === "BR") return " ";
+    return A.map.call(n.childNodes, words).join("");
+  }
   // Split on spaces; a child element = one chunk. Thai runs stay whole.
   function split(h) {
     if (h.hasAttribute("data-m-split")) return;
     h.setAttribute("data-m-split", ""); h.classList.add("m-title-rise");
-    var txt = h.textContent, box = d.createElement("span"), i = 0;
+    var txt = words(h), box = d.createElement("span"), i = 0;
     A.slice.call(h.childNodes).forEach(function (n) {
       if (n.nodeType === 3) {
         n.nodeValue.split(/(\s+)/).forEach(function (t) {
@@ -30,18 +37,6 @@
       box.setAttribute("aria-hidden", "true"); h.insertBefore(sr, box);
     }
   }
-  // only to the number printed in the HTML
-  function count(el) {
-    var txt = el.textContent.trim(), n = +el.getAttribute("data-count-to"), t0 = 0;
-    if (calm() || !/^\d+$/.test(txt) || +txt !== n) return;
-    F(function step(t) {
-      t0 = t0 || t;
-      var p = Math.min(1, (t - t0) / 700), v = String(Math.round(n * (1 - Math.pow(1 - p, 3))));
-      while (txt[0] === "0" && v.length < txt.length) v = "0" + v;
-      el.textContent = p < 1 ? v : txt;
-      if (p < 1) F(step); else el.classList.add("is-counted");
-    });
-  }
   function steps(ol) {
     var li = ol.children, n = li.length, cur = 0, i;
     for (i = 0; i < n; i++) if (li[i].getAttribute("aria-current") === "step") cur = i;
@@ -55,14 +50,14 @@
     var was = el.classList.contains("is-in");
     el.classList.remove("is-in", "m-done");
     el.style.animation = "none"; void el.offsetWidth; el.style.animation = "";
-    if (was) { el.classList.add("is-in"); if (el.hasAttribute("data-count-to")) count(el); }
+    if (was) el.classList.add("is-in");
   }
   function scan(c) {
     each(".m-progress-steps", c, steps);
     if (!on || !io) return;
     each("[data-m=title],.m-title-rise", c, split);
     each(".m-stagger", c, function (p) { A.forEach.call(p.children, idx); });
-    each('[class^="m-"],[class*=" m-"],[data-count-to]', c, function (e) { if (!e.classList.contains("is-in")) io.observe(e); });
+    each('[class^="m-"],[class*=" m-"]', c, function (e) { if (!e.classList.contains("is-in")) io.observe(e); });
   }
   d.addEventListener("pointerdown", function (e) {
     var j = near(e.target, ".m-jelly"), r = near(e.target, ".m-ripple"), b, s, c;
@@ -108,7 +103,6 @@
           var t = e.target;
           if (!e.isIntersecting) return;
           io.unobserve(t); t.classList.add("is-in");
-          if (t.hasAttribute("data-count-to")) count(t);
         });
       }, { threshold: .1 });
       scan(d); topButton();

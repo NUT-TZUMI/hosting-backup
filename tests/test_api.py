@@ -50,11 +50,13 @@ class ApiTest(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
-    def call(self, method, path, body=None, headers=None, raw=None):
+    def call(self, method, path, body=None, headers=None, raw=None, content_type="application/json"):
         data = raw if raw is not None else (json.dumps(body).encode() if body is not None else b"")
         path, _, query = path.partition("?")
         env = {"REQUEST_METHOD": method, "PATH_INFO": path, "QUERY_STRING": query,
                "CONTENT_LENGTH": str(len(data)), "wsgi.input": io.BytesIO(data), "REMOTE_ADDR": "203.0.113.1"}
+        if content_type is not None:
+            env["CONTENT_TYPE"] = content_type
         for k, v in (headers or {}).items():
             env["HTTP_" + k.upper().replace("-", "_")] = v
         out = {}
@@ -78,9 +80,16 @@ class ApiTest(unittest.TestCase):
     def booking(self, **extra):
         slot = self.first_slot(extra.pop("service", "mock-general"))
         body = dict(service_id=slot["service_id"], slot_start=slot["start"], name=SECRET_NAME, phone=SECRET_PHONE,
-                    consent_pdpa=True, consent_version="privacy-bkn-2026-12-13")
+                    consent_pdpa=True, consent_version="privacy-bkn-2026-12-13b")
         body.update(extra)
         return body
+
+    def test_consent_versions_current_and_previous_notice(self):
+        """T-218 changed the privacy notice (it names WhatsApp): the new id is accepted, the first text still is
+        (a page cached before the change), anything else is refused."""
+        for version, ok in (("privacy-bkn-2026-12-13b", True), ("privacy-bkn-2026-12-13", True), ("privacy-draft-v0", False)):
+            st, _, _ = self.call("POST", "/api/v1/bookings", body=self.booking(consent_version=version))
+            self.assertEqual(st == 201, ok, (version, st))
 
     # ---------- GET ----------
     def test_health_and_services(self):
@@ -90,7 +99,7 @@ class ApiTest(unittest.TestCase):
             st, body, _ = self.call("GET", "/api/v1/services", headers={"Accept-Language": lang})
             self.assertEqual(st, 200)
             self.check("/services", "get", 200, body)
-            self.assertEqual([s["id"] for s in body], ["mock-general", "mock-specialist", "mock-phone-only"])
+            self.assertEqual([s["id"] for s in body], ["mock-general", "mock-referral", "mock-phone-only"])
         st, en, _ = self.call("GET", "/api/v1/services", headers={"Accept-Language": "en"})
         st, zh, _ = self.call("GET", "/api/v1/services", headers={"Accept-Language": "zh"})
         self.assertTrue(en[0]["name"].startswith("[Sample]"))
@@ -158,9 +167,9 @@ class ApiTest(unittest.TestCase):
         self.assertEqual(sorted(results), [201] + [409] * 7)
 
     def test_visit_modes(self):
-        st, body, _ = self.call("POST", "/api/v1/bookings", self.booking(service="mock-specialist"))
+        st, body, _ = self.call("POST", "/api/v1/bookings", self.booking(service="mock-referral"))
         self.assertEqual((st, body["error"]["field"]), (400, "visit_mode"))
-        st, body, _ = self.call("POST", "/api/v1/bookings", self.booking(service="mock-specialist", visit_mode="clinic_telemedicine"))
+        st, body, _ = self.call("POST", "/api/v1/bookings", self.booking(service="mock-referral", visit_mode="clinic_telemedicine"))
         self.assertEqual(st, 201)
         self.check("/bookings", "post", 201, body)
         self.assertEqual(body["visit_mode"], "clinic_telemedicine")
@@ -207,7 +216,7 @@ class ApiTest(unittest.TestCase):
     def test_leads(self):
         base = dict(name=SECRET_NAME, topic="booking", consent_pdpa=True, consent_version="privacy-bkn-2026-12-13")
         for extra in ({"phone": SECRET_PHONE}, {"line_id": "synthetic.line"},
-                      {"phone": SECRET_PHONE, "line_id": "x", "message": "call me", "source_page": "/contact/?topic=booking&x=1"}):
+                      {"phone": SECRET_PHONE, "line_id": "x", "message": " ", "source_page": "/contact/?topic=booking&x=1"}):
             st, body, _ = self.call("POST", "/api/v1/leads", dict(base, **extra))
             self.assertEqual(st, 201)
             self.check("/leads", "post", 201, body)
@@ -221,6 +230,26 @@ class ApiTest(unittest.TestCase):
             st, body, _ = self.call("POST", "/api/v1/leads", dict(base, **extra))
             self.assertEqual((st, body["error"]["field"]), (400, field), extra)
             self.check("/leads", "post", 400, body)
+
+    def test_lead_reply_language(self):
+        """T-219 round 7: optional reply_language th / en / lo is stored for staff; anything else is refused."""
+        base = dict(name=SECRET_NAME, phone=SECRET_PHONE, topic="other", consent_pdpa=True,
+                    consent_version="privacy-bkn-2026-12-13b")
+        ids = {}
+        for lang in ("th", "en", "lo", None):
+            body = dict(base) if lang is None else dict(base, reply_language=lang)
+            st, out, _ = self.call("POST", "/api/v1/leads", body)
+            self.assertEqual(st, 201, lang)
+            self.assertEqual(list(out), ["id"])                     # never echoed back
+            ids[out["id"]] = lang
+        for bad in ("zh", "TH", "", 1, ["th"], "th\n"):
+            st, out, _ = self.call("POST", "/api/v1/leads", dict(base, reply_language=bad))
+            self.assertEqual((st, out["error"]["field"]), (400, "reply_language"), bad)
+            self.check("/leads", "post", 400, out)
+        conn = db.connect(self.settings.db_path)
+        stored = dict(conn.execute("SELECT id, reply_language FROM leads").fetchall())
+        conn.close()
+        self.assertEqual(stored, ids)
 
     # ---------- cross-cutting ----------
     def test_rate_limit(self):
@@ -244,6 +273,24 @@ class ApiTest(unittest.TestCase):
             st, body, _ = self.call(method, path)
             self.assertEqual((st, body["error"]["code"]), (404, "not_found"))
 
+    def test_no_free_text_is_accepted_or_stored(self):
+        """PDPA (no symptom free text): note and message are refused unless absent or blank."""
+        st, body, _ = self.call("POST", "/api/v1/bookings", self.booking(note="SYNTHETIC-SYMPTOM"))
+        self.assertEqual((st, body["error"]["code"], body["error"].get("field")), (400, "validation_error", "note"))
+        lead = dict(name=SECRET_NAME, phone=SECRET_PHONE, topic="other", consent_pdpa=True,
+                    consent_version="privacy-bkn-2026-12-13b")
+        st, body, _ = self.call("POST", "/api/v1/leads", dict(lead, message="SYNTHETIC-SYMPTOM"))
+        self.assertEqual((st, body["error"]["code"], body["error"].get("field")), (400, "validation_error", "message"))
+        self.assertEqual(self.call("POST", "/api/v1/leads", dict(lead, message="  "))[0], 201)
+        conn = db.connect(self.settings.db_path)
+        self.assertEqual(conn.execute("SELECT count(*) FROM leads WHERE message IS NOT NULL").fetchone()[0], 0)
+        conn.close()
+
+    def test_rate_limit_keys_on_the_proxy_appended_address(self):
+        self.settings.trust_proxy = True
+        client = self.app._client({"HTTP_X_FORWARDED_FOR": "1.2.3.4, 203.0.113.9", "REMOTE_ADDR": "10.0.0.1"})
+        self.assertEqual(client, "203.0.113.9")
+
     def test_alerts_only_send_generated_references_when_configured(self):
         from queue import Queue
 
@@ -253,18 +300,149 @@ class ApiTest(unittest.TestCase):
             push.assert_not_called()
             os.environ.update(BKN_LINE_CHANNEL_TOKEN="test-token", BKN_LINE_STAFF_TO="test-to")
             with self.assertLogs("bkn.api", level="INFO") as logs:
-                st, booking, _ = self.call("POST", "/api/v1/bookings", self.booking(note="SYNTHETIC-NOTE"))
+                st, booking, _ = self.call("POST", "/api/v1/bookings", self.booking())
                 self.assertEqual(st, 201)
                 ref = booking["reference"]
                 self.assertEqual(sent.get(timeout=2), ("test-token", "test-to", f"คำขอนัดใหม่ (รอยืนยัน) {ref}", ref))
                 st, lead, _ = self.call("POST", "/api/v1/leads", dict(
                     name=SECRET_NAME, phone=SECRET_PHONE, line_id="synthetic.line", topic="checkup-package",
-                    message="SYNTHETIC-MESSAGE", consent_pdpa=True, consent_version="privacy-bkn-2026-12-13"))
+                    consent_pdpa=True, consent_version="privacy-bkn-2026-12-13b"))
                 self.assertEqual(st, 201)
                 ident = lead["id"]
                 self.assertEqual(sent.get(timeout=2), ("test-token", "test-to", f"คำขอติดต่อกลับใหม่ {ident}", ident))
             self.assertEqual([r.getMessage() for r in logs.records], [f"new booking {ref}", f"new lead {ident}"])
             self.assertEqual(push.call_count, 2)
+
+    def test_control_and_format_characters_are_refused(self):
+        """T-219 round 4: terminal escapes, line breaks, zero-width and bidi marks (Unicode Cc/Cf) are refused in
+        every text field with a 400 that names the field, and nothing is stored. Synthetic values only."""
+        self.app.limiter.limit = 0  # sixty refused writes in a row: this test is not about the rate limit
+        bad = ("\x1b[2J", "\n", "\r", "\t", "\x00", "\x7f", "\u0085", "\u200b", "\u200e", "\u202e", "\u2066", "\ufeff")
+        lead = dict(name=SECRET_NAME, phone=SECRET_PHONE, topic="other", consent_pdpa=True,
+                    consent_version="privacy-bkn-2026-12-13b")
+        for ch in bad:
+            for key in ("name", "service_id"):
+                body = self.booking()
+                body[key] = body[key][:4] + ch + body[key][4:]
+                st, out, _ = self.call("POST", "/api/v1/bookings", body)
+                self.assertEqual((st, out["error"]["code"], out["error"]["field"]), (400, "validation_error", key), (key, ch))
+                self.check("/bookings", "post", 400, out)
+            for key, value in (("name", "SYNTH" + ch + "ETIC"), ("line_id", "synthetic" + ch + ".line"),
+                               ("source_page", "/contact/" + ch)):
+                st, out, _ = self.call("POST", "/api/v1/leads", dict(lead, **{key: value}))
+                self.assertEqual((st, out["error"]["code"], out["error"]["field"]), (400, "validation_error", key), (key, ch))
+        conn = db.connect(self.settings.db_path)
+        self.assertEqual(conn.execute("SELECT (SELECT count(*) FROM bookings) + (SELECT count(*) FROM leads)").fetchone()[0], 0)
+        conn.close()
+        # Thai and Lao letters, including combining vowel and tone marks (category Mn), stay accepted.
+        st, _, _ = self.call("POST", "/api/v1/leads", dict(lead, name="ทดสอบ สังเคราะห์ ທົດສອບ"))
+        self.assertEqual(st, 201)
+
+    def test_staff_listing_escapes_stored_values(self):
+        """Rows written before the check, or by hand, still cannot drive the staff terminal or fake a line."""
+        import contextlib
+        from api.__main__ import main, shown
+        self.assertEqual(shown(None), "-")
+        self.assertEqual(shown("ทดสอบ ທົດສອບ"), "ทดสอบ ທົດສອບ")
+        self.assertEqual(shown("A\x1b[31mB\nLEAD | C\u202e\\"), "A\\x1b[31mB\\x0aLEAD \\| C\\u202e\\\\")
+        conn = db.connect(self.settings.db_path)
+        conn.execute("INSERT INTO leads (id, name, phone, line_id, topic, message, source_page, consent_version, created_at) "
+                     "VALUES ('L-SYNTH', ?, NULL, 'x', 'other', NULL, NULL, 'v', '2030-01-01T00:00:00+07:00')",
+                     ("SYNTHETIC\x1b[2J\nBOOKING | FAKE",))
+        conn.commit()
+        conn.close()
+        out = io.StringIO()
+        with patch.dict(os.environ, BKN_DB_PATH=self.settings.db_path), contextlib.redirect_stdout(out):
+            main(["list"])
+        text = out.getvalue()
+        self.assertNotIn("\x1b", text)
+        self.assertEqual(text.count("\n"), 1, text)
+        self.assertIn("SYNTHETIC\\x1b[2J\\x0aBOOKING \\| FAKE", text)
+
+    def test_staff_lead_status_and_listing(self):
+        """T-219 round 6: staff mark a lead contacted or closed; `list` hides closed leads unless --all. Synthetic data."""
+        import contextlib
+        from api.__main__ import main
+        conn = db.connect(self.settings.db_path)
+        for lead_id, name in (("L-SYNTH001", "SYNTHETIC-ONE"), ("L-SYNTH002", "SYNTHETIC-TWO"), ("L-SYNTH003", "SYNTHETIC-THREE")):
+            conn.execute("INSERT INTO leads (id, name, phone, line_id, topic, message, source_page, consent_version, created_at) "
+                         "VALUES (?, ?, '+856 20 5555 0000', NULL, 'other', NULL, NULL, 'v', '2030-01-01T00:00:00+07:00')",
+                         (lead_id, name))
+        conn.close()
+
+        def run(*argv):
+            out = io.StringIO()
+            with patch.dict(os.environ, BKN_DB_PATH=self.settings.db_path), contextlib.redirect_stdout(out):
+                main(list(argv))
+            return out.getvalue()
+
+        self.assertEqual(run("set-lead-status", "L-SYNTH002", "contacted"), "updated\n")
+        self.assertEqual(run("set-lead-status", "L-SYNTH003", "closed"), "updated\n")
+        self.assertEqual(run("set-lead-status", "L-NOPE0000", "closed"), "no lead with that id\n")
+        with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
+            run("set-lead-status", "L-SYNTH001", "deleted")      # only contacted | closed
+        listed = run("list")
+        self.assertIn("LEAD | L-SYNTH001 | new | other | SYNTHETIC-ONE | +856 20 5555 0000 | - | - | - | ", listed)  # line_id, reply_language, message
+        self.assertIn("LEAD | L-SYNTH002 | contacted | other | SYNTHETIC-TWO", listed)
+        self.assertNotIn("SYNTHETIC-THREE", listed)
+        everything = run("list", "--all")
+        self.assertIn("LEAD | L-SYNTH003 | closed | other | SYNTHETIC-THREE", everything)
+        self.assertEqual(everything.count("LEAD | "), 3)
+        conn = db.connect(self.settings.db_path)
+        rows = dict(conn.execute("SELECT id, status FROM leads").fetchall())
+        conn.close()
+        self.assertEqual(rows, {"L-SYNTH001": "new", "L-SYNTH002": "contacted", "L-SYNTH003": "closed"})
+
+    def test_staff_status_never_overbooks(self):
+        """T-219 round 9: a cancelled booking cannot be confirmed again once its capacity-1 slot is taken. Synthetic data."""
+        import contextlib
+        from api.__main__ import main
+
+        def run(*argv):
+            out, err = io.StringIO(), io.StringIO()
+            code = 0
+            with patch.dict(os.environ, BKN_DB_PATH=self.settings.db_path), contextlib.redirect_stdout(out), \
+                    contextlib.redirect_stderr(err):
+                try:
+                    main(list(argv))
+                except SystemExit as e:
+                    code = e.code
+            return code, out.getvalue(), err.getvalue()
+
+        body = self.booking()
+        st, first, _ = self.call("POST", "/api/v1/bookings", body)
+        self.assertEqual(st, 201)
+        conn = db.connect(self.settings.db_path)
+        self.assertEqual(conn.execute("SELECT s.capacity FROM slots s JOIN bookings b ON b.slot_id = s.id "
+                                      "WHERE b.reference = ?", (first["reference"],)).fetchone()[0], 1)
+        conn.close()
+        self.assertEqual(run("set-status", first["reference"], "cancelled"), (0, "updated\n", ""))
+        st, second, _ = self.call("POST", "/api/v1/bookings", body)          # the freed place is taken again
+        self.assertEqual(st, 201)
+        code, out, err = run("set-status", first["reference"], "confirmed")
+        self.assertEqual((code, out), (2, ""))
+        self.assertIn("slot is already full", err)
+        self.assertEqual(run("set-status", second["reference"], "confirmed"), (0, "updated\n", ""))
+        self.assertEqual(run("set-status", "BKN-NOPE0", "confirmed"), (0, "no booking with that reference\n", ""))
+        conn = db.connect(self.settings.db_path)
+        rows = dict(conn.execute("SELECT reference, status FROM bookings").fetchall())
+        conn.close()
+        self.assertEqual(rows, {first["reference"]: "cancelled", second["reference"]: "confirmed"})
+        self.assertEqual(sum(v != "cancelled" for v in rows.values()), 1, "never more active bookings than capacity")
+
+    def test_json_content_type_is_required(self):
+        """Writes must say they are JSON: anything else (a plain HTML form post, no header) gets 415."""
+        for ctype in (None, "", "text/plain", "application/x-www-form-urlencoded", "multipart/form-data; boundary=x"):
+            for lang, words in (("th", "JSON"), ("en", "JSON"), ("lo", "JSON")):
+                st, body, _ = self.call("POST", "/api/v1/bookings", self.booking(), content_type=ctype,
+                                        headers={"Accept-Language": lang})
+                self.assertEqual((st, body["error"]["code"]), (415, "unsupported_media_type"), ctype)
+                self.assertIn(words, body["error"]["message"])
+        for ctype in ("application/json", "application/json; charset=utf-8", "Application/JSON"):
+            self.assertEqual(self.call("POST", "/api/v1/bookings", self.booking(), content_type=ctype)[0], 201, ctype)
+        conn = db.connect(self.settings.db_path)
+        self.assertEqual(conn.execute("SELECT count(*) FROM bookings").fetchone()[0], 3)
+        conn.close()
 
     def test_purge_and_migrate_twice(self):
         self.assertEqual(self.call("POST", "/api/v1/bookings", self.booking())[0], 201)
@@ -273,6 +451,28 @@ class ApiTest(unittest.TestCase):
         conn.execute("UPDATE bookings SET created_at = '2000-01-01T00:00:00+07:00'")
         self.assertEqual(db.purge_older_than(conn, 30), (1, 0))
         conn.close()
+
+
+class RateWindowDefaults(unittest.TestCase):
+    """T-219 round 13: one default window everywhere, matching the pages' "try again in 1 minute"."""
+
+    def test_default_window_is_60_seconds(self):
+        self.assertEqual(Settings().rate_window, 60)
+        self.assertEqual(Settings.from_env({}).rate_window, 60)
+
+
+class LocalServerConfig(unittest.TestCase):
+    """The local API server refuses a half or public TLS set-up before it opens anything (the website does not use it)."""
+
+    def test_invalid_configuration_is_refused(self):
+        from api.__main__ import local_server
+        with tempfile.TemporaryDirectory() as tmp:
+            settings = Settings(db_path=str(Path(tmp) / "t.sqlite"))
+            cert, key = Path(tmp) / "cert.pem", Path(tmp) / "key.pem"
+            for host, c, k in [("0.0.0.0", cert, key), ("127.0.0.1", cert, None), ("127.0.0.1", None, key)]:
+                with self.assertRaises(ValueError):
+                    local_server(settings, host, 0, c, k)
+            self.assertFalse(Path(settings.db_path).exists())
 
 
 if __name__ == "__main__":

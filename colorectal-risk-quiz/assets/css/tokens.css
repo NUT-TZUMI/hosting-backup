@@ -4,7 +4,7 @@
    Spec: design/DESIGN.md (13 Dec 2026). Drop-in replacement for site/assets/css/tokens.css:
    every custom property name used anywhere in site/ is kept, so nothing breaks;
    values change and new tokens are added at the end of each group.
-   Contrast of every text/background pair: python3 design/tools/contrast.py (exit 1 on failure).
+   Contrast of every text/background pair: python3 site/design-system/tools/check_contrast.py (exit 1 on failure).
    Brand anchors: navy #092C74 and red #B31C27 from the owner's locked
    "BKN Mukdahan x BDMS" design system; sky blues follow the hospital site's
    blue curved header and light-blue sections. Eyedrop the hospital site once
@@ -12,9 +12,8 @@
    ========================================================================== */
 
 /* ---------- Fonts (self-hosted, SIL OFL 1.1, see assets/fonts/OFL.txt) ----------
-   The current subsets are variable 400–700. Headings ask for 800 (--fw-heavy);
-   until NotoSansThai.woff2 is re-subset with wght 400–800 the browser draws 700.
-   When the new file lands, change the Noto Sans Thai range below to 400 800. */
+   The subsets are variable 400–700, so headings use 700 (--fw-heavy), the weight that is drawn.
+   For 800, re-subset NotoSansThai.woff2 with wght 400–800, change its range below to 400 800 and --fw-heavy to 800. */
 @font-face {
   font-family: "Noto Sans Thai Looped";
   src: url("../fonts/NotoSansThaiLooped.woff2") format("woff2");
@@ -63,9 +62,10 @@
   --c-line-500: #06C755;   /* LINE brand green: logo bubble only, never behind text */
   --c-line-600: #00873C;   /* LINE button fill with white text (AA) */
   --c-line-700: #006B30;   /* LINE button hover, green text on white */
+  --c-wa-600: #128C7E;     /* WhatsApp glyph only (on white, 4.1:1 as a UI graphic); never behind text, never a button fill */
 
   /* ---------- Colour: sun (Mukdahan riverside warmth, decoration only) — NEW ---------- */
-  --c-sun-400: #FFC233;    /* sparkles, stickers, the dot on "เปิดอยู่" — never body text */
+  --c-sun-400: #FFC233;    /* sparkles, stickers, the clock icon beside the opening hours, focus ring on navy — never body text */
 
   /* ---------- Colour: neutrals (navy-tinted, never pure black) ---------- */
   --c-white:    #FFFFFF;
@@ -78,7 +78,7 @@
   --c-green-700: #197548;  --c-green-050: #F2F8F5;
   --c-amber-700: #8A5600;  --c-amber-050: #FFF7E8;
   --c-blue-050:  #EEF5FB;
-  --c-focus:     #1D6FD1;  /* NEW raw value behind --color-focus, checked by contrast.py */
+  --c-focus:     #1D6FD1;  /* NEW raw value behind --color-focus, checked by site/design-system/tools/check_contrast.py */
 
   /* ---------- Semantic roles (components use these, not raw colours) ---------- */
   --color-bg:            var(--c-white);
@@ -102,6 +102,9 @@
   --color-success-bg:    var(--c-green-050);
   --color-warning-text:  var(--c-amber-700);
   --color-warning-bg:    var(--c-amber-050);
+  --color-danger-line:   #F1C6CA;   /* borders of the result boxes and notices (decoration; the text carries the meaning) */
+  --color-success-line:  #CBE8D6;
+  --color-warning-line:  #F2D9A4;
   --color-info-text:     var(--c-navy-700);
   --color-info-bg:       var(--c-blue-050);
   --color-focus:         var(--c-focus);
@@ -113,6 +116,7 @@
   --color-accent:        var(--c-red-600);    /* one red thing per screen */
   --color-line-cta:      var(--c-line-600);
   --color-line-cta-hover:var(--c-line-700);
+  --color-wa-icon:       var(--c-wa-600);
   --color-icon:          var(--c-navy-900);
   --color-icon-tile:     var(--c-sky-100);
   --color-decor:         var(--c-sky-400);
@@ -142,7 +146,7 @@
   --fw-regular: 400;
   --fw-semibold: 600;
   --fw-bold: 700;
-  --fw-heavy: 800;      /* NEW headings (renders 700 until the 800 subset lands) */
+  --fw-heavy: 700;      /* headings; the WOFF2 subsets are variable 400–700 */
   --measure: 38em;
   --tracking-heading: -0.005em;  /* NEW almost none: Thai never gets letter-spacing */
 
@@ -161,7 +165,6 @@
 
   /* ---------- Layout ---------- */
   --container: 76rem;          /* 1216 px */
-  --container-wide: 90rem;     /* NEW 1440 px: photo bands bleed wider than text */
   --gutter: clamp(1rem, .6rem + 2vw, 2rem);
   --header-h: 4.5rem;          /* 72 px utility row */
   --header-h-compact: 3.75rem; /* NEW 60 px after scrolling */
@@ -189,7 +192,6 @@
   /* ---------- Motion (catalogue of named animations lives in DESIGN.md section 6) ---------- */
   --dur-fast: 150ms;
   --dur: 220ms;
-  --dur-reveal: 420ms;
   --dur-slow: 640ms;           /* NEW hero entrance, curve draw */
   --dur-wiggle: 560ms;         /* NEW one playful wiggle / bounce */
   --ease-out: cubic-bezier(.2, .7, .2, 1);
@@ -202,7 +204,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   :root {
-    --dur-fast: 0ms; --dur: 0ms; --dur-reveal: 0ms;
+    --dur-fast: 0ms; --dur: 0ms;
     --dur-slow: 0ms; --dur-wiggle: 0ms; --stagger: 0ms; --lift: 0px;
   }
 }

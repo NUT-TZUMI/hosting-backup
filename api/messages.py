@@ -23,21 +23,26 @@ MESSAGES = {
         "en": "This time was just taken. Please choose another time.",
         "lo": "ເວລານີ້ຫາກໍ່ຖືກຈອງໄປ ກະລຸນາເລືອກເວລາອື່ນ",
     },
+    "unsupported_media_type": {
+        "th": "รูปแบบข้อมูลไม่ถูกต้อง กรุณาส่งเป็น JSON",
+        "en": "Please send the details as JSON.",
+        "lo": "ຮູບແບບຂໍ້ມູນບໍ່ຖືກຕ້ອງ ກະລຸນາສົ່ງເປັນ JSON",
+    },
     "rate_limited": {
         "th": "ส่งบ่อยเกินไป กรุณาลองใหม่ในอีกหนึ่งนาที",
         "en": "Too many requests. Please try again in a minute.",
         "lo": "ສົ່ງເລື້ອຍເກີນໄປ ກະລຸນາລອງໃໝ່ໃນອີກໜຶ່ງນາທີ",
     },
     "server_error": {
-        "th": "ระบบขัดข้องชั่วคราว กรุณาโทรหรือทัก LINE คลินิก",
-        "en": "Something went wrong. Please call or message the clinic on LINE.",
-        "lo": "ລະບົບຂັດຂ້ອງຊົ່ວຄາວ ກະລຸນາໂທ ຫຼື ທັກ LINE ຄລີນິກ",
+        "th": "ระบบขัดข้องชั่วคราว กรุณาโทร หรือทัก LINE หรือ WhatsApp ของคลินิก",
+        "en": "Something went wrong. Please call the clinic or message it on LINE or WhatsApp.",
+        "lo": "ລະບົບຂັດຂ້ອງຊົ່ວຄາວ ກະລຸນາໂທ ຫຼື ທັກ LINE ຫຼື WhatsApp ຄລີນິກ",
     },
 }
 
 STATUS = {
     "validation_error": 400, "consent_required": 400, "not_found": 404,
-    "slot_unavailable": 409, "rate_limited": 429, "server_error": 500,
+    "slot_unavailable": 409, "unsupported_media_type": 415, "rate_limited": 429, "server_error": 500,
 }
 
 

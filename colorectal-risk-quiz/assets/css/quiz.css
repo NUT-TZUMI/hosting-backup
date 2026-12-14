@@ -27,7 +27,12 @@ html[lang="lo"] h1, html[lang="lo"] h2, html[lang="lo"] h3 { font-family: var(--
 a { color: var(--color-link); text-underline-offset: 3px; }
 a:hover { color: var(--color-link-hover); }
 :focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
-[tabindex="-1"]:focus { outline: none; }
+[tabindex="-1"]:focus { outline: 2px solid transparent; }   /* no ring for script focus; forced colors still show one */
+/* screen-reader-only words (the rest of a link's name after its visible text; WCAG 2.5.3) */
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
 .icon { width: 1.25em; height: 1.25em; fill: currentColor; flex: none; vertical-align: -0.2em; }
 .skip { position: absolute; left: -999px; top: 8px; background: var(--c-white); padding: 12px 16px; z-index: 10; }
 .skip:focus { left: 8px; }
@@ -65,8 +70,8 @@ main.wrap { margin-top: calc(var(--curve-h) * -1); position: relative; padding-b
 .facts li { display: flex; align-items: center; gap: 8px; }
 .facts .icon { color: var(--color-icon); }
 .notice { margin: 22px 0 0; padding: 16px 18px; border-radius: var(--radius); border: 1px solid; line-height: 1.6; }
-.notice--warn { background: var(--color-danger-bg); color: var(--color-danger-text); border-color: #F1C6CA; }
-.notice--ok { background: var(--color-success-bg); color: var(--color-success-text); border-color: #CBE8D6; display: flex; gap: 10px; align-items: flex-start; }
+.notice--warn { background: var(--color-danger-bg); color: var(--color-danger-text); border-color: var(--color-danger-line); }
+.notice--ok { background: var(--color-success-bg); color: var(--color-success-text); border-color: var(--color-success-line); display: flex; gap: 10px; align-items: flex-start; }
 .notice--ok .icon { margin-top: 4px; }
 .notice strong { font-weight: var(--fw-bold); }
 
@@ -81,6 +86,10 @@ html[lang="lo"] .btn { font-family: var(--font-lao); }
 .btn--call:hover { background: var(--c-red-700); color: var(--color-emergency-text); }
 .btn--line { background: var(--color-line-cta); color: var(--c-white); }
 .btn--line:hover { background: var(--color-line-cta-hover); color: var(--c-white); }
+/* WhatsApp: white button, navy text, navy-500 border; the WhatsApp colour is on the glyph only (as on the clinic site). */
+.btn--wa { background: var(--c-white); color: var(--c-navy-900); border: 2px solid var(--c-navy-500); }
+.btn--wa:hover { background: var(--c-sky-050); color: var(--c-navy-900); border-color: var(--c-navy-700); }
+.btn--wa .icon { color: var(--color-wa-icon); }
 .actions { display: grid; gap: 12px; margin-top: 24px; }
 
 /* ---------- Question screen ---------- */
@@ -107,9 +116,9 @@ html[lang="lo"] .choice { font-family: var(--font-lao); }
 .level { margin: 0 0 6px; font-weight: var(--fw-bold); color: var(--color-text-muted); }
 .result-box { border-radius: var(--radius); padding: 18px; margin: 18px 0; border: 1px solid; }
 .result-box strong { display: block; margin-bottom: 6px; }
-.result-box.high { background: var(--color-danger-bg); color: var(--color-danger-text); border-color: #F1C6CA; }
-.result-box.medium { background: var(--color-warning-bg); color: var(--color-warning-text); border-color: #F2D9A4; }
-.result-box.low { background: var(--color-success-bg); color: var(--color-success-text); border-color: #CBE8D6; }
+.result-box.high { background: var(--color-danger-bg); color: var(--color-danger-text); border-color: var(--color-danger-line); }
+.result-box.medium { background: var(--color-warning-bg); color: var(--color-warning-text); border-color: var(--color-warning-line); }
+.result-box.low { background: var(--color-success-bg); color: var(--color-success-text); border-color: var(--color-success-line); }
 .yes-title { font-weight: var(--fw-bold); margin: 0; }
 .selected { margin: 8px 0 0; padding: 0; list-style: none; }
 .selected li { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--color-line); }
@@ -120,8 +129,6 @@ html[lang="lo"] .choice { font-family: var(--font-lao); }
 .contact { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--color-line); }
 .contact h3 { font-size: var(--fs-h4); margin-bottom: 14px; }
 .contact-links { display: grid; gap: 12px; }
-.alt-call { margin: 4px 0 0; }
-.alt-call a { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: var(--fw-semibold); }
 .qr { margin-top: 18px; padding: 18px; border: 1px solid var(--color-line); border-radius: var(--radius); text-align: center; }
 .qr img { width: 100%; max-width: 220px; height: auto; display: block; margin: 0 auto 10px; }
 .qr p { margin: 0; color: var(--color-text-muted); }
@@ -130,11 +137,13 @@ html[lang="lo"] .choice { font-family: var(--font-lao); }
 /* ---------- Footer ---------- */
 .foot { text-align: left; color: var(--color-text-muted); padding: 8px var(--gutter) 40px; max-width: 44rem; margin: 0 auto; }
 .foot p { margin: 4px 0; }
+.foot a { display: inline-flex; align-items: center; min-height: var(--tap); }  /* standalone link: 44 px tap target */
 
 @media (min-width: 768px) {
   .card { padding: 36px 40px; }
   .actions.two { grid-template-columns: 1fr 1fr; }
   .contact-links { grid-template-columns: 1fr 1fr; }
+  .contact-links .btn--call { grid-column: 1 / -1; }
 }
 @media (max-width: 380px) {
   .brand img { width: 92px; }
@@ -143,8 +152,4 @@ html[lang="lo"] .choice { font-family: var(--font-lao); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
-}
-/* Idle loop rule (DESIGN.md 6.5): the heart icon beats three times, then rests. */
-@media (prefers-reduced-motion: no-preference) {
-  .kicker .m-heartbeat { animation-iteration-count: 3; }
 }

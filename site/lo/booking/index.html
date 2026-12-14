@@ -5,14 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <!-- Not launched yet: keep out of search engines until the owner approves going public (and ad approval). Remove at launch. -->
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#0B2A4A">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#092C74">
   <title>ນັດພົບທ່ານໝໍ — คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร</title>
   <meta name="description" content="ສົ່ງຄຳຂໍນັດພົບທ່ານໝໍທີ່ຄລີນິກໃນຕົວເມືອງມຸກດາຫານ ປະເທດໄທ. ເລືອກບໍລິການ ມື້ ແລະ ເວລາທີ່ສະດວກ ພະນັກງານຈະຕິດຕໍ່ກັບເພື່ອຢືນຢັນ">
-  <!-- T-209: set content to the real API base (https://…/api/v1) to switch the form from LINE hand-off to online booking -->
-  <meta name="bkn-api-base" content="">
   <link rel="preload" href="../../assets/fonts/NotoSansThaiLooped.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/fonts/NotoSansThai.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/fonts/NotoSansLao.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร">
+  <meta property="og:locale" content="lo_LA">
+  <meta property="og:title" content="ນັດພົບທ່ານໝໍ — คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร">
+  <meta property="og:description" content="ສົ່ງຄຳຂໍນັດພົບທ່ານໝໍທີ່ຄລີນິກໃນຕົວເມືອງມຸກດາຫານ ປະເທດໄທ. ເລືອກບໍລິການ ມື້ ແລະ ເວລາທີ່ສະດວກ ພະນັກງານຈະຕິດຕໍ່ກັບເພື່ອຢືນຢັນ">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="alternate" hreflang="th" href="../../booking/">
   <link rel="alternate" hreflang="en" href="../../en/booking/">
   <link rel="alternate" hreflang="lo" href="./">
@@ -29,11 +34,11 @@
   <header class="site-header">
     <div class="utility-bar">
       <div class="container utility-bar__inner">
-        <p class="utility-bar__hours"><span class="open-dot m-blink-dot" aria-hidden="true"></span><span><span class="utility-bar__hours-long">ເປີດທຸກມື້ </span>08:00–20:00 ໂມງ</span></p>
+        <p class="utility-bar__hours"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-clock"/></svg><span><span class="utility-bar__hours-long">ເປີດທຸກມື້ </span>08:00–20:00 ໂມງ</span></p>
         <div class="utility-bar__end">
-          <a class="utility-bar__hotline" href="tel:1719" aria-label="ໂທສາຍດ່ວນໂຮງໝໍກຸງເທບ 1719 (ໂທຈາກເບີໄທ)"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-phone"/></svg><span class="utility-bar__hours-long">ສາຍດ່ວນໂຮງໝໍກຸງເທບ</span> <b>1719</b></a>
+          <a class="utility-bar__hotline" href="tel:1719"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-phone"/></svg><span class="utility-bar__hours-long">ສາຍດ່ວນໂຮງໝໍກຸງເທບ</span> <b>1719</b><span class="visually-hidden"> (ໂທຈາກເບີໄທ)</span></a>
           <div class="m-lang-switch-flip">
-            <ul class="lang-switch" aria-label="ເລືອກພາສາ"><li><a href="../../booking/" lang="th" hreflang="th" title="ภาษาไทย">ไทย</a></li><li><a href="../../en/booking/" lang="en" hreflang="en" title="English">EN</a></li><li><a href="./" lang="lo" hreflang="lo" title="ພາສາລາວ" aria-current="true">ລາວ</a></li></ul>
+            <ul class="lang-switch" aria-label="ເລືອກພາສາ"><li><a href="../../booking/" lang="th" hreflang="th" title="ภาษาไทย">ไทย</a></li><li><a href="../../en/booking/" lang="en" hreflang="en" title="English">EN</a></li><li><a href="./" lang="lo" hreflang="lo" title="ພາສາລາວ" aria-current="page">ລາວ</a></li></ul>
           </div>
         </div>
       </div>
@@ -41,24 +46,24 @@
     <div class="site-header__row">
       <div class="site-header__main">
         <div class="container site-header__inner">
-          <a class="brand" href="../" aria-label="ໜ້າຫຼັກ คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร">
+          <a class="brand" href="../">
             <img class="brand__logo" src="../../assets/img/logo-bkn.svg" alt="" width="129" height="42">
             <span class="brand__rule" aria-hidden="true"></span>
-            <span class="brand__name"><span class="brand__name-main" lang="th">คลินิกเวชกรรมกรุงเทพขอนแก่น</span><span lang="th">สาขามุกดาหาร</span></span>
+            <span class="brand__name"><span class="brand__name-main" lang="th">คลินิกเวชกรรมกรุงเทพขอนแก่น</span><span class="visually-hidden"> </span><span lang="th">สาขามุกดาหาร</span><span class="visually-hidden"> ໜ້າຫຼັກ</span></span>
           </a>
           <div class="site-header__actions">
-            <a class="phone-pill m-jelly" href="tel:+66962932888" aria-label="ໂທຫາຄລີນິກ +66 96 293 2888"><span class="m-phone-ring"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-phone"/></svg></span>ໂທ<span class="btn__label-long">&nbsp;+66 96 293 2888</span></a>
+            <a class="phone-pill m-jelly" href="tel:+66962932888"><span class="m-phone-ring"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-phone"/></svg></span>ໂທ<span class="btn__label-long">&nbsp;+66 96 293 2888</span><span class="visually-hidden"> (ຄລີນິກ)</span></a>
             <details class="nav-drawer">
               <summary aria-label="ເມນູ"><svg class="icon nav-drawer__open" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-bars"/></svg><svg class="icon nav-drawer__close" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-xmark"/></svg></summary>
               <div class="nav-drawer__panel">
                 <nav aria-label="ເມນູ">
-                  <ul class="nav-drawer__list"><li><a href="../"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-house"/></svg><span>ໜ້າຫຼັກ</span></a></li><li><a href="../booking/"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-calendar-check"/></svg><span>ນັດໝາຍ</span></a></li><li><a href=".././#services"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-stethoscope"/></svg><span>ບໍລິການ</span></a></li><li><a href=".././#referral"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-hospital"/></svg><span>ສົ່ງຕໍ່ໂຮງໝໍ</span></a></li><li><a href="../savannakhet/"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-language"/></svg><span>ຄົນເຈັບຈາກ ສປປ ລາວ</span></a></li><li><a href=".././#visit"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-location-dot"/></svg><span>ການເດີນທາງ</span></a></li><li><a href="../contact/"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-comment-dots"/></svg><span>ຝາກໃຫ້ຄລີນິກໂທກັບ</span></a></li></ul>
+                  <ul class="nav-drawer__list"><li><a href="../"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-house"/></svg><span>ໜ້າຫຼັກ</span></a></li><li><a href="../booking/"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-calendar-check"/></svg><span>ນັດໝາຍ</span></a></li><li><a href="../#services"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-stethoscope"/></svg><span>ບໍລິການ</span></a></li><li><a href="../#referral"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-hospital"/></svg><span>ສົ່ງຕໍ່ໂຮງໝໍກຸງເທບຂອນແກ່ນ</span></a></li><li><a href="../savannakhet/"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-language"/></svg><span>ຄົນເຈັບຈາກ ສປປ ລາວ</span></a></li><li><a href="../#visit"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-location-dot"/></svg><span>ການເດີນທາງ</span></a></li><li><a href="../contact/"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-comment-dots"/></svg><span>ຝາກໃຫ້ຄລີນິກຕິດຕໍ່ກັບ</span></a></li></ul>
                 </nav>
                 <div class="nav-drawer__actions">
                   <a class="btn btn--line btn--block" href="https://line.me/R/ti/p/@bknmuk" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-line"/></svg>ແຊັດ LINE @bknmuk</a>
                   <a class="btn btn--wa btn--block" href="https://wa.me/66962932888" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-whatsapp"/></svg>ແຊັດ WhatsApp</a>
                   <a class="btn btn--outline btn--block" href="tel:+66962932888"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-phone"/></svg>ໂທ +66 96 293 2888</a>
-                  <a class="link-phone" href="tel:1719"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-hospital"/></svg>ສາຍດ່ວນໂຮງໝໍກຸງເທບ 1719</a>
+                  <a class="link-phone" href="tel:1719"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-hospital"/></svg>ສາຍດ່ວນໂຮງໝໍກຸງເທບ 1719<span class="visually-hidden"> (ໂທຈາກເບີໄທ)</span></a>
                 </div>
               </div>
             </details>
@@ -69,7 +74,7 @@
     <div class="header-band">
       <p class="header-band__name" lang="th">คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร</p>
       <nav class="container header-band__nav" aria-label="ເມນູຫຼັກ">
-        <ul class="m-stagger"><li><a class="m-underline-draw" href="../booking/"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-calendar-check"/></svg><span>ນັດໝາຍ</span></a></li><li><a class="m-underline-draw" href=".././#services"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-stethoscope"/></svg><span>ບໍລິການ</span></a></li><li><a class="m-underline-draw" href=".././#referral"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-hospital"/></svg><span>ສົ່ງຕໍ່ໂຮງໝໍ</span></a></li><li><a class="m-underline-draw" href="../savannakhet/"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-language"/></svg><span>ຄົນເຈັບຈາກ ສປປ ລາວ</span></a></li><li><a class="m-underline-draw" href=".././#visit"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-location-dot"/></svg><span>ການເດີນທາງ</span></a></li></ul>
+        <ul class="m-stagger"><li><a class="m-underline-draw" href="../booking/"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-calendar-check"/></svg><span>ນັດໝາຍ</span></a></li><li><a class="m-underline-draw" href="../#services"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-stethoscope"/></svg><span>ບໍລິການ</span></a></li><li><a class="m-underline-draw" href="../#referral"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-hospital"/></svg><span>ສົ່ງຕໍ່ໂຮງໝໍກຸງເທບຂອນແກ່ນ</span></a></li><li><a class="m-underline-draw" href="../savannakhet/"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-language"/></svg><span>ຄົນເຈັບຈາກ ສປປ ລາວ</span></a></li><li><a class="m-underline-draw" href="../#visit"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-location-dot"/></svg><span>ການເດີນທາງ</span></a></li></ul>
       </nav>
       <div class="curve-wrap"><svg class="curve m-curve-wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="curve__fill" d="M0 0H1440V24C1140 74 300 74 0 24Z"/><path class="curve__line" d="M0 24C300 74 1140 74 1440 24"/></svg></div>
     </div>
@@ -84,16 +89,16 @@
     <section class="section">
       <div class="container form-wrap">
         <noscript>
-          <div class="notice notice--warning"><p><strong>ບຣາວເຊີປິດ JavaScript ຢູ່</strong> ໂທ <a href="tel:+66962932888">+66 96 293 2888</a> <a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">ທັກ LINE @bknmuk</a> ຫຼື <a href="https://wa.me/66962932888" rel="noopener">ແຊັດ WhatsApp</a> ເພື່ອນັດໝາຍແທນໄດ້</p></div>
+          <div class="notice notice--warning"><p><strong>ບຣາວເຊີປິດ JavaScript ຢູ່</strong> ໂທ <a href="tel:+66962932888">+66 96 293 2888</a> <a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">ແຊັດ LINE @bknmuk</a> ຫຼື <a href="https://wa.me/66962932888" rel="noopener">WhatsApp</a> ເພື່ອນັດໝາຍແທນໄດ້</p></div>
         </noscript>
 
-        <!-- T-209: shown by booking.js. Default: the request goes to LINE @bknmuk, WhatsApp (T-218) or the phone (nothing is sent by the site).
-             API mode only when <meta name="bkn-api-base"> or window.BKN_API_BASE is set (see assets/js/api.js). -->
+        <!-- Shown by booking.js. The request goes to LINE @bknmuk, WhatsApp or the phone: the site itself sends and stores nothing. -->
         <form id="booking-form" class="card" novalidate hidden>
           <div class="notice notice--danger error-summary" role="alert" tabindex="-1" hidden>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
             <div><p><strong>ກະລຸນາແກ້ຂໍ້ມູນຕໍ່ໄປນີ້</strong></p><ul></ul></div>
           </div>
+          <p class="field__hint" id="bk-required">ຕ້ອງໃສ່ທຸກຊ່ອງ</p>
 
           <ol class="m-progress-steps" id="booking-steps" aria-label="ຂັ້ນຕອນການນັດ">
             <li aria-current="step"><b>1</b>ບໍລິການ</li>
@@ -101,69 +106,58 @@
             <li><b>3</b>ຂໍ້ມູນຕິດຕໍ່</li>
             <li><b>4</b>ສົ່ງຄຳຂໍ</li>
           </ol>
-          <input type="hidden" name="consent_version" value="privacy-bkn-2026-12-13">
 
-          <fieldset class="fieldset field m-shake-error" data-field="service_id" data-step="1">
+          <fieldset class="fieldset field m-shake-error" data-field="service_id" aria-describedby="bk-service-err">
             <legend><span class="step-num" aria-hidden="true">1</span>ເລືອກບໍລິການ</legend>
             <div class="choices" id="service-list">
               <label class="choice m-ripple"><input type="radio" name="service_id" value="general" id="svc-general"><span class="choice__title">ກວດປິ່ນປົວພະຍາດທົ່ວໄປໂດຍທ່ານໝໍ</span></label>
               <label class="choice m-ripple"><input type="radio" name="service_id" value="checkup" id="svc-checkup"><span class="choice__title">ກວດສຸຂະພາບ</span></label>
               <label class="choice m-ripple"><input type="radio" name="service_id" value="vaccine" id="svc-vaccine"><span class="choice__title">ວັກຊີນປ້ອງກັນພະຍາດ</span></label>
-              <label class="choice m-ripple"><input type="radio" name="service_id" value="lab" id="svc-lab"><span class="choice__title">ກວດວິເຄາະທາງຫ້ອງທົດລອງ</span></label>
               <label class="choice m-ripple"><input type="radio" name="service_id" value="consult" id="svc-consult"><span class="choice__title">ບໍລິການໃຫ້ຄຳປຶກສາ</span></label>
               <label class="choice m-ripple"><input type="radio" name="service_id" value="anti-ageing" id="svc-anti-ageing"><span class="choice__title">ເວດສາດຊະລໍຄວາມແກ່</span></label>
-              <label class="choice m-ripple"><input type="radio" name="service_id" value="telemedicine" id="svc-telemedicine"><span class="choice__title">ບໍລິການ Telemedicine (ພົບທ່ານໝໍຜ່ານວິດີໂອ)</span></label>
+              <label class="choice m-ripple"><input type="radio" name="service_id" value="telemedicine" id="svc-telemedicine"><span class="choice__title">ບໍລິການ Telemedicine (ພົບທ່ານໝໍຜ່ານວິດີໂອທີ່ຄລີນິກ)</span></label>
               <label class="choice m-ripple"><input type="radio" name="service_id" value="insurance-claim" id="svc-insurance-claim"><span class="choice__title">ແຟັກເຄລມປະກັນໄພ</span></label>
               <label class="choice m-ripple"><input type="radio" name="service_id" value="referral" id="svc-referral"><span class="choice__title">ສົ່ງຕໍ່ໂຮງໝໍກຸງເທບຂອນແກ່ນ</span></label>
               <label class="choice m-ripple"><input type="radio" name="service_id" value="other" id="svc-other"><span class="choice__title">ເລື່ອງອື່ນ ຫຼື ຍັງບໍ່ແນ່ໃຈ</span></label>
             </div>
             <p class="field__hint">ອາການສຸກເສີນ ເຊັ່ນ ເຈັບໜ້າເອິກ ຫາຍໃຈຍາກ ສະຫຼົບ ບໍ່ຕ້ອງນັດ ໂທ <a href="tel:1669">1669</a> ທັນທີ (ໃນປະເທດໄທ)</p>
-            <p class="field__hint" id="phone-only" data-mode="api" hidden>ບໍລິການທີ່ນັດທາງໂທລະສັບ +66 96 293 2888: <span></span></p>
-            <p class="notice notice--info" id="no-online" data-mode="api" hidden>ຕອນນີ້ຍັງບໍ່ມີບໍລິການທີ່ຈອງອອນລາຍໄດ້ ກະລຸນາໂທ +66 96 293 2888</p>
-            <p class="field__error"></p>
+            <p class="field__error" id="bk-service-err"></p>
           </fieldset>
 
           <!-- T-214: ?service=<id> from the home page pre-selects a service (whitelist in validate.js); this note says which -->
           <p class="notice notice--info" id="service-picked" role="status" hidden><span></span> <a href="#service-list">ປ່ຽນບໍລິການ</a></p>
-          <p class="notice notice--info" id="service-offline" data-mode="api" role="status" hidden><span>ບໍລິການນີ້ຍັງນັດຜ່ານເວັບໄຊບໍ່ໄດ້ ຕິດຕໍ່ທາງ</span> <a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">LINE @bknmuk</a> / <a href="https://wa.me/66962932888" rel="noopener">WhatsApp</a> / <a id="service-offline-contact" href="../contact/?topic=booking">ຝາກໃຫ້ພະນັກງານຕິດຕໍ່ກັບ</a></p>
 
-          <!-- T-214: route for the referral path (and any API service that lists visit_modes): both ways side by side, one must be chosen -->
-          <fieldset class="fieldset field m-shake-error" data-field="visit_mode" id="step-mode" data-step="1" hidden>
+          <!-- T-214: route for the referral path: both ways side by side, one must be chosen -->
+          <fieldset class="fieldset field m-shake-error" data-field="visit_mode" id="step-mode" aria-describedby="mode-intro bk-mode-err" hidden>
             <legend><span class="step-num" aria-hidden="true">2</span>ເລືອກວິທີພົບທ່ານໝໍ</legend>
             <p class="field__hint" id="mode-intro">ສອງທາງນີ້ຕ່າງກັນທີ່ສະຖານທີ່ ແລະ ການເດີນທາງ ເລືອກໜຶ່ງທາງ ພະນັກງານຈະຕອບກັບເພື່ອຢືນຢັນ</p>
             <div class="choices grid route-compare" id="mode-list"></div>
-            <p class="field__error"></p>
+            <p class="field__error" id="bk-mode-err"></p>
           </fieldset>
 
-          <fieldset class="fieldset" id="step-time" data-step="2">
+          <fieldset class="fieldset" id="step-time">
             <legend><span class="step-num" aria-hidden="true">2</span>ເລືອກມື້ ແລະ ເວລາ</legend>
-            <div class="field m-shake-error m-calendar-flip" data-field="date">
+            <div class="field m-shake-error" data-field="date">
               <label class="field__label" for="booking-date">ວັນທີ</label>
               <input class="input m-focus-glow" id="booking-date" name="date" type="date" aria-describedby="booking-date-err">
               <p class="field__error" id="booking-date-err"></p>
             </div>
-            <fieldset class="fieldset field m-shake-error" data-field="window" id="window-field" data-mode="line">
-              <legend><svg class="m-clock-tick" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path class="m-hand" d="M12 12V6"/><path d="M12 12h4"/></svg> ຊ່ວງເວລາທີ່ສະດວກ (ຄລີນິກເປີດ 08:00–20:00 ໂມງ)</legend>
+            <fieldset class="fieldset field m-shake-error" data-field="window" id="window-field" aria-describedby="bk-window-err">
+              <legend><svg class="m-clock-tick" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path class="m-hand" d="M12 12V6"/><path d="M12 12h4"/></svg> ຊ່ວງເວລາທີ່ສະດວກ (ເປີດທຸກມື້ 08:00–20:00 ໂມງ)</legend>
               <div class="choices" id="window-list">
                 <label class="choice m-ripple"><input type="radio" name="window" value="morning" id="win-morning"><span class="choice__title">ຕອນເຊົ້າ 08:00–12:00 ໂມງ</span></label>
                 <label class="choice m-ripple"><input type="radio" name="window" value="afternoon" id="win-afternoon"><span class="choice__title">ຕອນບ່າຍ 12:00–16:00 ໂມງ</span></label>
                 <label class="choice m-ripple"><input type="radio" name="window" value="evening" id="win-evening"><span class="choice__title">ຕອນແລງ 16:00–20:00 ໂມງ</span></label>
               </div>
-              <p class="field__error"></p>
+              <p class="field__error" id="bk-window-err"></p>
             </fieldset>
-            <div class="field m-shake-error" data-field="slot_start" data-mode="api">
-              <p class="muted" id="slot-loading" role="status" hidden>ກຳລັງໂຫຼດເວລາວ່າງ…</p>
-              <ul class="slots" id="slot-list" aria-label="ເວລາທີ່ຈອງໄດ້"></ul>
-              <p class="notice notice--info" id="slot-note" hidden>ມື້ນີ້ບໍ່ມີເວລາວ່າງ ເລືອກມື້ອື່ນ ຫຼື <a href="../contact/?topic=booking">ຝາກໃຫ້ພະນັກງານຕິດຕໍ່ກັບເພື່ອຫາເວລານັດ</a></p>
-              <p class="field__error"></p>
-            </div>
           </fieldset>
 
-          <fieldset class="fieldset" id="step-details" data-step="3">
+          <fieldset class="fieldset" id="step-details">
             <legend><span class="step-num" aria-hidden="true">3</span>ຂໍ້ມູນສຳລັບຕິດຕໍ່</legend>
             <div class="field m-shake-error" data-field="name">
               <label class="field__label" for="bk-name">ຊື່ ແລະ ນາມສະກຸນ</label>
-              <input class="input m-focus-glow" id="bk-name" name="name" type="text" autocomplete="name" maxlength="100" aria-describedby="bk-name-err">
+              <input class="input m-focus-glow" id="bk-name" name="name" type="text" autocomplete="name" maxlength="60" aria-describedby="bk-name-err">
               <p class="field__error" id="bk-name-err"></p>
             </div>
             <div class="field m-shake-error" data-field="phone">
@@ -183,41 +177,19 @@
             <div class="field m-shake-error" data-field="consent_pdpa">
               <label class="check check--consent">
                 <input type="checkbox" name="consent_pdpa" id="bk-consent" aria-describedby="bk-consent-err">
-                <span>ຂ້ອຍຍິນຍອມໃຫ້ຄລີນິກໃຊ້ຊື່ ແລະ ເບີໂທນີ້ ເພື່ອຕິດຕໍ່ຢືນຢັນ ຫຼື ປ່ຽນແປງນັດໝາຍ ຕາມ <a href="../privacy/">ປະກາດຄວາມເປັນສ່ວນຕົວ</a></span>
+                <span>ຂ້ອຍຍິນຍອມໃຫ້ຄລີນິກໃຊ້ຊື່ ແລະ ເບີໂທນີ້ ເພື່ອຕິດຕໍ່ຢືນຢັນ ຫຼື ປ່ຽນແປງນັດໝາຍ ຕາມ <a href="../privacy/">ປະກາດຄວາມເປັນສ່ວນຕົວ</a> ແລະ ໃຫ້ສົ່ງຄຳຂໍຜ່ານ LINE ຫຼື WhatsApp ຖ້າໃຊ້ປຸ່ມເຫຼົ່ານັ້ນ</span>
               </label>
               <p class="field__error" id="bk-consent-err"></p>
             </div>
           </fieldset>
 
-          <div class="notice notice--warning fallback" data-mode="api" role="alert" tabindex="-1" hidden>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
-            <p><strong>ລະບົບນັດອອນລາຍຂັດຂ້ອງຊົ່ວຄາວ</strong> ຂໍ້ມູນທີ່ໃສ່ຍັງຢູ່ ລອງອີກຄັ້ງໄດ້ ຫຼື ໂທ <a href="tel:+66962932888">+66 96 293 2888</a> / <a class="line-send" data-form="booking-form" href="https://line.me/R/ti/p/@bknmuk" rel="noopener">ສົ່ງຄຳຂໍທາງ LINE @bknmuk</a> / <a class="wa-send" data-form="booking-form" href="https://wa.me/66962932888" rel="noopener">WhatsApp</a></p>
-          </div>
-          <p class="notice notice--info rate-limit" data-mode="api" role="status" hidden>ສົ່ງເລື້ອຍເກີນໄປ ກະລຸນາລອງໃໝ່ໃນອີກ 1 ນາທີ</p>
 
-          <button class="btn btn--primary btn--block m-ripple m-jelly" type="submit" data-mode="api">ສົ່ງຄຳຂໍນັດ</button>
-          <a class="btn btn--line btn--block line-send m-ripple m-jelly" id="line-main" data-form="booking-form" href="https://line.me/R/ti/p/@bknmuk" target="_blank" rel="noopener"><svg class="m-line-bubble" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.6-.7L3 21l1.6-4.4A8 8 0 0 1 3 11.5 8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></svg>ສົ່ງຄຳຂໍນັດທາງ LINE @bknmuk</a>
-          <a class="btn btn--wa btn--block wa-send m-ripple m-jelly" id="wa-main" data-form="booking-form" href="https://wa.me/66962932888" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-whatsapp"/></svg>ສົ່ງຄຳຂໍນັດທາງ WhatsApp</a>
+          <a class="btn btn--line btn--block line-send m-ripple m-jelly" id="line-main" data-form="booking-form" href="https://line.me/R/ti/p/@bknmuk" target="_blank" rel="noopener"><span class="m-line-bubble"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-line"/></svg></span>ສົ່ງຄຳຂໍນັດທາງ LINE @bknmuk<span class="visually-hidden"> (ເປີດໜ້າຕ່າງໃໝ່)</span></a>
+          <a class="btn btn--wa btn--block wa-send m-ripple m-jelly" id="wa-main" data-form="booking-form" href="https://wa.me/66962932888" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-whatsapp"/></svg>ສົ່ງຄຳຂໍນັດທາງ WhatsApp<span class="visually-hidden"> (ເປີດໜ້າຕ່າງໃໝ່)</span></a>
           <p class="field__hint line-hint">ເປີດແອັບ LINE ຫຼື WhatsApp ພ້ອມຂໍ້ມູນທີ່ເລືອກໄວ້ ຂໍ້ມູນຈະເຖິງຄລີນິກເມື່ອທ່ານກົດສົ່ງໃນແອັບນັ້ນ</p>
           <p class="notice notice--info" id="line-note" role="status" tabindex="-1" hidden>ກົດສົ່ງໃນແອັບ LINE ຫຼື WhatsApp ເພື່ອສົ່ງຄຳຂໍ ພະນັກງານຈະຕອບກັບເພື່ອຢືນຢັນເວລາ</p>
           <a class="btn btn--outline btn--block m-ripple m-jelly" id="call-main" href="tel:+66962932888"><svg class="m-phone-ring" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>ໂທ +66 96 293 2888</a>
         </form>
-
-        <div id="booking-done" class="card form-done" data-mode="api" hidden>
-          <h2 class="card__title" tabindex="-1">ຮັບຄຳຂໍນັດແລ້ວ ລໍຖ້າພະນັກງານຢືນຢັນ</h2>
-          <p class="muted">ເລກອ້າງອີງ</p>
-          <p class="reference" id="done-ref"></p>
-          <dl class="summary-list">
-            <dt>ບໍລິການ</dt><dd id="done-service"></dd>
-            <dt id="done-mode-row" hidden>ວິທີພົບທ່ານໝໍ</dt><dd id="done-mode"></dd>
-            <dt>ມື້ ແລະ ເວລາທີ່ຂໍ</dt><dd id="done-time"></dd>
-          </dl>
-          <div class="notice notice--warning" role="status">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7v5l3 2"/></svg>
-            <p><strong>ນັດນີ້ຍັງລໍຖ້າຢືນຢັນ</strong> ພະນັກງານຈະໂທ ຫຼື ສົ່ງຂໍ້ຄວາມຢືນຢັນເວລາອີກຄັ້ງ ຖ້າເວລາບໍ່ວ່າງຈະສະເໜີເວລາໃໝ່ໃຫ້</p>
-          </div>
-          <a class="link-arrow" href="../">ກັບໜ້າຫຼັກ</a>
-        </div>
       </div>
     </section>
   </main>
@@ -234,33 +206,32 @@
           <img src="../../assets/img/logo-bkn.svg" alt="ໂຮງໝໍກຸງເທບຂອນແກ່ນ" width="129" height="42" loading="lazy" decoding="async">
         </div>
         <h2 lang="th">คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร</h2>
-        <p>ໃນເຄືອໂຮງໝໍກຸງເທບຂອນແກ່ນ · Member of BDMS</p>
+        <p>ໃນເຄືອໂຮງໝໍກຸງເທບຂອນແກ່ນ</p>
         <p>35 ຖະໜົນພິທັກພະນົມເຂດ ເມືອງມຸກດາຫານ ແຂວງມຸກດາຫານ 49000 ປະເທດໄທ<br>ເປີດທຸກມື້ 08:00–20:00 ໂມງ</p>
-        <ul class="site-footer__icons"><li><a class="m-tooltip-pop" href="https://www.facebook.com/profile.php?id=61561921286725" rel="noopener" aria-label="Facebook ຄລີນິກ" data-tip="Facebook ຄລີນິກ"><span class="m-wiggle-hover"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-facebook"/></svg></span></a></li><li><a class="m-tooltip-pop" href="https://line.me/R/ti/p/@bknmuk" rel="noopener" aria-label="LINE @bknmuk" data-tip="LINE @bknmuk"><span class="m-wiggle-hover"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-line"/></svg></span></a></li><li><a class="m-tooltip-pop" href="https://wa.me/66962932888" rel="noopener" aria-label="WhatsApp" data-tip="WhatsApp"><span class="m-wiggle-hover"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-whatsapp"/></svg></span></a></li><li><a class="m-tooltip-pop" href="https://maps.app.goo.gl/CEeWfKvtxEbkavT38" rel="noopener" aria-label="Google Maps" data-tip="Google Maps"><span class="m-wiggle-hover"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-map-location-dot"/></svg></span></a></li></ul>
+        <ul class="site-footer__icons"><li><a href="https://www.facebook.com/profile.php?id=61561921286725" rel="noopener" aria-label="Facebook ຄລີນິກ"><span class="m-wiggle-hover"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-facebook"/></svg></span></a></li><li><a href="https://line.me/R/ti/p/@bknmuk" rel="noopener" aria-label="LINE @bknmuk"><span class="m-wiggle-hover"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-line"/></svg></span></a></li><li><a href="https://wa.me/66962932888" rel="noopener" aria-label="WhatsApp"><span class="m-wiggle-hover"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-whatsapp"/></svg></span></a></li><li><a href="https://maps.app.goo.gl/CEeWfKvtxEbkavT38" rel="noopener" aria-label="Google Maps"><span class="m-wiggle-hover"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-map-location-dot"/></svg></span></a></li></ul>
       </div>
       <div class="span-4">
         <h2>ຕິດຕໍ່</h2>
-        <ul class="site-footer__list m-stagger"><li><a href="tel:+66962932888"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-phone"/></svg><span>ໂທ +66 96 293 2888</span></a></li><li><a href="tel:1719"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-hospital"/></svg><span>ສາຍດ່ວນໂຮງໝໍກຸງເທບຂອນແກ່ນ 1719</span></a></li><li><a href="https://line.me/R/ti/p/@bknmuk" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-line"/></svg><span>LINE @bknmuk</span></a></li><li><a href="https://wa.me/66962932888" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-whatsapp"/></svg><span>ແຊັດ WhatsApp</span></a></li><li><a href="tel:1669"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-truck-medical"/></svg><span>ສຸກເສີນໃນປະເທດໄທ 1669</span></a></li><li><a href="https://maps.app.goo.gl/CEeWfKvtxEbkavT38" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-map-location-dot"/></svg><span>ເປີດໃນ Google Maps</span></a></li></ul>
+        <ul class="site-footer__list m-stagger"><li><a href="tel:+66962932888"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-phone"/></svg><span>ໂທ +66 96 293 2888</span></a></li><li><a href="tel:1719"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-hospital"/></svg><span>ສາຍດ່ວນໂຮງໝໍກຸງເທບ 1719</span><span class="visually-hidden"> (ໂທຈາກເບີໄທ)</span></a></li><li><a href="https://line.me/R/ti/p/@bknmuk" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-line"/></svg><span>LINE @bknmuk</span></a></li><li><a href="https://wa.me/66962932888" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-whatsapp"/></svg><span>ແຊັດ WhatsApp</span></a></li><li><a href="tel:1669"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-truck-medical"/></svg><span>ສຸກເສີນໃນປະເທດໄທ 1669</span></a></li><li><a href="https://maps.app.goo.gl/CEeWfKvtxEbkavT38" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-map-location-dot"/></svg><span>ເປີດໃນ Google Maps</span></a></li></ul>
       </div>
       <div class="span-3">
         <h2>ລິ້ງ</h2>
-        <ul class="site-footer__list m-stagger"><li><a class="m-underline-draw" href="../booking/">ນັດໝາຍ</a></li><li><a class="m-underline-draw" href="../contact/">ຝາກໃຫ້ຄລີນິກໂທກັບ</a></li><li><a class="m-underline-draw" href="../savannakhet/">ຄູ່ມືເດີນທາງ ສຳລັບຄົນເຈັບຈາກສະຫວັນນະເຂດ</a></li><li><a class="m-underline-draw" href="../privacy/">ປະກາດຄວາມເປັນສ່ວນຕົວ</a></li><li><a class="m-underline-draw" href="https://www.facebook.com/profile.php?id=61561921286725" rel="noopener">Facebook ຄລີນິກ</a></li></ul>
+        <ul class="site-footer__list m-stagger"><li><a class="m-underline-draw" href="../booking/">ນັດໝາຍ</a></li><li><a class="m-underline-draw" href="../contact/">ຝາກໃຫ້ຄລີນິກຕິດຕໍ່ກັບ</a></li><li><a class="m-underline-draw" href="../savannakhet/">ຄູ່ມືເດີນທາງ ສຳລັບຄົນເຈັບຈາກສະຫວັນນະເຂດ</a></li><li><a class="m-underline-draw" href="../privacy/">ປະກາດຄວາມເປັນສ່ວນຕົວ</a></li></ul>
       </div>
     </div>
     <div class="container site-footer__bottom">
-      <p class="site-footer__member">Member of <img src="../../assets/img/logo-bdms.svg" alt="BDMS" width="95" height="40" loading="lazy" decoding="async"></p>
+      <p class="site-footer__member">ໃນເຄືອ <img src="../../assets/img/logo-bdms.svg" alt="BDMS" width="95" height="40" loading="lazy" decoding="async"></p>
       <p>© 2026 <span lang="th">คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร</span></p>
     </div>
     <nav class="mobile-bar" aria-label="ທາງລັດນັດໝາຍ ແລະ ຕິດຕໍ່ຄລີນິກ">
-      <ul class="mobile-bar__list"><li><a class="mobile-bar__item" href="../booking/"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-calendar-check"/></svg><span>ນັດໝາຍ</span></a></li><li><a class="mobile-bar__item" href="tel:+66962932888"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-phone"/></svg><span>ໂທ<span class="visually-hidden"> ຄລີນິກ +66 96 293 2888</span></span></a></li><li><details class="mobile-bar__chat"><summary><span class="mobile-bar__item mobile-bar__item--chat"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-comment-dots"/></svg><span>ແຊັດ<span class="visually-hidden"> LINE ຫຼື WhatsApp</span></span></span></summary><div class="mobile-bar__sheet"><a class="btn btn--line" href="https://line.me/R/ti/p/@bknmuk" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-line"/></svg>ແຊັດ LINE @bknmuk</a><a class="btn btn--wa" href="https://wa.me/66962932888" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-whatsapp"/></svg>ແຊັດ WhatsApp</a></div></details></li><li><a class="mobile-bar__item mobile-bar__item--emergency" href="tel:1669"><span class="mobile-bar__num" aria-hidden="true">1669</span><span>ສຸກເສີນ<span class="visually-hidden"> ໂທ 1669</span></span></a></li></ul>
+      <ul class="mobile-bar__list"><li><a class="mobile-bar__item" href="../booking/"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-calendar-check"/></svg><span>ນັດໝາຍ</span></a></li><li><a class="mobile-bar__item" href="tel:+66962932888"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-phone"/></svg><span>ໂທ<span class="visually-hidden"> ຄລີນິກ +66 96 293 2888</span></span></a></li><li><details class="mobile-bar__chat"><summary><span class="mobile-bar__item mobile-bar__item--chat"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-comment-dots"/></svg><span>ແຊັດ<span class="visually-hidden"> LINE ຫຼື WhatsApp</span></span></span></summary><div class="mobile-bar__sheet"><a class="btn btn--line" href="https://line.me/R/ti/p/@bknmuk" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-line"/></svg>ແຊັດ LINE @bknmuk</a><a class="btn btn--wa" href="https://wa.me/66962932888" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-whatsapp"/></svg>ແຊັດ WhatsApp</a></div></details></li><li><a class="mobile-bar__item mobile-bar__item--emergency" href="tel:1669"><span class="mobile-bar__num">1669</span><span>ສຸກເສີນ</span></a></li></ul>
     </nav>
     <div class="float-line m-pop-in">
-      <a class="float-line__btn m-jelly" href="https://line.me/R/ti/p/@bknmuk" rel="noopener" aria-label="ແຊັດກັບຄລີນິກທາງ LINE @bknmuk"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-line"/></svg><span class="float-line__text">ແຊັດ LINE</span></a>
+      <a class="float-line__btn m-jelly" href="https://line.me/R/ti/p/@bknmuk" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-line"/></svg><span class="float-line__text">ແຊັດ LINE<span class="visually-hidden"> @bknmuk ຂອງຄລີນິກ</span></span></a>
     </div>
   </footer>
   <script src="../../assets/js/i18n.js"></script>
   <script src="../../assets/js/validate.js"></script>
-  <script src="../../assets/js/api.js"></script>
   <script src="../../assets/js/forms.js"></script>
   <script src="../../assets/js/line.js"></script>
   <script src="../../assets/js/booking.js"></script>

@@ -1,7 +1,7 @@
 name: Deploy to GitHub Pages
+# Manual only: publishing the site needs the owner's launch decision (advertising approval, DESIGN.md section 13).
+# Do not add a push trigger until the owner says the site may go live.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -17,17 +17,23 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      # T-106: publish the new site under /site/ next to the existing backup page and quiz (their URLs stay the same).
+      # Every action is pinned to a full commit SHA (checkout uses the same pin as pr-checks.yml).
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      # T-106: publish the new site under /site/ next to the root link page and the quiz (their URLs stay the same).
       # Tests, docs, the internal style guide and its tool scripts are not published.
       - run: |
-          mkdir _site && cp -r index.html colorectal-risk-quiz _site/
-          rsync -a --exclude 'tests/' --exclude 'DESIGN.md' --exclude 'design-system/tools/' --exclude 'design-system/index.html' --exclude 'mock/' --exclude 'i18n/' site/ _site/site/
+          mkdir _site && cp -r index.html robots.txt colorectal-risk-quiz _site/
+          # Notes such as assets/img/SOURCES.md are for the team, not for visitors: no Markdown is published.
+          find _site -name '*.md' -delete
+          # robots.txt at the artifact root (Disallow: /) keeps search engines out until launch.
+          rsync -a --exclude '*.md' --exclude 'tests/' --exclude 'DESIGN.md' --exclude 'design-system/tools/' --exclude 'design-system/index.html' --exclude 'i18n/' site/ _site/site/
           # GitHub Pages serves only the top-level 404.html: use the site's, with its base pointing at /<repo>/site/.
-          sed 's#(i<0?"/":#(i<0?"/${{ github.event.repository.name }}/site/":#' site/404.html > _site/404.html
+          sed 's#:"/";document.head#:"/${{ github.event.repository.name }}/site/";document.head#' site/404.html > _site/404.html
           grep -q '/${{ github.event.repository.name }}/site/' _site/404.html
-      - uses: actions/upload-pages-artifact@v3
+          grep -qx 'Disallow: /' _site/robots.txt
+          test -z "$(find _site -name '*.md')"
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         with:
           path: _site
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5

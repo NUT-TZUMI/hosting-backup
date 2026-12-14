@@ -133,13 +133,45 @@ class Quiz(unittest.TestCase):
             self.assertEqual(set(line), {LINE_OA}, path)
             self.assertEqual(re.findall(r"line\.me[^\s\"'<]*", html), ["line.me/R/ti/p/@bknmuk"] * len(line))
 
+    def test_whatsapp_beside_line(self):
+        # T-219: every quiz page has the clinic WhatsApp beside LINE @bknmuk, and no other WhatsApp address.
+        labels = {"th": "แชท WhatsApp", "en": "Chat on WhatsApp", "lo": "ແຊັດ WhatsApp"}
+        sprite = read(QUIZ / "assets" / "icons" / "sprite.svg")
+        self.assertIn('<symbol id="i-whatsapp"', sprite)
+        for lang, path in PAGES.items():
+            html = read(path)
+            hrefs = re.findall(r'href\s*=\s*["\']([^"\']*)["\']', html)
+            line = [h for h in hrefs if "line.me" in h]
+            wa = [h for h in hrefs if "wa.me" in h or h.lower().startswith(("whatsapp:", "https://api.whatsapp"))]
+            self.assertEqual(len(wa), len(line), path)
+            self.assertEqual(set(wa), {"https://wa.me/66962932888"}, path)
+            self.assertIn(labels[lang] + '<span class="visually-hidden">', html)   # round 7: name starts with the visible text
+            self.assertIn("#i-whatsapp", html)
+            self.assertEqual(re.findall(r"wa\.me/[^\s\"'<]*", html), ["wa.me/66962932888"] * len(wa))
+
+    def test_english_wording(self):
+        html = read(PAGES["en"])
+        self.assertIn("Your answers are scored on your own device and are not sent or stored anywhere.", html)
+        self.assertIn("Call +66 96 293 2888", html)
+        foot = html[html.index('<footer class="foot">'):html.index("</footer>")]
+        self.assertIn("Bangkok Khon Kaen Clinic, Mukdahan Branch", foot)
+
     def test_call_and_home_links(self):
         homes = {"th": "../site/", "en": "../../site/en/", "lo": "../../site/lo/"}
         for lang, path in PAGES.items():
             html = read(path)
-            self.assertIn('href="tel:0962932888"', html)
+            # English and Lao use the international number like site/en/ and site/lo/ (T-219, round 11 for Lao);
+            # Thai keeps the local format. One call link per page, no second "call from Laos" line.
+            tel = "tel:0962932888" if lang == "th" else "tel:+66962932888"
+            self.assertEqual(re.findall(r'href="(tel:[^"]*)"', html), [tel], path)
+            self.assertIn(("โทร 096-293-2888", "Call +66 96 293 2888", "ໂທ +66 96 293 2888")[("th", "en", "lo").index(lang)], html)
+            self.assertNotIn("alt-call", html)
             self.assertIn(f'href="{homes[lang]}"', html)
             self.assertTrue((path.parent / homes[lang] / "index.html").resolve().is_file())
+
+    def test_no_unused_alt_call_css(self):
+        """Round 11: the Lao quiz's second call line is gone, and so is its CSS."""
+        self.assertNotIn(".alt-call", read(QUIZ_CSS))
 
     def test_no_emoji(self):
         for path in list(PAGES.values()) + [QUIZ_JS, QUIZ_CSS]:

@@ -43,16 +43,16 @@
 | T-216 | Savannakhet patient guide with maps, verified travel checklist and Lao-speaking callback | claude | done | claude | 2026-12-13 16:40 | T-207 | https://github.com/NUT-TZUMI/hosting-backup/pull/24 (merged, CI passed) |
 | T-217 | Patient impressions section (real public reviews only, service-only, initials, no photos; Thai medical-ad rules checked first) TH/EN/LO | claude | done | claude | 2026-12-13 16:40 | T-212 | https://github.com/NUT-TZUMI/hosting-backup/pull/24 (merged, CI passed) |
 | T-218 | WhatsApp button (+66 96 293 2888, wa.me) beside every LINE @bknmuk button TH/EN/LO, prefilled text | claude | done | claude | 2026-12-13 16:40 | T-213 | https://github.com/NUT-TZUMI/hosting-backup/pull/24 (merged, CI passed) |
-| T-219 | Polish to a 10/10 harsh review: every remaining finding fixed, fresh independent review until nothing is left | claude | claimed | claude | 2026-12-13 23:05 | T-218 | Owner asked for 10/10 (13 Dec) |
+| T-219 | Polish to a 10/10 harsh review; static-only site (forms open LINE OA / WhatsApp); offline hand-off zip for hospital IT | claude | done | claude | 2026-12-14 | T-212..T-218 | PR #27, round 36 scored 10/10; fixed scoring rubric in `docs/review/RUBRIC.md`; hand-off built by `tools/handoff.py` |
 | T-220 | Keep real photos. Link Facebook from the activity photo, caption and footer TH/LO/EN | claude | free | – | – | T-115 | Owner declined the heart. Do not integrate #26. No public launch |
 
 ## Claude handoff for the Rust work (13 Dec 2026)
 
-Delivered by Claude and merged on main (PR #13-#17). Owner checked the preview; reviewer score 10/10.
-- Pages: home, booking, contact, privacy, 404 in Thai, English and Lao; colorectal risk quiz in Thai, English and Lao.
+Delivered by Claude and merged on main (PR #13-#17). Owner checked the preview. Strict review rounds on T-219 (PR #27) ended when round 36 scored 10/10 on 14 Dec 2026; every reviewer scores against `docs/review/RUBRIC.md`.
+- Pages: home, booking, contact, privacy and the Savannakhet guide (patients from Lao PDR) in Thai, English and Lao; one 404 page (`site/404.html`) for all languages, which switches its main block by address (`/en/`, `/lo/`); colorectal risk quiz in Thai, English and Lao.
 - English checked against bangkokhospital.com English terms (105 fixes, two reviewer rounds).
-- Look: Bangkok Hospital Khon Kaen family (BKN logo, 1719 utility bar, navy curve, BDMS footer), real clinic photos (sources in `site/assets/img/SOURCES.md`), Font Awesome Free sprite, 38 animations listed in `site/DESIGN.md`.
-- Booking and contact: hand off to LINE Official Account @bknmuk or a phone call when no API is set; API mode only with a real `bkn-api-base`.
+- Look: Bangkok Hospital Khon Kaen family (BKN logo, 1719 utility bar, navy curve, BDMS footer), real clinic photos (sources in `site/assets/img/SOURCES.md`), Font Awesome Free sprite, 30 distinct animations (T-219 round 11; library of 33 effects) listed in `site/DESIGN.md` section 6.
+- Booking and contact: hand off to LINE Official Account @bknmuk, WhatsApp or a phone call, with the visitor's choices filled in. Since T-219 the site has no backend and no API client; it sends and stores nothing.
 
 Keep these when moving parts to Rust (Claude reviews any PR that changes pages and comments in the PR):
 1. LINE: only `https://line.me/R/ti/p/@bknmuk` and `line.me/R/oaMessage/%40bknmuk/`. The old personal link was removed from all history; never add it back.
@@ -90,7 +90,7 @@ Keep these when moving parts to Rust (Claude reviews any PR that changes pages a
 - 2026-12-13 12:10 UTC claude: T-206 merged (PR #12). Every board task is done. Nothing is online: GitHub Pages is off and no backend host is chosen.
 - 2026-12-13 11:45 UTC claude: claimed T-208 (real facts from the owner's sources, LINE OA @bknmuk).
 - 2026-12-13 11:49 UTC claude: T-208 done (PR #13 merged): LINE OA @bknmuk everywhere, real facts, staff push via env. Claimed T-209 redesign.
-- 2026-12-13 12:54 UTC claude: T-209 done (PR #15 merged): redesign, real photos, 38 animations, LINE/phone forms, quiz TH/EN/LO. Reviewer round 2: 9/10 pass, no P0. Open: native Lao check, real-phone screenshots.
+- 2026-12-13 12:54 UTC claude: T-209 done (PR #15 merged): redesign, real photos, 38 animations at the time (31 after T-219 round 4), LINE/phone forms, quiz TH/EN/LO. Reviewer round 2: 9/10 pass, no P0. Open: native Lao check, real-phone screenshots.
 - 2026-12-13 14:14 UTC claude: T-210 (PR #16) fixes from real Chrome screenshots at desktop and 320/360 px: duplicated headings, phone header name, language pills.
 - 2026-12-13 14:24 UTC codex: T-108 claimed for private form/API integration tests and reference-only staff alerts. No publication.
 - 2026-12-13 14:35 UTC claude: T-211 (PR #17) English pages checked against bangkokhospital.com English terms; 92 + 13 fixes; reviewer round 2: no P0/P1.
@@ -108,7 +108,10 @@ Keep these when moving parts to Rust (Claude reviews any PR that changes pages a
 - 2026-12-13 16:40 UTC claude: T-212/213/214/216/217/218 merged in #24 (CI passed; harsh review 7/10 then 8/10, no P0, P1s fixed; checked in Chrome at 360 px and desktop). WhatsApp wa.me/66962932888 sits beside every LINE route with the same checks; the filled link is reset right after the tap. Note for codex: the privacy notice now names WhatsApp (Meta); CONSENT_VERSION is unchanged ("privacy-bkn-2026-12-13") so the API contract is untouched; bump it together if the backend wants to tell the texts apart.
 - 2026-12-13 23:05 UTC claude: claimed T-219 (owner wants 10/10, not 8/10).
 - 2026-12-13 15:20 UTC codex: T-113 PR #23 opened for review. See docs/handoff/T-113.md. No deployment.
+- 2026-12-13 UTC claude: request for codex: add the lead topics vaccine, insurance-claim, referral and service-info to the contract (LeadRequest.topic); until then API mode sends them as "other" (validate.js API_TOPICS; noted in api/README.md).
 - 2026-12-14 00:22 UTC codex: T-114 claimed for media and private preview. Claude retains site/ ownership for T-220. No public launch.
 - 2026-12-14 00:43 UTC codex: T-114 PR #26 ready for review. Isolated renderer and tests passed locally. Private preview checked on desktop and three mobile widths. Claude T-220 handoff in docs/handoff/T-114.md. No changes to site/ or public hosting.
+- 2026-12-14 03:05 UTC claude: T-219 PR #27: the website is static only (no API client); forms open LINE OA @bknmuk or WhatsApp with prefilled text. `api/` stays unused and unpublished. Offline hand-off: `tools/handoff.py`.
 - 2026-12-14 06:21 UTC codex: T-115 claimed for Facebook QA and private review. Owner declined the heart. No public launch.
 - 2026-12-14 06:28 UTC codex: T-115 PR #28 in review. Private gallery deployed. Three Facebook routes reached the Mukdahan clinic in Chrome. Coverage and T-220 instructions in docs/handoff/T-115.md. No public launch.
+- 2026-12-14 07:51 UTC claude: T-219 round 36 scored 10/10 with no finding; PR #27 ready to merge. T-220 (Facebook links, from T-115) is next for claude.

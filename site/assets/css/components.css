@@ -8,8 +8,6 @@
 
 /* ---------- Icons (Font Awesome Free 6.7.2 sprite, CC BY 4.0: assets/icons/LICENSE-icons.txt) ---------- */
 .icon { display: inline-block; width: 1.25em; height: 1.25em; fill: currentColor; vertical-align: -0.2em; flex: none; }
-.icon--lg { width: 1.75em; height: 1.75em; vertical-align: -0.35em; }
-.icon--xl { width: 2.5em; height: 2.5em; vertical-align: -0.6em; }
 .icon-tile {
   display: inline-grid; place-items: center; flex: none;
   width: 56px; height: 56px; border-radius: 50%;
@@ -67,7 +65,6 @@
 }
 .link-arrow .icon { width: 1em; height: 1em; transition: transform var(--dur) var(--ease-out); }
 .link-arrow:hover .icon { transform: translateX(3px); }
-.link-arrow:not(:has(svg))::after { content: "→"; }   /* old markup without the icon keeps its arrow */
 
 /* A phone number that reads like a heading */
 .link-phone {
@@ -94,7 +91,8 @@
 .utility-bar__hotline { display: inline-flex; align-items: center; gap: .4em; min-height: 44px; padding-inline: var(--space-2); font-weight: var(--fw-bold); }
 .utility-bar__hotline b { font-family: var(--font-heading); font-size: 1.0625rem; color: var(--c-white); }
 
-.open-dot { display: inline-block; flex: none; position: relative; width: .7em; height: .7em; border-radius: 50%; background: var(--c-sun-400); }
+/* T-219 round 4: a still clock icon beside the opening hours (a blinking dot read as "open now" at any hour) */
+.utility-bar__hours .icon, .hero__open .icon { color: var(--c-sun-400); }
 
 .site-header__row { min-height: var(--header-h); }
 .site-header__main { background: var(--c-white); }
@@ -122,10 +120,6 @@
 .brand__rule { flex: none; width: 1px; height: 36px; background: var(--color-line-strong); }
 .brand__name { font-family: var(--font-heading); font-weight: var(--fw-bold); font-size: 1rem; line-height: 1.3; color: var(--c-navy-900); }
 .brand__name span { display: block; font-weight: var(--fw-semibold); color: var(--c-navy-700); }
-/* old header markup (until every page uses the new header) */
-.brand__mark { width: 40px; height: 40px; flex: none; border-radius: var(--radius-sm); background: var(--color-primary); color: var(--c-white); display: grid; place-items: center; }
-.brand__mark svg { width: 24px; height: 24px; }
-
 .site-header__actions { display: flex; align-items: center; gap: var(--space-2); }
 .site-header__actions .btn { padding-inline: 1rem; }
 
@@ -189,6 +183,16 @@
 .header-band__nav .icon { color: var(--c-sky-300); }
 .header-band .m-underline-draw::after { background: var(--c-sun-400); left: var(--space-4); right: var(--space-4); bottom: .55rem; }
 @media (max-width: 1023px) { .header-band__nav { display: none; } .header-band { padding-top: var(--space-2); } }
+/* T-219 round 6: the referral link carries the service's full name, so the row is tighter until 1280 px; the English
+   row ("Referral to Bangkok Hospital Khon Kaen") needs 1280 px, below that the menu button has the same links */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .header-band__nav a { padding: 0 var(--space-3); font-size: 1rem; }
+  .header-band .m-underline-draw::after { left: var(--space-3); right: var(--space-3); }
+  html[lang="en"] .header-band__nav { display: none; }
+  html[lang="en"] .header-band { padding-top: var(--space-2); }
+}
+html[lang="en"] .header-band__nav a { padding: 0 var(--space-3); font-size: 1rem; }
+html[lang="en"] .header-band .m-underline-draw::after { left: var(--space-3); right: var(--space-3); }
 
 .curve-wrap { position: relative; overflow: hidden; line-height: 0; }
 .curve { display: block; width: 100%; height: var(--curve-h); overflow: visible; }
@@ -206,17 +210,20 @@
   font-size: var(--fs-small); font-weight: var(--fw-semibold); text-decoration: none;
   color: var(--color-text-muted);
 }
-.lang-switch a[aria-current="true"] { color: var(--color-heading); background: var(--color-bg-tint); }
+.lang-switch a[aria-current="page"] { color: var(--color-heading); background: var(--color-bg-tint); }
 .utility-bar .lang-switch a { min-height: 44px; color: var(--c-navy-200); }
-.utility-bar .lang-switch a[aria-current="true"] { color: var(--c-navy-900); background: var(--c-white); }
+.utility-bar .lang-switch a[aria-current="page"] { color: var(--c-navy-900); background: var(--c-white); }
 
 @media (max-width: 639px) {
-  .site-header__actions .btn__label-long { display: none; }
+  /* T-219 round 7: the long words leave the screen but stay in the link's name (same clip as .visually-hidden) */
+  .site-header__actions .btn__label-long, .utility-bar__hours-long {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
   .brand__name { font-size: 1rem; line-height: 1.25; }
   .brand__logo { height: 34px; }
   .brand__rule { height: 28px; }
   .phone-pill { padding: 0 .95rem; }
-  .utility-bar__hours-long { display: none; }
   .emergency-bar__more { display: none; }
 }
 @media (max-width: 479px) {
@@ -242,43 +249,6 @@
 }
 .card > :last-child { margin-bottom: 0; }
 .card__title { margin: 0; font-size: var(--fs-h4); }
-.card--link { position: relative; transition: border-color var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out); }
-.card--link:hover { border-color: var(--c-navy-500); box-shadow: var(--shadow-1); }
-.card--link a.card__cover::after { content: ""; position: absolute; inset: 0; }  /* whole card clickable */
-
-/* Service list: editorial rows instead of identical icon cards */
-.service-list { list-style: none; margin: 0; padding: 0; border-top: var(--border); }
-.service-list li { margin: 0; max-width: none; border-bottom: var(--border); }
-.service-list a {
-  display: grid; grid-template-columns: 1fr auto; gap: var(--space-2) var(--space-5);
-  align-items: baseline;
-  padding: var(--space-5) 0;
-  color: inherit; text-decoration: none;
-}
-.service-list__name { font-family: var(--font-heading); font-size: var(--fs-h3); font-weight: var(--fw-semibold); color: var(--color-heading); }
-.service-list__desc { grid-column: 1 / -1; color: var(--color-text-muted); max-width: var(--measure); }
-.service-list a::after { content: "→"; grid-row: 1; grid-column: 2; color: var(--color-link); transition: transform var(--dur) var(--ease-out); }
-.service-list a:hover .service-list__name { color: var(--color-link); }
-.service-list a:hover::after { transform: translateX(4px); }
-@media (min-width: 768px) {
-  .service-list a { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) auto; }
-  .service-list__desc { grid-column: 2; grid-row: 1; }
-  .service-list a::after { grid-column: 3; }
-}
-
-/* Doctor card (photo 4:5, real photos only) */
-.doctor-card { display: grid; gap: var(--space-3); }
-.doctor-card__photo {
-  aspect-ratio: 4 / 5; width: 100%; object-fit: cover;
-  border-radius: var(--radius);
-  border: var(--border);
-}
-.doctor-card__photo--empty {
-  display: grid; place-items: center;
-  background: var(--color-bg-alt); color: var(--color-text-muted); font-size: var(--fs-small);
-}
-.doctor-card__name { margin: 0; font-size: var(--fs-h4); }
-.doctor-card__meta { margin: 0; color: var(--color-text-muted); font-size: var(--fs-small); }
 
 /* ---------- Notices ---------- */
 .notice {
@@ -292,21 +262,8 @@
 .notice p { margin: 0; max-width: none; color: var(--color-text); }
 .notice strong { color: inherit; }
 .notice--info    { color: var(--color-info-text);    background: var(--color-info-bg); }
-.notice--success { color: var(--color-success-text); background: var(--color-success-bg); }
 .notice--warning { color: var(--color-warning-text); background: var(--color-warning-bg); }
 .notice--danger  { color: var(--color-danger-text);  background: var(--color-danger-bg); }
-
-/* Emergency strip: stays visible at the bottom on mobile */
-.emergency-bar {
-  display: flex; align-items: center; justify-content: space-between; gap: var(--space-3);
-  padding: var(--space-3) var(--gutter);
-  background: var(--color-danger-bg); color: var(--color-danger-text);
-  border-top: 1px solid var(--c-red-600);
-  font-weight: var(--fw-semibold);
-}
-.emergency-bar p { margin: 0; }
-.emergency-bar--fixed { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; padding-bottom: calc(var(--space-3) + env(safe-area-inset-bottom)); }
-@media (min-width: 1024px) { .emergency-bar--fixed { position: static; } }
 
 /* ---------- Badge ---------- */
 .badge {
@@ -325,7 +282,7 @@
 .field__error::before { content: "⚠ "; }   /* error is words + symbol, never colour alone */
 .field--invalid .field__error { display: block; }
 
-.input, .select, .textarea {
+.input, .select {
   width: 100%;
   min-height: var(--tap);
   padding: .65rem .9rem;
@@ -335,10 +292,9 @@
   font: inherit; font-size: var(--fs-body);
   transition: border-color var(--dur-fast) var(--ease-out);
 }
-.input:hover, .select:hover, .textarea:hover { border-color: var(--c-navy-500); }
-.input:focus-visible, .select:focus-visible, .textarea:focus-visible { border-color: var(--color-focus); }
-.field--invalid .input, .field--invalid .select, .field--invalid .textarea { border-color: var(--color-danger-text); }
-.textarea { min-height: 7.5rem; resize: vertical; }
+.input:hover, .select:hover { border-color: var(--c-navy-500); }
+.input:focus-visible, .select:focus-visible { border-color: var(--color-focus); }
+.field--invalid .input, .field--invalid .select { border-color: var(--color-danger-text); }
 .select {
   appearance: none;
   padding-right: 2.5rem;
@@ -400,7 +356,7 @@
 .site-footer__logos .brand__rule { background: rgba(255, 255, 255, .35); }
 .site-footer__list { list-style: none; margin: 0; padding: 0; }
 .site-footer__list li { margin: 0; max-width: none; }
-.site-footer__list a, .site-footer__list span.site-footer__item {
+.site-footer__list a {
   display: inline-flex; align-items: center; gap: .6em; min-height: 44px;
 }
 .site-footer__list .icon { color: var(--c-sky-300); }
@@ -418,8 +374,6 @@
 }
 .site-footer__member { display: flex; align-items: center; gap: var(--space-3); margin: 0; }
 .site-footer__bottom p { margin: 0; }
-/* tooltips over dark icons: keep them readable */
-.site-footer .m-tooltip-pop::after { color: var(--c-navy-900); background: var(--c-white); }
 
 /* ---------- Floating LINE button (like the hospital's chat button) ---------- */
 .float-line {
@@ -447,46 +401,7 @@
   .float-line__text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
 
-/* ---------- Reveal on scroll (old helper, kept). Only hides content when assets/js/reveal.js has run. ---------- */
-@media (prefers-reduced-motion: no-preference) {
-  .js .reveal { opacity: 0; transform: translateY(12px); transition: opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out); }
-  .js .reveal.is-visible { opacity: 1; transform: none; }
-}
-
 /* ---------- Added in T-202 ---------- */
-
-/* Deep navy panel: one flat field of brand colour per page, white text (14.5:1) */
-.panel-ink {
-  padding: var(--space-6);
-  border-radius: var(--radius-lg);
-  background: var(--color-primary);
-  color: var(--c-white);
-}
-.panel-ink :is(h2, h3) { color: var(--c-white); }
-.panel-ink a { color: var(--c-white); }
-.panel-ink .muted { color: var(--c-navy-200); }
-
-/* "What do you need today?" index: big rows, whole row clickable */
-.task-index { list-style: none; margin: 0; padding: 0; }
-.task-index li { margin: 0; max-width: none; border-top: 1px solid rgba(255, 255, 255, .22); }
-.task-index li:last-child { border-bottom: 1px solid rgba(255, 255, 255, .22); }
-.task-index a {
-  display: grid; grid-template-columns: 1fr auto; gap: var(--space-1) var(--space-4); align-items: center;
-  min-height: 4rem; padding: var(--space-4) 0;
-  text-decoration: none;
-}
-.task-index__label { font-family: var(--font-heading); font-size: var(--fs-h4); font-weight: var(--fw-semibold); line-height: 1.35; }
-.task-index__hint { grid-column: 1; font-size: var(--fs-small); color: var(--c-navy-200); }
-.task-index a::after { content: "→"; grid-column: 2; grid-row: 1 / span 2; font-size: var(--fs-h4); transition: transform var(--dur) var(--ease-out); }
-.task-index a:hover .task-index__label { text-decoration: underline; text-underline-offset: .2em; }
-.task-index a:hover::after { transform: translateX(4px); }
-.task-index a:focus-visible { box-shadow: 0 0 0 3px var(--c-navy-900), 0 0 0 6px var(--c-white); }
-
-/* Contact facts: label / value rows */
-.contact-list { display: grid; grid-template-columns: minmax(6.5rem, max-content) 1fr; gap: var(--space-3) var(--space-5); margin: 0; }
-.contact-list dt { color: var(--color-text-muted); font-size: var(--fs-small); padding-top: .15em; }
-.contact-list dd { margin: 0; font-weight: var(--fw-semibold); }
-.contact-list a { font-weight: var(--fw-semibold); }
 
 /* Page with a fixed emergency bar on mobile: keep the footer clear of it */
 @media (max-width: 1023px) {
@@ -497,17 +412,10 @@
 .page-head { padding-block: var(--space-8) var(--space-6); border-bottom: var(--border); }
 .page-head h1 { margin-bottom: var(--space-3); }
 
-/* Draft banner for pages that are not approved for publishing yet */
-.draft-banner {
-  padding: var(--space-3) var(--gutter);
-  background: var(--color-warning-bg); color: var(--color-warning-text);
-  border-bottom: 1px solid currentColor;
-  font-size: var(--fs-small); font-weight: var(--fw-semibold); text-align: center;
-}
-
 /* ---------- Added in T-203 / T-204: forms that talk to the API ---------- */
 .form-wrap { max-width: 44rem; }
-.error-summary:focus, .fallback:focus, .form-done h2:focus { outline: none; box-shadow: var(--focus-ring); }
+/* round 9: a transparent outline, never none, so forced-colors mode (which drops box-shadow) still shows focus */
+.error-summary:focus { outline: 2px solid transparent; outline-offset: 2px; box-shadow: var(--focus-ring); }
 .error-summary ul { margin: var(--space-2) 0 0; padding-left: 1.25em; }
 .error-summary a { color: var(--color-danger-text); font-weight: var(--fw-semibold); }
 .fieldset { margin: 0 0 var(--space-6); padding: 0; border: 0; min-width: 0; }
@@ -529,25 +437,6 @@
 .choice:hover { border-color: var(--c-navy-500); }
 .choice:has(input:checked) { border-color: var(--color-primary); background: var(--color-bg-tint); }
 .choice:has(input:focus-visible) { box-shadow: var(--focus-ring); }
-
-/* Time slots: a wrap of buttons-as-radios */
-.slots { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
-.slots li { margin: 0; }
-.slot { position: relative; }
-.slot input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-.slot span {
-  display: grid; place-items: center; min-width: 5.5rem; min-height: var(--tap);
-  padding: 0 var(--space-4); border: 1.5px solid var(--color-line-strong); border-radius: var(--radius-sm);
-  background: var(--c-white); font-weight: var(--fw-semibold);
-}
-.slot input:checked + span { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-primary-text); }
-.slot input:focus-visible + span { box-shadow: var(--focus-ring); }
-.slot input:disabled + span { color: var(--color-text-muted); background: var(--color-bg-alt); text-decoration: line-through; cursor: not-allowed; }
-
-.summary-list { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-2) var(--space-5); margin: 0 0 var(--space-5); }
-.summary-list dt { color: var(--color-text-muted); }
-.summary-list dd { margin: 0; font-weight: var(--fw-semibold); }
-.reference { font-family: var(--font-heading); font-size: var(--fs-h2); letter-spacing: .04em; color: var(--color-heading); }
 
 /* LINE send button on the forms (T-208): the green .btn--line, with room above it */
 .line-send, .wa-send { margin-top: var(--space-3); }  /* T-218: WhatsApp button under the LINE button */
@@ -594,7 +483,6 @@
   .mobile-bar .mobile-bar__item:hover { background: var(--c-sky-050); color: var(--c-navy-900); }
   .mobile-bar .mobile-bar__item:focus-visible { box-shadow: inset 0 0 0 3px var(--color-focus); }
   .mobile-bar .mobile-bar__item[aria-current="page"] { box-shadow: inset 0 4px 0 var(--c-navy-900); background: var(--c-sky-050); }
-  .mobile-bar .mobile-bar__item--line .icon { color: var(--c-line-600); }
   .mobile-bar .mobile-bar__item--emergency, .mobile-bar .mobile-bar__item--emergency:hover { background: var(--c-red-600); color: var(--c-white); }
   .mobile-bar .mobile-bar__item--emergency:hover { background: var(--c-red-700); }
   .mobile-bar .mobile-bar__item--emergency:focus-visible { box-shadow: inset 0 0 0 3px var(--c-white), inset 0 0 0 6px var(--c-navy-900); }
@@ -604,7 +492,7 @@
      without JS; reveal.js adds aria-expanded, Escape and tap-outside. */
   .mobile-bar__chat > summary { display: block; list-style: none; cursor: pointer; }
   .mobile-bar__chat > summary::-webkit-details-marker { display: none; }
-  .mobile-bar__chat > summary:focus-visible { outline: none; }
+  .mobile-bar__chat > summary:focus-visible { outline: 2px solid transparent; outline-offset: -2px; box-shadow: none; }  /* ring on the item; outline for forced colors */
   .mobile-bar__chat > summary:focus-visible .mobile-bar__item { box-shadow: inset 0 0 0 3px var(--color-focus); }
   .mobile-bar__chat > summary:hover .mobile-bar__item, .mobile-bar__chat[open] .mobile-bar__item { background: var(--c-sky-050); }
   .mobile-bar__chat[open] .mobile-bar__item { box-shadow: inset 0 0 0 2px var(--c-navy-500); }  /* not the "you are here" bar */
@@ -630,21 +518,30 @@
   .nav-drawer__panel { padding-bottom: calc(var(--space-6) + var(--mbar-h) + env(safe-area-inset-bottom, 0px)); }
 }
 @media (max-width: 359px) { .mobile-bar .mobile-bar__item { font-size: .9375rem; } }
+/* T-219 round 4: "Emergency" is the longest label (Noto Sans Thai 700, measured with fontTools: 5.55 px wide per px of
+   font size, 88.8 px at 16 px). A column is 25vw wide, 80 px at 320 px, so the English label scales with the column:
+   (25vw - 4 px side padding) / 5.7 is 13.3 px and 74 px wide at 320 px, 15.1 px at 360 px, 16 px from 390 px.
+   Thai and Lao labels (under 58 px at 16 px) keep their size. */
+@media (max-width: 767px) {
+  .mobile-bar .mobile-bar__item--emergency { padding-inline: .125rem; }
+  .mobile-bar .mobile-bar__item--emergency > span:last-child:lang(en) { font-size: min(1rem, calc((25vw - .25rem) / 5.7)); white-space: nowrap; }
+}
 @media print { .mobile-bar { display: none !important; } }
 
 /* T-214 booking: route comparison and the "service selected" note */
 .route-compare .choice { align-content: start; }
 .route-compare .choice__desc { line-height: 1.6; }
 .route-row b { color: var(--color-heading); }
-.route-off.notice { grid-template-columns: 1fr; }
 #service-picked { scroll-margin-top: 6rem; }
 #service-picked a { display: inline-flex; align-items: center; min-height: 44px; }
 /* the page moves focus to the next step: ring the step's heading, not the fieldset box (its border cuts through the legend) */
-#step-mode[tabindex]:focus, #step-time[tabindex]:focus { outline: none; }
-#step-mode[tabindex]:focus-visible > legend, #step-time[tabindex]:focus-visible > legend { outline: 3px solid var(--color-focus); outline-offset: 4px; border-radius: var(--radius-md, 12px); }
+#step-mode[tabindex]:focus, #step-time[tabindex]:focus { outline: 2px solid transparent; box-shadow: none; }
+#step-mode[tabindex]:focus-visible > legend, #step-time[tabindex]:focus-visible > legend { outline: 3px solid var(--color-focus); outline-offset: 4px; border-radius: var(--radius-sm); }
 p.notice:not(:has(> svg)) { grid-template-columns: 1fr; }
 
 /* T-216 Savannakhet guide */
+/* T-219: the source list's links sit inside sentences; each item gets room above and below so every link has a 44 px row of its own. */
+#sources ol > li { padding-block: .5rem; min-height: 44px; }
 .guide-row__more { display: block; color: var(--color-text); }
 :lang(lo) .guide-row__more { line-height: 1.75; }
 .checked { display: flex; gap: .4rem; align-items: center; }

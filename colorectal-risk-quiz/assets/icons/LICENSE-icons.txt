@@ -170,3 +170,6 @@ Attribution for this website:
 Icons: Font Awesome Free 6.x by Fonticons, Inc., CC BY 4.0
 (exact version used: 6.7.2, from the npm package @fortawesome/fontawesome-free; https://fontawesome.com/license/free)
 The SVG paths were copied unchanged into sprite.svg; only the files were combined into one sprite.
+T-219 (13 Dec 2026): added the brand icon "whatsapp" (symbol i-whatsapp, Font Awesome Free 6.7.2 brands,
+CC BY 4.0, path copied unchanged from site/assets/icons/sprite.svg). It only marks links that open the clinic's own
+WhatsApp chat, +66 96 293 2888 (https://wa.me/66962932888). WhatsApp is a trademark of its owner; see "Brand Icons" above.

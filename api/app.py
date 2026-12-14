@@ -17,6 +17,7 @@ import re
 import secrets
 import threading
 import time as _time
+import unicodedata
 from dataclasses import dataclass, field
 from datetime import date, datetime
 from urllib.parse import parse_qs
@@ -31,6 +32,7 @@ MAX_BODY = 16 * 1024
 VISIT_MODES = ("hospital_in_person", "clinic_telemedicine")
 LANGS = ("th", "en", "lo", "zh", "vi")
 TOPICS = ("booking", "checkup-package", "other")
+REPLY_LANGS = ("th", "en", "lo")   # T-219 round 7: optional LeadRequest.reply_language (not yet in docs/openapi.yaml)
 PHONE = re.compile(r"\+?[0-9](?: ?[0-9]){8,14}")
 DAY = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
 REF_ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ"  # no 0/O, 1/I: easy to read over the phone
@@ -39,10 +41,10 @@ REF_ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ"  # no 0/O, 1/I: easy to read o
 @dataclass
 class Settings:
     db_path: str = "data/private/bkn.sqlite"
-    consent_versions: tuple = ("privacy-bkn-2026-12-13",)
+    consent_versions: tuple = ("privacy-bkn-2026-12-13b", "privacy-bkn-2026-12-13")  # b: notice names WhatsApp (T-218); the first text stays valid for pages cached before it
     allowed_origins: tuple = ()
     rate_limit: int = 5            # write requests (POST) per client ...
-    rate_window: int = 600         # ... per this many seconds
+    rate_window: int = 60          # ... per this many seconds (one window for the limit and Retry-After)
     trust_proxy: bool = False      # read the client address from X-Forwarded-For (only behind your own proxy)
 
     @classmethod
@@ -50,12 +52,12 @@ class Settings:
         def items(name, default):
             raw = env.get(name)
             return tuple(x.strip() for x in raw.split(",") if x.strip()) if raw is not None else default
-        limit, _, window = env.get("BKN_RATE_LIMIT", "5/600").partition("/")
+        limit, _, window = env.get("BKN_RATE_LIMIT", "5/60").partition("/")
         return cls(
             db_path=env.get("BKN_DB_PATH", cls.db_path),
             consent_versions=items("BKN_CONSENT_VERSIONS", cls.consent_versions),
             allowed_origins=items("BKN_ALLOWED_ORIGINS", ()),
-            rate_limit=int(limit), rate_window=int(window or 600),
+            rate_limit=int(limit), rate_window=int(window or 60),
             trust_proxy=env.get("BKN_TRUST_PROXY", "") == "1",
         )
 
@@ -144,7 +146,7 @@ class App:
             log.exception("unhandled error on %s %s", method, path)
             status, body = 500, self._error("server_error", locale)
         if status == 429:
-            headers.append(("Retry-After", "60"))
+            headers.append(("Retry-After", str(self.settings.rate_window)))
         data = json.dumps(body, ensure_ascii=False).encode("utf-8")
         start_response(f"{status} {_REASON.get(status, 'OK')}", headers + [
             ("Content-Type", "application/json; charset=utf-8"),
@@ -192,11 +194,15 @@ class App:
 
     def _client(self, environ):
         if self.settings.trust_proxy and environ.get("HTTP_X_FORWARDED_FOR"):
-            return environ["HTTP_X_FORWARDED_FOR"].split(",")[0].strip()
+            # the rightmost entry is the one our own proxy appended; the ones before it are whatever the client sent
+            return environ["HTTP_X_FORWARDED_FOR"].split(",")[-1].strip()
         return environ.get("REMOTE_ADDR", "?")
 
     @staticmethod
     def _body(environ) -> dict:
+        content_type = (environ.get("CONTENT_TYPE") or "").strip().lower()
+        if not content_type.startswith("application/json"):
+            raise ApiError("unsupported_media_type")
         try:
             length = int(environ.get("CONTENT_LENGTH") or 0)
         except ValueError:
@@ -276,7 +282,7 @@ class App:
         lang = body.get("preferred_language", "th")
         if lang not in LANGS:
             raise ApiError("validation_error", "preferred_language")
-        note = _text(body, "note", 500)
+        note = _no_free_text(body, "note", 500)
         mode = body.get("visit_mode")
         if mode is not None and mode not in VISIT_MODES:
             raise ApiError("validation_error", "visit_mode")
@@ -332,10 +338,13 @@ class App:
         line_id = _text(body, "line_id", 50)
         if phone is None and line_id is None:
             raise ApiError("validation_error", "phone")
-        text = _text(body, "message", 1000)
+        text = _no_free_text(body, "message", 1000)
+        reply_language = body.get("reply_language")
+        if reply_language is not None and reply_language not in REPLY_LANGS:
+            raise ApiError("validation_error", "reply_language")
         source = body.get("source_page")
         if source is not None:
-            if not isinstance(source, str) or len(source) > 300:
+            if not isinstance(source, str) or len(source) > 300 or _has_control(source):
                 raise ApiError("validation_error", "source_page")
             source = re.split(r"[?#]", source, maxsplit=1)[0][:200] or None  # path only, never the query
         consent_version = self._consent(body)
@@ -343,9 +352,9 @@ class App:
         conn = self._conn()
         try:
             conn.execute(
-                "INSERT INTO leads (id, name, phone, line_id, topic, message, source_page, consent_version, created_at) "
-                "VALUES (?,?,?,?,?,?,?,?,?)",
-                (lead_id, name, phone, line_id, topic, text, source, consent_version, db.iso(db.now())))
+                "INSERT INTO leads (id, name, phone, line_id, topic, message, source_page, reply_language, consent_version, "
+                "created_at) VALUES (?,?,?,?,?,?,?,?,?,?)",
+                (lead_id, name, phone, line_id, topic, text, source, reply_language, consent_version, db.iso(db.now())))
         finally:
             conn.close()
         notify("lead", lead_id)
@@ -370,13 +379,22 @@ def _one(query, key):
     return values[0].strip() if len(values) == 1 else None
 
 
+def _no_free_text(body, key, max_len):
+    """PDPA: the site collects no symptom or free text. The contract keeps the field, but only absent or blank
+    is accepted, and nothing is stored."""
+    value = _text(body, key, max_len)
+    if value is not None:
+        raise ApiError("validation_error", key)
+    return None
+
+
 def _text(body, key, max_len, required=False):
     value = body.get(key)
     if value is None:
         if required:
             raise ApiError("validation_error", key)
         return None
-    if not isinstance(value, str) or len(value) > max_len:
+    if not isinstance(value, str) or len(value) > max_len or _has_control(value):
         raise ApiError("validation_error", key)
     value = value.strip()
     if not value:
@@ -384,6 +402,12 @@ def _text(body, key, max_len, required=False):
             raise ApiError("validation_error", key)
         return None
     return value
+
+
+def _has_control(value: str) -> bool:
+    """Control (Cc) and format (Cf) characters: terminal escapes, line breaks, zero-width and bidi marks.
+    No name, LINE id or service id needs them, and they could fake lines or hide text on a staff screen."""
+    return any(unicodedata.category(ch) in ("Cc", "Cf") for ch in value)
 
 
 def _phone(body, required=False):
@@ -410,4 +434,4 @@ def _when(value) -> datetime:
 
 
 _REASON = {200: "OK", 201: "Created", 400: "Bad Request", 404: "Not Found", 409: "Conflict",
-           429: "Too Many Requests", 500: "Internal Server Error"}
+           415: "Unsupported Media Type", 429: "Too Many Requests", 500: "Internal Server Error"}
