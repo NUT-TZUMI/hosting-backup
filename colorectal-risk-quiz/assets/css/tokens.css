@@ -102,6 +102,9 @@
   --color-success-bg:    var(--c-green-050);
   --color-warning-text:  var(--c-amber-700);
   --color-warning-bg:    var(--c-amber-050);
+  --color-danger-line:   #F1C6CA;   /* borders of the result boxes and notices (decoration; the text carries the meaning) */
+  --color-success-line:  #CBE8D6;
+  --color-warning-line:  #F2D9A4;
   --color-info-text:     var(--c-navy-700);
   --color-info-bg:       var(--c-blue-050);
   --color-focus:         var(--c-focus);
@@ -162,7 +165,6 @@
 
   /* ---------- Layout ---------- */
   --container: 76rem;          /* 1216 px */
-  --container-wide: 90rem;     /* NEW 1440 px: photo bands bleed wider than text */
   --gutter: clamp(1rem, .6rem + 2vw, 2rem);
   --header-h: 4.5rem;          /* 72 px utility row */
   --header-h-compact: 3.75rem; /* NEW 60 px after scrolling */

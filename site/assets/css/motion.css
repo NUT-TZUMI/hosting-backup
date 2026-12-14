@@ -4,7 +4,7 @@
    34 effects (T-219 removed the unused 17 card-tilt, 24 typing-dots, 31 skeleton-shimmer, 32 toggle-squish,
    35 check-draw and 36 confetti-mini; T-219 round 4 removed 28 blink-dot, which read as "open now" at any hour, and
    37 count-up, which showed wrong travel times mid-count; the numbers of the others stay as in the catalogue).
-   Catalogue: motion/catalogue.md.
+   Catalogue: site/DESIGN.md section 6.
 
    House rules kept here:
    - movement uses transform and opacity only (GPU friendly);
@@ -13,21 +13,17 @@
    - every effect is off under prefers-reduced-motion: reduce and in print;
    - entrance effects hide content only after motion.js adds html.m-js,
      so the page reads fine if JS never runs.
-   Load after tokens.css, base.css, components.css. Tokens are read with fallbacks,
-   so the file also works alone (demo.html).
+   Load after tokens.css, base.css, components.css: every colour comes from tokens.css.
    One moving effect per element: if two effects would both move one element,
    put the second on a wrapper. Add .m-host to a card/link to play its icon's
    hover effect when the whole card is hovered.
    ========================================================================== */
 
 :root {
-  --m-navy: var(--c-navy-900, #0B2A4A);
-  --m-navy-500: var(--c-navy-500, #2F6A9E);
-  --m-tint: var(--c-navy-100, #EAF1F7);
-  --m-red: var(--c-red-600, #C82835);
-  --m-green: var(--c-green-700, #197548);
-  --m-amber: #E0A21B;
-  --m-line: #06C755;
+  --m-navy: var(--c-navy-900);
+  --m-tint: var(--c-navy-100);
+  --m-red: var(--c-red-600);
+  --m-line: var(--c-line-500);
   --m-ease: cubic-bezier(.2, .7, .2, 1);    /* soft stop */
   --m-back: cubic-bezier(.34, 1.56, .64, 1); /* small friendly overshoot */
 }
@@ -91,7 +87,7 @@
 .m-line-bubble {
   display: inline-block; padding: .45rem .9rem;
   border: 2px solid var(--m-line); border-radius: 1rem 1rem 1rem .3rem;
-  background: #fff; color: #0F6B36; font-weight: 600; line-height: 1.4;
+  background: var(--c-white); color: var(--c-line-700); font-weight: 600; line-height: 1.4;
   transform-origin: 0 100%;
 }
 
@@ -117,19 +113,19 @@
 .m-progress-steps::before, .m-progress-steps::after {
   content: ""; position: absolute; top: 1.25rem; height: 4px; margin-top: -2px; border-radius: 4px;
   left: calc(50% / var(--m-steps)); right: calc(50% / var(--m-steps));
-  background: var(--c-gray-200, #DCE5ED);
+  background: var(--c-gray-200);
 }
 .m-progress-steps::after { background: var(--m-navy); transform: scaleX(var(--m-progress)); transform-origin: 0 50%; }
 .m-progress-steps > li {
   position: relative; z-index: 1; flex: 1 1 0; display: grid; justify-items: center; align-content: start; gap: .4rem;
   margin: 0; max-width: none; text-align: center; font-size: var(--fs-small, 1rem); line-height: 1.35;
-  color: var(--color-text-muted, #55667A);
+  color: var(--color-text-muted);
 }
 .m-progress-steps > li > b {
   display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%;
-  border: 2px solid var(--c-gray-400, #7D8FA1); background: #fff; color: var(--m-navy); font-weight: 700;
+  border: 2px solid var(--c-gray-400); background: var(--c-white); color: var(--m-navy); font-weight: 700;
 }
-.m-progress-steps > li.is-done > b { background: var(--m-navy); border-color: var(--m-navy); color: #fff; }
+.m-progress-steps > li.is-done > b { background: var(--m-navy); border-color: var(--m-navy); color: var(--c-white); }
 .m-progress-steps > li[aria-current="step"] { color: var(--m-navy); font-weight: 600; }
 .m-progress-steps > li[aria-current="step"] > b { border-color: var(--m-navy); box-shadow: 0 0 0 4px var(--m-tint); }
 
@@ -143,7 +139,7 @@
 .m-tooltip-pop::after {
   content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + .5rem); z-index: 20;
   width: max-content; max-width: 16rem; padding: .4rem .7rem; border-radius: 6px;
-  background: var(--m-navy); color: #fff; font-size: 1rem; font-weight: 600; line-height: 1.4; text-align: center;
+  background: var(--m-navy); color: var(--c-white); font-size: 1rem; font-weight: 600; line-height: 1.4; text-align: center;
   pointer-events: none; opacity: 0; transform: translateX(-50%);
 }
 .m-tooltip-pop:is(:hover, :focus-visible, :focus-within)::after { opacity: 1; }
@@ -152,7 +148,7 @@
 .m-sticker-peel { transform: rotate(-3deg); transform-origin: 20% 100%; }
 .m-sticker-peel::after {
   content: ""; position: absolute; top: 0; right: 0; width: .85em; height: .85em; border-bottom-left-radius: .3em;
-  background: linear-gradient(225deg, var(--color-bg, #fff) 50%, rgba(11, 42, 74, .22) 50%);
+  background: linear-gradient(225deg, var(--color-bg) 50%, rgba(11, 42, 74, .22) 50%);
   transform: scale(0); transform-origin: 100% 0;
 }
 .m-sticker-peel:is(:hover, :focus-visible)::after { transform: scale(1); }
@@ -161,13 +157,13 @@
 .m-back-to-top-hop {
   position: fixed; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom)); z-index: 55;
   display: grid; place-items: center; width: 3rem; height: 3rem; padding: 0;
-  border: 0; border-radius: 50%; background: var(--m-navy); color: #fff;
+  border: 0; border-radius: 50%; background: var(--m-navy); color: var(--c-white);
   font: 700 1.5rem/1 system-ui, sans-serif;
   box-shadow: 0 6px 18px rgba(11, 42, 74, .25); cursor: pointer;
   opacity: 0; visibility: hidden;
 }
 .m-back-to-top-hop.is-shown { opacity: 1; visibility: visible; }
-.m-back-to-top-hop:focus-visible { box-shadow: var(--focus-ring, 0 0 0 3px #fff, 0 0 0 6px #1D6FD1); }
+.m-back-to-top-hop:focus-visible { box-shadow: var(--focus-ring); }
 @media (max-width: 1023px) {
   .has-emergency-bar .m-back-to-top-hop { bottom: calc(5.75rem + env(safe-area-inset-bottom)); }
 }

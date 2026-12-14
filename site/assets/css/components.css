@@ -187,6 +187,16 @@
 .header-band__nav .icon { color: var(--c-sky-300); }
 .header-band .m-underline-draw::after { background: var(--c-sun-400); left: var(--space-4); right: var(--space-4); bottom: .55rem; }
 @media (max-width: 1023px) { .header-band__nav { display: none; } .header-band { padding-top: var(--space-2); } }
+/* T-219 round 6: the referral link carries the service's full name, so the row is tighter until 1280 px; the English
+   row ("Referral to Bangkok Hospital Khon Kaen") needs 1280 px, below that the menu button has the same links */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .header-band__nav a { padding: 0 var(--space-3); font-size: 1rem; }
+  .header-band .m-underline-draw::after { left: var(--space-3); right: var(--space-3); }
+  html[lang="en"] .header-band__nav { display: none; }
+  html[lang="en"] .header-band { padding-top: var(--space-2); }
+}
+html[lang="en"] .header-band__nav a { padding: 0 var(--space-3); font-size: 1rem; }
+html[lang="en"] .header-band .m-underline-draw::after { left: var(--space-3); right: var(--space-3); }
 
 .curve-wrap { position: relative; overflow: hidden; line-height: 0; }
 .curve { display: block; width: 100%; height: var(--curve-h); overflow: visible; }
@@ -256,18 +266,6 @@
 .notice--success { color: var(--color-success-text); background: var(--color-success-bg); }
 .notice--warning { color: var(--color-warning-text); background: var(--color-warning-bg); }
 .notice--danger  { color: var(--color-danger-text);  background: var(--color-danger-bg); }
-
-/* Emergency strip: stays visible at the bottom on mobile */
-.emergency-bar {
-  display: flex; align-items: center; justify-content: space-between; gap: var(--space-3);
-  padding: var(--space-3) var(--gutter);
-  background: var(--color-danger-bg); color: var(--color-danger-text);
-  border-top: 1px solid var(--c-red-600);
-  font-weight: var(--fw-semibold);
-}
-.emergency-bar p { margin: 0; }
-.emergency-bar--fixed { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; padding-bottom: calc(var(--space-3) + env(safe-area-inset-bottom)); }
-@media (min-width: 1024px) { .emergency-bar--fixed { position: static; } }
 
 /* ---------- Badge ---------- */
 .badge {

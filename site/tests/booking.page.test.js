@@ -335,7 +335,7 @@ test("referral: both routes side by side (where, travel, what happens), no price
   assert.match(hosp, /ไปพบแพทย์ที่โรงพยาบาลกรุงเทพขอนแก่น/);
   assert.match(hosp, /ที่ไหน: โรงพยาบาลกรุงเทพขอนแก่น ถนนมะลิวัลย์/);
   assert.match(hosp, /ต้องเดินทางไปขอนแก่น: ใช่/);
-  assert.match(tele, /พบแพทย์ผ่านวิดีโอ \(Telemedicine\) ที่คลินิกมุกดาหาร/);
+  assert.match(tele, /พบแพทย์ผ่านวิดีโอที่คลินิกมุกดาหาร \(Telemedicine\)/);
   assert.match(tele, /ต้องเดินทางไปขอนแก่น: ไม่ต้อง/);
   assert.doesNotMatch(hosp + tele, /บาท|฿|ราคา|ค่าใช้จ่าย|รับรอง|ทันที|Teams/, "no prices, promises or unsourced tools");
   pick(window, d.querySelector('input[value="morning"]'));
@@ -361,7 +361,7 @@ test("referral: the chosen route goes into the LINE message in words", { skip },
   assert.ok(rows.every((r) => !/ที่ไหน|ต้องเดินทาง|สิ่งที่เกิดขึ้น/.test(r)), "only the route name, no extra text");
   pick(window, d.querySelector('#mode-list input[value="clinic_telemedicine"]'));
   const rows2 = lineText(pressLine(window, d.getElementById("line-main")).href).split("\n");
-  assert.strictEqual(rows2[2], "วิธีพบแพทย์: พบแพทย์ผ่านวิดีโอ (Telemedicine) ที่คลินิกมุกดาหาร");
+  assert.strictEqual(rows2[2], "วิธีพบแพทย์: พบแพทย์ผ่านวิดีโอที่คลินิกมุกดาหาร (Telemedicine)");
   window.close();
 });
 

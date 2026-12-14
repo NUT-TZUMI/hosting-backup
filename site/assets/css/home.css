@@ -72,6 +72,8 @@ a.info-row__value { display: inline-flex; align-items: center; min-height: var(-
   font-size: var(--fs-display); line-height: var(--lh-display); font-weight: var(--fw-heavy);
   color: var(--c-white); text-wrap: initial;
 }
+/* T-219 round 6: "in Mukdahan town" stays on one line on phones down to 320 px (no lone "town") */
+html[lang="en"] .hero__title { font-size: max(1.8125rem, min(var(--fs-display), 9vw)); text-wrap: balance; }
 .hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); margin-bottom: var(--space-5); }
 .hero .hero__lead { margin-bottom: var(--space-4); color: var(--c-navy-200); }
 .hero .link-phone, .hero .link-phone:hover { color: var(--c-white); }
@@ -143,6 +145,13 @@ a.info-row__value { display: inline-flex; align-items: center; min-height: var(-
 .tile__text { display: grid; gap: .15rem; }
 .tile__label { font-family: var(--font-heading); font-weight: var(--fw-bold); font-size: 1.1875rem; line-height: 1.3; }
 .tile__hint { font-size: var(--fs-small); color: var(--color-text-muted); overflow-wrap: anywhere; }
+/* T-219 round 6: the phone number never breaks ("+66 96 293 2888" is 122 px at 16 px; a 320 px screen leaves 114 px
+   inside the tile once the padding is 12 px, so the number drops to 14 px there) */
+.tile__hint--phone { white-space: nowrap; overflow-wrap: normal; }
+@media (max-width: 359px) {
+  .tile { padding: var(--space-3); }
+  .tile__hint--phone { font-size: .875rem; }
+}
 .tile.m-hover-lift::before { border-radius: inherit; box-shadow: var(--shadow-lift); }
 @media (min-width: 768px) {
   .quick-tiles__list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-5); }
@@ -330,8 +339,9 @@ a.info-row__value { display: inline-flex; align-items: center; min-height: var(-
 @media (max-width: 639px) {
   .hero__media { order: 1; max-height: 30vh; }
 }
-/* T-210: on phones the navy band already names the clinic, so the hero does not repeat it right below */
-@media (max-width: 639px) { .hero__kicker { display: none; } }
+/* T-210, T-219 round 6: under 640 px the navy band (.header-band__name) already names the clinic, so the hero kicker
+   with the same name is hidden on the home pages */
+@media (max-width: 639px) { .page-home .hero__kicker { display: none; } }
 
 /* ---------- Patient impressions (T-217) ----------
    White section after the services sky. A sideways row of 5 review cards with CSS scroll snap: 1 card and a bit of the

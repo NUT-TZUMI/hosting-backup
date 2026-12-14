@@ -15,7 +15,7 @@
    ========================================================================== */
 
 :root {
-  --m-line: #06C755;
+  --m-line: var(--c-line-500);
   --m-ease: cubic-bezier(.2, .7, .2, 1);    /* soft stop */
   --m-back: cubic-bezier(.34, 1.56, .64, 1); /* small friendly overshoot */
 }
@@ -51,7 +51,7 @@
 .m-line-bubble {
   display: inline-block; padding: .45rem .9rem;
   border: 2px solid var(--m-line); border-radius: 1rem 1rem 1rem .3rem;
-  background: #fff; color: #0F6B36; font-weight: 600; line-height: 1.4;
+  background: var(--c-white); color: var(--c-line-700); font-weight: 600; line-height: 1.4;
   transform-origin: 0 100%;
 }
 

@@ -41,3 +41,11 @@ Read by Claude on 13 Dec 2026 in Chrome.
 Taken off on 13 Dec 2026 because no source page could be found: the named vaccine list (4-strain flu, 9-strain HPV,
 shingles), the separate lab-test service and the "blood and urine" check-up detail. The clinic can confirm them with
 a source and they can come back.
+
+## Colorectal cancer risk questionnaire (`colorectal-risk-quiz/`, TH / EN / LO)
+
+Recorded on 14 Dec 2026 (T-219 round 6).
+
+| Item on the site | Source | What the source says |
+|---|---|---|
+| The 8 questions and the scoring rules (which answers give the "blood", "FIT positive", "medium", "age 45+" and "low" results) | The clinic owner's own questionnaire page, added to this repository by the owner on 9 Dec 2026 (commit 0d1713b, "Add colorectal risk quiz backup"); `README.md` calls it the public backup copy of the clinic's quiz | No outside source (guideline or paper) for the criteria is recorded in the repository. The rules are kept exactly as the owner's page had them: `riskLevel()` in `colorectal-risk-quiz/assets/js/quiz.js`, pinned by its sha256 in `tests/test_quiz.py` (checked against the original rules for all 256 answer patterns). Any change needs the clinic doctor's sign-off. |

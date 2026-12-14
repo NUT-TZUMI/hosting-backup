@@ -35,10 +35,10 @@
       at_time: "{date} เวลา {time} น.",
       /* T-214 routes. Telemedicine at the clinic: clinic Facebook banner 19 May 2026 ("บริการ Telemedicine").
          No source names Microsoft Teams or the doctors on the video call, so neither is said. No prices, no promises. */
-      mode_clinic_telemedicine: "พบแพทย์ผ่านวิดีโอ (Telemedicine) ที่คลินิกมุกดาหาร",
+      mode_clinic_telemedicine: "พบแพทย์ผ่านวิดีโอที่คลินิกมุกดาหาร (Telemedicine)",
       mode_clinic_telemedicine_where: "คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร ถนนพิทักษ์พนมเขต",
       mode_clinic_telemedicine_travel: "ไม่ต้อง มาที่คลินิกในเมืองมุกดาหาร",
-      mode_clinic_telemedicine_what: "มาที่คลินิก แล้วพบแพทย์ผ่านวิดีโอ (Telemedicine)",
+      mode_clinic_telemedicine_what: "คุณพบแพทย์ผ่านวิดีโอที่คลินิก",
       mode_hospital_in_person: "ไปพบแพทย์ที่โรงพยาบาลกรุงเทพขอนแก่น",
       mode_hospital_in_person_where: "โรงพยาบาลกรุงเทพขอนแก่น ถนนมะลิวัลย์ จังหวัดขอนแก่น",
       mode_hospital_in_person_travel: "ใช่ คุณจัดการเดินทางเอง",
@@ -79,10 +79,10 @@
       full: "(full)",
       slot_taken: "This time was just taken. Please choose another time.",
       at_time: "{date} at {time}",
-      mode_clinic_telemedicine: "See a doctor by video (Telemedicine) at the Mukdahan clinic",
+      mode_clinic_telemedicine: "See a doctor by video at the clinic in Mukdahan (Telemedicine)",
       mode_clinic_telemedicine_where: "Bangkok Khon Kaen Clinic, Mukdahan Branch, Phithak Phanom Khet Road",
       mode_clinic_telemedicine_travel: "No. You come to the clinic in Mukdahan town.",
-      mode_clinic_telemedicine_what: "You come to the clinic and see the doctor by video (Telemedicine).",
+      mode_clinic_telemedicine_what: "You see a doctor by video at the clinic.",
       mode_hospital_in_person: "See a doctor at Bangkok Hospital Khon Kaen",
       mode_hospital_in_person_where: "Bangkok Hospital Khon Kaen, Maliwan Road, Khon Kaen",
       mode_hospital_in_person_travel: "Yes. You arrange your own travel.",
@@ -122,10 +122,10 @@
       full: "(ເຕັມ)",
       slot_taken: "ເວລານີ້ມີຄົນຈອງແລ້ວ ກະລຸນາເລືອກເວລາໃໝ່",
       at_time: "{date} ເວລາ {time} ໂມງ",
-      mode_clinic_telemedicine: "ພົບທ່ານໝໍຜ່ານວິດີໂອ (Telemedicine) ທີ່ຄລີນິກມຸກດາຫານ",
+      mode_clinic_telemedicine: "ພົບທ່ານໝໍຜ່ານວິດີໂອທີ່ຄລີນິກມຸກດາຫານ (Telemedicine)",
       mode_clinic_telemedicine_where: "Bangkok Khon Kaen Clinic, Mukdahan Branch ຖະໜົນພິທັກພະນົມເຂດ ຕົວເມືອງມຸກດາຫານ",
       mode_clinic_telemedicine_travel: "ບໍ່ຕ້ອງ ມາທີ່ຄລີນິກໃນຕົວເມືອງມຸກດາຫານ",
-      mode_clinic_telemedicine_what: "ມາທີ່ຄລີນິກ ແລ້ວພົບທ່ານໝໍຜ່ານວິດີໂອ (Telemedicine)",
+      mode_clinic_telemedicine_what: "ທ່ານພົບທ່ານໝໍຜ່ານວິດີໂອທີ່ຄລີນິກ",
       mode_hospital_in_person: "ໄປພົບທ່ານໝໍທີ່ໂຮງໝໍກຸງເທບຂອນແກ່ນ",
       mode_hospital_in_person_where: "ໂຮງໝໍກຸງເທບຂອນແກ່ນ ຖະໜົນມະລິວັນ ແຂວງຂອນແກ່ນ",
       mode_hospital_in_person_travel: "ແມ່ນ ທ່ານຈັດການເດີນທາງເອງ",
@@ -138,7 +138,7 @@
       service_not_online: "“{service}” ຍັງນັດຜ່ານເວັບໄຊບໍ່ໄດ້ ຕິດຕໍ່ທາງ"
     }
   };
-  var DATE_LOCALE = { th: "th-TH", en: "en-GB", lo: "lo-LA" };
+  var DATE_LOCALE = { th: "th-TH", en: "en-US", lo: "lo-LA" };
 
   function pick(lang) {
     var code = String(lang || "th").toLowerCase().split("-")[0];

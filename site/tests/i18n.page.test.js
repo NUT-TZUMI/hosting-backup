@@ -45,7 +45,7 @@ test("English booking (default): LINE message and note are in English, no Thai, 
   assert.strictEqual(out.prevented, false);
   const text = decodeURIComponent(out.href.split("?")[1]);
   assert.ok(!THAI.test(text), text);
-  assert.match(text, /^Appointment request \(from the website\)\nService: Telemedicine \(see a doctor by video\)\nPreferred day: .+\nTime of day: Morning, 08:00–12:00\nName: Test Person\nPhone: \+856 20 5555 0000\nLanguage: English$/);
+  assert.match(text, /^Appointment request \(from the website\)\nService: Telemedicine \(see a doctor by video at the clinic\)\nPreferred day: .+\nTime of day: Morning, 08:00–12:00\nName: Test Person\nPhone: \+856 20 5555 0000\nLanguage: English$/);
   assert.match(d.getElementById("line-note").textContent, /Press Send in LINE or WhatsApp/);
   assert.doesNotMatch(d.body.textContent, /MOCK-|Test mode|sample data/);
   window.close();
@@ -143,7 +143,7 @@ test("English booking: referral routes compared in English and the route goes in
   const text = mode.textContent.replace(/\s+/g, " ");
   assert.ok(!THAI.test(text), text);
   assert.match(text, /See a doctor at Bangkok Hospital Khon Kaen Where: Bangkok Hospital Khon Kaen, Maliwan Road, Khon Kaen Travel to Khon Kaen: Yes\./);
-  assert.match(text, /See a doctor by video \(Telemedicine\) at the Mukdahan clinic Where: Bangkok Khon Kaen Clinic, Mukdahan Branch/);
+  assert.match(text, /See a doctor by video at the clinic in Mukdahan \(Telemedicine\) Where: Bangkok Khon Kaen Clinic, Mukdahan Branch/);
   assert.doesNotMatch(text, /\b(ageing|centre|organisation|free|guarantee)\b|Teams/i);
   const form = d.getElementById("booking-form");
   pick(window, d.querySelector('input[value="morning"]'));
@@ -154,7 +154,7 @@ test("English booking: referral routes compared in English and the route goes in
   assert.ok(!THAI.test(mode.querySelector(".field__error").textContent));
   pick(window, d.querySelector('#mode-list input[value="clinic_telemedicine"]'));
   const msg = decodeURIComponent(pressLine(window, d.getElementById("line-main")).href.split("?")[1]);
-  assert.match(msg, /\nHow to see the doctor: See a doctor by video \(Telemedicine\) at the Mukdahan clinic\n/);
+  assert.match(msg, /\nHow to see the doctor: See a doctor by video at the clinic in Mukdahan \(Telemedicine\)\n/);
   assert.ok(!THAI.test(msg), msg);
   window.close();
 });
@@ -199,4 +199,9 @@ test("Booking: the ?service= note goes away once the person picks another servic
   other.click();                                     // a real click (trusted), not the page's own preselect
   assert.equal(note.hidden, true, "the note must not keep naming the old service");
   window.close();
+});
+
+test("T-219 round 6: English dates use US English (weekday, month day, year)", () => {
+  const T = require("../assets/js/i18n.js");
+  assert.strictEqual(T.make("en").date("2026-12-14"), "Monday, December 14, 2026");
 });

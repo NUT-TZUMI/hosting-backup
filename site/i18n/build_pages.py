@@ -48,12 +48,12 @@ STRINGS = {
     ">เบอร์โทรศัพท์</label>": (">Phone number</label>", ">ເບີໂທລະສັບ</label>"),
     "ส่งถี่เกินไป กรุณาลองใหม่ในอีก 1 นาที": ("Too many attempts. Please try again in 1 minute.", "ສົ່ງເລື້ອຍເກີນໄປ ກະລຸນາລອງໃໝ່ໃນອີກ 1 ນາທີ"),
     "กลับหน้าแรก": ("Back to the home page", "ກັບໜ້າຫຼັກ"),
-    f'<strong>เบราว์เซอร์ปิด JavaScript อยู่</strong> โทร {TEL_TH} <a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">ทัก LINE @bknmuk</a> หรือ {WA_A}แชท WhatsApp</a> เพื่อนัดหมายแทนได้เลย': (
-        f'<strong>JavaScript is turned off in your browser.</strong> Call {TEL}, <a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">message us on LINE @bknmuk</a> or {WA_A}chat on WhatsApp</a> to book instead.',
-        f'<strong>ບຣາວເຊີປິດ JavaScript ຢູ່</strong> ໂທ {TEL} <a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">ທັກ LINE @bknmuk</a> ຫຼື {WA_A}ແຊັດ WhatsApp</a> ເພື່ອນັດໝາຍແທນໄດ້'),
-    f'<strong>เบราว์เซอร์ปิด JavaScript อยู่</strong> โทร {TEL_TH} <a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">ทัก LINE @bknmuk</a> หรือ {WA_A}แชท WhatsApp</a> แทนได้เลย': (
-        f'<strong>JavaScript is turned off in your browser.</strong> Call {TEL}, <a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">message us on LINE @bknmuk</a> or {WA_A}chat on WhatsApp</a> instead.',
-        f'<strong>ບຣາວເຊີປິດ JavaScript ຢູ່</strong> ໂທ {TEL} <a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">ທັກ LINE @bknmuk</a> ຫຼື {WA_A}ແຊັດ WhatsApp</a> ແທນໄດ້'),
+    f'<strong>เบราว์เซอร์ปิด JavaScript อยู่</strong> โทร {TEL_TH} <a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">แชท LINE @bknmuk</a> หรือ {WA_A}WhatsApp</a> เพื่อนัดหมายแทนได้เลย': (
+        f'<strong>JavaScript is turned off in your browser.</strong> Call {TEL}, <a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">chat on LINE @bknmuk</a> or {WA_A}WhatsApp</a> to book instead.',
+        f'<strong>ບຣາວເຊີປິດ JavaScript ຢູ່</strong> ໂທ {TEL} <a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">ແຊັດ LINE @bknmuk</a> ຫຼື {WA_A}WhatsApp</a> ເພື່ອນັດໝາຍແທນໄດ້'),
+    f'<strong>เบราว์เซอร์ปิด JavaScript อยู่</strong> โทร {TEL_TH} <a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">แชท LINE @bknmuk</a> หรือ {WA_A}WhatsApp</a> แทนได้เลย': (
+        f'<strong>JavaScript is turned off in your browser.</strong> Call {TEL}, <a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">chat on LINE @bknmuk</a> or {WA_A}WhatsApp</a> instead.',
+        f'<strong>ບຣາວເຊີປິດ JavaScript ຢູ່</strong> ໂທ {TEL} <a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">ແຊັດ LINE @bknmuk</a> ຫຼື {WA_A}WhatsApp</a> ແທນໄດ້'),
     '<span class="visually-hidden"> (เปิดหน้าต่างใหม่)</span>': (
         '<span class="visually-hidden"> (opens in a new window)</span>', '<span class="visually-hidden"> (ເປີດໜ້າຕ່າງໃໝ່)</span>'),
     "ส่งคำขอนัดทาง LINE @bknmuk": ("Send the request on LINE @bknmuk", "ສົ່ງຄຳຂໍນັດທາງ LINE @bknmuk"),
@@ -81,7 +81,7 @@ STRINGS = {
     'choice__title">วัคซีนภูมิคุ้มกันโรค<': ('choice__title">Vaccination<', 'choice__title">ວັກຊີນປ້ອງກັນພະຍາດ<'),
     'choice__title">บริการให้คำปรึกษา<': ('choice__title">Health consultation<', 'choice__title">ບໍລິການໃຫ້ຄຳປຶກສາ<'),
     'choice__title">เวชศาสตร์ชะลอวัย<': ('choice__title">Anti-aging medicine<', 'choice__title">ເວດສາດຊະລໍຄວາມແກ່<'),
-    'choice__title">บริการ Telemedicine (พบแพทย์ผ่านวิดีโอ)<': ('choice__title">Telemedicine (see a doctor by video)<', 'choice__title">ບໍລິການ Telemedicine (ພົບທ່ານໝໍຜ່ານວິດີໂອ)<'),
+    'choice__title">บริการ Telemedicine (พบแพทย์ผ่านวิดีโอที่คลินิก)<': ('choice__title">Telemedicine (see a doctor by video at the clinic)<', 'choice__title">ບໍລິການ Telemedicine (ພົບທ່ານໝໍຜ່ານວິດີໂອທີ່ຄລີນິກ)<'),
     'choice__title">แฟกซ์เคลมประกัน<': ('choice__title">Direct billing to insurers (fax claim)<', 'choice__title">ແຟັກເຄລມປະກັນໄພ<'),
     'choice__title">ส่งต่อโรงพยาบาลกรุงเทพขอนแก่น<': ('choice__title">Referral to Bangkok Hospital Khon Kaen<', 'choice__title">ສົ່ງຕໍ່ໂຮງໝໍກຸງເທບຂອນແກ່ນ<'),
     'choice__title">เรื่องอื่น หรือยังไม่แน่ใจ<': ('choice__title">Something else, or not sure<', 'choice__title">ເລື່ອງອື່ນ ຫຼື ຍັງບໍ່ແນ່ໃຈ<'),
@@ -108,7 +108,7 @@ STRINGS = {
     "เลือกวิธีพบแพทย์</legend>": ("Choose how to see the doctor</legend>", "ເລືອກວິທີພົບທ່ານໝໍ</legend>"),
     "เลือกวันและเวลา</legend>": ("Choose a day and time</legend>", "ເລືອກມື້ ແລະ ເວລາ</legend>"),
     ">วันที่</label>": (">Date</label>", ">ວັນທີ</label>"),
-    " ช่วงเวลาที่สะดวก (คลินิกเปิด 08.00–20.00 น.)</legend>": (" Preferred time of day (the clinic is open 08:00–20:00)</legend>", " ຊ່ວງເວລາທີ່ສະດວກ (ຄລີນິກເປີດ 08:00–20:00 ໂມງ)</legend>"),
+    " ช่วงเวลาที่สะดวก (เปิดทุกวัน 08.00–20.00 น.)</legend>": (" Preferred time of day (open every day, 08:00–20:00)</legend>", " ຊ່ວງເວລາທີ່ສະດວກ (ເປີດທຸກມື້ 08:00–20:00 ໂມງ)</legend>"),
     'choice__title">เช้า 08.00–12.00 น.<': ('choice__title">Morning, 08:00–12:00<', 'choice__title">ຕອນເຊົ້າ 08:00–12:00 ໂມງ<'),
     'choice__title">บ่าย 12.00–16.00 น.<': ('choice__title">Afternoon, 12:00–16:00<', 'choice__title">ຕອນບ່າຍ 12:00–16:00 ໂມງ<'),
     'choice__title">เย็น 16.00–20.00 น.<': ('choice__title">Evening, 16:00–20:00<', 'choice__title">ຕອນແລງ 16:00–20:00 ໂມງ<'),
@@ -271,7 +271,9 @@ def deeper(block: str) -> str:
         attr, url = m.group(1), m.group(2)
         if re.match(r"(https?:|tel:|mailto:|#|/)", url):
             return m.group(0)
-        return f'{attr}="{"../" if url == "./" else "../" + url}"'
+        if url.startswith("./"):   # "./" -> "../", "./#services" -> "../#services" (not ".././#services")
+            url = url[2:]
+        return f'{attr}="../{url}"'
     return re.sub(r'(href|src)="([^"]*)"', fix, block)
 
 

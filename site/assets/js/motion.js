@@ -1,4 +1,4 @@
-/* motion.js, see catalogue.md. No library. Without it all content stays visible. */
+/* motion.js, effects listed in site/DESIGN.md section 6. No library. Without it all content stays visible. */
 (function (w, d) {
   var R = d.documentElement, A = Array.prototype, F = w.requestAnimationFrame.bind(w),
     mq = w.matchMedia && w.matchMedia("(prefers-reduced-motion: reduce)"),

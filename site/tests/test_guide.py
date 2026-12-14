@@ -235,7 +235,8 @@ class ReviewFixes(unittest.TestCase):
         for code, path in HOMES.items():
             grid = block(path.read_text(encoding="utf-8"), '<ul class="service-grid">', "</ul>")
             descs = re.findall(r'<p class="service-card__desc">(.*?)</p>', grid, re.S)[:-1]  # the last card calls 1669
-            self.assertEqual(len(descs), 8, code)
+            # T-219 round 6: general, check-up, vaccine and consultation have no line (it only repeated the name)
+            self.assertEqual(len(descs), 4, code)
             for d in descs:
                 for words in ("LINE", "โทรนัด", "สอบถาม", "Call to book", "Ask on", "Contact us", "ໂທນັດ", "ສອບຖາມ"):
                     self.assertNotIn(words, d, (code, d))

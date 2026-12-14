@@ -65,8 +65,8 @@ main.wrap { margin-top: calc(var(--curve-h) * -1); position: relative; padding-b
 .facts li { display: flex; align-items: center; gap: 8px; }
 .facts .icon { color: var(--color-icon); }
 .notice { margin: 22px 0 0; padding: 16px 18px; border-radius: var(--radius); border: 1px solid; line-height: 1.6; }
-.notice--warn { background: var(--color-danger-bg); color: var(--color-danger-text); border-color: #F1C6CA; }
-.notice--ok { background: var(--color-success-bg); color: var(--color-success-text); border-color: #CBE8D6; display: flex; gap: 10px; align-items: flex-start; }
+.notice--warn { background: var(--color-danger-bg); color: var(--color-danger-text); border-color: var(--color-danger-line); }
+.notice--ok { background: var(--color-success-bg); color: var(--color-success-text); border-color: var(--color-success-line); display: flex; gap: 10px; align-items: flex-start; }
 .notice--ok .icon { margin-top: 4px; }
 .notice strong { font-weight: var(--fw-bold); }
 
@@ -111,9 +111,9 @@ html[lang="lo"] .choice { font-family: var(--font-lao); }
 .level { margin: 0 0 6px; font-weight: var(--fw-bold); color: var(--color-text-muted); }
 .result-box { border-radius: var(--radius); padding: 18px; margin: 18px 0; border: 1px solid; }
 .result-box strong { display: block; margin-bottom: 6px; }
-.result-box.high { background: var(--color-danger-bg); color: var(--color-danger-text); border-color: #F1C6CA; }
-.result-box.medium { background: var(--color-warning-bg); color: var(--color-warning-text); border-color: #F2D9A4; }
-.result-box.low { background: var(--color-success-bg); color: var(--color-success-text); border-color: #CBE8D6; }
+.result-box.high { background: var(--color-danger-bg); color: var(--color-danger-text); border-color: var(--color-danger-line); }
+.result-box.medium { background: var(--color-warning-bg); color: var(--color-warning-text); border-color: var(--color-warning-line); }
+.result-box.low { background: var(--color-success-bg); color: var(--color-success-text); border-color: var(--color-success-line); }
 .yes-title { font-weight: var(--fw-bold); margin: 0; }
 .selected { margin: 8px 0 0; padding: 0; list-style: none; }
 .selected li { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--color-line); }

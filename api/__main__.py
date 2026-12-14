@@ -5,8 +5,10 @@
   python -m api serve --site site            HTTP preview with LINE/phone hand-off
   python -m api serve --site site --certfile CERT --keyfile KEY   private HTTPS with working forms
   python -m api open-slots SERVICE DATE FROM TO [--capacity N]   open real slots (staff)
-  python -m api list                         new bookings and leads (staff, shows personal data)
+  python -m api list [--all]                 pending bookings and open leads (staff, shows personal data);
+                                             --all also shows confirmed / cancelled bookings and closed leads
   python -m api set-status REFERENCE confirmed|cancelled          (staff)
+  python -m api set-lead-status LEAD_ID contacted|closed          (staff)
   python -m api purge --days N               delete bookings and leads older than N days (Q-06)
 
 The database path comes from BKN_DB_PATH (default data/private/bkn.sqlite, never committed).
@@ -139,10 +141,14 @@ def main(argv=None):
     slots.add_argument("start", type=time.fromisoformat, help="HH:MM")
     slots.add_argument("end", type=time.fromisoformat, help="HH:MM")
     slots.add_argument("--capacity", type=int, default=1)
-    sub.add_parser("list")
+    listing = sub.add_parser("list")
+    listing.add_argument("--all", action="store_true", help="also show confirmed / cancelled bookings and closed leads")
     status = sub.add_parser("set-status")
     status.add_argument("reference")
     status.add_argument("status", choices=["confirmed", "cancelled"])
+    lead_status = sub.add_parser("set-lead-status")
+    lead_status.add_argument("lead_id", help="L-XXXXXXXX, as `list` shows it")
+    lead_status.add_argument("status", choices=["contacted", "closed"])
     purge = sub.add_parser("purge")
     purge.add_argument("--days", type=int, required=True)
     args = parser.parse_args(argv)
@@ -170,16 +176,22 @@ def main(argv=None):
         n = db.open_slots(conn, args.service_id, args.day, args.start, args.end, args.capacity)
         print(f"opened {n} slots")
     elif args.cmd == "list":
+        # Default: the work still open (pending bookings; new and contacted leads). --all: everything.
+        bookings = "" if args.all else "WHERE status = 'pending' "
+        leads = "" if args.all else "WHERE status != 'closed' "
         for r in conn.execute("SELECT reference, status, service_id, slot_start, visit_mode, name, phone, "
-                              "preferred_language, note FROM bookings WHERE status = 'pending' ORDER BY slot_start"):
+                              f"preferred_language, note FROM bookings {bookings}ORDER BY slot_start"):
             print("BOOKING", *[shown(v) for v in r], sep=" | ")
-        for r in conn.execute("SELECT id, topic, name, phone, line_id, message, created_at FROM leads "
-                              "WHERE status = 'new' ORDER BY created_at"):
+        for r in conn.execute("SELECT id, status, topic, name, phone, line_id, message, created_at FROM leads "
+                              f"{leads}ORDER BY created_at"):
             print("LEAD", *[shown(v) for v in r], sep=" | ")
     elif args.cmd == "set-status":
         n = conn.execute("UPDATE bookings SET status = ?, updated_at = ? WHERE reference = ?",
                          (args.status, db.iso(db.now()), args.reference)).rowcount
         print("updated" if n else "no booking with that reference")
+    elif args.cmd == "set-lead-status":
+        n = conn.execute("UPDATE leads SET status = ? WHERE id = ?", (args.status, args.lead_id)).rowcount
+        print("updated" if n else "no lead with that id")
     elif args.cmd == "purge":
         b, l = db.purge_older_than(conn, args.days)
         print(f"deleted {b} bookings and {l} leads")

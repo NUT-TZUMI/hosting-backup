@@ -88,12 +88,12 @@ class EnglishCopy(unittest.TestCase):
         en = read(HOMES["en"])
         for text in ("A Bangkok Hospital Khon Kaen network clinic with doctors on site and Lao-speaking staff. "
                      "Book ahead on LINE, WhatsApp or by phone.",
-                     ">General medical care<", "Vaccinations to build immunity.", "Health check-ups at the clinic.",
+                     ">General medical care<", ">Health consultation<",
                      "Healthy aging and preventive care.", ">Direct billing to insurers (fax claim)<",
-                     "Use your health insurance with participating insurers, subject to your policy terms. "
-                     "Our staff check your coverage before your visit.",
+                     "Fax claims at the clinic, with no upfront payment (subject to your policy terms).",
                      "average of 12 Google Maps reviews (as of <time datetime=\"2026-12-13\">December 13, 2026</time>)",
-                     "<strong>Booking ahead can shorten your wait.</strong>", "by credit card, or by scanning a QR code.",
+                     '<p><a href="booking/">Book an appointment</a> or <a href="contact/">ask the clinic to contact you</a>.</p>',
+                     "by credit card, or by scanning a QR code.",
                      "<p>Good, quick service and friendly staff.</p>"):
             self.assertIn(text, en, msg=text)
         self.assertNotIn("by doctors", en)
@@ -102,7 +102,10 @@ class EnglishCopy(unittest.TestCase):
     def test_one_name_for_direct_billing(self):
         for page in ("index.html", "booking/index.html", "contact/index.html", "savannakhet/index.html"):
             html = read(SITE / "en" / page)
-            self.assertNotRegex(html, r"(?i)insurance fax claim|fax claims|fax claim \(direct billing\)", msg=page)
+            self.assertNotRegex(html, r"(?i)insurance fax claim|fax claim \(direct billing\)", msg=page)
+            # "Fax claims" only in the source's own sentence (docs/sources/facts.md)
+            self.assertEqual(len(re.findall(r"(?i)fax claims", html)),
+                             html.count("Fax claims at the clinic, with no upfront payment (subject to your policy terms)."), msg=page)
             self.assertIn("Direct billing to insurers (fax claim)", html, msg=page)
 
     def test_failure_and_offline_lines(self):
@@ -124,7 +127,9 @@ class EnglishCopy(unittest.TestCase):
         html = read(SITE / "en/savannakhet/index.html")
         self.assertIn("This follows the Thailand–Laos agreement on cross-border traffic, which covers Mukdahan and "
                       "Savannakhet as border areas.", html)
-        self.assertIn("Tell us your insurer and the service you need, and our staff will check what your policy covers.", html)
+        self.assertIn("Fax claims at the clinic, with no upfront payment (subject to your policy terms).", html)
+        self.assertIn("Tell our staff your insurer when you book.", html)   # an instruction, not a promise
+        self.assertNotIn("check what your policy covers", html)
         self.assertNotIn("As per your policy terms.", html)
 
     def test_savannakhet_says_each_fact_once(self):
@@ -156,7 +161,7 @@ class EnglishCopy(unittest.TestCase):
         for value in values:
             self.assertTrue(value.endswith("."), msg=value)
         self.assertIn("Lao ordinary passport holders don't need a visa (Thailand–Laos visa exemption agreement).", guide)
-        self.assertIn('our staff will check what your policy covers.</span><span class="guide-row__more">Subject to your policy terms.</span>', guide)
+        self.assertIn('(subject to your policy terms).</span><span class="guide-row__more">Tell our staff your insurer when you book.</span>', guide)
         contact = read(SITE / "en/contact/index.html")
         self.assertIn("<h1>Ask the clinic to contact you</h1>", contact)
         self.assertIn("<span>Ask the clinic to contact you</span>", contact)   # menu label = heading
@@ -164,7 +169,9 @@ class EnglishCopy(unittest.TestCase):
             html = read(SITE / f"{lang}contact/index.html")
             self.assertIn(f"<h1>{h1}</h1>", html, msg=lang)
             self.assertIn(f"<span>{h1}</span>", html, msg=lang)
-        self.assertIn("<strong>นัดก่อนมาช่วยให้รอน้อยลง</strong>", read(HOMES["th"]))
+        for lang, path in HOMES.items():   # T-219 round 6: no claim that booking shortens the wait
+            self.assertNotRegex(read(path), r"นัดก่อนมาช่วยให้รอน้อยลง|shorten your wait|ລໍຖ້າໜ້ອຍລົງ|นัดหมายออนไลน์|Book online|ນັດໝາຍອອນລາຍ", msg=lang)
+        self.assertIn('<p><a href="booking/">นัดหมาย</a> หรือ <a href="contact/">ฝากให้คลินิกติดต่อกลับ</a></p>', read(HOMES["th"]))
         self.assertIn(">แฟกซ์เคลมประกัน</option>", read(SITE / "contact/index.html"))
 
     def test_i18n_plural_and_full(self):

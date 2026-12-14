@@ -11,7 +11,6 @@ for a referral (clinic Facebook post, 5 May 2026).
 
 | File | Source page | Image / post | What it shows | People |
 |---|---|---|---|---|
-| `clinic-front.webp` | https://www.facebook.com/profile.php?id=61561921286725&sk=photos | https://www.facebook.com/photo/?fbid=122180749118397376 | Front of Bangkok Khon Kaen Clinic, Mukdahan Branch: signboard, phone number and entrance (cropped 13 Dec 2026 to leave out the billboard above) | ไม่มีบุคคล |
 | `clinic-reception.webp` | https://www.facebook.com/profile.php?id=61561921286725&sk=photos | https://www.facebook.com/photo/?fbid=122179701134397376 | Reception counter inside the clinic | ไม่มีบุคคล |
 | `clinic-entrance-door.webp` | https://www.facebook.com/profile.php?id=61561921286725&sk=photos | https://www.facebook.com/photo/?fbid=122100314396397376 | Clinic entrance door with logo | ไม่มีบุคคล |
 | `team-clinic-front.webp` | https://www.facebook.com/profile.php?id=61561921286725&sk=photos | https://www.facebook.com/photo/?fbid=122095634186397376 | Clinic team (staff and managers) in a group photo in front of the clinic; home hero from T-212 | เจ้าหน้าที่และผู้บริหารของคลินิก (ใบหน้าชัด) ไม่ใช่ผู้ป่วย ไม่มีบุคคลทั่วไป |
@@ -27,7 +26,7 @@ for a referral (clinic Facebook post, 5 May 2026).
 Notes:
 - Facebook file URLs (fbcdn) are signed and expire, so the photo's post page is listed instead.
 - `team-first-aid-event.webp`: clinic staff only, at a sports event (clinic Facebook post, 9 May 2026).
-- `team-clinic-front.webp` (added 13 Dec 2026, T-212): copied unchanged from the owner's picked set `clinic-web-redesign/img/` (sources.json), 1000 x 667, 60 KB. Everyone in it wears clinic or hospital staff uniform or badge; no patient and no member of the public. The building in this older photo may look different from the clinic front today (`clinic-front.webp`, May 2026), so the page names it only as the clinic team, not as the current storefront.
-- `clinic-front.webp`: no page uses it after T-212 (the home hero shows the team now); the file stays here for other helpers (for example a wayfinding photo). The bottom of the green billboard above the sign is still visible in its top-left corner.
+- `team-clinic-front.webp` (added 13 Dec 2026, T-212): copied unchanged from the owner's picked set `clinic-web-redesign/img/` (sources.json), 1000 x 667, 60 KB. Everyone in it wears clinic or hospital staff uniform or badge; no patient and no member of the public. The building in this older photo may look different from the clinic front today (a May 2026 photo of the front was in the repository until T-219 round 6), so the page names it only as the clinic team, not as the current storefront.
+- `clinic-front.webp` (front of the clinic, from https://www.facebook.com/photo/?fbid=122180749118397376) was removed on 14 Dec 2026 (T-219 round 6): no page used it after T-212. It is still in the git history if a wayfinding photo is needed.
 - Logos are shown as transparent images, never in a white box; on the navy footer they are turned white with a CSS filter.
 - Icons are not here: `assets/icons/sprite.svg` is Font Awesome Free 6.7.2 (CC BY 4.0), see `assets/icons/LICENSE-icons.txt`.

@@ -10,7 +10,7 @@
 > ค่าสี ตัวอักษร ระยะ ความโค้ง อยู่ใน `assets/css/tokens.css` เท่านั้น
 
 Strictly follow this file for every page and component. It started from the design helper's spec
-(`clinic-web-redesign/design/DESIGN.md`) and records what was built. Owner: Claude (frontend). T-201, T-209.
+(kept outside this repository) and records what was built. Owner: Claude (frontend). T-201, T-209.
 
 Files:
 
@@ -46,9 +46,9 @@ Load order on the home and 404 pages:
 ```
 
 Inner pages need tokens, base, components; add motion.css + motion.js for the header and footer animations and reveal.js
-for the sticky row, menu and floating LINE button. Shared header and footer snippets for inner pages:
-`clinic-web-redesign/partials/header.{th,en,lo}.html` and `footer.{th,en,lo}.html` (paths one folder below each language's
-home page). Lao pages also preload `NotoSansLao.woff2`.
+for the sticky row, menu and floating LINE button. Header and footer of the inner pages: the Thai pages carry their own
+copy; `site/i18n/build_pages.py` copies each language's home-page header and footer into the EN / LO booking, contact and
+privacy pages, one folder deeper (`./#services` becomes `../#services`). Lao pages also preload `NotoSansLao.woff2`.
 
 Until launch every page keeps `<meta name="robots" content="noindex, nofollow">`.
 
@@ -67,7 +67,7 @@ Until launch every page keeps `<meta name="robots" content="noindex, nofollow">`
   the hero photo mask, the top of the referral band and the top of the footer. Same path, same depth token `--curve-h`.
   That repetition is what makes the site read as one family with the hospital site instead of a template.
 - Playful layer: small "ดุ๊กดิ๊ก" motions on icons, buttons and the floating LINE button (catalogue by the motion helper,
-  slots named in `page-plan.md`). Playful in motion, serious in words.
+  slots listed in section 6). Playful in motion, serious in words.
 
 ### Reference board
 
@@ -240,7 +240,9 @@ Rules:
 ### 5.3 Quick-action tiles (`.quick-tiles`)
 - 4 tiles that overlap the curve by half their height (negative margin = `--curve-h`), white, `--radius`, `--shadow-2`,
   icon in a 56 px sky-100 circle tile + label 20 px bold navy. Mirrors the hospital's ค้นหาแพทย์ / ทำนัด / ติดต่อ row.
-- Tiles: นัดหมายทาง LINE, โทรคลินิก, เส้นทางมาคลินิก, ผู้ป่วยจาก สปป.ลาว. 2 x 2 on mobile, 4 in a row from 768 px.
+- Tiles: นัดหมาย (booking page; T-219 round 6, was "นัดหมายทาง LINE", a second LINE button right under the hero's), โทรคลินิก,
+  เส้นทางมาคลินิก, ผู้ป่วยจาก สปป.ลาว. 2 x 2 on mobile, 4 in a row from 768 px. The phone number in the call tile never
+  breaks (`.tile__hint--phone`, nowrap; 14 px and 12 px tile padding under 360 px so "+66 96 293 2888" fits at 320 px).
 
 ### 5.4 Service cards with icon (`.service-card`)
 - White card, 1 px `--color-line`, `--radius`, padding 24 px; icon tile 56 px (`--color-icon-tile` circle, navy solid icon
@@ -249,8 +251,13 @@ Rules:
   `en/booking/`, `lo/booking/`): general, checkup, vaccine, consult, telemedicine, anti-ageing, insurance-claim, referral (the
   same IDs as the booking page's choices). T-219 round 5: the cards are exactly the rows of the clinic table in
   `docs/sources/facts.md` (9, the emergency card included; `site/tests/test_facts.py`); the separate lab-test card and booking
-  choice are gone, and the referral center has its own card ("ศูนย์รับส่งผู้ป่วย (Referral Center)" / "Referral center" /
-  "ສູນຮັບສົ່ງຕໍ່ຄົນເຈັບ (Referral Center)"). The emergency card's link name ends with a hidden " (โทร 1669)" / " (call 1669)" /
+  choice are gone, and the referral service has its own card. T-219 round 6: one name per language for it on the card, the
+  booking choice, the menus and the band heading: "ส่งต่อโรงพยาบาลกรุงเทพขอนแก่น" / "Referral to Bangkok Hospital Khon Kaen" /
+  "ສົ່ງຕໍ່ໂຮງໝໍກຸງເທບຂອນແກ່ນ" (the card's line still names the sourced Referral Center work). A card has a line under its
+  name only when it adds sourced words: telemedicine "พบแพทย์ผ่านวิดีโอที่คลินิก" / "See a doctor by video at the clinic." /
+  "ພົບທ່ານໝໍຜ່ານວິດີໂອທີ່ຄລີນິກ.", anti-ageing (preventive care), fax claim in the source's words ("แฟกซ์เคลมได้ที่คลินิก
+  ไม่ต้องสำรองจ่ายล่วงหน้า (ขึ้นอยู่กับเงื่อนไขของกรมธรรม์)" / "Fax claims at the clinic, with no upfront payment (subject
+  to your policy terms)."), referral, emergency; general, check-up, vaccine and consultation have none. The emergency card's link name ends with a hidden " (โทร 1669)" / " (call 1669)" /
   " (ໂທ 1669)", as the other cards end with "(นัดบริการนี้)". Visible arrow "นัดบริการนี้" / "Book this service" / "ນັດບໍລິການນີ້", and the link name ends
   with the same words for screen readers. The emergency card still calls 1669. LINE stays one tap away in the services lead,
   hero, Lao band, LINE band, footer and the phone action bar. Hover: lift `--lift`,
@@ -268,8 +275,10 @@ Rules:
 - Desktop 7 + 5; mobile stacked, photo last.
 
 ### 5.6 LINE CTA band (`.line-band`)
-- Sky-050 section. Left: h2 "ทัก LINE @bknmuk", 3 short rows with check icons for what you can do in LINE (ask, book a time,
-  ask prices), the green LINE button (LINE logo + "เพิ่มเพื่อน @bknmuk"). As built the QR card is on the left and the text on the right, so the band does not repeat the referral band's text-left split. QR card (768 px and up): QR code for `https://line.me/R/ti/p/@bknmuk` (as built: the repo's own `line-oa-qr.png`, self-hosted), 200 px, white card, caption "สแกนด้วยมือถือ".
+- Sky-050 section. Left: h2 "แชท LINE @bknmuk" / "Chat on LINE @bknmuk" / "ແຊັດ LINE @bknmuk" (T-219 round 6, was "ทัก"),
+  3 short rows with check icons for what you can do in LINE (ask, book a time, ask prices), the green LINE button (LINE logo +
+  "เพิ่มเพื่อน LINE @bknmuk" / "Add @bknmuk on LINE" / "ເພີ່ມໝູ່ LINE @bknmuk", the one add-friend wording on every page and
+  the quiz). As built the QR card is on the left and the text on the right, so the band does not repeat the referral band's text-left split. QR card (768 px and up): QR code for `https://line.me/R/ti/p/@bknmuk` (as built: the repo's own `line-oa-qr.png`, self-hosted), 200 px, white card, caption "สแกนด้วยมือถือ".
 - T-219: no "@bknmuk" chat bubble with typing dots above the heading (it looked like a live chat that is not there), no
   yellow sticker on the QR card and no tilt on hover; the card is still and plain.
 - Only @bknmuk. Never the old personal link.
@@ -280,7 +289,9 @@ Rules:
   WhatsApp (096-293-2888 on the Thai page, +66 96 293 2888 on EN / LO).
   Button "เปิดใน Google Maps" (opens https://maps.app.goo.gl/CEeWfKvtxEbkavT38). No embedded Google Map iframe (no
   third-party load at runtime).
-- As built: the what-to-bring list is left out (no source). A booking notice (นัดก่อนมาช่วยให้รอน้อยลง / "Booking ahead can shorten your wait.") sits under the card.
+- As built: the what-to-bring list is left out (no source). A booking notice sits under the card: "นัดหมาย หรือ
+  ฝากให้คลินิกติดต่อกลับ" / "Book an appointment or ask the clinic to contact you." (T-219 round 6: no claim that booking
+  shortens the wait, no source for it).
 
 ### 5.8 Footer with BKN + BDMS logos (`.site-footer`)
 - Navy-950, curve on top. Column 1: logo pair in white versions, clinic name, "ในเครือโรงพยาบาลกรุงเทพขอนแก่น", address. Column 2: ติดต่อ (phone, 1719, LINE,
@@ -436,7 +447,7 @@ motion.js sets, so the page reads fully without JS. Idle loops are capped at 3 r
 | 26 | `m-map-pin-drop` | Address pin in the visit card | Scroll, once |
 | 27 | `m-clock-tick` | Opening-hours clock in the visit card | Scroll, once + hover |
 | 28 | ~~`m-blink-dot`~~ | Removed in T-219 round 4: a blinking dot beside the hours read as "open now" at any hour. A still sun-coloured clock icon (`#i-clock`) sits beside "เปิดทุกวัน 08.00–20.00 น." instead | - |
-| 29 | `m-calendar-flip` | "นัดหมายทาง LINE" tile icon | Scroll, once + hover |
+| 29 | `m-calendar-flip` | "นัดหมาย" tile icon | Scroll, once + hover |
 | 30 | `m-focus-glow` | Quick tiles (keyboard focus) | Focus |
 | 31 | ~~`m-count-up`~~ | Removed in T-219 round 4: counting "20 minutes" up from 0 showed wrong travel times mid-count (home visit card and the Savannakhet guides). The number is plain text | - |
 | 32 | `m-badge-pulse` | Hotline 1719 card in the referral band | Loop, 3 runs |
@@ -626,7 +637,7 @@ team 57 KB, hospital 101 KB, door 24 KB, QR 1 KB, BDMS logo 28 KB. Whole home pa
   TH 344 KB, EN 337 KB, LO 376 KB raw, about 180 KB over the wire (gzip on text). The hero photo is 60 KB (was 106 KB).
   Whole home page (every asset it can load) TH 590 KB, EN 583 KB, LO 622 KB raw. `tests/test_home.py` keeps the first screen
   under 450 KB.
-- `clinic-front.webp` is no longer used by any page (kept in `assets/img/`).
+- `clinic-front.webp` was removed in T-219 round 6 (no page used it; see `assets/img/SOURCES.md`).
 
 Still to do by someone with a normal browser: screenshots at 360 / 390 / 768 / 1024 / 1440 px (no browser could run in this
 sandbox), eyedrop the hospital navy, and a native Lao and English read.
@@ -649,7 +660,7 @@ Contact routes now (every page in TH / EN / LO):
 | Privacy notice | paragraph | paragraph on WhatsApp added (TH source, EN / LO in `build_pages.py`) |
 | Style guide | sample | sample |
 
-Not added, to keep the page calm: the quick tile "นัดหมายทาง LINE", the services lead line, the referral band button, the LINE QR
+Not added, to keep the page calm: the booking quick tile, the services lead line, the referral band button, the LINE QR
 band (a LINE-only band) and the floating LINE button (desktop only; one floating button).
 
 Hand-off (`line.js`): `a.wa-send` goes through the same `check()` as `a.line-send` (same errors, same consent), builds the same
@@ -793,6 +804,22 @@ Tests: `site/tests/test_polish.py`, quiz checks in `tests/test_quiz.py` and `sit
 - API mode, contact page: the topics vaccine, insurance-claim, referral and service-info are sent as "other" until the
   contract adds them (`validate.js` `API_TOPICS`; noted in `api/README.md` and asked of the contract owner in `STATUS.md`).
 - `.github/workflows/pages.yml`: the stale "no recorded SHA" comment is gone (every action is pinned).
+
+### T-219 round 6 (14 Dec 2026): one wording per fact
+
+- Telemedicine says "at the clinic" everywhere (cards, booking choice, route cards); fax claims use only the source's words,
+  and the Savannakhet guide adds one instruction ("Tell our staff your insurer when you book."), not a promise.
+- Opening hours have one form per language on every page: "เปิดทุกวัน 08.00–20.00 น." / "Open every day, 08:00–20:00" /
+  "ເປີດທຸກມື້ 08:00–20:00 ໂມງ" (quiz included). English dates use `en-US` (`i18n.js`).
+- Menus: the referral link carries the full name; from 1024 to 1279 px the band links are 16 px with 12 px padding, and the
+  English band row shows from 1280 px (16 px), below that its links are in the menu button. English hero headline:
+  `max(29px, min(--fs-display, 9vw))` with `text-wrap: balance`, so "in Mukdahan town" is one line at 320 px.
+- The form LINE buttons on booking and contact use the sprite's LINE logo (`#i-line`) inside `.m-line-bubble`.
+- Screen readers hear the rating as one sentence: "Rated 5.0 out of 5, the average of 12 Google Maps reviews (as of ...)".
+- Weight: unused symbols left the two icon sprites (39 and 16 symbols stay; `site/tests/test_round6.py` fails on an unused
+  one); `clinic-front.webp` removed. Meta descriptions are at most 155 characters (tested).
+- Code: the overridden first `.emergency-bar` block is gone; `motion.css` and `quiz.css` take every colour from `tokens.css`.
+- Staff CLI: `python -m api set-lead-status ID contacted|closed`; `list` hides closed leads (`list --all` shows everything).
 
 ### T-217 (13 Dec 2026): patient impressions
 

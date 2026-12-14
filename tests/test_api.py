@@ -339,6 +339,40 @@ class ApiTest(unittest.TestCase):
         self.assertEqual(text.count("\n"), 1, text)
         self.assertIn("SYNTHETIC\\x1b[2J\\x0aBOOKING \\| FAKE", text)
 
+    def test_staff_lead_status_and_listing(self):
+        """T-219 round 6: staff mark a lead contacted or closed; `list` hides closed leads unless --all. Synthetic data."""
+        import contextlib
+        from api.__main__ import main
+        conn = db.connect(self.settings.db_path)
+        for lead_id, name in (("L-SYNTH001", "SYNTHETIC-ONE"), ("L-SYNTH002", "SYNTHETIC-TWO"), ("L-SYNTH003", "SYNTHETIC-THREE")):
+            conn.execute("INSERT INTO leads (id, name, phone, line_id, topic, message, source_page, consent_version, created_at) "
+                         "VALUES (?, ?, '+856 20 5555 0000', NULL, 'other', NULL, NULL, 'v', '2030-01-01T00:00:00+07:00')",
+                         (lead_id, name))
+        conn.close()
+
+        def run(*argv):
+            out = io.StringIO()
+            with patch.dict(os.environ, BKN_DB_PATH=self.settings.db_path), contextlib.redirect_stdout(out):
+                main(list(argv))
+            return out.getvalue()
+
+        self.assertEqual(run("set-lead-status", "L-SYNTH002", "contacted"), "updated\n")
+        self.assertEqual(run("set-lead-status", "L-SYNTH003", "closed"), "updated\n")
+        self.assertEqual(run("set-lead-status", "L-NOPE0000", "closed"), "no lead with that id\n")
+        with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
+            run("set-lead-status", "L-SYNTH001", "deleted")      # only contacted | closed
+        listed = run("list")
+        self.assertIn("LEAD | L-SYNTH001 | new | other | SYNTHETIC-ONE", listed)
+        self.assertIn("LEAD | L-SYNTH002 | contacted | other | SYNTHETIC-TWO", listed)
+        self.assertNotIn("SYNTHETIC-THREE", listed)
+        everything = run("list", "--all")
+        self.assertIn("LEAD | L-SYNTH003 | closed | other | SYNTHETIC-THREE", everything)
+        self.assertEqual(everything.count("LEAD | "), 3)
+        conn = db.connect(self.settings.db_path)
+        rows = dict(conn.execute("SELECT id, status FROM leads").fetchall())
+        conn.close()
+        self.assertEqual(rows, {"L-SYNTH001": "new", "L-SYNTH002": "contacted", "L-SYNTH003": "closed"})
+
     def test_json_content_type_is_required(self):
         """Writes must say they are JSON: anything else (a plain HTML form post, no header) gets 415."""
         for ctype in (None, "", "text/plain", "application/x-www-form-urlencoded", "multipart/form-data; boundary=x"):
