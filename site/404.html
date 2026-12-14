@@ -171,8 +171,9 @@
     </div>
     <script>/* T-219 round 7: GitHub Pages serves this one file for every missing address. An address under /en/ or /lo/
        shows the English or Lao block (header and footer stay Thai); anything else keeps the Thai block. No motion is added.
-       Only the part after the last /site/ counts, so a host path such as /en/khonkaen/ does not switch the language. */
-    (function(){var p=location.pathname,i=p.lastIndexOf("/site/"),m=i<0?null:p.slice(i+5).match(/^\/(en|lo)\//);if(!m)return;var t={en:"Page not found · Bangkok Khon Kaen Clinic, Mukdahan Branch",lo:"ບໍ່ພົບໜ້ານີ້ · คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร"};
+       Only the part after the last /site/ or /colorectal-risk-quiz/ counts (the same choice as the base script), so a host path such as
+       /en/khonkaen/ does not switch the language. */
+    (function(){var p=location.pathname,i=p.lastIndexOf("/site/"),q=p.lastIndexOf("/colorectal-risk-quiz/"),r=i>q?p.slice(i+5):q>=0?p.slice(q+21):"",m=r.match(/^\/(en|lo)\//);if(!m)return;var t={en:"Page not found · Bangkok Khon Kaen Clinic, Mukdahan Branch",lo:"ບໍ່ພົບໜ້ານີ້ · คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร"};
     document.querySelectorAll("[data-nf-lang]").forEach(function(n){n.hidden=n.getAttribute("data-nf-lang")!==m[1];});
     document.title=t[m[1]];})();</script>
   </main>

@@ -11,7 +11,7 @@ The zip holds:
   README-TH.txt           what is inside and how to put it online
   SHA256SUMS.txt          checksums of every file in the zip
 
-Needs pandoc and LibreOffice (soffice) with a Thai font for the PDFs. Runs every check first and stops if one fails.
+Needs pandoc, LibreOffice (soffice) and poppler-utils (pdfinfo), with the Sarabun font, for the PDFs. Runs every check first and stops if one fails.
 """
 from __future__ import annotations
 
@@ -69,7 +69,18 @@ def checks() -> list[tuple[str, str]]:
         run("ทดสอบ JavaScript ในเบราว์เซอร์จำลอง (site/tests, jsdom)", ["node", "--test", *js_tests], env),
         run("ตรวจความต่างของสีตัวอักษรกับพื้นหลัง (WCAG AA)",
             [sys.executable, "site/design-system/tools/check_contrast.py"]),
+        pages_in_step(),
     ]
+
+
+def pages_in_step() -> tuple[str, str]:
+    """EN / LO booking, contact and privacy pages must be the ones generated from the Thai pages."""
+    run("สร้างหน้าอังกฤษและลาวจากหน้าไทยใหม่", [sys.executable, "site/i18n/build_pages.py"])
+    changed = subprocess.run(["git", "status", "--porcelain", "--", "site/en", "site/lo"], cwd=ROOT,
+                             capture_output=True, text=True, check=True).stdout.strip()
+    if changed:
+        raise SystemExit("EN / LO pages are out of date with the Thai pages; run site/i18n/build_pages.py and commit:\n" + changed)
+    return "หน้าอังกฤษและลาวตรงกับหน้าไทย (site/i18n/build_pages.py)", "regenerated, no difference"
 
 
 def scan(site: Path) -> dict:
@@ -221,6 +232,9 @@ def sha256(path: Path) -> str:
 
 
 def main(target: Path) -> None:
+    missing = [tool for tool in ("pandoc", "soffice", "pdfinfo", "node", "git") if not shutil.which(tool)]
+    if missing:
+        raise SystemExit("install first: " + ", ".join(missing) + " (pdfinfo is in poppler-utils)")
     dirty = subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
     if dirty.strip():
         raise SystemExit("commit first: the zip is labelled with the commit and must hold exactly its files\n" + dirty)

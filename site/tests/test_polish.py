@@ -27,7 +27,7 @@ class LaunchHygiene(unittest.TestCase):
 
     def test_root_page_title_and_link_colour(self):
         html = read(ROOT / "index.html")
-        self.assertIn("<title>เว็บสำรอง · คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร</title>", html)
+        self.assertIn("<title>ลิงก์เว็บไซต์ · คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร</title>", html)
         self.assertIn("a{color:#092C74}", html)   # navy-900 on white: 12.93:1
 
     def test_pages_workflow_is_manual_and_ships_robots(self):

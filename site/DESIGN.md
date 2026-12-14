@@ -680,7 +680,7 @@ Tests: `tests/test_whatsapp.py`, `tests/whatsapp.page.test.js`. A native reader 
 ### T-219 (13 Dec 2026): fixes from the strict review
 
 Launch hygiene:
-- Root `index.html` (backup page): title "เว็บสำรอง · คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร"; link colour navy-900 `#092C74`
+- Root `index.html` (link page): title "ลิงก์เว็บไซต์ · คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร"; link colour navy-900 `#092C74`
   (12.93:1 on white; the old `#0a6` green failed AA).
 - `.github/workflows/pages.yml` runs only by hand (`workflow_dispatch`, no push trigger): publishing needs the owner's launch
   decision (section 13). The job copies the repo-root `robots.txt` (`Disallow: /`) to the artifact root and checks it is there;
