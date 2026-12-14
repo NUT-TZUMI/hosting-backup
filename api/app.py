@@ -52,12 +52,12 @@ class Settings:
         def items(name, default):
             raw = env.get(name)
             return tuple(x.strip() for x in raw.split(",") if x.strip()) if raw is not None else default
-        limit, _, window = env.get("BKN_RATE_LIMIT", "5/600").partition("/")
+        limit, _, window = env.get("BKN_RATE_LIMIT", "5/60").partition("/")
         return cls(
             db_path=env.get("BKN_DB_PATH", cls.db_path),
             consent_versions=items("BKN_CONSENT_VERSIONS", cls.consent_versions),
             allowed_origins=items("BKN_ALLOWED_ORIGINS", ()),
-            rate_limit=int(limit), rate_window=int(window or 600),
+            rate_limit=int(limit), rate_window=int(window or 60),
             trust_proxy=env.get("BKN_TRUST_PROXY", "") == "1",
         )
 
@@ -146,7 +146,7 @@ class App:
             log.exception("unhandled error on %s %s", method, path)
             status, body = 500, self._error("server_error", locale)
         if status == 429:
-            headers.append(("Retry-After", "60"))
+            headers.append(("Retry-After", str(self.settings.rate_window)))
         data = json.dumps(body, ensure_ascii=False).encode("utf-8")
         start_response(f"{status} {_REASON.get(status, 'OK')}", headers + [
             ("Content-Type", "application/json; charset=utf-8"),

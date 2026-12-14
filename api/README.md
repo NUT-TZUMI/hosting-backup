@@ -43,7 +43,7 @@ serves just the API. Neither command configures public hosting.
 | `BKN_DB_PATH` | `data/private/bkn.sqlite` | database file; keep it off the repo and back it up |
 | `BKN_CONSENT_VERSIONS` | `privacy-bkn-2026-12-13b,privacy-bkn-2026-12-13` | privacy-notice versions accepted (comma list); must match `CONSENT_VERSION` in `site/assets/js/validate.js` |
 | `BKN_ALLOWED_ORIGINS` | empty | website origins allowed to call the API from the browser (comma list), e.g. `https://clinic.example` |
-| `BKN_RATE_LIMIT` | `5/600` | form submissions per visitor per seconds (in memory) |
+| `BKN_RATE_LIMIT` | `5/60` | form submissions per visitor per seconds (in memory) |
 | `BKN_TRUST_PROXY` | `0` | `1` only behind your own HTTPS proxy, to read the visitor address from `X-Forwarded-For` |
 
 ## Staff commands (until a dashboard exists, Q-05)

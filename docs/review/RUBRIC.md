@@ -107,6 +107,9 @@ with a screen reader or the accessibility tree for the header, forms and 404.
 | Fixed bottom bars reserve `scroll-padding-bottom` (round 10) | WCAG 2.4.11: a focused field is never hidden behind the phone bar or the emergency strip |
 | Footer icon links have no tooltips; their `aria-label` names them (round 11) | WCAG 1.4.13: the hover tip covered the hours line, could not be dismissed with Escape and vanished when hovered |
 | Reply-language options use autonyms only (ไทย / English / ລາວ), each with its own `lang`, no bracketed glosses (round 11) | WCAG 3.1.2: one `<option>` cannot hold two languages |
+| Rate limit 5 posts per 60 s, `Retry-After` = the window (round 12) | matches the pages' "try again in 1 minute" and the 60 s pause in forms.js |
+| Phone bar 1669 button reads "1669 ฉุกเฉิน" in shown order, no suffix (round 12) | WCAG 2.5.3 |
+| Privacy notice names the right to complain to the PDPC office (round 12) | PDPA s.23(6) and s.73 |
 
 ## 7. Report format
 

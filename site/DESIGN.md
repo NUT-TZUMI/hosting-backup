@@ -719,7 +719,7 @@ Copy (English wording from the review; Thai / Lao changed only where they had th
 - Booking / contact failure notices and the "can't be booked online yet" line are sentences instead of slash lists:
   "Try again, call +66 96 293 2888, or send the request on LINE @bknmuk or WhatsApp." / "Not sent: the system is down right
   now. What you typed is still here. Try again, call +66 96 293 2888, or send it on LINE @bknmuk or WhatsApp." / "This service
-  can't be booked online yet. Message us on LINE @bknmuk or WhatsApp, or ask us to call you back." (`booking.js` joins the links
+  can't be booked online yet. Message us on LINE @bknmuk or WhatsApp, or ask our staff to contact you." (round 12: "contact", since the form also takes a LINE ID) (`booking.js` joins the links
   with the new `word_or`, `word_or_last` and `sentence_end` keys in `i18n.js`). The contact page's success heading, shown only
   after the server answers 2xx, is "Request received".
 - `i18n.js`: "Try again in 1 second" (`retry_in_one`, used by `forms.js` for the last second); a full slot reads

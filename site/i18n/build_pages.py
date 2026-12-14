@@ -100,7 +100,7 @@ STRINGS = {
         '</a> or <a href="https://wa.me/66962932888" rel="noopener">WhatsApp</a>, or <a id="service-offline-contact"',
         '</a> ຫຼື <a href="https://wa.me/66962932888" rel="noopener">WhatsApp</a> ຫຼື <a id="service-offline-contact"'),
     '<a id="service-offline-contact" href="../contact/?topic=booking">ฝากให้เจ้าหน้าที่ติดต่อกลับ</a></p>': (
-        '<a id="service-offline-contact" href="../contact/?topic=booking">ask us to call you back</a>.</p>',
+        '<a id="service-offline-contact" href="../contact/?topic=booking">ask our staff to contact you</a>.</p>',
         '<a id="service-offline-contact" href="../contact/?topic=booking">ຝາກໃຫ້ພະນັກງານຕິດຕໍ່ກັບ</a></p>'),
     "สองทางนี้ต่างกันที่สถานที่และการเดินทาง เลือกหนึ่งทาง เจ้าหน้าที่จะตอบกลับเพื่อยืนยัน": (
         "The two options differ in where you go and whether you travel to Khon Kaen. Choose one, and our staff will reply to confirm.",
@@ -218,6 +218,9 @@ STRINGS = {
     "<li>ขอระงับการใช้ข้อมูล</li>": ("<li>Restrict its use</li>", "<li>ຂໍລະງັບການໃຊ້ຂໍ້ມູນ</li>"),
     "<li>ขอให้โอนย้ายข้อมูล</li>": ("<li>Have it transferred to another organization</li>", "<li>ຂໍໃຫ້ໂອນຍ້າຍຂໍ້ມູນ</li>"),
     "<li>คัดค้านการประมวลผลข้อมูล</li>": ("<li>Object to its processing</li>", "<li>ຄັດຄ້ານການປະມວນຜົນຂໍ້ມູນ</li>"),
+    "<li>ร้องเรียนต่อสำนักงานคณะกรรมการคุ้มครองข้อมูลส่วนบุคคล (สคส.)</li>": (
+        "<li>Complain to Thailand's Personal Data Protection Committee (PDPC) office</li>",
+        "<li>ຮ້ອງຮຽນຕໍ່ <span lang=\"th\">สำนักงานคณะกรรมการคุ้มครองข้อมูลส่วนบุคคล</span> (ສຳນັກງານຄະນະກຳມະການຄຸ້ມຄອງຂໍ້ມູນສ່ວນບຸກຄົນ ປະເທດໄທ)</li>"),
     f"ติดต่อคลินิกได้ที่ {TEL_TH} หรือเจ้าหน้าที่คุ้มครองข้อมูลส่วนบุคคลตามช่องทางด้านล่าง": (
         f"Contact the clinic at {TEL}, or the Data Protection Officer using the details below.",
         f"ຕິດຕໍ່ຄລີນິກໄດ້ທີ່ {TEL} ຫຼື ເຈົ້າໜ້າທີ່ຄຸ້ມຄອງຂໍ້ມູນສ່ວນບຸກຄົນຕາມຊ່ອງທາງດ້ານລຸ່ມ"),

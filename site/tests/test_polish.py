@@ -114,8 +114,8 @@ class EnglishCopy(unittest.TestCase):
         self.assertIn("Try again, call +66 96 293 2888, or send the request on LINE @bknmuk or WhatsApp.", strip(booking))
         self.assertIn("Not sent: the system is down right now. What you typed is still here. Try again, call "
                       "+66 96 293 2888, or send it on LINE @bknmuk or WhatsApp.", strip(contact))
-        self.assertIn("This service can't be booked online yet. Message us on LINE @bknmuk or WhatsApp, or ask us "
-                      "to call you back.", strip(booking))
+        self.assertIn("This service can't be booked online yet. Message us on LINE @bknmuk or WhatsApp, or ask our "
+                      "staff to contact you.", strip(booking))
         self.assertIn(">Request received</h2>", contact)
         for lang in ("", "en/", "lo/"):
             for page in ("booking", "contact"):

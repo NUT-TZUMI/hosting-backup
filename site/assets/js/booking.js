@@ -305,7 +305,8 @@
         else {
           var off = el("service-offline");
           off.querySelector("span").textContent = T.t("service_not_online", { service: siteNames[wanted] || "" });
-          el("service-offline-contact").href = "../contact/?topic=" + (V.TOPICS.indexOf(wanted) >= 0 ? wanted : "booking");
+          var topic = wanted === "checkup" ? "checkup-package" : wanted;  // the service id and the contact topic differ only here
+          el("service-offline-contact").href = "../contact/?topic=" + (V.TOPICS.indexOf(topic) >= 0 ? topic : "booking");
           off.hidden = false;
         }
       }

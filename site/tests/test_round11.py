@@ -122,3 +122,15 @@ class DocsAndStyleGuide(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class EmergencyButtonName(unittest.TestCase):
+    """WCAG 2.5.3: the phone bar's 1669 button is read in the order it is shown ("1669 ฉุกเฉิน")."""
+
+    def test_number_is_not_hidden_and_no_suffix_repeats_it(self):
+        import pathlib
+        site = pathlib.Path(__file__).resolve().parents[1]
+        for p in site.rglob("*.html"):
+            t = p.read_text(encoding="utf-8")
+            self.assertNotIn('mobile-bar__num" aria-hidden', t, p)
+            self.assertNotRegex(t, r'mobile-bar__num">1669</span><span>[^<]*<span class="visually-hidden">', str(p))
