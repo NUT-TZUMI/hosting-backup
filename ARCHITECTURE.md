@@ -87,7 +87,7 @@
 
 ## 3. Conventions
 - Page language attribute must match content (`th`, `en`, `lo`).
-- Mobile first; test at 360 px, 390 px, 768 px and 1280 px widths.
+- Mobile first; test at 320, 360, 768, 1024 and 1440 px widths (the widths in `docs/review/RUBRIC.md`).
 - No third-party trackers without the owner's approval and a PDPA notice.
 
 ## 4. Backend proposal (T-103, written by Claude for Codex, 13 Dec 2026)

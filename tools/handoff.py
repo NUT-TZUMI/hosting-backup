@@ -12,8 +12,9 @@ The zip holds:
   SHA256SUMS.txt          checksums of every file in the zip (completeness only: it travels inside the zip)
 and writes OUT.zip.sha256 beside the zip: send that value to IT by another channel, so they can check the zip itself.
 
-Needs pandoc, LibreOffice (soffice) and poppler-utils (pdfinfo, pdffonts), with the Sarabun font, for the PDFs, and
-the check packages: python3 -m pip install -r tests/ci-requirements.txt. It stops early if any of these is missing,
+Needs git, node with JSDOM_PATH pointing at an installed jsdom (npm install jsdom@25.0.1, as CI does), pandoc,
+LibreOffice (soffice) and poppler-utils (pdfinfo, pdffonts), with the Sarabun font, for the PDFs, and the check
+packages: python3 -m pip install -r tests/ci-requirements.txt. It stops early if any of these is missing,
 and stops if a PDF comes out without Sarabun embedded. Runs every check first and stops if one fails.
 """
 from __future__ import annotations
@@ -104,8 +105,10 @@ def scan(site: Path) -> dict:
         for host in EXTERNAL.findall(p.read_text(encoding="utf-8")):
             hosts[host] = hosts.get(host, 0) + 1
     load = re.compile(r'<(?:script|link|img|source|iframe|video|audio|embed|object)\b[^>]*\b(?:src|href)="(?:https?:)?//')
-    loads = [p for p in html if load.search(text := p.read_text(encoding="utf-8"))
+    css_load = re.compile(r"""url\(\s*["']?(?:https?:)?//|@import\b""")   # CSS files, <style> blocks and style="" attributes
+    loads = [p for p in html if load.search(text := p.read_text(encoding="utf-8")) or css_load.search(text)
              or any(re.match(r"(?:https?:)?//", url) for url in package.srcset_urls(text))]
+    loads += [p for p in files if p.suffix == ".css" and css_load.search(p.read_text(encoding="utf-8"))]
     noindex = sum('content="noindex, nofollow"' in p.read_text(encoding="utf-8") for p in html)
     return {"files": len(files), "kb": sum(p.stat().st_size for p in files) / 1024, "pages": len(html),
             "noindex": noindex, "forbidden": forbidden, "hosts": dict(sorted(hosts.items())),
@@ -138,7 +141,7 @@ title: "ผลการตรวจความปลอดภัยและผ
 |---|---|
 {forbidden}
 
-- หน้าที่โหลดสคริปต์ รูป หรือ CSS จากเว็บอื่น: {len(facts['external_loads'])} หน้า
+- ไฟล์ (หน้าเว็บและ CSS) ที่โหลดสคริปต์ รูป ฟอนต์ หรือ CSS จากเว็บอื่น: {len(facts['external_loads'])} ไฟล์
 - หน้าที่มี noindex (ยังไม่ให้ค้นหาเจอ): {facts['noindex']} จาก {facts['pages']} หน้า
 
 ## 3. ลิงก์ไปเว็บภายนอก (ผู้ใช้กดเองเท่านั้น ไม่มีการโหลดเนื้อหา)

@@ -39,10 +39,16 @@ class Scan(unittest.TestCase):
             html = html.replace("</head>", '<script src="https://cdn.example/x.js"></script></head>', 1)
             html = html.replace('<meta name="robots" content="noindex, nofollow">', "", 1)
             page.write_text(html, encoding="utf-8")
+            css = bad / "site" / "assets" / "css" / "base.css"
+            css.write_text('@import url("https://fonts.example/x.css");\n' + css.read_text(encoding="utf-8"), encoding="utf-8")
+            contact = bad / "site" / "contact" / "index.html"
+            contact.write_text(contact.read_text(encoding="utf-8").replace(
+                "<body", '<body style="background:url(https://cdn.example/x.png)"', 1), encoding="utf-8")
             facts = handoff.scan(bad)
         self.assertEqual(facts["forbidden"]["fetch("], 1)
         self.assertEqual(facts["forbidden"]["localStorage"], 1)
-        self.assertEqual(facts["external_loads"], ["site/index.html"])
+        self.assertEqual(sorted(facts["external_loads"]),
+                         ["site/assets/css/base.css", "site/contact/index.html", "site/index.html"])
         self.assertEqual(facts["noindex"], facts["pages"] - 1)
 
     def test_scan_and_check_read_srcset(self):
