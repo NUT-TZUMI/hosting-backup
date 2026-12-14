@@ -21,8 +21,10 @@ SENSITIVE = re.compile(
     rb"|(?:gh[pousr]_|github_pat_|sk-(?:proj-)?)[a-zA-Z0-9_-]{24,}"
     rb"|(?:AKIA|ASIA)[A-Z0-9]{16}"
     rb"|(?:postgres(?:ql)?|mysql|mongodb(?:\+srv)?)://[^/\s:]+:[^@\s]+@"
-    rb"|(?i:\b(?:api[_-]?key|password|access_token|channel_secret|client_secret)"
-    rb"\s*[:=]\s*[\"']?[a-z0-9_./+=-]{12,})"
+    # a key word anywhere in a name (BKN_LINE_CHANNEL_TOKEN, DB_PASSWORD), = or : with or without JSON quotes, then a value
+    # of 16+ characters that ends there (so `token = os.environ.get(...)` is not a value)
+    rb"|(?i:(?:api[_-]?key|password|passwd|secret|token)[\"']?\s*[:=]\s*[\"']?[a-z0-9_./+=-]{16,}(?=[\"'\s,;}]|$))",
+    re.M,
 )
 
 

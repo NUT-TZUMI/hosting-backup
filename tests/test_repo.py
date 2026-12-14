@@ -10,6 +10,15 @@ class Checks(unittest.TestCase):
         self.assertTrue(risky_file("source", b"gh" + b"p_" + 36 * b"x"))
         self.assertTrue(risky_file("settings", b"password=" + b"x" * 16))
         self.assertFalse(risky_file("doc.md", b"Never commit credentials"))
+        # round 32: names with the key word after "_", JSON quotes, and the words token / secret
+        for line in (b"export BKN_LINE_CHANNEL_TOKEN=" + b"Jx8kQ2mN7pR4sT9v" * 2,
+                     b"LINE_CHANNEL_SECRET=" + b"0123456789abcdef" * 2,
+                     b"DB_PASSWORD=" + b"hunter2hunter2xyz",
+                     b'{"password": "' + b"hunter2hunter2xyz" + b'"}'):
+            self.assertTrue(risky_file("notes.md", line), line)
+        for line in (b"token = os.environ.get('BKN_LINE_CHANNEL_TOKEN')", b"password: required", b"channel_secret=",
+                     b"BKN_LINE_CHANNEL_TOKEN  | empty | the channel access token, from the host's secret store"):
+            self.assertFalse(risky_file("notes.md", line), line)
 
     def test_links(self):
         with tempfile.TemporaryDirectory() as tmp:
