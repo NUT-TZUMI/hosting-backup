@@ -8,11 +8,18 @@
   function each(s, c, f) { A.forEach.call((c || d).querySelectorAll(s), f); }
   function idx(e, i) { e.style.setProperty("--m-i", Math.min(i, 8)); }
   function near(t, s) { return t.closest ? t.closest(s) : null; }
+  // The words a screen reader should hear: a <br> counts as a space (Thai and Lao lines too), spaces collapse.
+  function words(n) {
+    if (n.nodeType === 3) return n.nodeValue;
+    if (n.nodeType !== 1) return "";
+    if (n.tagName === "BR") return " ";
+    return A.map.call(n.childNodes, words).join("");
+  }
   // Split on spaces; a child element = one chunk. Thai runs stay whole.
   function split(h) {
     if (h.hasAttribute("data-m-split")) return;
     h.setAttribute("data-m-split", ""); h.classList.add("m-title-rise");
-    var txt = h.textContent, box = d.createElement("span"), i = 0;
+    var txt = words(h), box = d.createElement("span"), i = 0;
     A.slice.call(h.childNodes).forEach(function (n) {
       if (n.nodeType === 3) {
         n.nodeValue.split(/(\s+)/).forEach(function (t) {
