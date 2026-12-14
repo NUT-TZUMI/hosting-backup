@@ -118,8 +118,10 @@ test("default: empty form lists every missing piece; Enter runs the same checks"
   const f = d.getElementById("booking-form");
   const caught = [];
   window.addEventListener("click", (ev) => { caught.push(ev.defaultPrevented); ev.preventDefault(); });
-  H.submit(f);
+  assert.strictEqual(f.querySelector('button[type="submit"], input[type="submit"]'), null, "no submit button: Enter never submits");
+  assert.strictEqual(H.enter(d.getElementById("bk-name")), true, "Enter in the name field is caught");
   assert.deepStrictEqual(caught, [true], "Enter presses the LINE button, which stays closed");
+  assert.strictEqual(H.submit(f), true, "a submit, if any, never sends the details in the address");
   const summary = f.querySelector(".error-summary");
   assert.strictEqual(summary.hidden, false);
   assert.strictEqual(d.activeElement, summary);

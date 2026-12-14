@@ -63,8 +63,7 @@ test("Lao booking (default): errors and LINE labels are in Lao", { skip }, async
 
 test("Lao contact: validation messages are in Lao and the switcher links to the same page", { skip }, async () => {
   const { document: d, window } = await H.load("lo/contact/index.html");
-  const form = d.getElementById("lead-form");
-  H.submit(form);
+  H.enter(d.getElementById("lead-name"));
   const errors = [...d.querySelectorAll(".error-summary li")].map((n) => n.textContent);
   assert.ok(errors.length >= 2 && errors.every((t) => LAO.test(t) && !THAI.test(t)), errors.join(" | "));
   const links = [...d.querySelectorAll(".lang-switch a")].map((a) => new URL(a.href).pathname.replace(/.*\/site\//, ""));

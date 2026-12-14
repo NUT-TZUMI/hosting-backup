@@ -185,10 +185,9 @@
       },
       after: function () { note.hidden = false; }      // honest: nothing is sent until they press Send in LINE / WhatsApp
     });
-    /* Enter in a field = press the LINE button (same checks) */
-    form.addEventListener("submit", function (ev) {
-      ev.preventDefault();
-      el("line-main").click();
-    });
+    /* Enter in a field = press the LINE button (same checks). The form has no submit button and several fields, so the
+       browser never submits it on Enter: the key itself is caught. A submit, if any, never puts the details in the address. */
+    form.addEventListener("keydown", function (ev) { if (F.enterInField(ev)) { ev.preventDefault(); el("line-main").click(); } });
+    form.addEventListener("submit", function (ev) { ev.preventDefault(); });
   }
 })();

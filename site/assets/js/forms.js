@@ -55,5 +55,12 @@
     return true;
   }
 
-  root.BKNForms = { clearErrors: clearErrors, showErrors: showErrors };
+  /* Enter pressed in a one-line field (not while an input method is composing Thai or Lao text). A form with several such
+     fields and no submit button is never submitted by Enter, so the pages catch the key itself. */
+  function enterInField(ev) {
+    var t = ev.target;
+    return ev.key === "Enter" && !ev.isComposing && !!t && t.tagName === "INPUT" && /^(text|tel|date|email|number)$/.test(t.type);
+  }
+
+  root.BKNForms = { clearErrors: clearErrors, showErrors: showErrors, enterInField: enterInField };
 })(window);

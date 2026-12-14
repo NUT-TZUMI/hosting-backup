@@ -36,8 +36,9 @@
     after: function () { note.hidden = false; }          // honest: nothing is sent until they press Send in LINE / WhatsApp
   });
 
-  form.addEventListener("submit", function (ev) {           // Enter in a field = press the LINE button
-    ev.preventDefault();
-    document.getElementById("line-main").click();
+  /* Enter in a field = press the LINE button (same checks); see booking.js. A submit never puts the details in the address. */
+  form.addEventListener("keydown", function (ev) {
+    if (F.enterInField(ev)) { ev.preventDefault(); document.getElementById("line-main").click(); }
   });
+  form.addEventListener("submit", function (ev) { ev.preventDefault(); });
 })();

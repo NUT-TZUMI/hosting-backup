@@ -46,8 +46,18 @@ function until(check, ms) {
   });
 }
 
-function submit(form) {
-  form.dispatchEvent(new form.ownerDocument.defaultView.Event("submit", { bubbles: true, cancelable: true }));
+/* Enter in a field, as a browser sends it: a keydown on the field (a form with several fields and no submit button is
+   never submitted by Enter, so a synthetic submit would test nothing real) */
+function enter(input) {
+  const ev = new input.ownerDocument.defaultView.KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true });
+  input.dispatchEvent(ev);
+  return ev.defaultPrevented;
 }
 
-module.exports = { available: !!JSDOM, load, until, submit };
+function submit(form) {
+  const ev = new form.ownerDocument.defaultView.Event("submit", { bubbles: true, cancelable: true });
+  form.dispatchEvent(ev);
+  return ev.defaultPrevented;
+}
+
+module.exports = { available: !!JSDOM, load, until, submit, enter };

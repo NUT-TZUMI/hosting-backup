@@ -91,7 +91,8 @@ def scan(site: Path) -> dict:
     code = "\n".join(p.read_text(encoding="utf-8") for p in js + html)
     forbidden = {name: len(re.findall(pattern, code)) for name, pattern in {
         "fetch(": r"\bfetch\s*\(", "XMLHttpRequest": r"XMLHttpRequest", "WebSocket": r"WebSocket",
-        "sendBeacon": r"sendBeacon", "localStorage": r"localStorage", "sessionStorage": r"sessionStorage",
+        "sendBeacon": r"sendBeacon", "EventSource": r"\bEventSource\b", "importScripts": r"\bimportScripts\b",
+        "localStorage": r"localStorage", "sessionStorage": r"sessionStorage", "indexedDB": r"\bindexedDB\b",
         "document.cookie": r"document\.cookie", "eval(": r"\beval\s*\(", "new Function": r"new\s+Function",
         "<form action=": r"<form[^>]*\baction=", "<iframe": r"<iframe",
     }.items()}
@@ -99,7 +100,7 @@ def scan(site: Path) -> dict:
     for p in html:
         for host in EXTERNAL.findall(p.read_text(encoding="utf-8")):
             hosts[host] = hosts.get(host, 0) + 1
-    loads = [p for p in html if re.search(r'<(?:script|link|img|source)\b[^>]*\b(?:src|href)="(?:https?:)?//',
+    loads = [p for p in html if re.search(r'<(?:script|link|img|source|iframe|video|audio|embed|object)\b[^>]*\b(?:src|href)="(?:https?:)?//',
                                            p.read_text(encoding="utf-8"))]
     noindex = sum('content="noindex, nofollow"' in p.read_text(encoding="utf-8") for p in html)
     return {"files": len(files), "kb": sum(p.stat().st_size for p in files) / 1024, "pages": len(html),

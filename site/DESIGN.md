@@ -873,6 +873,9 @@ Tests: `site/tests/test_polish.py`, quiz checks in `tests/test_quiz.py` and `sit
   folder links name `index.html`, so the folder opens by double-click and drops under any path. `tools/handoff.py` zips it with
   the one-page security summary, the test report, the CSP header and a Thai README. The 404 page points `#…` icon references
   at its own address, because under `<base>` they would name the site folder.
+- Forms: Enter in a one-line field presses the LINE button with the same checks (`BKNForms.enterInField`, caught as a key
+  because a form with several fields and no submit button is never submitted by Enter; not while Thai or Lao text is being
+  composed). A submit event, if any, is cancelled, so the details never go into the address.
 - 404 page: the last `/site/` (or `/colorectal-risk-quiz/`) in the address sets the base and only the part after it can switch
   the language, so a hospital path such as `/en/khonkaen/` changes neither.
 

@@ -80,6 +80,20 @@ test("default: LINE message carries topic, name, phone and LINE ID only; honest 
   window.close();
 });
 
+test("Enter in a field presses the LINE button with the same checks; Enter while composing text does not", { skip }, async () => {
+  const { document: d, window } = await H.load("contact/index.html");
+  const f = d.getElementById("lead-form");
+  const caught = [];
+  window.addEventListener("click", (ev) => { caught.push(ev.defaultPrevented); ev.preventDefault(); });
+  const composing = new window.KeyboardEvent("keydown", { key: "Enter", isComposing: true, bubbles: true, cancelable: true });
+  d.getElementById("lead-name").dispatchEvent(composing);
+  assert.deepStrictEqual(caught, [], "an input method's Enter only ends composing");
+  assert.strictEqual(H.enter(d.getElementById("lead-phone")), true);
+  assert.deepStrictEqual(caught, [true], "LINE button pressed and kept closed: the form is empty");
+  assert.strictEqual(f.querySelector(".error-summary").hidden, false);
+  window.close();
+});
+
 test("default: no consent, no LINE", { skip }, async () => {
   const { document: d, window } = await H.load("contact/index.html");
   fill(d, { topic: "vaccine", name: "ทดสอบ", phone: "0812345678", consent_pdpa: false });
