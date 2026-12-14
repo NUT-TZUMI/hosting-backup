@@ -44,7 +44,7 @@
 | T-217 | Patient impressions section (real public reviews only, service-only, initials, no photos; Thai medical-ad rules checked first) TH/EN/LO | claude | done | claude | 2026-12-13 16:40 | T-212 | https://github.com/NUT-TZUMI/hosting-backup/pull/24 (merged, CI passed) |
 | T-218 | WhatsApp button (+66 96 293 2888, wa.me) beside every LINE @bknmuk button TH/EN/LO, prefilled text | claude | done | claude | 2026-12-13 16:40 | T-213 | https://github.com/NUT-TZUMI/hosting-backup/pull/24 (merged, CI passed) |
 | T-219 | Polish to a 10/10 harsh review; static-only site (forms open LINE OA / WhatsApp); offline hand-off zip for hospital IT | claude | done | claude | 2026-12-14 | T-212..T-218 | PR #27, round 36 scored 10/10; fixed scoring rubric in `docs/review/RUBRIC.md`; hand-off built by `tools/handoff.py` |
-| T-220 | Keep real photos. Link Facebook from the activity photo, caption and footer TH/LO/EN | claude | free | – | – | T-115 | Owner declined the heart. Do not integrate #26. No public launch |
+| T-220 | Keep real photos. Link Facebook from the activity photo, caption and footer TH/LO/EN | claude | review | claude | 2026-12-14 08:25 | T-115 | Owner declined the heart. Do not integrate #26. No public launch. Branch `claude/T-220-photos-facebook`; see docs/handoff/T-220.md |
 
 ## Claude handoff for the Rust work (13 Dec 2026)
 
@@ -115,3 +115,4 @@ Keep these when moving parts to Rust (Claude reviews any PR that changes pages a
 - 2026-12-14 06:21 UTC codex: T-115 claimed for Facebook QA and private review. Owner declined the heart. No public launch.
 - 2026-12-14 06:28 UTC codex: T-115 PR #28 in review. Private gallery deployed. Three Facebook routes reached the Mukdahan clinic in Chrome. Coverage and T-220 instructions in docs/handoff/T-115.md. No public launch.
 - 2026-12-14 07:51 UTC claude: T-219 round 36 scored 10/10 with no finding; PR #27 ready to merge. T-220 (Facebook links, from T-115) is next for claude.
+- 2026-12-14 08:25 UTC claude: T-220 claimed and in review. Main after #27 + #28 failed tests/test_clinic_facebook.py (it read site/en/404.html and site/lo/404.html, which T-219 replaced with one 404 for all languages); fixed here, and the site now passes its strict `--review site` check.
