@@ -30,6 +30,10 @@ Notes:
   file tools; it reads that Claude provided the file and may have created or modified it. The picture content comes from
   the sources listed here ("copied unchanged" below refers to the picture, not this metadata). The `-640` resized copies
   carry no record. The record is left in place on purpose; a Content Credentials viewer will show it.
+- The same kind of record sits in the SVG files `logo-bkn.svg`, `logo-bdms.svg` (and the quiz's copy of `logo-bkn.svg`) and
+  in both `sprite.svg` files, as a `<metadata><c2pa:manifest>` block of base64 at the end of the file. The drawing itself is
+  the downloaded logo or icon set. The offline copy does not ship `sprite.svg` (it inlines only the symbols a page uses).
+  `tests/test_package.py` fails if a shipped file carries such a record and is not named in this file.
 - `team-first-aid-event.webp`: clinic staff only, at a sports event (clinic Facebook post, 9 May 2026).
 - `team-clinic-front.webp` (added 13 Dec 2026, T-212): copied unchanged from the owner's picked set `clinic-web-redesign/img/` (sources.json), 1000 x 667, 60 KB. Everyone in it wears clinic or hospital staff uniform or badge; no patient and no member of the public. The building in this older photo may look different from the clinic front today (a May 2026 photo of the front was in the repository until T-219 round 6), so the page names it only as the clinic team, not as the current storefront.
 - `clinic-front.webp` (front of the clinic, from https://www.facebook.com/photo/?fbid=122180749118397376) was removed on 14 Dec 2026 (T-219 round 6): no page used it after T-212. It is still in the git history if a wayfinding photo is needed.

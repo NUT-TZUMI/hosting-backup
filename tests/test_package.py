@@ -81,6 +81,13 @@ class Package(unittest.TestCase):
             self.assertTrue(out.is_absolute())
             self.assertTrue((out / "SHA256SUMS.txt").is_file())
 
+    def test_every_file_with_a_c2pa_record_is_named_in_sources(self):
+        sources = (ROOT / "site/assets/img/SOURCES.md").read_text(encoding="utf-8")
+        carriers = [f for f in self.out.rglob("*") if f.is_file() and b"c2pa" in f.read_bytes().lower()]
+        self.assertTrue(carriers)
+        for f in carriers:
+            self.assertIn(f"`{f.name}`", sources, f.relative_to(self.out))
+
     def test_links_resolve_and_nothing_is_loaded_from_another_site(self):
         self.assertEqual(package.check(self.out), [])
         for page in self.files("*.html"):
