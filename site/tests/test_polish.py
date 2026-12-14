@@ -36,8 +36,9 @@ class LaunchHygiene(unittest.TestCase):
         self.assertIn("workflow_dispatch", on)
         self.assertNotIn("push", on)
         self.assertIn("robots.txt", wf)
-        for path in (ROOT / "robots.txt", SITE / "robots.txt"):
-            self.assertIn("Disallow: /", read(path).splitlines(), path)
+        self.assertIn("Disallow: /", read(ROOT / "robots.txt").splitlines())
+        # one robots.txt only, at the folder root: a second one under site/ would be forgotten at launch (round 22)
+        self.assertFalse((SITE / "robots.txt").exists())
 
     def test_referrer_policy_on_every_page(self):
         for path in all_pages():

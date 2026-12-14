@@ -57,6 +57,8 @@ class Package(unittest.TestCase):
         for page in self.files("*.html"):
             html = page.read_text(encoding="utf-8")
             self.assertIsNone(EXTERNAL_LOAD.search(html), page)
+            for url in package.srcset_urls(html):
+                self.assertNotRegex(url, r"^(?:https?:)?//", page)
             self.assertNotIn("<form action", html, page)
             self.assertNotIn('href="/', html, page)
             self.assertIn('<meta name="robots" content="noindex, nofollow">', html, page)

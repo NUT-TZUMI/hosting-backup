@@ -101,8 +101,9 @@ def scan(site: Path) -> dict:
     for p in html:
         for host in EXTERNAL.findall(p.read_text(encoding="utf-8")):
             hosts[host] = hosts.get(host, 0) + 1
-    loads = [p for p in html if re.search(r'<(?:script|link|img|source|iframe|video|audio|embed|object)\b[^>]*\b(?:src|href)="(?:https?:)?//',
-                                           p.read_text(encoding="utf-8"))]
+    load = re.compile(r'<(?:script|link|img|source|iframe|video|audio|embed|object)\b[^>]*\b(?:src|href)="(?:https?:)?//')
+    loads = [p for p in html if load.search(text := p.read_text(encoding="utf-8"))
+             or any(re.match(r"(?:https?:)?//", url) for url in package.srcset_urls(text))]
     noindex = sum('content="noindex, nofollow"' in p.read_text(encoding="utf-8") for p in html)
     return {"files": len(files), "kb": sum(p.stat().st_size for p in files) / 1024, "pages": len(html),
             "noindex": noindex, "forbidden": forbidden, "hosts": dict(sorted(hosts.items())),

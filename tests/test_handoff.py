@@ -45,6 +45,20 @@ class Scan(unittest.TestCase):
         self.assertEqual(facts["external_loads"], ["site/index.html"])
         self.assertEqual(facts["noindex"], facts["pages"] - 1)
 
+    def test_scan_and_check_read_srcset(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            bad = Path(tmp) / "copy"
+            package.build(bad)
+            page = bad / "site" / "index.html"
+            html = page.read_text(encoding="utf-8")
+            self.assertIn('srcset="', html)
+            html = html.replace('srcset="', 'srcset="https://cdn.example/x.webp 640w, missing-picture.webp 900w, ', 1)
+            page.write_text(html, encoding="utf-8")
+            facts = handoff.scan(bad)
+            errors = package.check(bad)
+        self.assertEqual(facts["external_loads"], ["site/index.html"])
+        self.assertTrue(any("missing missing-picture.webp" in e for e in errors), errors)
+
 
 class SummaryLine(unittest.TestCase):
     def test_reads_each_runner(self):

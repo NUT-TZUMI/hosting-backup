@@ -683,8 +683,8 @@ Launch hygiene:
 - Root `index.html` (link page): title "ลิงก์เว็บไซต์ · คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร"; link colour navy-900 `#092C74`
   (12.93:1 on white; the old `#0a6` green failed AA).
 - `.github/workflows/pages.yml` runs only by hand (`workflow_dispatch`, no push trigger): publishing needs the owner's launch
-  decision (section 13). The job copies the repo-root `robots.txt` (`Disallow: /`) to the artifact root and checks it is there;
-  `site/robots.txt` stays too.
+  decision (section 13). The job copies the repo-root `robots.txt` (`Disallow: /`) to the artifact root and checks it is there.
+  There is one `robots.txt` only (the one under `site/` was removed in T-219 round 22, so none is forgotten at launch).
 - Every HTML page (site, quiz, root) has `<meta name="referrer" content="strict-origin-when-cross-origin">`.
 
 WhatsApp on the colorectal quiz (TH / EN / LO): a white "แชท WhatsApp" / "Chat on WhatsApp" / "ແຊັດ WhatsApp" button

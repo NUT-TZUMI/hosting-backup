@@ -46,6 +46,17 @@ HREF = re.compile(r'(<(?:a|link)\b[^>]*?\bhref=")([^"]*)(")')
 FONT_URL = re.compile(r'url\("(\.\./fonts/[A-Za-z0-9_-]+\.woff2)"\)')
 PRELOAD_FONT = re.compile(r'\n[ \t]*<link rel="preload" href="[^"]+\.woff2" as="font" type="font/woff2" crossorigin>')
 REF = re.compile(r'\b(?:href|src)="([^"]*)"')
+SRCSET = re.compile(r'\bsrcset="([^"]*)"')
+
+
+def srcset_urls(html: str) -> list[str]:
+    """Each candidate address of every srcset ("a.webp 640w, b.webp 1280w")."""
+    return [item.split()[0] for value in SRCSET.findall(html) for item in value.split(",") if item.strip()]
+
+
+def refs(html: str) -> list[str]:
+    """Every address a page names: href, src and srcset."""
+    return REF.findall(html) + srcset_urls(html)
 ID = re.compile(r'\bid="([^"]+)"')
 
 
@@ -132,14 +143,14 @@ def embed_fonts(css_file: Path) -> None:
 
 
 def check(out: Path) -> list[str]:
-    """Every relative href/src resolves to a file in the copy, and every #fragment to an id on that page."""
+    """Every relative href/src/srcset address resolves to a file in the copy, and every #fragment to an id on that page."""
     errors = []
     ids = {p: set(ID.findall(p.read_text(encoding="utf-8"))) for p in out.rglob("*.html")}
     for page, page_ids in ids.items():
         html = page.read_text(encoding="utf-8")
         if "sprite.svg" in html:
             errors.append(f"{page.relative_to(out)}: still points at sprite.svg")
-        for value in REF.findall(html):
+        for value in refs(html):
             parts = urlsplit(value)
             if parts.scheme or parts.netloc:
                 continue
