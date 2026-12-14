@@ -1,9 +1,10 @@
 /* ==========================================================================
    motion.css — playful micro-motion ("ดุ๊กดิ๊กน่ารัก") for
    คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร (Bangkok Khon Kaen Clinic, Mukdahan Branch).
-   34 effects (T-219 removed the unused 17 card-tilt, 24 typing-dots, 31 skeleton-shimmer, 32 toggle-squish,
+   33 effects (T-219 removed the unused 17 card-tilt, 24 typing-dots, 31 skeleton-shimmer, 32 toggle-squish,
    35 check-draw and 36 confetti-mini; T-219 round 4 removed 28 blink-dot, which read as "open now" at any hour, and
-   37 count-up, which showed wrong travel times mid-count; the numbers of the others stay as in the catalogue).
+   37 count-up, which showed wrong travel times mid-count; round 11 removed 39 tooltip-pop, whose hover tip covered the
+   footer hours and could not be dismissed (WCAG 1.4.13); the numbers of the others stay as in the catalogue).
    Catalogue: site/DESIGN.md section 6.
 
    House rules kept here:
@@ -46,7 +47,7 @@
 
 /* Effects that draw on ::before / ::after or hold a child layer */
 .m-shine, .m-ripple, .m-hover-lift, .m-focus-glow, .m-map-pin-drop, .m-photo-kenburns, .m-photo-reveal-mask,
-.m-sticker-peel, .m-tooltip-pop, .m-underline-draw { position: relative; }
+.m-sticker-peel, .m-underline-draw { position: relative; }
 .m-shine, .m-ripple, .m-photo-kenburns, .m-photo-reveal-mask { overflow: hidden; }
 
 /* 06/07 photo wrappers */
@@ -135,15 +136,6 @@
   content: ""; position: absolute; inset: -5px; border-radius: calc(var(--radius, 12px) + 5px); pointer-events: none;
   box-shadow: 0 0 0 4px rgba(29, 111, 209, .28), 0 0 18px rgba(29, 111, 209, .32); opacity: 0;
 }
-
-/* 39 tooltip: <button class="m-tooltip-pop" data-tip="…" aria-label="…">. Text also needs aria-label or visible text. */
-.m-tooltip-pop::after {
-  content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + .5rem); z-index: 20;
-  width: max-content; max-width: 16rem; padding: .4rem .7rem; border-radius: 6px;
-  background: var(--m-navy); color: var(--c-white); font-size: 1rem; font-weight: 600; line-height: 1.4; text-align: center;
-  pointer-events: none; opacity: 0; transform: translateX(-50%);
-}
-.m-tooltip-pop:is(:hover, :focus-visible, :focus-within)::after { opacity: 1; }
 
 /* 40 sticker: a small tilt at rest, the corner folds on hover */
 .m-sticker-peel { transform: rotate(-3deg); transform-origin: 20% 100%; }
@@ -296,9 +288,6 @@
   /* 38 badge-pulse */
   .m-badge-pulse { animation: m-swell 2.6s ease-in-out 1; }
 
-  /* 39 tooltip-pop */
-  .m-tooltip-pop:is(:hover, :focus-visible, :focus-within)::after { animation: m-tip-pop 260ms var(--m-back); }
-
   /* 40 sticker-peel */
   .m-sticker-peel { transition: transform 260ms var(--m-back); }
   .m-sticker-peel::after { transition: transform 260ms var(--m-ease); }
@@ -389,7 +378,6 @@
   55% { transform: translateX(-4px); } 75% { transform: translateX(3px); }
 }
 @keyframes m-swell { 0%, 40%, 100% { transform: none; } 20% { transform: scale(1.07); } }
-@keyframes m-tip-pop { from { opacity: 0; transform: translateX(-50%) translateY(6px) scale(.85); } to { opacity: 1; transform: translateX(-50%); } }
 @keyframes m-sticker-slap {
   0% { opacity: 0; transform: scale(1.5) rotate(-14deg); } 70% { opacity: 1; transform: scale(.96) rotate(-2deg); }
   100% { opacity: 1; transform: rotate(-3deg); }

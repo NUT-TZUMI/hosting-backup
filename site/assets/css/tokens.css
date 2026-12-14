@@ -65,7 +65,7 @@
   --c-wa-600: #128C7E;     /* T-218: WhatsApp glyph only (on white, 4.1:1 as a UI graphic); never behind text, never a button fill */
 
   /* ---------- Colour: sun (Mukdahan riverside warmth, decoration only) — NEW ---------- */
-  --c-sun-400: #FFC233;    /* sparkles, stickers, the dot on "เปิดอยู่" — never body text */
+  --c-sun-400: #FFC233;    /* sparkles, stickers, the clock icon beside the opening hours, focus ring on navy — never body text */
 
   /* ---------- Colour: neutrals (navy-tinted, never pure black) ---------- */
   --c-white:    #FFFFFF;

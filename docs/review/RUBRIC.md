@@ -105,6 +105,8 @@ with a screen reader or the accessibility tree for the header, forms and 404.
 | `python -m api set-status` refuses (exit 2) to make a booking active when its slot is full (round 9) | Staff can never overbook a slot |
 | Lead ids are `L-` + 10 hex characters (round 10) | 40 bits keeps collisions negligible; docs say `L-XXXXXXXXXX` |
 | Fixed bottom bars reserve `scroll-padding-bottom` (round 10) | WCAG 2.4.11: a focused field is never hidden behind the phone bar or the emergency strip |
+| Footer icon links have no tooltips; their `aria-label` names them (round 11) | WCAG 1.4.13: the hover tip covered the hours line, could not be dismissed with Escape and vanished when hovered |
+| Reply-language options use autonyms only (ไทย / English / ລາວ), each with its own `lang`, no bracketed glosses (round 11) | WCAG 3.1.2: one `<option>` cannot hold two languages |
 
 ## 7. Report format
 

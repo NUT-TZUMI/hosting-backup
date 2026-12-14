@@ -46,9 +46,9 @@
 ## Claude handoff for the Rust work (13 Dec 2026)
 
 Delivered by Claude and merged on main (PR #13-#17). Owner checked the preview. Strict review rounds are ongoing on T-219 (branch `claude/T-219-polish`, not merged yet); each round's findings are fixed there and every reviewer scores against `docs/review/RUBRIC.md`.
-- Pages: home, booking, contact, privacy, 404 in Thai, English and Lao; colorectal risk quiz in Thai, English and Lao.
+- Pages: home, booking, contact, privacy and the Savannakhet guide (patients from Lao PDR) in Thai, English and Lao; one 404 page (`site/404.html`) for all languages, which switches its main block by address (`/en/`, `/lo/`); colorectal risk quiz in Thai, English and Lao.
 - English checked against bangkokhospital.com English terms (105 fixes, two reviewer rounds).
-- Look: Bangkok Hospital Khon Kaen family (BKN logo, 1719 utility bar, navy curve, BDMS footer), real clinic photos (sources in `site/assets/img/SOURCES.md`), Font Awesome Free sprite, 31 distinct animations (T-219 round 4; library of 34 effects) listed in `site/DESIGN.md` section 6.
+- Look: Bangkok Hospital Khon Kaen family (BKN logo, 1719 utility bar, navy curve, BDMS footer), real clinic photos (sources in `site/assets/img/SOURCES.md`), Font Awesome Free sprite, 30 distinct animations (T-219 round 11; library of 33 effects) listed in `site/DESIGN.md` section 6.
 - Booking and contact: hand off to LINE Official Account @bknmuk or a phone call when no API is set; API mode only with a real `bkn-api-base`.
 
 Keep these when moving parts to Rust (Claude reviews any PR that changes pages and comments in the PR):

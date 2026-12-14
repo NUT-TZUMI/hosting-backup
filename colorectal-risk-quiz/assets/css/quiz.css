@@ -129,8 +129,6 @@ html[lang="lo"] .choice { font-family: var(--font-lao); }
 .contact { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--color-line); }
 .contact h3 { font-size: var(--fs-h4); margin-bottom: 14px; }
 .contact-links { display: grid; gap: 12px; }
-.alt-call { margin: 4px 0 0; }
-.alt-call a { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: var(--fw-semibold); }
 .qr { margin-top: 18px; padding: 18px; border: 1px solid var(--color-line); border-radius: var(--radius); text-align: center; }
 .qr img { width: 100%; max-width: 220px; height: auto; display: block; margin: 0 auto 10px; }
 .qr p { margin: 0; color: var(--color-text-muted); }

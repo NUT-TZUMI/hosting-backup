@@ -160,10 +160,18 @@ class Quiz(unittest.TestCase):
         homes = {"th": "../site/", "en": "../../site/en/", "lo": "../../site/lo/"}
         for lang, path in PAGES.items():
             html = read(path)
-            # English uses the international number like the English site (T-219); Thai and Lao keep the Thai number.
-            self.assertIn('href="tel:+66962932888"' if lang == "en" else 'href="tel:0962932888"', html)
+            # English and Lao use the international number like site/en/ and site/lo/ (T-219, round 11 for Lao);
+            # Thai keeps the local format. One call link per page, no second "call from Laos" line.
+            tel = "tel:0962932888" if lang == "th" else "tel:+66962932888"
+            self.assertEqual(re.findall(r'href="(tel:[^"]*)"', html), [tel], path)
+            self.assertIn(("โทร 096-293-2888", "Call +66 96 293 2888", "ໂທ +66 96 293 2888")[("th", "en", "lo").index(lang)], html)
+            self.assertNotIn("alt-call", html)
             self.assertIn(f'href="{homes[lang]}"', html)
             self.assertTrue((path.parent / homes[lang] / "index.html").resolve().is_file())
+
+    def test_no_unused_alt_call_css(self):
+        """Round 11: the Lao quiz's second call line is gone, and so is its CSS."""
+        self.assertNotIn(".alt-call", read(QUIZ_CSS))
 
     def test_no_emoji(self):
         for path in list(PAGES.values()) + [QUIZ_JS, QUIZ_CSS]:

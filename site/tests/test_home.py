@@ -160,7 +160,7 @@ class HomePages(unittest.TestCase):
 
     def test_animations(self):
         css = CATALOGUE.read_text(encoding="utf-8")
-        known = set(re.findall(r"^\s*\.?(m-[a-z0-9-]+)[ ,:.{]", css, re.M))
+        known = set(re.findall(r"\.(m-[a-z0-9-]+)", css))  # every class selector, also inside selector lists (m-ripple)
         used = set()
         for path in PAGES:
             for a in parse(path).find():
@@ -168,6 +168,12 @@ class HomePages(unittest.TestCase):
         used -= {"m-sr", "m-w", "m-host", "m-arrow", "m-hand", "m-done", "m-play", "m-ripple__wave", "m-phone-ring--loop"}
         self.assertGreaterEqual(len(used), 30, sorted(used))
         self.assertLessEqual(len(used), 48, sorted(used))
+        # round 11: the count the docs state is the count the pages use
+        design = (SITE / "DESIGN.md").read_text(encoding="utf-8")
+        self.assertIn(f"**{len(used)}** distinct animations", design)
+        self.assertIn(f"Total: **{len(used)}** distinct animations", design)
+        status = (SITE.parent / "STATUS.md").read_text(encoding="utf-8")
+        self.assertIn(f"{len(used)} distinct animations", status)
         self.assertIn("prefers-reduced-motion: reduce", css)
         for path in PAGES:
             html = path.read_text(encoding="utf-8")

@@ -227,9 +227,9 @@ STRINGS = {
         '<span lang="th">บริษัท โรงพยาบาลกรุงเทพขอนแก่น จำกัด</span> ເລກທີ 888 ໝູ່ 16 ຖະໜົນມະລິວັນ ຕາແສງໃນເມືອງ ເມືອງຂອນແກ່ນ ແຂວງຂອນແກ່ນ 40000 ປະເທດໄທ<br>ເຈົ້າໜ້າທີ່ຄຸ້ມຄອງຂໍ້ມູນສ່ວນບຸກຄົນ (DPO) ໂທ <a href="tel:+6643042873">+66 43 042 873</a>'),
 }
 
-LANG_OPTIONS = {  # the visitor's reply language: page language first and selected
-    "en": ('<option value="en" selected>English</option>', '<option value="th" lang="th">ไทย (Thai)</option>',
-           '<option value="lo" lang="lo">ລາວ (Lao)</option>'),
+LANG_OPTIONS = {  # the visitor's reply language: page language first and selected; autonyms only (WCAG 3.1.2, round 11)
+    "en": ('<option value="en" selected>English</option>', '<option value="th" lang="th">ไทย</option>',
+           '<option value="lo" lang="lo">ລາວ</option>'),
     "lo": ('<option value="lo" selected>ລາວ</option>', '<option value="th" lang="th">ไทย</option>',
            '<option value="en" lang="en">English</option>'),
 }

@@ -1,4 +1,4 @@
-# DESIGN.md — คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร (final spec, as built in T-209, updated T-212 / T-213 / T-218 / T-217 / T-219 round 9, last updated 14 Dec 2026)
+# DESIGN.md — คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร (final spec, as built in T-209, updated T-212 / T-213 / T-218 / T-217 / T-219 round 11, last updated 14 Dec 2026)
 
 > สรุปภาษาไทย: เว็บคลินิกต้องดูเป็น "ครอบครัวเดียวกัน" กับเว็บโรงพยาบาลกรุงเทพขอนแก่น คือแถบบนสีกรมท่าเข้ม (เวลาเปิด สายด่วน 1719 ภาษา)
 > แถวโลโก้สีขาวกับปุ่มโทรสีแดง แถบกรมท่าโค้งลงมา รูปจริงเป็นตัวนำ ไทล์ทางลัดซ้อนบนรอยต่อ การ์ดบริการมีไอคอน แถบส่งต่อโรงพยาบาล 1719
@@ -6,7 +6,7 @@
 > (T-218) ทุกจุดที่มี LINE @bknmuk มี WhatsApp ของคลินิกอยู่ข้างกัน เบอร์เดียวกับโทรศัพท์ 096-293-2888 (wa.me/66962932888)
 > (T-217) หน้าแรกมีส่วน "ความประทับใจของผู้รับบริการ" รีวิวจริง 5 รายการจาก Google Maps คัดลอกตามต้นฉบับ แสดงคะแนน 5.0 จาก 12 รีวิว พร้อมวันที่และลิงก์ ไม่มีรูปภาพ
 > การ์ดเลื่อนด้านข้างพร้อมปุ่มก่อนหน้า/ถัดไป ไม่เลื่อนเอง ต้องผ่านการอนุมัติโฆษณาก่อนเปิดเว็บ (ข้อ 13)
-> หัวข้อตัวหนาใหญ่ ลูกเล่นเคลื่อนไหว 31 แบบ (T-219 รอบ 4) ปิดทั้งหมดเมื่อผู้ใช้ตั้งค่าลดการเคลื่อนไหว เนื้อหาอ่านได้แม้ไม่มี JavaScript
+> หัวข้อตัวหนาใหญ่ ลูกเล่นเคลื่อนไหว 30 แบบ (T-219 รอบ 11) ปิดทั้งหมดเมื่อผู้ใช้ตั้งค่าลดการเคลื่อนไหว เนื้อหาอ่านได้แม้ไม่มี JavaScript
 > ค่าสี ตัวอักษร ระยะ ความโค้ง อยู่ใน `assets/css/tokens.css` เท่านั้น
 
 Strictly follow this file for every page and component. It started from the design helper's spec
@@ -19,7 +19,7 @@ Files:
 | `assets/css/tokens.css` | `@font-face`, colour, type, spacing, radius, shadow, motion tokens. The only place raw values live. |
 | `assets/css/base.css` | Reset, element defaults, `.container`, `.section`, `.grid` (4 to 12 columns), helpers, skip link. |
 | `assets/css/components.css` | Shared parts every page uses: icons, buttons (`.btn--line`, `.btn--on-navy`), phone pill, utility bar, header row, menu drawer, navy band and curve, language chips, cards, notices, emergency strip, forms, footer, floating LINE button. Works without motion.css and without JS. |
-| `assets/css/motion.css` | The animation library (34 `m-*` effects since T-219 round 4, see section 6). All off under `prefers-reduced-motion: reduce` and in print. |
+| `assets/css/motion.css` | The animation library (33 `m-*` effects since T-219 round 11, see section 6). All off under `prefers-reduced-motion: reduce` and in print. |
 | `assets/css/home.css` | Sections of the home page and the 404 page; loaded last so it can tune motion.css (back-to-top position). |
 | `assets/js/motion.js` | Runs the `m-*` entrances (IntersectionObserver), splits titles into words, ripple, back-to-top (no count-up since T-219 round 4). Loaded in `<head>` without `defer` so hidden-before-entrance states apply before first paint; if it is missing nothing is hidden. |
 | `assets/js/reviews.js` | T-217: previous / next buttons of the reviews row on the home pages (hidden without JS; no autoplay; jumps without smooth scroll under reduced motion). |
@@ -398,22 +398,25 @@ Principles (the catalogue of 30 to 48 named animations is written by the motion 
 7. Slot names: `area-element-verb` in kebab case (e.g. `hero-title-pop`, `card-hover-wiggle`). `page-plan.md` names the slot
    for every section; the motion helper fills each slot with one animation from the catalogue.
 
-Slots used in `page-plan.md` (the catalogue must cover at least these):
+Slots named in the original `page-plan.md` (the first plan, kept for the record; section "Animations in use" below is what is
+built). Struck slots have no motion now: removed on purpose or never built (round 11 check against `motion.css` and the HTML):
 `header-curve-draw`, `header-phone-ring`, `header-shrink`, `lang-chip-press`, `menu-drawer-slide`, `hero-title-pop`,
-`hero-photo-reveal`, `hero-open-dot-pulse`, `hero-cta-bounce`, `tile-drop-in`, `tile-icon-wiggle`, `tile-press-squish`,
-`section-kicker-slide`, `card-rise-in`, `card-hover-wiggle`, `card-icon-spin-pop`, `referral-curve-wave`,
-`referral-ambulance-drive`, `referral-number-pop`, `line-band-bubble-pop`, `line-qr-shine`, `line-check-tick`,
-`visit-pin-drop`, `visit-clock-tick`, `footer-logo-fade`, `float-line-enter`, `float-line-nudge`, `float-line-hide`,
-`emergency-bar-slide-up`, `btn-press`, `link-arrow-nudge`, `form-step-slide`, `form-field-shake`, `form-success-confetti-soft`,
-`form-check-tick`, `notice-pop`, `lao-doodle-wave` (sky doodle; no national flags as icons), `404-number-wobble`,
-`404-curve-sway`, `privacy-toc-highlight`.
+`hero-photo-reveal`, ~~`hero-open-dot-pulse`~~ (read as "open now" at any hour), `hero-cta-bounce`, `tile-drop-in`,
+`tile-icon-wiggle`, ~~`tile-press-squish`~~ (never built; tiles lift and glow instead), `section-kicker-slide`, `card-rise-in`,
+`card-hover-wiggle`, `card-icon-spin-pop`, ~~`referral-curve-wave`~~ (the referral curve is still), `referral-ambulance-drive`,
+`referral-number-pop`, ~~`line-band-bubble-pop`~~ (fake typing bubble removed), ~~`line-qr-shine`~~ (the QR card is still),
+`line-check-tick`, `visit-pin-drop`, `visit-clock-tick`, `footer-logo-fade`, `float-line-enter`, `float-line-nudge`,
+`float-line-hide`, `emergency-bar-slide-up`, `btn-press`, `link-arrow-nudge`, `form-step-slide`, `form-field-shake`,
+~~`form-success-confetti-soft`~~ (no celebration for a request that is still pending), ~~`form-check-tick`~~ (`m-check-draw`
+removed), `notice-pop`, `lao-doodle-wave` (sky doodle; no national flags as icons), `404-number-wobble`, `404-curve-sway`,
+~~`privacy-toc-highlight`~~ (the privacy page has no table of contents).
 
 ### Animations in use (T-209, checked again in T-212 / T-213)
 
-**31** distinct animations after T-219 round 4 (T-212 / T-213 / T-217 added or dropped none; round 4 dropped `m-blink-dot` and `m-count-up`; T-219 dropped `m-card-tilt`, `m-typing-dots` and,
+**30** distinct animations after T-219 round 11 (T-212 / T-213 / T-217 added or dropped none; round 4 dropped `m-blink-dot` and `m-count-up`; round 11 dropped `m-tooltip-pop` (WCAG 1.4.13: the footer icon tips covered the hours line, could not be dismissed with Escape and vanished when hovered; the icons' `aria-label` names them); T-219 dropped `m-card-tilt`, `m-typing-dots` and,
 on these pages, `m-line-bubble`, which removed the LINE band's fake typing bubble, its sticker and the card tilt; the phone action bar has no motion so
-it is always there). 31 distinct classes from `motion.css` on the home pages (TH / EN / LO), the 404 page and the shared header and footer
-(allowed: 30 to 48). Checked by `tests/test_home.py`. Every one is off under `prefers-reduced-motion: reduce` (motion.css block D,
+it is always there). 30 distinct classes from `motion.css` on the home pages (TH / EN / LO), the 404 page and the shared header and footer
+(allowed: 30 to 48; the owner's floor of 30 is met). Checked by `tests/test_home.py`, which also checks that this file and `STATUS.md` state the same count. Every one is off under `prefers-reduced-motion: reduce` (motion.css block D,
 plus motion.js does not split titles, count, ripple or squish), and entrance states only hide content under `html.m-js`, which
 motion.js sets, so the page reads fully without JS. Every motion that starts by itself ends within 5 s (T-219 round 7, WCAG 2.2.2), set in `motion.css`.
 
@@ -433,7 +436,7 @@ motion.js sets, so the page reads fully without JS. Every motion that starts by 
 | 12 | `m-heartbeat` | Health check-up icon | 3 runs, 4.2 s |
 | 13 | `m-stethoscope-swing` | General care icon (feature card) | Scroll, once + hover |
 | 14 | `m-syringe-tap` | Vaccine icon | Scroll, once + hover |
-| 15 | `m-wiggle-hover` | Map tile icon, footer icon links (Facebook, LINE, Maps) | Hover / focus |
+| 15 | `m-wiggle-hover` | Map tile icon, footer icon links (Facebook, LINE, WhatsApp, Maps; no tooltip since round 11) | Hover / focus |
 | 16 | `m-hover-lift` | Quick tiles, service cards, quiz row | Hover / focus inside |
 | 17 | ~~`m-card-tilt`~~ | Removed in T-219 (LINE QR card is still) | - |
 | 18 | `m-underline-draw` | Header band links (sun-yellow bar), footer links | Hover / focus |
@@ -451,15 +454,16 @@ motion.js sets, so the page reads fully without JS. Every motion that starts by 
 | 30 | `m-focus-glow` | Quick tiles (keyboard focus) | Focus |
 | 31 | ~~`m-count-up`~~ | Removed in T-219 round 4: counting "20 minutes" up from 0 showed wrong travel times mid-count (home visit card and the Savannakhet guides). The number is plain text | - |
 | 32 | `m-badge-pulse` | Hotline 1719 card in the referral band | Once, 2.6 s |
-| 33 | `m-tooltip-pop` | Footer icon-only links | Hover / focus |
+| 33 | ~~`m-tooltip-pop`~~ | Removed in T-219 round 11 (WCAG 1.4.13): the tip covered the footer hours, could not be dismissed with Escape and vanished when hovered. The footer icon links keep their `aria-label` | - |
 | 34 | `m-sticker-peel` | 404 sticker (T-219: the QR card sticker is gone) | Scroll, once + hover |
 | 35 | `m-lang-switch-flip` | Wrapper of the language chips (ไทย / EN / ລາວ) | Load, once + hover |
 | 36 | `m-back-to-top-hop` | Back-to-top button, bottom-left on home pages (the floating LINE button owns bottom-right) | Scroll + hover |
 
-Total: **31** distinct animations (allowed 30 to 48; `m-ripple` is counted by hand: the test regex in `tests/test_home.py` sees 30
-because `m-ripple` only appears inside selector lists). Used only on the form pages: `m-progress-steps`, `m-shake-error`,
+Total: **30** distinct animations (allowed 30 to 48; since round 11 the test regex in `tests/test_home.py` reads every class
+selector in `motion.css`, so `m-ripple`, which only appears inside selector lists, is counted too). Used only on the form pages: `m-progress-steps`, `m-shake-error`,
 `m-line-bubble`. Removed from `motion.css` in T-219 because no page used them: `m-card-tilt`, `m-typing-dots`, `m-skeleton-shimmer`,
-`m-toggle-squish`, `m-check-draw`, `m-confetti-mini`; in round 4 `m-blink-dot` and `m-count-up` (the library now has 34 effects).
+`m-toggle-squish`, `m-check-draw`, `m-confetti-mini`; in round 4 `m-blink-dot` and `m-count-up`; in round 11 `m-tooltip-pop`
+(the library now has 33 effects).
 
 Own CSS motion outside the library (also off under reduced motion): header row drop-in when it sticks (`header-drop`), menu drawer
 slide (`drawer-in`), floating LINE hide/show transition, and (T-217) smooth scrolling of the reviews row (`scroll-behavior` /
@@ -725,7 +729,7 @@ Copy (English wording from the review; Thai / Lao changed only where they had th
   your policy covers." (the extra "As per your policy terms." line is gone).
 
 Clean-up:
-- LINE band: the typing-dots bubble, the QR sticker and the card tilt are gone (5.6, section 6: 31 animations after round 4).
+- LINE band: the typing-dots bubble, the QR sticker and the card tilt are gone (5.6, section 6: 30 animations after round 11).
 - Photo band (`team-first-aid-event.webp`, 1000 x 452): never drawn larger than its natural size. The image is capped at 1000 px
   wide and 28.25 rem (452 px) tall and centred; from 1040 px it gets rounded top corners and sits on a band whose lower 55 % is
   `--color-band` navy, so it reads as a photo set into the referral band, not a stretched banner. The navy fade covers only the
@@ -756,7 +760,7 @@ Tests: `site/tests/test_polish.py`, quiz checks in `tests/test_quiz.py` and `sit
 - Referral band: "…และช่วยประสานข้อมูลการรักษาและผลตรวจที่เกี่ยวข้องให้ทีมแพทย์ปลายทาง" / "…and helps send your treatment
   records and relevant test results to the receiving medical team." / Lao equivalent; no promise of complete information.
 - Phone bar: the English "Emergency" label scales with its 80 px column under 390 px (`components.css`, measured with fontTools).
-- Opening hours: the blinking dot is gone on every page (a still clock icon instead); no fact counts up (section 6: 31).
+- Opening hours: the blinking dot is gone on every page (a still clock icon instead); no fact counts up (section 6: 30 after round 11).
 - Clutter: no LINE button in the Lao band (the LINE band follows); "Member of BDMS" and the Facebook link once in the footer;
   the Savannakhet callback cluster keeps the prefilled LINE and WhatsApp buttons and the phone button only.
 - Dead code: `.reveal` CSS, reveal.js part 1, `--dur-reveal`, `.textarea`, and the typed "→" fallback of `.link-arrow` (every
