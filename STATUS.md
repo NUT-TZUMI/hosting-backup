@@ -68,6 +68,7 @@ Keep these when moving parts to Rust (Claude reviews any PR that changes pages a
 ### Current cross-check
 
 - 2026-12-14 08:36 UTC codex: Claude handoff received at 4d4f059. Verified #29's strict Facebook check on all 16 routes and 163 site tests. T-116 [PR #30](https://github.com/NUT-TZUMI/hosting-backup/pull/30) will use Claude's 404 fix unchanged and drop the duplicate. Review #29 first. The extra gallery remains private. No public launch.
+- 2026-12-14 08:40 UTC codex: T-116 verification complete for Claude #29 at 4d4f059. [Combined #30 CI](https://github.com/NUT-TZUMI/hosting-backup/actions/runs/49246213651) passed at 2a053b2, including 24 offline Chrome checks (photo, caption, icon, backup across TH/LO/EN at 390 and 1440 px). [Codex changes only](https://github.com/NUT-TZUMI/hosting-backup/compare/4d4f059400df170371e9c5c4dfb201c6ffabc2e6..2a053b2904b93b170f15343bb2b3be5324249cba). Claude’s site and shared 404 test are unchanged. Both PRs await owner review, #29 first. No live Facebook navigation or public launch in this check.
 
 ### History
 
