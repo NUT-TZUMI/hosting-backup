@@ -1,0 +1,110 @@
+"""The offline handoff copy (tools/package.py): only the static site, every link relative and resolvable, icons and fonts
+inside the files, nothing loaded from another site, nothing that sends data, and checksums that match (T-219)."""
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+import package  # noqa: E402
+
+EXTERNAL_LOAD = re.compile(r'<(?:script|img|iframe|link|source|video|audio|embed|object)\b[^>]*\b(?:src|href)="(?:https?:)?//', re.I)
+SENDS = re.compile(r"\b(?:fetch|XMLHttpRequest|WebSocket|EventSource|sendBeacon|importScripts)\b|\.postMessage\(|"
+                   r"\b(?:localStorage|sessionStorage|indexedDB)\b|document\.cookie|\beval\(|new Function\(")
+
+
+class Package(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.out = package.build(Path(cls.tmp.name) / "site-copy")
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def files(self, pattern="*"):
+        return sorted(p for p in self.out.rglob(pattern) if p.is_file())
+
+    def test_only_the_static_site_is_in_the_copy(self):
+        names = [p.relative_to(self.out).as_posix() for p in self.files()]
+        for name in names:
+            self.assertRegex(name, r"^(index\.html|robots\.txt|SHA256SUMS\.txt|site/|colorectal-risk-quiz/)", name)
+            self.assertNotRegex(name, r"(^|/)(tests|i18n|design-system|mock|api|db|docs)/|\.(md|py|sqlite|db|pem|key|env)$", name)
+        self.assertIn("site/index.html", names)
+        self.assertIn("site/booking/index.html", names)
+        self.assertIn("colorectal-risk-quiz/index.html", names)
+        self.assertNotIn("site/assets/js/api.js", names)
+        for licence in ("site/assets/fonts/OFL.txt", "site/assets/icons/LICENSE-icons.txt"):
+            self.assertIn(licence, names, "licence texts ship with the fonts and icons")
+
+    def test_links_resolve_and_nothing_is_loaded_from_another_site(self):
+        self.assertEqual(package.check(self.out), [])
+        for page in self.files("*.html"):
+            html = page.read_text(encoding="utf-8")
+            self.assertIsNone(EXTERNAL_LOAD.search(html), page)
+            self.assertNotIn("<form action", html, page)
+            self.assertNotIn('href="/', html, page)
+            self.assertIn('<meta name="robots" content="noindex, nofollow">', html, page)
+        for css in self.files("*.css"):
+            self.assertNotRegex(css.read_text(encoding="utf-8"), r'url\("?(?:https?:)?//', css)
+
+    def test_no_script_sends_or_stores_anything(self):
+        for js in self.files("*.js"):
+            self.assertIsNone(SENDS.search(js.read_text(encoding="utf-8")), js)
+        for page in self.files("*.html"):
+            for script in re.findall(r"<script>(.*?)</script>", page.read_text(encoding="utf-8"), re.S):
+                self.assertIsNone(SENDS.search(script), page)
+
+    def test_icons_and_fonts_are_inside_the_files(self):
+        self.assertEqual(self.files("sprite.svg"), [])
+        self.assertEqual(self.files("*.woff2"), [])
+        for css in self.files("tokens.css"):
+            self.assertEqual(css.read_text(encoding="utf-8").count("data:font/woff2;base64,"), 3, css)
+        home = (self.out / "site/index.html").read_text(encoding="utf-8")
+        used = set(re.findall(r'<use href="#([\w-]+)"', home))
+        self.assertTrue(used)
+        self.assertTrue(used <= set(re.findall(r'<symbol id="([\w-]+)"', home)))
+        self.assertNotIn("c2pa", home)
+        quiz = (self.out / "colorectal-risk-quiz/index.html").read_text(encoding="utf-8")
+        self.assertIn('"sprite": ""', quiz)
+        self.assertIn('<symbol id="i-check"', quiz, "quiz.js draws #i-check from the page")
+
+    def test_folder_links_name_index_html(self):
+        home = (self.out / "site/index.html").read_text(encoding="utf-8")
+        self.assertIn('href="booking/index.html"', home)
+        self.assertIn('href="booking/index.html?service=vaccine"', home)
+        booking = (self.out / "site/booking/index.html").read_text(encoding="utf-8")
+        self.assertIn('href="../index.html#services"', booking)
+        self.assertNotRegex(booking, r'<a\b[^>]*href="(?:\.\./|\./)"')
+
+    def test_checksums_cover_every_file(self):
+        rows = dict(line.split("  ", 1)[::-1] for line in (self.out / "SHA256SUMS.txt").read_text().splitlines())
+        names = {p.relative_to(self.out).as_posix() for p in self.files() if p.name != "SHA256SUMS.txt"}
+        self.assertEqual(set(rows), names)
+        for name, digest in rows.items():
+            self.assertEqual(hashlib.sha256((self.out / name).read_bytes()).hexdigest(), digest, name)
+
+    def test_repository_files_are_unchanged_by_the_build(self):
+        self.assertIn("sprite.svg#", (ROOT / "site/index.html").read_text(encoding="utf-8"))
+        self.assertTrue((ROOT / "site/assets/fonts/NotoSansThai.woff2").is_file())
+
+    @unittest.skipUnless(os.environ.get("JSDOM_PATH"), "set JSDOM_PATH to open the copy from disk in jsdom")
+    def test_copy_works_when_opened_from_disk(self):
+        out = subprocess.check_output(["node", str(ROOT / "tests/package_open.cjs"), str(self.out)], timeout=60)
+        result = json.loads(out)
+        self.assertEqual(result["fetches"], [], "nothing is fetched")
+        self.assertTrue(result["form_shown"])
+        self.assertRegex(result["line_href"], r"^https://line\.me/R/oaMessage/%40bknmuk/\?")
+        self.assertRegex(result["wa_href"], r"^https://wa\.me/66962932888\?text=")
+        self.assertEqual(result["errors"], [])
+
+
+if __name__ == "__main__":
+    unittest.main()
