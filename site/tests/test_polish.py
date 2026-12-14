@@ -89,7 +89,7 @@ class EnglishCopy(unittest.TestCase):
         for text in ("A Bangkok Hospital Khon Kaen network clinic with doctors on site and Lao-speaking staff. "
                      "Book ahead on LINE, WhatsApp or by phone.",
                      ">General medical care<", ">Health consultation<",
-                     "Healthy aging and preventive care.", ">Direct billing to insurers (fax claim)<",
+                     "Anti-aging medicine and preventive care.", ">Direct billing to insurers (fax claim)<",
                      "Fax claims at the clinic, with no upfront payment (subject to your policy terms).",
                      "average of 12 Google Maps reviews (as of <time datetime=\"2026-12-13\">December 13, 2026</time>)",
                      '<p><a href="booking/">Book an appointment</a> or <a href="contact/">ask the clinic to contact you</a>.</p>',

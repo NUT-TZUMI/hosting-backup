@@ -37,6 +37,8 @@ jobs:
           python site/design-system/tools/check_contrast.py
           python -m unittest discover -s site/tests -p 'test_*.py' -v
           node --test site/tests/*.test.js
+          python site/i18n/build_pages.py
+          git diff --exit-code -- site/en site/lo
       - name: Report on the PR checks tab
         if: always()
         run: |

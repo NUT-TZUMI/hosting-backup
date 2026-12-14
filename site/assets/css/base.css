@@ -74,7 +74,8 @@ hr { border: 0; border-top: var(--border); margin: var(--space-7) 0; }
 
 /* One visible focus style everywhere, keyboard only */
 :focus { outline: none; }
-:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: var(--radius-sm); }
+:focus-visible { outline: 2px solid transparent; outline-offset: 2px; box-shadow: var(--focus-ring); border-radius: var(--radius-sm); }
+/* forced-colors mode drops box-shadow; the transparent outline then shows in the system colour */
 
 ::selection { background: var(--c-navy-100); color: var(--c-navy-900); }
 

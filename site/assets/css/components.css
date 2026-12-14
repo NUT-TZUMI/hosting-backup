@@ -562,7 +562,7 @@ html[lang="en"] .header-band .m-underline-draw::after { left: var(--space-3); ri
 #service-picked a { display: inline-flex; align-items: center; min-height: 44px; }
 /* the page moves focus to the next step: ring the step's heading, not the fieldset box (its border cuts through the legend) */
 #step-mode[tabindex]:focus, #step-time[tabindex]:focus { outline: none; }
-#step-mode[tabindex]:focus-visible > legend, #step-time[tabindex]:focus-visible > legend { outline: 3px solid var(--color-focus); outline-offset: 4px; border-radius: var(--radius-md, 12px); }
+#step-mode[tabindex]:focus-visible > legend, #step-time[tabindex]:focus-visible > legend { outline: 3px solid var(--color-focus); outline-offset: 4px; border-radius: var(--radius-sm); }
 p.notice:not(:has(> svg)) { grid-template-columns: 1fr; }
 
 /* T-216 Savannakhet guide */

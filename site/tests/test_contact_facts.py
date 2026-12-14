@@ -40,6 +40,7 @@ VALUES = {
     "payment": ["เงินสด (เงินบาท)", "cash (Thai baht)", "ເງິນສົດ (ເງິນບາດ)"],
     "hospital address": ["888 หมู่ 16 ถนนมะลิวัลย์", "40000"],
     "dpo": ["043-042-873"],
+    "facebook": ["https://www.facebook.com/profile.php?id=61561921286725"],
     "referral center": ["ศูนย์รับส่งผู้ป่วยทั่วไป (Referral Center)", "general patient referral center (Referral Center)",
                         "ສູນຮັບສົ່ງຄົນເຈັບທົ່ວໄປ (Referral Center)"],
 }

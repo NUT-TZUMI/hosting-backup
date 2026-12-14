@@ -304,7 +304,7 @@ Rules:
 - Like the hospital's floating chat button. Fixed bottom-right, `--float-offset` inset; on mobile it sits above the emergency
   strip (`bottom: calc(strip height + offset + safe-area)`).
 - Desktop: pill `--radius-pill`, LINE green `--c-line-600`, LINE logo + "แชท LINE", 56 px tall, `--shadow-float`.
-  Mobile: 60 px circle, logo only, `aria-label="แชทกับคลินิกทาง LINE @bknmuk"`.
+  Mobile: 60 px circle, logo only; the "แชท LINE" text is visually hidden there (not removed), followed by a visually hidden " @bknmuk ของคลินิก" suffix, so the accessible name starts with the desktop label (no aria-label, WCAG 2.5.3).
 - Hidden while the LINE band or the footer is in view (no duplicate CTA on screen). Animation slots: `float-line-enter`,
   `float-line-nudge`.
 - T-213: hidden on phones (under 768 px) wherever the phone action bar exists (`.mobile-bar ~ .float-line`), because on a
@@ -702,11 +702,11 @@ Copy (English wording from the review; Thai / Lao changed only where they had th
 - EN hero lead (round 5) "A Bangkok Hospital Khon Kaen network clinic with doctors on site and Lao-speaking staff.
   Book ahead on LINE, WhatsApp or by phone." (LO lead now names WhatsApp too, like the Thai). "General medical care" (no "by doctors") on the card,
   the booking choice and the English mock data. Vaccines (round 5, sourced wording): "Vaccinations to build immunity."
-  Anti-aging card: "Healthy aging and preventive care." (round 4: no hyphen; US spelling, as the English pages use since T-211; the Thai line is the
+  Anti-aging card: "Anti-aging medicine and preventive care." (round 8: the same meaning as the Thai line and facts.md; US spelling; the Thai line is the
   clinic's own Facebook wording and stays).
 - One English name for the fax-claim service everywhere: "Direct billing to insurers (fax claim)" (home card and meta
-  description, booking choice, contact topic, Savannakhet guide). Card line: "Use your health insurance with participating
-  insurers, subject to your policy terms. Our staff check your coverage before your visit."
+  description, booking choice, contact topic, Savannakhet guide). Card line (round 6, the source's words only): "Fax claims at the clinic,
+  with no upfront payment (subject to your policy terms)."
 - Reviews: "average of 12 Google Maps reviews (as of December 13, 2026)" (round 4; TH "เฉลี่ยจาก", LO "ສະເລ່ຍຈາກ"); review 1 in English "Good, quick service and
   friendly staff." (also in `docs/sources/reviews.md`).
 - Health check-up card: the chest X-ray is gone in all three languages; no file in the repo gives a source for it (see
