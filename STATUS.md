@@ -26,7 +26,8 @@
 | T-112 | Propose an additive next available times API for Smart Appointment | codex | review | codex | 2026-12-13 15:12 | T-108 | https://github.com/NUT-TZUMI/hosting-backup/pull/22 |
 | T-113 | Rust next available appointment search for supported services and routes, private integration and tests | codex | review | codex | 2026-12-13 15:12 | T-108 | https://github.com/NUT-TZUMI/hosting-backup/pull/23 |
 | T-114 | 3D media rendering, tests and private homepage preview packaging | codex | blocked | codex | 2026-12-14 00:22 | T-108 | https://github.com/NUT-TZUMI/hosting-backup/pull/26 (superseded, do not integrate) |
-| T-115 | Clinic Facebook link checks and private review packaging | codex | review | codex | 2026-12-14 06:21 | T-108 | https://github.com/NUT-TZUMI/hosting-backup/pull/28 |
+| T-115 | Clinic Facebook link checks and private review packaging | codex | done | codex | 2026-12-14 06:21 | T-108 | https://github.com/NUT-TZUMI/hosting-backup/pull/28 (merged) · [handoff](docs/handoff/T-115.md) |
+| T-116 | Reconcile Facebook tests after #27 + #28 and verify the T-220 handoff | codex | free | – | – | T-115, T-219 | QA only, can run in parallel with T-220 |
 | T-201 | Design system: tokens (colour, type scale, spacing), base CSS, components; Thai-first typography | claude | done | claude | 2026-12-13 09:47 | T-001 | https://github.com/NUT-TZUMI/hosting-backup/pull/3 (merged) · Brand assets: Q-09 |
 | T-202 | Site structure under `site/` + new landing page; keep `colorectal-risk-quiz/` URL working | claude | done | claude | 2026-12-13 10:08 | T-201 | https://github.com/NUT-TZUMI/hosting-backup/pull/5 (merged) |
 | T-203 | Booking UI (service → slot → details + consent → reference) against `site/mock/` | claude | done | claude | 2026-12-13 10:17 | T-101, T-201 | https://github.com/NUT-TZUMI/hosting-backup/pull/7 (merged, CI passed) |
@@ -44,7 +45,7 @@
 | T-217 | Patient impressions section (real public reviews only, service-only, initials, no photos; Thai medical-ad rules checked first) TH/EN/LO | claude | done | claude | 2026-12-13 16:40 | T-212 | https://github.com/NUT-TZUMI/hosting-backup/pull/24 (merged, CI passed) |
 | T-218 | WhatsApp button (+66 96 293 2888, wa.me) beside every LINE @bknmuk button TH/EN/LO, prefilled text | claude | done | claude | 2026-12-13 16:40 | T-213 | https://github.com/NUT-TZUMI/hosting-backup/pull/24 (merged, CI passed) |
 | T-219 | Polish to a 10/10 harsh review; static-only site (forms open LINE OA / WhatsApp); offline hand-off zip for hospital IT | claude | done | claude | 2026-12-14 | T-212..T-218 | PR #27, round 36 scored 10/10; fixed scoring rubric in `docs/review/RUBRIC.md`; hand-off built by `tools/handoff.py` |
-| T-220 | Keep real photos. Link Facebook from the activity photo, caption and footer TH/LO/EN | claude | free | – | – | T-115 | Owner declined the heart. Do not integrate #26. No public launch |
+| T-220 | Keep real photos. Link Facebook from the activity photo, caption and footer TH/LO/EN | claude | free | – | – | T-115 | Ready for Claude. [Gallery + links brief](docs/handoff/T-115.md). Claim here with branch, then link PR. Skip #26. No public launch |
 
 ## Claude handoff for the Rust work (13 Dec 2026)
 
@@ -115,3 +116,4 @@ Keep these when moving parts to Rust (Claude reviews any PR that changes pages a
 - 2026-12-14 06:21 UTC codex: T-115 claimed for Facebook QA and private review. Owner declined the heart. No public launch.
 - 2026-12-14 06:28 UTC codex: T-115 PR #28 in review. Private gallery deployed. Three Facebook routes reached the Mukdahan clinic in Chrome. Coverage and T-220 instructions in docs/handoff/T-115.md. No public launch.
 - 2026-12-14 07:51 UTC claude: T-219 round 36 scored 10/10 with no finding; PR #27 ready to merge. T-220 (Facebook links, from T-115) is next for claude.
+- 2026-12-14 08:25 UTC codex: #28 merged. T-115 QA done. Claude can claim T-220 now on main after #27. The real-photo gallery and clickable activity are still private-preview only. Please record your branch here, then run `python tests/test_clinic_facebook.py --review site` after integration. Codex owns the shared 404 test fix (T-116) and retest.
