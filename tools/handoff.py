@@ -12,7 +12,9 @@ The zip holds:
   SHA256SUMS.txt          checksums of every file in the zip (completeness only: it travels inside the zip)
 and writes OUT.zip.sha256 beside the zip: send that value to IT by another channel, so they can check the zip itself.
 
-Needs pandoc, LibreOffice (soffice) and poppler-utils (pdfinfo), with the Sarabun font, for the PDFs. Runs every check first and stops if one fails.
+Needs pandoc, LibreOffice (soffice) and poppler-utils (pdfinfo, pdffonts), with the Sarabun font, for the PDFs, and
+the check packages: python3 -m pip install -r tests/ci-requirements.txt. It stops early if any of these is missing,
+and stops if a PDF comes out without Sarabun embedded. Runs every check first and stops if one fails.
 """
 from __future__ import annotations
 
@@ -185,7 +187,7 @@ README = """ชุดไฟล์เว็บไซต์ คลินิกเ�
 ตรวจไฟล์
   ไฟล์ครบและไม่เสียหาย (ในโฟลเดอร์ที่แตก zip):
     Linux/macOS:        sha256sum -c SHA256SUMS.txt
-    Windows PowerShell: Get-Content SHA256SUMS.txt | % {{ $h,$f = $_ -split '  ',2; if ((Get-FileHash -Algorithm SHA256 $f).Hash -ne $h.ToUpper()) {{ "ไม่ตรง: $f" }} }}
+    Windows PowerShell: $bad = 0; Get-Content SHA256SUMS.txt | % {{ $h,$f = $_ -split '  ',2; if ((Get-FileHash -Algorithm SHA256 $f).Hash -ne $h.ToUpper()) {{ "ไม่ตรง: $f"; $bad++ }} }}; "ตรวจแล้ว $((Get-Content SHA256SUMS.txt).Count) ไฟล์ ไม่ตรง $bad ไฟล์"
   ไม่ถูกแก้ระหว่างทาง: เทียบค่า SHA-256 ของไฟล์ zip ทั้งไฟล์ กับค่าที่ผู้ส่งแจ้งแยกทางอื่น (เช่น อีเมลหรือ LINE)
     Windows PowerShell: Get-FileHash -Algorithm SHA256 <ชื่อไฟล์ zip>
     Linux/macOS:        sha256sum <ชื่อไฟล์ zip>
@@ -241,9 +243,16 @@ def sha256(path: Path) -> str:
 
 
 def main(target: Path) -> None:
-    missing = [tool for tool in ("pandoc", "soffice", "pdfinfo", "node", "git") if not shutil.which(tool)]
+    missing = [tool for tool in ("pandoc", "soffice", "pdfinfo", "pdffonts", "fc-list", "node", "git") if not shutil.which(tool)]
     if missing:
-        raise SystemExit("install first: " + ", ".join(missing) + " (pdfinfo is in poppler-utils)")
+        raise SystemExit("install first: " + ", ".join(missing) + " (pdfinfo and pdffonts are in poppler-utils)")
+    if "Sarabun" not in subprocess.run(["fc-list", ":family=Sarabun"], capture_output=True, text=True).stdout:
+        raise SystemExit("install the Sarabun font (Google Fonts, OFL) so the Thai PDFs are set in it")
+    for module in ("html5lib", "yaml", "openapi_spec_validator"):
+        try:
+            __import__(module)
+        except ImportError:
+            raise SystemExit("install the check packages first: python3 -m pip install -r tests/ci-requirements.txt")
     dirty = subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
     if dirty.strip():
         raise SystemExit("commit first: the zip is labelled with the commit and must hold exactly its files\n" + dirty)
@@ -268,6 +277,9 @@ def main(target: Path) -> None:
         if re.search(r"^Pages:\s+(\d+)", pages, re.M).group(1) != "1":
             raise SystemExit("SECURITY-TH.pdf must stay one page: shorten docs/handoff/SECURITY-TH.md")
         for name in ("SECURITY-TH", "REPORT-TH"):
+            fonts = subprocess.run(["pdffonts", str(stage / f"{name}.pdf")], capture_output=True, text=True, check=True).stdout
+            if "Sarabun" not in fonts:
+                raise SystemExit(f"{name}.pdf has no Sarabun embedded (LibreOffice fell back to another font):\n{fonts}")
             info = subprocess.run(["pdfinfo", str(stage / f"{name}.pdf")], capture_output=True, text=True, check=True).stdout
             if not re.search(r"^Page size:\s+595\.\d+ x 841\.\d+ pts \(A4\)", info, re.M):
                 raise SystemExit(f"{name}.pdf is not A4: " + re.search(r"^Page size:.*$", info, re.M).group(0))
