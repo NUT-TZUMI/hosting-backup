@@ -71,6 +71,10 @@ Services are added in code for now (`db.add_service`); real services and opening
   (th / en / lo message). This code is not in `docs/openapi.yaml` yet: the contract owner adds it there.
 - Rate limit key: with `BKN_TRUST_PROXY` on, the rightmost `X-Forwarded-For` entry (the one your own proxy adds);
   the entries before it come from the client and are never trusted.
+- Lead topics (known loss, T-219 round 5): the contract's `LeadRequest.topic` knows only `booking`, `checkup-package` and
+  `other`. The contact page also offers `vaccine`, `insurance-claim`, `referral` and `service-info`; in API mode the site
+  sends those four as `other` (`site/assets/js/validate.js`, `API_TOPICS`), so staff see "other" and must ask what it was
+  about. This stays until the contract adds the four topics; then add them to `API_TOPICS` and to the API's topic list.
 
 ## Before it goes online (owner decisions)
 Q-03 where it runs · Q-04 real services and hours · Q-05 where staff get new bookings · Q-06 how long data is kept.

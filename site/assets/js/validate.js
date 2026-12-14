@@ -23,7 +23,7 @@
      the clinic's page on the Bangkok Hospital Khon Kaen website, bangkokhospital.com/th/khonkaen/content/1732869908-bkn,
      its fax-claim page .../content/1729064437-bkn, the clinic Facebook post of 5 May 2026 (consultation, anti-ageing)
      and its banner of 19 May 2026 (telemedicine). Emergencies are not booked: they call 1669 */
-  var SERVICES = ["general", "checkup", "vaccine", "lab", "consult", "anti-ageing", "telemedicine", "insurance-claim", "referral", "other"];
+  var SERVICES = ["general", "checkup", "vaccine", "consult", "anti-ageing", "telemedicine", "insurance-claim", "referral", "other"];
   /* T-214: in the LINE hand-off, the referral path needs an explicit route (travel to Khon Kaen, or video at the clinic) */
   var ROUTED_SERVICES = ["referral"];
   /* time windows inside opening hours 08.00–20.00: [start hour, end hour] */

@@ -50,7 +50,7 @@ test("default: real services, LINE and call buttons, no mock data, no free text,
   assert.strictEqual(window.BKNApi.mode, "off");
   assert.strictEqual(calls.length, 0, "no API or mock file is read");
   const ids = [...d.querySelectorAll('#service-list input[name="service_id"]')].map((i) => i.value);
-  assert.deepStrictEqual(ids, ["general", "checkup", "vaccine", "lab", "consult", "anti-ageing", "telemedicine", "insurance-claim", "referral", "other"]);
+  assert.deepStrictEqual(ids, ["general", "checkup", "vaccine", "consult", "anti-ageing", "telemedicine", "insurance-claim", "referral", "other"]);
   assert.deepStrictEqual([...d.querySelectorAll('input[name="window"]')].map((i) => i.value), ["morning", "afternoon", "evening"]);
   assert.strictEqual(d.querySelectorAll("textarea").length, 0, "no free-text box");
   assert.strictEqual(f.querySelector('button[type="submit"]'), null, "no 'send' button that pretends to send");

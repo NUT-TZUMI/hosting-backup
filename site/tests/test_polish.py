@@ -86,9 +86,9 @@ class EnglishCopy(unittest.TestCase):
 
     def test_home_wording(self):
         en = read(HOMES["en"])
-        for text in ("A Bangkok Hospital Khon Kaen network clinic where doctors see every patient, with Lao-speaking staff. "
+        for text in ("A Bangkok Hospital Khon Kaen network clinic with doctors on site and Lao-speaking staff. "
                      "Book ahead on LINE, WhatsApp or by phone.",
-                     ">General medical care<", "Vaccines include 4-strain flu, 9-strain HPV and shingles.",
+                     ">General medical care<", "Vaccinations to build immunity.", "Health check-ups at the clinic.",
                      "Healthy aging and preventive care.", ">Direct billing to insurers (fax claim)<",
                      "Use your health insurance with participating insurers, subject to your policy terms. "
                      "Our staff check your coverage before your visit.",
@@ -122,10 +122,22 @@ class EnglishCopy(unittest.TestCase):
 
     def test_savannakhet_wording(self):
         html = read(SITE / "en/savannakhet/index.html")
-        self.assertIn("The Thailand–Laos agreement on cross-border traffic covers Mukdahan and Savannakhet and "
-                      "requires a passport at permanent border crossings.", html)
+        self.assertIn("This follows the Thailand–Laos agreement on cross-border traffic, which covers Mukdahan and "
+                      "Savannakhet as border areas.", html)
         self.assertIn("Tell us your insurer and the service you need, and our staff will check what your policy covers.", html)
         self.assertNotIn("As per your policy terms.", html)
+
+    def test_savannakhet_says_each_fact_once(self):
+        """T-219 round 5: the passport rule once per row; the 20-minute trip once on the page (checklist row),
+        apart from the sources list that records where it came from."""
+        words = {"": ("หนังสือเดินทาง", "20 นาที"), "en/": ("passport", "20 min"), "lo/": ("ໜັງສືຜ່ານແດນ", "20 ນາທີ")}
+        for lang, (passport, minutes) in words.items():
+            html = read(SITE / f"{lang}savannakhet/index.html")
+            row = re.search(r'<li class="info-row">(?:(?!</li>).)*?' + passport + r".*?</li>", html, re.S).group(0)
+            self.assertEqual(row.lower().count(passport.lower()), 1, msg=f"{lang}: passport rule once in its row")
+            body = html.split('id="sources"')[0]
+            self.assertEqual(body.count(minutes), 1, msg=f"{lang}: '{minutes}' once outside the sources")
+            self.assertIn(minutes, re.search(r'id="checklist".*?</section>', html, re.S).group(0), msg=lang)
 
     def test_round_4_english(self):
         """T-219 round 4: US dates, one spelling of callback, one name per service, guide rows as sentences."""
@@ -203,19 +215,24 @@ def used_classes():
     return used
 
 
-def added_classes():
+QUIZ = ROOT / "colorectal-risk-quiz"
+
+
+def added_classes(base=SITE):
     """Stricter than used_classes(): a class counts only if some page carries it in a class attribute, or a script
     puts it on an element (classList.add / toggle / replace, className, setAttribute("class"), class="..." markup,
     MMotion replay(el, "cls")). A JS string that merely names a class, as in the old reveal.js helper that looked for
-    `.reveal` and set `js` on <html> for a `.js .reveal` rule no page used, does not keep a selector alive."""
+    `.reveal` and set `js` on <html> for a `.js .reveal` rule no page used, does not keep a selector alive.
+    A className built as "prefix " + MAP[key] (the quiz's result box and badge) counts "prefix" + every value of the
+    object literal MAP in the same script."""
     added = set()
     scripts = []
-    for path in [p for p in SITE.rglob("*.html") if "tests" not in p.parts]:
+    for path in [p for p in base.rglob("*.html") if "tests" not in p.parts]:
         text = read(path)
         for value in re.findall(r'class="([^"]*)"', text):
             added.update(value.split())
         scripts += re.findall(r"<script\b[^>]*>(.*?)</script>", text, re.S)
-    scripts += [read(p) for p in (SITE / "assets/js").glob("*.js")]
+    scripts += [read(p) for p in (base / "assets/js").glob("*.js")]
     for js in scripts:
         for args in re.findall(r"classList\.(?:add|toggle|replace)\(([^)]*)\)", js) + re.findall(r"replay\([^,()]+,([^)]*)\)", js):
             for lit in re.findall(r"[\"']([\w -]+)[\"']", args):
@@ -223,13 +240,17 @@ def added_classes():
         for rhs in re.findall(r"className\s*\+?=\s*([^;\n]*)", js) + re.findall(r"setAttribute\(\s*[\"']class[\"']\s*,\s*([^)]*)\)", js):
             for lit in re.findall(r"[\"']([^\"']*)[\"']", rhs):
                 added.update(re.findall(r"[\w-]+", lit))
+            for prefix, name in re.findall(r"[\"']([^\"']*)[\"']\s*\+\s*(\w+)\[", rhs):
+                table = re.search(r"\b" + name + r"\s*=\s*\{([^}]*)\}", js)
+                for value in re.findall(r":\s*[\"']([\w-]+)[\"']", table.group(1) if table else ""):
+                    added.add(prefix.split()[-1] + value if prefix and not prefix.endswith(" ") else value)
         for value in re.findall(r'class=\\?"([^"\\]*)', js):
             added.update(value.split())
     return added
 
 
-def css_selector_classes():
-    for css in sorted((SITE / "assets/css").glob("*.css")):
+def css_selector_classes(base=SITE):
+    for css in sorted((base / "assets/css").glob("*.css")):
         text = re.sub(r"/\*.*?\*/", "", read(css), flags=re.S)
         text = re.sub(r"url\([^)]*\)", "", text)
         for selector in re.findall(r"([^{}]+)\{", text):
@@ -249,6 +270,22 @@ class CleanUp(unittest.TestCase):
         self.assertEqual(dead, {}, msg=f"CSS classes no page or script ever sets: {dead}")
         self.assertNotIn("--dur-reveal", read(SITE / "assets/css/tokens.css"))
         self.assertNotRegex(read(SITE / "assets/js/reveal.js"), r"[\"']\.reveal[\"']|\.add\([\"']js[\"']\)")
+
+    def test_quiz_selectors_are_put_on_some_element(self):
+        """T-219 round 5: the same check for colorectal-risk-quiz/ (its own pages, scripts and CSS)."""
+        added = added_classes(QUIZ)
+        self.assertTrue({"badge--high", "high", "badge--low", "low"} <= added, "result box classes built in quiz.js")
+        dead = {cls: name for cls, name in css_selector_classes(QUIZ) if cls not in added}
+        self.assertEqual(dead, {}, msg=f"quiz CSS classes no page or script ever sets: {dead}")
+
+    def test_quiz_motion_has_no_endless_loop_and_only_used_effects(self):
+        motion = read(QUIZ / "assets/css/motion.css")
+        self.assertNotIn("infinite", motion)
+        defined = set(re.findall(r"\.(m-[a-z-]+)", re.sub(r"/\*.*?\*/", "", motion, flags=re.S)))
+        pages = "".join(read(p) for p in QUIZ.rglob("*.html")) + read(QUIZ / "assets/js/motion.js")
+        for cls in defined:
+            self.assertIn(cls, pages, cls)
+        self.assertRegex(read(QUIZ / "assets/css/tokens.css"), r"--fw-heavy: 700;")
 
     def test_no_unused_class_selectors(self):
         used = used_classes()
@@ -423,6 +460,46 @@ class RoundFour(unittest.TestCase):
             for name in re.findall(r'<span class="brand__name">(.*?)</span></span>', read(path)):
                 if "brand__name-main" in name:
                     self.assertIn('<span class="visually-hidden">', name, msg=path)
+
+
+class RoundFive(unittest.TestCase):
+    """T-219 round 5 review findings."""
+    longMessage = False
+
+    def test_emergency_card_says_it_calls_1669(self):
+        hidden = {"th": " (โทร 1669)", "en": " (call 1669)", "lo": " (ໂທ 1669)"}
+        for code, path in HOMES.items():
+            self.assertRegex(read(path), r'href="tel:1669">[^<]+<span class="visually-hidden">' + re.escape(hidden[code])
+                             + r"</span></a></h3>", msg=code)
+
+    def test_root_page_links_are_tap_sized(self):
+        self.assertIn("li a{display:inline-block;min-height:44px;padding:.6rem 0;box-sizing:border-box}", read(ROOT / "index.html"))
+
+    def test_structured_data_names_and_address(self):
+        import json
+        for code, path in HOMES.items():
+            data = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', read(path), re.S).group(1))
+            self.assertEqual(data["name"], "คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร", msg=code)
+            self.assertEqual(data["alternateName"], "Bangkok Khon Kaen Clinic, Mukdahan Branch", msg=code)
+            street = data["address"]["streetAddress"]
+            self.assertEqual(street, "35 Phithak Phanom Khet Road" if code == "en" else "35 ถนนพิทักษ์พนมเขต", msg=code)
+        self.assertIn("35 Phithak Phanom Khet Road", read(HOMES["en"]).split("</script>", 1)[1])
+
+    def test_english_pages_use_straight_quotes(self):
+        pages = [p for p in (SITE / "en").rglob("*.html")] + [QUIZ / "en" / "index.html"]
+        for path in pages:
+            for mark in ("&#8217;", "&#8216;", "&#8220;", "&#8221;", "&rsquo;", "&lsquo;", "&ldquo;", "&rdquo;", "’", "‘", "“", "”"):
+                self.assertNotIn(mark, read(path), msg=f"{path.relative_to(ROOT)}: {mark}")
+        self.assertIn("one person's own view", read(HOMES["en"]))
+
+    def test_smaller_photos_for_small_screens(self):
+        for code, path in HOMES.items():
+            html = read(path)
+            for name in ("team-clinic-front", "hospital-building-khonkaen"):
+                m = re.search(r'srcset="([^"]*' + name + r'-640\.webp 640w[^"]*)" sizes="[^"]+"', html)
+                self.assertTrue(m, msg=(code, name))
+                for src in re.findall(r"(\S+\.webp) \d+w", m.group(1)):
+                    self.assertTrue((path.parent / src).resolve().is_file(), msg=src)
 
 
 if __name__ == "__main__":

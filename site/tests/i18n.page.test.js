@@ -32,7 +32,7 @@ test("English booking (default): LINE message and note are in English, no Thai, 
   const { document: d, window, calls } = await H.load("en/booking/index.html");
   assert.strictEqual(calls.length, 0);
   const titles = [...d.querySelectorAll("#service-list .choice__title")].map((n) => n.textContent);
-  assert.strictEqual(titles.length, 10);
+  assert.strictEqual(titles.length, 9);   // T-219 round 5: no lab-test choice
   assert.ok(titles.every((t) => !THAI.test(t)), titles.join(" | "));
   const form = d.getElementById("booking-form");
   assert.strictEqual(form.elements.preferred_language.value, "en", "reply language defaults to the page language");

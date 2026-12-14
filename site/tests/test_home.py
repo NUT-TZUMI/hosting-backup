@@ -92,7 +92,7 @@ class HomePages(unittest.TestCase):
 
     def test_services_and_referral_wording(self):
         th = HOMES["th"].read_text(encoding="utf-8")
-        for name in ("ตรวจสุขภาพ", "ตรวจทางห้องปฏิบัติการ", "แฟกซ์เคลมประกัน", "วัคซีนภูมิคุ้มกันโรค", "อุบัติเหตุฉุกเฉิน"):
+        for name in ("ตรวจสุขภาพ", "ศูนย์รับส่งผู้ป่วย (Referral Center)", "แฟกซ์เคลมประกัน", "วัคซีนภูมิคุ้มกันโรค", "อุบัติเหตุฉุกเฉิน"):
             self.assertRegex(th, re.escape(f">{name}") + r"(<span class=\"visually-hidden\">[^<]*</span>)?</a></h3>", name)
         self.assertIn('<h2 id="referral-h" class="m-title-rise">ส่งต่อโรงพยาบาลกรุงเทพขอนแก่น</h2>', th)
         counts = {code: len(parse(p).find("article", "service-card")) for code, p in HOMES.items()}
@@ -207,7 +207,7 @@ class HomePages(unittest.TestCase):
 
 
 # ---------- T-212 / T-213 ----------
-SERVICE_IDS = ["general", "checkup", "vaccine", "lab", "consult", "telemedicine", "anti-ageing", "insurance-claim"]
+SERVICE_IDS = ["general", "checkup", "vaccine", "consult", "telemedicine", "anti-ageing", "insurance-claim", "referral"]
 BOOK_WORDS = {"th": "นัดบริการนี้", "en": "Book this service", "lo": "ນັດບໍລິການນີ້"}
 CHROME_PAGES = {  # every page that carries the shared header and footer -> its language
     **{p: c for c, p in HOMES.items()}, **{p: c for c, p in NOT_FOUND.items()},

@@ -1,29 +1,20 @@
 /* ==========================================================================
-   motion.css — playful micro-motion ("ดุ๊กดิ๊กน่ารัก") for
+   motion.css — playful micro-motion ("ดุ๊กดิ๊กน่ารัก") for the colorectal cancer risk questionnaire of
    คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร (Bangkok Khon Kaen Clinic, Mukdahan Branch).
-   42 effects. Catalogue: motion/catalogue.md. Live demo: motion/demo.html.
+   Only the 10 effects this page uses (T-219 round 5): fade-up, pop-in, title-rise, stagger, heartbeat,
+   hover-lift, jelly, ripple, line-bubble, phone-ring. Numbers match the site's catalogue (site/DESIGN.md 6).
 
    House rules kept here:
    - movement uses transform and opacity only (GPU friendly);
-   - one run lasts 150–700 ms; loops are only on small accents (icons, dots);
+   - one run lasts 150–700 ms; the one loop (heartbeat on a small icon) runs three times, then rests;
    - nothing flashes; no parallax on text;
    - every effect is off under prefers-reduced-motion: reduce and in print;
    - entrance effects hide content only after motion.js adds html.m-js,
      so the page reads fine if JS never runs.
-   Load after tokens.css, base.css, components.css. Tokens are read with fallbacks,
-   so the file also works alone (demo.html).
-   One moving effect per element: if two effects would both move one element,
-   put the second on a wrapper. Add .m-host to a card/link to play its icon's
-   hover effect when the whole card is hovered.
+   Load after tokens.css and quiz.css.
    ========================================================================== */
 
 :root {
-  --m-navy: var(--c-navy-900, #0B2A4A);
-  --m-navy-500: var(--c-navy-500, #2F6A9E);
-  --m-tint: var(--c-navy-100, #EAF1F7);
-  --m-red: var(--c-red-600, #C82835);
-  --m-green: var(--c-green-700, #197548);
-  --m-amber: #E0A21B;
   --m-line: #06C755;
   --m-ease: cubic-bezier(.2, .7, .2, 1);    /* soft stop */
   --m-back: cubic-bezier(.34, 1.56, .64, 1); /* small friendly overshoot */
@@ -38,25 +29,13 @@
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
 
-/* Inline wrappers need a box to move. :where() keeps specificity 0 so .btn/.badge layouts win. */
-:where(span, i, b, em, strong, small, time, abbr):where(.m-bounce-icon, .m-heartbeat, .m-stethoscope-swing,
-  .m-syringe-tap, .m-wiggle-hover, .m-float, .m-wave-hand, .m-scroll-cue, .m-phone-ring, .m-map-pin-drop,
-  .m-clock-tick, .m-calendar-flip, .m-badge-pulse, .m-sticker-peel, .m-count-up, .m-fade-up, .m-pop-in,
-  .m-jelly, .m-hover-lift, .m-card-tilt, .m-arrow) { display: inline-block; }
+/* Inline wrappers need a box to move. :where() keeps specificity 0 so .btn layouts win. */
+:where(span, i, b, em, strong, small):where(.m-heartbeat, .m-phone-ring, .m-fade-up, .m-pop-in,
+  .m-jelly, .m-hover-lift) { display: inline-block; }
 
-/* Effects that draw on ::before / ::after or hold a child layer */
-.m-shine, .m-ripple, .m-hover-lift, .m-focus-glow, .m-map-pin-drop, .m-photo-kenburns, .m-photo-reveal-mask,
-.m-skeleton-shimmer, .m-sticker-peel, .m-tooltip-pop, .m-blink-dot, .m-confetti-mini, .m-check-draw,
-.m-underline-draw { position: relative; }
-.m-shine, .m-ripple, .m-photo-kenburns, .m-photo-reveal-mask, .m-skeleton-shimmer { overflow: hidden; }
-
-/* 06/07 photo wrappers */
-.m-photo-kenburns, .m-photo-reveal-mask { display: block; }
-.m-photo-kenburns img, .m-photo-reveal-mask img { display: block; width: 100%; height: auto; }
-.m-photo-reveal-mask::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: var(--m-tint); transform: scaleX(0); transform-origin: 100% 50%;
-}
+/* Effects that draw on ::before or hold a child layer */
+.m-ripple, .m-hover-lift { position: relative; }
+.m-ripple { overflow: hidden; }
 
 /* 16 hover-lift: the shadow is pre-drawn and only fades */
 .m-hover-lift::before {
@@ -65,25 +44,8 @@
 }
 .m-hover-lift:is(:hover, :focus-within)::before { opacity: 1; }
 
-/* 18 underline-draw: the normal underline stays (links never rely on colour alone) */
-.m-underline-draw::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: -.14em; height: .16em; border-radius: .16em;
-  background: var(--m-red); transform: scaleX(0); transform-origin: 100% 50%; pointer-events: none;
-}
-.m-underline-draw:is(:hover, :focus-visible)::after { transform: scaleX(1); transform-origin: 0 50%; }
-
-/* 20 shine: a light band parked outside the button */
-.m-shine::after {
-  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 45%; pointer-events: none;
-  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .45), transparent);
-  transform: translateX(-160%) skewX(-18deg);
-}
-
 /* 22 ripple wave (span added by motion.js) */
 .m-ripple__wave { position: absolute; border-radius: 50%; background: currentColor; opacity: 0; pointer-events: none; }
-
-/* 19 arrow child */
-.m-arrow { display: inline-block; }
 
 /* 23 LINE speech bubble */
 .m-line-bubble {
@@ -91,152 +53,6 @@
   border: 2px solid var(--m-line); border-radius: 1rem 1rem 1rem .3rem;
   background: #fff; color: #0F6B36; font-weight: 600; line-height: 1.4;
   transform-origin: 0 100%;
-}
-
-/* 24 typing dots: <span class="m-typing-dots" aria-hidden="true"><i></i><i></i><i></i></span> */
-.m-typing-dots { display: inline-flex; align-items: center; gap: .3em; vertical-align: middle; }
-.m-typing-dots > i { width: .45em; height: .45em; border-radius: 50%; background: currentColor; opacity: .55; }
-
-/* 26 map pin: animate the child, keep the ground shadow on the wrapper */
-.m-map-pin-drop > * { transform-origin: 50% 100%; }
-.m-map-pin-drop::after {
-  content: ""; position: absolute; left: 22%; right: 22%; bottom: -5px; height: 6px;
-  border-radius: 50%; background: rgba(11, 42, 74, .22); pointer-events: none;
-}
-
-/* 27 clock hand: <g class="m-hand"> or <path class="m-hand"> drawn pointing up from the centre */
-.m-clock-tick .m-hand { transform-box: fill-box; transform-origin: 50% 100%; }
-
-/* 28 open-every-day dot */
-.m-blink-dot {
-  display: inline-block; flex: none; width: .7em; height: .7em; border-radius: 50%;
-  background: var(--m-green); vertical-align: .02em;
-}
-.m-blink-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: inherit; opacity: 0; }
-
-/* 29 calendar tile flips from its top edge */
-.m-calendar-flip { transform-origin: 50% 0; }
-
-/* 30 progress steps: <ol class="m-progress-steps"><li><b>1</b>…</li>…</ol>. Fill follows aria-current="step":
-   call MMotion.steps(ol) after moving it (or set --m-progress 0–1 yourself). */
-.m-progress-steps {
-  --m-steps: 4; --m-progress: 0;
-  position: relative; display: flex; list-style: none; margin: 0 0 1.5rem; padding: 0;
-}
-.m-progress-steps::before, .m-progress-steps::after {
-  content: ""; position: absolute; top: 1.25rem; height: 4px; margin-top: -2px; border-radius: 4px;
-  left: calc(50% / var(--m-steps)); right: calc(50% / var(--m-steps));
-  background: var(--c-gray-200, #DCE5ED);
-}
-.m-progress-steps::after { background: var(--m-navy); transform: scaleX(var(--m-progress)); transform-origin: 0 50%; }
-.m-progress-steps > li {
-  position: relative; z-index: 1; flex: 1 1 0; display: grid; justify-items: center; align-content: start; gap: .4rem;
-  margin: 0; max-width: none; text-align: center; font-size: var(--fs-small, 1rem); line-height: 1.35;
-  color: var(--color-text-muted, #55667A);
-}
-.m-progress-steps > li > b {
-  display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%;
-  border: 2px solid var(--c-gray-400, #7D8FA1); background: #fff; color: var(--m-navy); font-weight: 700;
-}
-.m-progress-steps > li.is-done > b { background: var(--m-navy); border-color: var(--m-navy); color: #fff; }
-.m-progress-steps > li[aria-current="step"] { color: var(--m-navy); font-weight: 600; }
-.m-progress-steps > li[aria-current="step"] > b { border-color: var(--m-navy); box-shadow: 0 0 0 4px var(--m-tint); }
-
-/* 31 skeleton: keep aria-busy="true" on the list while it loads */
-.m-skeleton-shimmer {
-  display: block; min-height: 1.25em; border-radius: 6px;
-  background: var(--c-gray-200, #DCE5ED); color: transparent;
-}
-.m-skeleton-shimmer::after {
-  content: ""; position: absolute; inset: 0;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .75), transparent);
-  transform: translateX(-100%);
-}
-
-/* 32 toggle: <label class="m-toggle-squish"><input type="checkbox" role="switch"><span class="m-toggle-squish__track" aria-hidden="true"></span> text</label> */
-.m-toggle-squish { position: relative; display: inline-flex; align-items: center; gap: .75rem; min-height: 48px; cursor: pointer; }
-.m-toggle-squish input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
-.m-toggle-squish__track {
-  position: relative; flex: none; width: 3.25rem; height: 1.9rem; border-radius: 1rem;
-  background: var(--c-gray-400, #7D8FA1);
-}
-.m-toggle-squish__track::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--m-navy); opacity: 0; }
-.m-toggle-squish__track::after {
-  content: ""; position: absolute; top: .2rem; left: .2rem; width: 1.5rem; height: 1.5rem; border-radius: 50%;
-  background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .25); transform-origin: 0 50%;
-}
-.m-toggle-squish input:checked + .m-toggle-squish__track::before { opacity: 1; }
-.m-toggle-squish input:checked + .m-toggle-squish__track::after { transform: translateX(1.35rem); }
-.m-toggle-squish input:focus-visible + .m-toggle-squish__track { box-shadow: var(--focus-ring, 0 0 0 3px #fff, 0 0 0 6px #1D6FD1); }
-
-/* 33 focus glow ring (on the control, or on a .field wrapper around an input) */
-.m-focus-glow::after {
-  content: ""; position: absolute; inset: -5px; border-radius: calc(var(--radius, 12px) + 5px); pointer-events: none;
-  box-shadow: 0 0 0 4px rgba(29, 111, 209, .28), 0 0 18px rgba(29, 111, 209, .32); opacity: 0;
-}
-
-/* 35 success check, drawn from two strokes */
-.m-check-draw {
-  display: inline-grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 50%;
-  background: var(--color-success-bg, #F2F8F5); color: var(--m-green); box-shadow: inset 0 0 0 2px currentColor;
-}
-.m-check-draw::before, .m-check-draw::after {
-  content: ""; position: absolute; height: .3rem; border-radius: .3rem; background: currentColor;
-  transform-origin: 0 50%; transform: rotate(var(--m-r));
-}
-.m-check-draw::before { --m-r: 45deg; width: 1.05rem; left: .95rem; top: 1.65rem; }
-.m-check-draw::after  { --m-r: -50deg; width: 1.9rem; left: 1.6rem; top: 2.35rem; }
-
-/* 36 mini confetti: dots are box-shadows on two layers, hidden at rest */
-.m-confetti-mini::before, .m-confetti-mini::after {
-  content: ""; position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; margin: -3.5px;
-  border-radius: 2px; opacity: 0; pointer-events: none;
-}
-.m-confetti-mini::before {
-  --m-r: 0deg;
-  box-shadow: -30px -20px 0 var(--m-red), 28px -28px 0 var(--m-navy-500), -36px 10px 0 var(--m-amber),
-              34px 12px 0 var(--m-green), 2px -40px 0 var(--m-line);
-}
-.m-confetti-mini::after {
-  --m-r: 40deg;
-  box-shadow: -18px -36px 0 var(--m-amber), 18px -38px 0 var(--m-red), -40px -6px 0 var(--m-green),
-              40px -8px 0 var(--m-navy-500);
-}
-
-/* 37 numbers keep their width while counting */
-.m-count-up { font-variant-numeric: tabular-nums; }
-
-/* 39 tooltip: <button class="m-tooltip-pop" data-tip="…" aria-label="…">. Text also needs aria-label or visible text. */
-.m-tooltip-pop::after {
-  content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + .5rem); z-index: 20;
-  width: max-content; max-width: 16rem; padding: .4rem .7rem; border-radius: 6px;
-  background: var(--m-navy); color: #fff; font-size: 1rem; font-weight: 600; line-height: 1.4; text-align: center;
-  pointer-events: none; opacity: 0; transform: translateX(-50%);
-}
-.m-tooltip-pop:is(:hover, :focus-visible, :focus-within)::after { opacity: 1; }
-
-/* 40 sticker: a small tilt at rest, the corner folds on hover */
-.m-sticker-peel { transform: rotate(-3deg); transform-origin: 20% 100%; }
-.m-sticker-peel::after {
-  content: ""; position: absolute; top: 0; right: 0; width: .85em; height: .85em; border-bottom-left-radius: .3em;
-  background: linear-gradient(225deg, var(--color-bg, #fff) 50%, rgba(11, 42, 74, .22) 50%);
-  transform: scale(0); transform-origin: 100% 0;
-}
-.m-sticker-peel:is(:hover, :focus-visible)::after { transform: scale(1); }
-
-/* 42 back to top (motion.js adds it when <body data-m-top>, or wires an existing .m-back-to-top-hop) */
-.m-back-to-top-hop {
-  position: fixed; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom)); z-index: 55;
-  display: grid; place-items: center; width: 3rem; height: 3rem; padding: 0;
-  border: 0; border-radius: 50%; background: var(--m-navy); color: #fff;
-  font: 700 1.5rem/1 system-ui, sans-serif;
-  box-shadow: 0 6px 18px rgba(11, 42, 74, .25); cursor: pointer;
-  opacity: 0; visibility: hidden;
-}
-.m-back-to-top-hop.is-shown { opacity: 1; visibility: visible; }
-.m-back-to-top-hop:focus-visible { box-shadow: var(--focus-ring, 0 0 0 3px #fff, 0 0 0 6px #1D6FD1); }
-@media (max-width: 1023px) {
-  .has-emergency-bar .m-back-to-top-hop { bottom: calc(5.75rem + env(safe-area-inset-bottom)); }
 }
 
 /* ==========================================================================
@@ -263,70 +79,13 @@
   html.m-js .m-stagger:not(.is-in) > * { opacity: 0; }
   .m-stagger.is-in > * { animation: m-stagger-in 420ms var(--m-ease) backwards; animation-delay: calc(var(--m-i, 0) * 70ms); }
 
-  /* 05 curve-wave (decorative header curve; make the SVG a little wider than its box) */
-  .m-curve-wave { transform-origin: 50% 100%; }
-  html.m-js .m-curve-wave:not(.is-in) { transform: translateX(-4%) scaleY(.2); }
-  .m-curve-wave.is-in { animation: m-curve-settle 700ms var(--m-back) backwards; }
-
-  /* 06 photo-kenburns */
-  .m-photo-kenburns img { transition: transform 700ms var(--m-ease); }
-  html.m-js .m-photo-kenburns:not(.is-in) img { transform: scale(1.08); }
-  .m-photo-kenburns.is-in img { animation: m-kenburns 700ms var(--m-ease) backwards; }
-  .m-photo-kenburns:hover img { transform: scale(1.035); }
-
-  /* 07 photo-reveal-mask */
-  html.m-js .m-photo-reveal-mask:not(.is-in)::after { transform: scaleX(1); }
-  .m-photo-reveal-mask.is-in::after { animation: m-mask-out 650ms cubic-bezier(.7, 0, .2, 1) backwards; }
-  .m-photo-reveal-mask.is-in img { animation: m-mask-img 700ms var(--m-ease) backwards; }
-
-  /* 08 wave-hand */
-  .m-wave-hand { transform-origin: 70% 80%; }
-  .m-wave-hand.is-in:not(.m-done), .m-wave-hand:hover, .m-host:hover .m-wave-hand { animation: m-wave 700ms ease-in-out; }
-
-  /* 09 float (decor only, never text) */
-  .m-float { animation: m-float 3.2s ease-in-out infinite; }
-
-  /* 10 scroll-cue */
-  .m-scroll-cue { animation: m-scroll-cue 1.8s var(--m-ease) infinite; }
-
-  /* 11 bounce-icon */
-  .m-bounce-icon { transform-origin: 50% 100%; }
-  .m-bounce-icon.is-in:not(.m-done), .m-bounce-icon:hover, .m-host:hover .m-bounce-icon { animation: m-bounce 560ms var(--m-ease); }
-
-  /* 12 heartbeat */
-  .m-heartbeat { animation: m-heartbeat 1.4s ease-in-out infinite; }
-
-  /* 13 stethoscope-swing (pendulum from the top) */
-  .m-stethoscope-swing { transform-origin: 50% 0; }
-  .m-stethoscope-swing.is-in:not(.m-done), .m-stethoscope-swing:hover, .m-host:hover .m-stethoscope-swing { animation: m-swing 700ms ease-out; }
-
-  /* 14 syringe-tap */
-  .m-syringe-tap { transform-origin: 70% 70%; }
-  .m-syringe-tap.is-in:not(.m-done), .m-syringe-tap:hover, .m-host:hover .m-syringe-tap { animation: m-syringe 650ms ease-in-out; }
-
-  /* 15 wiggle-hover */
-  .m-wiggle-hover:is(:hover, :focus-visible), .m-host:hover .m-wiggle-hover { animation: m-wiggle 500ms ease-in-out; }
+  /* 12 heartbeat: three beats, then rest (the site's idle-loop rule) */
+  .m-heartbeat { animation: m-heartbeat 1.4s ease-in-out 3; }
 
   /* 16 hover-lift */
   .m-hover-lift { transition: transform 220ms var(--m-ease); }
   .m-hover-lift::before { transition: opacity 220ms var(--m-ease); }
   .m-hover-lift:is(:hover, :focus-within) { transform: translateY(-4px); }
-
-  /* 17 card-tilt (mouse/trackpad only; touch screens keep the card flat) */
-  @media (hover: hover) and (pointer: fine) {
-    .m-card-tilt { transition: transform 320ms var(--m-back); }
-    .m-card-tilt:hover { transform: perspective(900px) rotateX(3deg) rotateY(-4deg) translateY(-3px); }
-  }
-
-  /* 18 underline-draw */
-  .m-underline-draw::after { transition: transform 300ms var(--m-ease); }
-
-  /* 19 arrow-nudge (on .link-arrow-style ::after arrows or a child .m-arrow) */
-  .m-arrow-nudge::after, .m-arrow-nudge .m-arrow { animation: m-nudge 3s var(--m-ease) infinite; }
-  .m-arrow-nudge:hover::after, .m-arrow-nudge:hover .m-arrow { animation: none; }
-
-  /* 20 shine */
-  .m-shine:is(:hover, :focus-visible)::after { animation: m-sheen 650ms var(--m-ease); }
 
   /* 21 jelly (motion.js adds .m-play on press) */
   .m-jelly.m-play { animation: m-jelly 450ms var(--m-ease); }
@@ -337,94 +96,10 @@
   /* 23 line-bubble */
   html.m-js .m-line-bubble:not(.is-in) { opacity: 0; }
   .m-line-bubble.is-in:not(.m-done) { animation: m-bubble-in 550ms var(--m-back) backwards; }
-  .m-line-bubble.m-done:hover, .m-host:hover .m-line-bubble.m-done { animation: m-bubble-bob 450ms var(--m-ease); }
+  .m-line-bubble.m-done:hover { animation: m-bubble-bob 450ms var(--m-ease); }
 
-  /* 24 typing-dots */
-  .m-typing-dots > i { animation: m-typing 1.2s ease-in-out infinite; }
-  .m-typing-dots > i:nth-child(2) { animation-delay: .15s; }
-  .m-typing-dots > i:nth-child(3) { animation-delay: .3s; }
-
-  /* 25 phone-ring (+ .m-phone-ring--loop rings again every 4 s) */
-  .m-phone-ring.is-in:not(.m-done), .m-phone-ring:is(:hover, :focus-visible), .m-host:hover .m-phone-ring { animation: m-ring 650ms ease-in-out; }
-  .m-phone-ring.m-phone-ring--loop { animation: m-ring-loop 4s ease-in-out 1s infinite; }
-
-  /* 26 map-pin-drop */
-  html.m-js .m-map-pin-drop:not(.is-in) > *, html.m-js .m-map-pin-drop:not(.is-in)::after { opacity: 0; }
-  .m-map-pin-drop.is-in > * { animation: m-pin-drop 650ms var(--m-ease) backwards; }
-  .m-map-pin-drop.is-in::after { animation: m-pin-shadow 650ms var(--m-ease) backwards; }
-
-  /* 27 clock-tick */
-  .m-clock-tick.is-in:not(.m-done) .m-hand, .m-clock-tick:hover .m-hand, .m-host:hover .m-clock-tick .m-hand { animation: m-tick 700ms steps(12, end); }
-
-  /* 28 blink-dot (a soft sonar ring, not a flash) */
-  .m-blink-dot::after { animation: m-sonar 1.8s var(--m-ease) infinite; }
-
-  /* 29 calendar-flip */
-  html.m-js .m-calendar-flip:not(.is-in) { opacity: 0; }
-  .m-calendar-flip.is-in:not(.m-done) { animation: m-cal-drop 600ms var(--m-back) backwards; }
-  .m-calendar-flip.m-done:hover, .m-host:hover .m-calendar-flip.m-done { animation: m-cal-peek 420ms var(--m-ease); }
-
-  /* 30 progress-steps */
-  .m-progress-steps::after { transition: transform 600ms var(--m-ease); }
-  .m-progress-steps > li[aria-current="step"] > b { animation: m-step-pop 420ms var(--m-back); }
-
-  /* 31 skeleton-shimmer */
-  .m-skeleton-shimmer::after { animation: m-shimmer 1.4s linear infinite; }
-
-  /* 32 toggle-squish */
-  .m-toggle-squish__track::before { transition: opacity 200ms var(--m-ease); }
-  .m-toggle-squish__track::after { transition: transform 240ms var(--m-back); }
-  .m-toggle-squish:active input:not(:checked) + .m-toggle-squish__track::after { transform: scaleX(1.3); }
-  .m-toggle-squish:active input:checked + .m-toggle-squish__track::after { transform: translateX(.9rem) scaleX(1.3); }
-
-  /* 33 focus-glow (two rules so browsers without :has() still get the first) */
-  .m-focus-glow:focus-visible::after { animation: m-focus-glow 380ms var(--m-back) both; }
-  .m-focus-glow:has(:focus-visible)::after { animation: m-focus-glow 380ms var(--m-back) both; }
-
-  /* 34 shake-error (replay with MMotion.replay(el) on a second wrong submit) */
-  .m-shake-error:is(.is-error, [aria-invalid="true"]), .field--invalid.m-shake-error, .field--invalid .m-shake-error {
-    animation: m-shake 420ms var(--m-ease);
-  }
-
-  /* 35 check-draw */
-  html.m-js .m-check-draw:not(.is-in) { opacity: 0; }
-  html.m-js .m-check-draw:not(.is-in)::before, html.m-js .m-check-draw:not(.is-in)::after { transform: rotate(var(--m-r)) scaleX(0); }
-  .m-check-draw.is-in { animation: m-check-pop 320ms var(--m-back) backwards; }
-  .m-check-draw.is-in::before { animation: m-stroke 200ms ease-in 220ms backwards; }
-  .m-check-draw.is-in::after { animation: m-stroke 260ms var(--m-ease) 400ms backwards; }
-
-  /* 36 confetti-mini (booking success only) */
-  .m-confetti-mini.is-in::before { animation: m-confetti 700ms var(--m-ease) backwards; }
-  .m-confetti-mini.is-in::after { animation: m-confetti 640ms var(--m-ease) 60ms backwards; }
-
-  /* 37 count-up (numbers by motion.js; this is the little settle at the end) */
-  .m-count-up.is-counted { animation: m-count-settle 320ms var(--m-back); }
-
-  /* 38 badge-pulse */
-  .m-badge-pulse { animation: m-swell 2.6s ease-in-out infinite; }
-
-  /* 39 tooltip-pop */
-  .m-tooltip-pop:is(:hover, :focus-visible, :focus-within)::after { animation: m-tip-pop 260ms var(--m-back); }
-
-  /* 40 sticker-peel */
-  .m-sticker-peel { transition: transform 260ms var(--m-back); }
-  .m-sticker-peel::after { transition: transform 260ms var(--m-ease); }
-  html.m-js .m-sticker-peel:not(.is-in) { opacity: 0; }
-  .m-sticker-peel.is-in:not(.m-done) { animation: m-sticker-slap 480ms var(--m-back) backwards; }
-  .m-sticker-peel:is(:hover, :focus-visible) { transform: rotate(-7deg) translateY(-2px); }
-
-  /* 41 lang-switch-flip (put the class on the language list) */
-  .m-lang-switch-flip a { transform-origin: 50% 50%; }   /* keep the link's own grid layout (T-210: inline-block pushed the label to the top of the pill) */
-  .m-lang-switch-flip.is-in:not(.m-done) [aria-current="true"] { animation: m-flip-in 450ms var(--m-back) backwards; }
-  .m-lang-switch-flip a:is(:hover, :focus-visible) { animation: m-flip-x 520ms var(--m-ease); }
-
-  /* 42 back-to-top-hop */
-  .m-back-to-top-hop {
-    transform: translateY(14px) scale(.8);
-    transition: opacity 260ms var(--m-ease), transform 320ms var(--m-back), visibility 0s linear 320ms;
-  }
-  .m-back-to-top-hop.is-shown { transform: none; transition-delay: 0s; }
-  .m-back-to-top-hop.is-shown:hover { animation: m-hop 450ms var(--m-ease); }
+  /* 25 phone-ring: rings once on entrance and again on hover or focus of its own link */
+  .m-phone-ring.is-in:not(.m-done), :is(a, button):is(:hover, :focus-visible) > .m-phone-ring { animation: m-ring 650ms ease-in-out; }
 }
 
 /* ==========================================================================
@@ -434,35 +109,7 @@
 @keyframes m-pop-in { 0% { opacity: 0; transform: scale(.86); } 60% { opacity: 1; transform: scale(1.03); } 100% { opacity: 1; transform: none; } }
 @keyframes m-word-rise { from { opacity: 0; transform: translateY(.55em) rotate(3deg); } to { opacity: 1; transform: none; } }
 @keyframes m-stagger-in { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
-@keyframes m-curve-settle { from { transform: translateX(-4%) scaleY(.2); } to { transform: none; } }
-@keyframes m-kenburns { from { transform: scale(1.08) translate(1.5%, 1%); } to { transform: none; } }
-@keyframes m-mask-out { from { transform: scaleX(1); } to { transform: scaleX(0); } }
-@keyframes m-mask-img { from { transform: scale(1.12); } to { transform: none; } }
-@keyframes m-wave {
-  0%, 100% { transform: none; } 15% { transform: rotate(16deg); } 30% { transform: rotate(-8deg); }
-  45% { transform: rotate(14deg); } 60% { transform: rotate(-4deg); } 75% { transform: rotate(9deg); }
-}
-@keyframes m-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
-@keyframes m-scroll-cue { 0% { opacity: 0; transform: translateY(-4px); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(10px); } }
-@keyframes m-bounce {
-  0%, 100% { transform: none; } 30% { transform: translateY(-10px) scale(.95, 1.06); }
-  55% { transform: translateY(0) scale(1.08, .92); } 75% { transform: translateY(-3px); }
-}
 @keyframes m-heartbeat { 0%, 40%, 100% { transform: none; } 10% { transform: scale(1.16); } 20% { transform: scale(1); } 30% { transform: scale(1.1); } }
-@keyframes m-swing {
-  0%, 100% { transform: none; } 20% { transform: rotate(14deg); } 40% { transform: rotate(-10deg); }
-  60% { transform: rotate(6deg); } 80% { transform: rotate(-3deg); }
-}
-@keyframes m-syringe {
-  0%, 100% { transform: none; } 25%, 50%, 70%, 80% { transform: rotate(-18deg); }
-  40%, 60% { transform: rotate(-18deg) translateX(-3px); }
-}
-@keyframes m-wiggle {
-  0%, 100% { transform: none; } 20% { transform: rotate(-8deg) scale(1.08); } 40% { transform: rotate(7deg) scale(1.08); }
-  60% { transform: rotate(-5deg) scale(1.04); } 80% { transform: rotate(3deg); }
-}
-@keyframes m-nudge { 0%, 24%, 100% { transform: none; } 8%, 18% { transform: translateX(5px); } 13% { transform: translateX(1px); } }
-@keyframes m-sheen { from { transform: translateX(-160%) skewX(-18deg); } to { transform: translateX(330%) skewX(-18deg); } }
 @keyframes m-jelly { 0%, 100% { transform: none; } 30% { transform: scale(1.08, .92); } 50% { transform: scale(.95, 1.05); } 70% { transform: scale(1.02, .98); } }
 @keyframes m-ripple { from { opacity: .28; transform: scale(0); } to { opacity: 0; transform: scale(1); } }
 @keyframes m-bubble-in {
@@ -470,50 +117,10 @@
   70% { opacity: 1; transform: scale(1.06) rotate(2deg); } 100% { opacity: 1; transform: none; }
 }
 @keyframes m-bubble-bob { 0%, 100% { transform: none; } 40% { transform: translateY(-4px) rotate(-2deg); } }
-@keyframes m-typing { 0%, 60%, 100% { opacity: .45; transform: none; } 30% { opacity: 1; transform: translateY(-.3em); } }
 @keyframes m-ring {
   0%, 100% { transform: none; } 10%, 30%, 50% { transform: rotate(14deg); } 20%, 40%, 60% { transform: rotate(-14deg); }
   70% { transform: rotate(6deg); } 80% { transform: rotate(-3deg); }
 }
-@keyframes m-ring-loop {
-  0%, 17%, 100% { transform: none; } 2%, 6%, 10% { transform: rotate(14deg); } 4%, 8%, 12% { transform: rotate(-14deg); }
-  14% { transform: rotate(5deg); }
-}
-@keyframes m-pin-drop {
-  0% { opacity: 0; transform: translateY(-36px); } 55% { opacity: 1; transform: translateY(0) scale(1.08, .86); }
-  75% { transform: translateY(-6px); } 100% { opacity: 1; transform: none; }
-}
-@keyframes m-pin-shadow { 0% { opacity: 0; transform: scale(.3); } 55% { opacity: 1; transform: scale(1.1); } 75% { transform: scale(.85); } 100% { opacity: 1; transform: none; } }
-@keyframes m-tick { from { transform: rotate(0); } to { transform: rotate(360deg); } }
-@keyframes m-sonar { 0% { opacity: .55; transform: scale(1); } 100% { opacity: 0; transform: scale(2.6); } }
-@keyframes m-cal-drop {
-  0% { opacity: 0; transform: perspective(500px) rotateX(-95deg); }
-  65% { opacity: 1; transform: perspective(500px) rotateX(12deg); } 100% { opacity: 1; transform: perspective(500px) rotateX(0); }
-}
-@keyframes m-cal-peek { 0%, 100% { transform: perspective(500px) rotateX(0); } 45% { transform: perspective(500px) rotateX(-22deg); } }
-@keyframes m-step-pop { 0% { transform: scale(.6); } 60% { transform: scale(1.15); } 100% { transform: none; } }
-@keyframes m-shimmer { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
-@keyframes m-focus-glow { from { opacity: 0; transform: scale(1.12); } to { opacity: 1; transform: none; } }
-@keyframes m-shake {
-  0%, 100% { transform: none; } 15% { transform: translateX(-7px); } 35% { transform: translateX(6px); }
-  55% { transform: translateX(-4px); } 75% { transform: translateX(3px); }
-}
-@keyframes m-check-pop { 0% { opacity: 0; transform: scale(.5); } 70% { opacity: 1; transform: scale(1.08); } 100% { opacity: 1; transform: none; } }
-@keyframes m-stroke { from { transform: rotate(var(--m-r)) scaleX(0); } to { transform: rotate(var(--m-r)) scaleX(1); } }
-@keyframes m-confetti {
-  0% { opacity: 0; transform: rotate(var(--m-r, 0deg)) scale(.2); } 25% { opacity: 1; }
-  100% { opacity: 0; transform: rotate(calc(var(--m-r, 0deg) + 35deg)) translateY(-8px) scale(1.25); }
-}
-@keyframes m-count-settle { from { transform: scale(1.14); } to { transform: none; } }
-@keyframes m-swell { 0%, 40%, 100% { transform: none; } 20% { transform: scale(1.07); } }
-@keyframes m-tip-pop { from { opacity: 0; transform: translateX(-50%) translateY(6px) scale(.85); } to { opacity: 1; transform: translateX(-50%); } }
-@keyframes m-sticker-slap {
-  0% { opacity: 0; transform: scale(1.5) rotate(-14deg); } 70% { opacity: 1; transform: scale(.96) rotate(-2deg); }
-  100% { opacity: 1; transform: rotate(-3deg); }
-}
-@keyframes m-flip-x { from { transform: perspective(300px) rotateX(0); } to { transform: perspective(300px) rotateX(360deg); } }
-@keyframes m-flip-in { from { opacity: 0; transform: perspective(300px) rotateX(-90deg); } to { opacity: 1; transform: perspective(300px) rotateX(0); } }
-@keyframes m-hop { 0%, 100% { transform: none; } 35% { transform: translateY(-8px) scale(.96, 1.05); } 70% { transform: translateY(0) scale(1.06, .94); } }
 
 /* ==========================================================================
    D. SAFETY — reduced motion and print
@@ -523,8 +130,8 @@
   [class^="m-"]::before, [class*=" m-"]::before, [class^="m-"]::after, [class*=" m-"]::after {
     animation: none !important; transition: none !important;
   }
-  .m-confetti-mini::before, .m-confetti-mini::after, .m-ripple__wave { display: none; }
+  .m-ripple__wave { display: none; }
 }
 @media print {
-  .m-back-to-top-hop, .m-ripple__wave, .m-confetti-mini::before, .m-confetti-mini::after { display: none !important; }
+  .m-ripple__wave { display: none !important; }
 }

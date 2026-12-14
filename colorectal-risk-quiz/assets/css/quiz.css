@@ -149,7 +149,3 @@ html[lang="lo"] .choice { font-family: var(--font-lao); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
-/* Idle loop rule (DESIGN.md 6.5): the heart icon beats three times, then rests. */
-@media (prefers-reduced-motion: no-preference) {
-  .kicker .m-heartbeat { animation-iteration-count: 3; }
-}

@@ -127,7 +127,7 @@
           <p class="hero__open"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-clock"/></svg>เปิดทุกวัน 08.00–20.00 น.</p>
         </div>
         <figure class="hero__media m-photo-kenburns">
-          <img src="assets/img/team-clinic-front.webp" alt="ทีมงานคลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร ถ่ายภาพหมู่หน้าคลินิก" width="1000" height="667" fetchpriority="high" decoding="async">
+          <img src="assets/img/team-clinic-front.webp" srcset="assets/img/team-clinic-front-640.webp 640w, assets/img/team-clinic-front.webp 1000w" sizes="(min-width: 1024px) 58vw, 100vw" alt="ทีมงานคลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร ถ่ายภาพหมู่หน้าคลินิก" width="1000" height="667" fetchpriority="high" decoding="async">
           <figcaption class="hero__credit">ทีมงานของคลินิก</figcaption>
         </figure>
       </div>
@@ -169,7 +169,7 @@
               <div class="service-card__body">
                 <span class="icon-tile"><span class="m-heartbeat"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-heart-pulse"/></svg></span></span>
                 <h3 class="service-card__name"><a class="service-card__link" href="booking/?service=checkup">ตรวจสุขภาพ<span class="visually-hidden"> (นัดบริการนี้)</span></a></h3>
-                <p class="service-card__desc">ตรวจสุขภาพพื้นฐานด้วยผลเลือดและปัสสาวะ</p>
+                <p class="service-card__desc">ตรวจเช็กสุขภาพที่คลินิก</p>
                 <span class="link-arrow m-arrow-nudge" aria-hidden="true">นัดบริการนี้<span class="m-arrow"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-arrow-right"/></svg></span></span>
               </div>
             </article>
@@ -179,17 +179,7 @@
               <div class="service-card__body">
                 <span class="icon-tile"><span class="m-syringe-tap"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-syringe"/></svg></span></span>
                 <h3 class="service-card__name"><a class="service-card__link" href="booking/?service=vaccine">วัคซีนภูมิคุ้มกันโรค<span class="visually-hidden"> (นัดบริการนี้)</span></a></h3>
-                <p class="service-card__desc">มีวัคซีน เช่น ไข้หวัดใหญ่ 4 สายพันธุ์ HPV 9 สายพันธุ์ และงูสวัด</p>
-                <span class="link-arrow m-arrow-nudge" aria-hidden="true">นัดบริการนี้<span class="m-arrow"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-arrow-right"/></svg></span></span>
-              </div>
-            </article>
-          </li>
-          <li class="m-pop-in">
-            <article class="service-card m-hover-lift m-host">
-              <div class="service-card__body">
-                <span class="icon-tile"><span class="m-bounce-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-vial"/></svg></span></span>
-                <h3 class="service-card__name"><a class="service-card__link" href="booking/?service=lab">ตรวจทางห้องปฏิบัติการ<span class="visually-hidden"> (นัดบริการนี้)</span></a></h3>
-                <p class="service-card__desc">ตรวจเลือดและปัสสาวะ</p>
+                <p class="service-card__desc">วัคซีนเสริมภูมิคุ้มกันโรค</p>
                 <span class="link-arrow m-arrow-nudge" aria-hidden="true">นัดบริการนี้<span class="m-arrow"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-arrow-right"/></svg></span></span>
               </div>
             </article>
@@ -199,7 +189,7 @@
               <div class="service-card__body">
                 <span class="icon-tile"><span class="m-bounce-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-user-doctor"/></svg></span></span>
                 <h3 class="service-card__name"><a class="service-card__link" href="booking/?service=consult">บริการให้คำปรึกษา<span class="visually-hidden"> (นัดบริการนี้)</span></a></h3>
-                <p class="service-card__desc">ให้คำปรึกษาด้านสุขภาพ และช่วยประสานข้อมูลการรักษาและผลตรวจทางการแพทย์</p>
+                <p class="service-card__desc">ให้คำปรึกษาด้านสุขภาพ</p>
                 <span class="link-arrow m-arrow-nudge" aria-hidden="true">นัดบริการนี้<span class="m-arrow"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-arrow-right"/></svg></span></span>
               </div>
             </article>
@@ -235,10 +225,20 @@
             </article>
           </li>
           <li class="m-pop-in">
+            <article class="service-card m-hover-lift m-host">
+              <div class="service-card__body">
+                <span class="icon-tile"><span class="m-bounce-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-hospital"/></svg></span></span>
+                <h3 class="service-card__name"><a class="service-card__link" href="booking/?service=referral">ศูนย์รับส่งผู้ป่วย (Referral Center)<span class="visually-hidden"> (นัดบริการนี้)</span></a></h3>
+                <p class="service-card__desc">ประสานข้อมูลการรักษาและผลตรวจทางการแพทย์ เมื่อรับหรือส่งต่อผู้ป่วย</p>
+                <span class="link-arrow m-arrow-nudge" aria-hidden="true">นัดบริการนี้<span class="m-arrow"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-arrow-right"/></svg></span></span>
+              </div>
+            </article>
+          </li>
+          <li class="m-pop-in">
             <article class="service-card m-hover-lift m-host service-card--emergency">
               <div class="service-card__body">
                 <span class="icon-tile icon-tile--red"><span class="m-bounce-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-kit-medical"/></svg></span></span>
-                <h3 class="service-card__name"><a class="service-card__link" href="tel:1669">อุบัติเหตุฉุกเฉิน</a></h3>
+                <h3 class="service-card__name"><a class="service-card__link" href="tel:1669">อุบัติเหตุฉุกเฉิน<span class="visually-hidden"> (โทร 1669)</span></a></h3>
                 <p class="service-card__desc">คลินิกดูแลอุบัติเหตุและภาวะฉุกเฉินเบื้องต้น หากเจ็บหน้าอก หายใจลำบาก หรือหมดสติ โทร 1669 ทันที</p>
                 <span class="link-arrow m-arrow-nudge" aria-hidden="true">โทร 1669<span class="m-arrow"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-arrow-right"/></svg></span></span>
               </div>
@@ -298,7 +298,7 @@
         </div>
         <div class="span-5 referral__side">
           <div class="referral__photo m-photo-reveal-mask">
-            <img src="assets/img/hospital-building-khonkaen.webp" alt="อาคารโรงพยาบาลกรุงเทพขอนแก่น" width="1400" height="934" loading="lazy" decoding="async">
+            <img src="assets/img/hospital-building-khonkaen.webp" srcset="assets/img/hospital-building-khonkaen-640.webp 640w, assets/img/hospital-building-khonkaen.webp 1400w" sizes="(min-width: 1280px) 480px, (min-width: 768px) 40vw, 100vw" alt="อาคารโรงพยาบาลกรุงเทพขอนแก่น" width="1400" height="934" loading="lazy" decoding="async">
           </div>
           <a class="hotline m-badge-pulse" href="tel:1719">
             <span class="hotline__label">สายด่วนโรงพยาบาลกรุงเทพ</span>

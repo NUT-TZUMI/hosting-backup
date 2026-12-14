@@ -79,7 +79,6 @@ STRINGS = {
     'choice__title">ตรวจรักษาโรคทั่วไปโดยแพทย์<': ('choice__title">General medical care<', 'choice__title">ກວດປິ່ນປົວພະຍາດທົ່ວໄປໂດຍທ່ານໝໍ<'),
     'choice__title">ตรวจสุขภาพ<': ('choice__title">Health check-up<', 'choice__title">ກວດສຸຂະພາບ<'),
     'choice__title">วัคซีนภูมิคุ้มกันโรค<': ('choice__title">Vaccination<', 'choice__title">ວັກຊີນປ້ອງກັນພະຍາດ<'),
-    'choice__title">ตรวจทางห้องปฏิบัติการ<': ('choice__title">Laboratory tests<', 'choice__title">ກວດວິເຄາະທາງຫ້ອງທົດລອງ<'),
     'choice__title">บริการให้คำปรึกษา<': ('choice__title">Health consultation<', 'choice__title">ບໍລິການໃຫ້ຄຳປຶກສາ<'),
     'choice__title">เวชศาสตร์ชะลอวัย<': ('choice__title">Anti-aging medicine<', 'choice__title">ເວດສາດຊະລໍຄວາມແກ່<'),
     'choice__title">บริการ Telemedicine (พบแพทย์ผ่านวิดีโอ)<': ('choice__title">Telemedicine (see a doctor by video)<', 'choice__title">ບໍລິການ Telemedicine (ພົບທ່ານໝໍຜ່ານວິດີໂອ)<'),

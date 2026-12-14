@@ -12,9 +12,8 @@
    ========================================================================== */
 
 /* ---------- Fonts (self-hosted, SIL OFL 1.1, see assets/fonts/OFL.txt) ----------
-   The current subsets are variable 400–700. Headings ask for 800 (--fw-heavy);
-   until NotoSansThai.woff2 is re-subset with wght 400–800 the browser draws 700.
-   When the new file lands, change the Noto Sans Thai range below to 400 800. */
+   The subsets are variable 400–700, so headings use 700 (--fw-heavy), the weight that is drawn.
+   For 800, re-subset NotoSansThai.woff2 with wght 400–800, change its range below to 400 800 and --fw-heavy to 800. */
 @font-face {
   font-family: "Noto Sans Thai Looped";
   src: url("../fonts/NotoSansThaiLooped.woff2") format("woff2");
@@ -144,7 +143,7 @@
   --fw-regular: 400;
   --fw-semibold: 600;
   --fw-bold: 700;
-  --fw-heavy: 800;      /* NEW headings (renders 700 until the 800 subset lands) */
+  --fw-heavy: 700;      /* headings; the WOFF2 subsets are variable 400–700 */
   --measure: 38em;
   --tracking-heading: -0.005em;  /* NEW almost none: Thai never gets letter-spacing */
 

@@ -1,4 +1,4 @@
-# DESIGN.md — คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร (final spec, as built in T-209, updated T-212 / T-213 / T-218 / T-217 / T-219, 13 Dec 2026)
+# DESIGN.md — คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร (final spec, as built in T-209, updated T-212 / T-213 / T-218 / T-217 / T-219 round 5, 13 Dec 2026)
 
 > สรุปภาษาไทย: เว็บคลินิกต้องดูเป็น "ครอบครัวเดียวกัน" กับเว็บโรงพยาบาลกรุงเทพขอนแก่น คือแถบบนสีกรมท่าเข้ม (เวลาเปิด สายด่วน 1719 ภาษา)
 > แถวโลโก้สีขาวกับปุ่มโทรสีแดง แถบกรมท่าโค้งลงมา รูปจริงเป็นตัวนำ ไทล์ทางลัดซ้อนบนรอยต่อ การ์ดบริการมีไอคอน แถบส่งต่อโรงพยาบาล 1719
@@ -223,8 +223,8 @@ Rules:
 ### 5.2 Hero with real photo (`.hero`)
 - Desktop: 12-col grid, text 6 cols left, photo 6 cols right bleeding to the container edge; photo panel `--radius-lg` with the
   curve cut into its bottom edge (CSS `mask` or SVG `clipPath` using the same path). Mobile: photo first (16:10), text below.
-- Text: display headline (2 to 3 short lines), one lead sentence, an "open today" line with a sun dot
-  ("เปิดทุกวัน 08.00–20.00 น."), then one primary action (LINE, green) and the phone as a text link with icon.
+- Text: display headline (2 to 3 short lines), one primary action (LINE, green) with the contact line under it, one lead
+  sentence, then the open line with a still clock icon ("เปิดทุกวัน 08.00–20.00 น."; no dot since T-219 round 4).
 - No pill tag above the headline, no stats row, no outline-pill twin button.
 - As built (T-212, "cinematic"): the hero is a navy stage (`.hero--cinema .hero__stage`): one linear gradient navy-950 -> navy-900
   (-> a touch of navy-700 at the far bottom), no blobs, no glass, no blur. The header curve sits on navy-950 on the home page
@@ -246,8 +246,12 @@ Rules:
 - White card, 1 px `--color-line`, `--radius`, padding 24 px; icon tile 56 px (`--color-icon-tile` circle, navy solid icon
   28 px); h3 name; one line who it is for; whole card is one link (LINE or the service's info). As built (T-212): each clinic
   service card opens the booking page with that service chosen, `booking/?service=ID` (the en / lo home pages link their own
-  `en/booking/`, `lo/booking/`): general, checkup, vaccine, lab, consult, telemedicine, anti-ageing, insurance-claim (the same IDs
-  as the booking page's choices). Visible arrow "นัดบริการนี้" / "Book this service" / "ນັດບໍລິການນີ້", and the link name ends
+  `en/booking/`, `lo/booking/`): general, checkup, vaccine, consult, telemedicine, anti-ageing, insurance-claim, referral (the
+  same IDs as the booking page's choices). T-219 round 5: the cards are exactly the rows of the clinic table in
+  `docs/sources/facts.md` (9, the emergency card included; `site/tests/test_facts.py`); the separate lab-test card and booking
+  choice are gone, and the referral center has its own card ("ศูนย์รับส่งผู้ป่วย (Referral Center)" / "Referral center" /
+  "ສູນຮັບສົ່ງຕໍ່ຄົນເຈັບ (Referral Center)"). The emergency card's link name ends with a hidden " (โทร 1669)" / " (call 1669)" /
+  " (ໂທ 1669)", as the other cards end with "(นัดบริการนี้)". Visible arrow "นัดบริการนี้" / "Book this service" / "ນັດບໍລິການນີ້", and the link name ends
   with the same words for screen readers. The emergency card still calls 1669. LINE stays one tap away in the services lead,
   hero, Lao band, LINE band, footer and the phone action bar. Hover: lift `--lift`,
   `--shadow-lift`, border navy-500, icon plays its slot animation.
@@ -333,7 +337,7 @@ language chips are pills.
   `bars-regular` -> `bars`; `caret-right-solid` -> `caret-right`; `doctor-center/specialty/language` -> `hospital`,
   `stethoscope`, `language`.
 - Service icons as built (only icons in the sprite): ตรวจรักษาโรคทั่วไป `stethoscope`; ตรวจสุขภาพ `heart-pulse`; วัคซีน `syringe`;
-  ตรวจทางห้องปฏิบัติการ `vial`; บริการให้คำปรึกษา `user-doctor`; บริการ Telemedicine `mobile-screen`; เวชศาสตร์ชะลอวัย `shield-heart`;
+  บริการให้คำปรึกษา `user-doctor`; ศูนย์รับส่งผู้ป่วย `hospital`; บริการ Telemedicine `mobile-screen`; เวชศาสตร์ชะลอวัย `shield-heart`;
   แฟกซ์เคลมประกัน `file-medical`; อุบัติเหตุฉุกเฉิน `kit-medical` (red tile, calls 1669); referral band `truck-medical` / `hospital`;
   แบบประเมินมะเร็งลำไส้ `notes-medical`. Info rows: `location-dot`, a drawn clock (for `m-clock-tick`), `phone`, `line`, `language`,
   `bridge`, `money-bill`.
@@ -414,7 +418,7 @@ motion.js sets, so the page reads fully without JS. Idle loops are capped at 3 r
 | 8 | `m-wave-hand` | Hand icon in the "patients from Laos" heading | Scroll, once + hover |
 | 9 | `m-float` | Mekong doodle in the Lao band; map icon on 404 | Loop, 3 runs |
 | 10 | `m-scroll-cue` | White chevron at the bottom of the navy hero stage, above the tile row (desktop) | Loop, 3 runs |
-| 11 | `m-bounce-icon` | Service icons (lab, consult, telemedicine, anti-ageing, fax claim, emergency), language tile, ambulance icon in the referral band, quiz row | Scroll, once + hover |
+| 11 | `m-bounce-icon` | Service icons (consult, telemedicine, anti-ageing, fax claim, referral center, emergency), language tile, ambulance icon in the referral band, quiz row | Scroll, once + hover |
 | 12 | `m-heartbeat` | Health check-up icon | Loop, 3 runs |
 | 13 | `m-stethoscope-swing` | General care icon (feature card) | Scroll, once + hover |
 | 14 | `m-syringe-tap` | Vaccine icon | Scroll, once + hover |
@@ -537,7 +541,7 @@ written, with the source, the date read and an exact count, and on the approval 
 | Grouped lists under headings, no tabs | Package page "รายการตรวจสุขภาพ", "คำแนะนำและการเตรียมตัว" | What-to-bring list, privacy page sections, booking steps |
 | Footer: ติดต่อเรา / Google Maps / privacy / "MEMBER OF" BDMS | Footer of every page | Navy-950 footer with curve, logo pair, contact, links, "Member of" + BDMS logo |
 | Light-blue section backgrounds | `banner-gradient.webp`, `about-gradient.webp` behind hero and contact | Flat sky-050 / sky-100 sections (no gradient image behind text) |
-| Thin utility bar | Top bar with hotline, search and contact icons | Navy-950 utility bar: hours with sun dot, "สายด่วน รพ.กรุงเทพ 1719", language chips |
+| Thin utility bar | Top bar with hotline, search and contact icons | Navy-950 utility bar: hours with a still clock icon, "สายด่วน รพ.กรุงเทพ 1719", language chips |
 | Logo top left | Bangkok Hospital Khon Kaen B+ logo in the white header | The hospital's own `bkn.svg` (self-hosted) + thin rule + clinic name; white version in the footer |
 | Navy + red brand | Bangkok Hospital B+ mark (red top, navy bottom) | `--c-navy-900` `#092C74` + `--c-red-600` `#B31C27` (owner's BDMS design system); eyedrop to confirm |
 
@@ -570,10 +574,13 @@ no doctor list of its own; doctors' Mukdahan schedules stay on the hospital site
 
 ## 12. As built (T-209)
 
-Home page order: utility bar (navy-950: hours with sun dot, hotline 1719, language chips) / white logo row (BKN logo, rule, clinic
-name; red phone pill; menu button under 1024 px) / navy band with 5 quick links (desktop) ending in the curve / hero (photo of the
-clinic front, h1, green LINE button + phone link, lead, open line) / 4 quick tiles straddling the white-to-sky edge / services
-(sky): feature card with reception photo spans 2 x 2 on desktop, 8 icon cards, quiz row styled apart / full-width photo of the
+Home page order (as built, T-219 round 5): utility bar (navy-950: hours with a still clock icon, hotline 1719, language chips) /
+white logo row (BKN logo, rule, clinic name; red phone pill; menu button under 1024 px) / navy band with 5 quick links (desktop)
+ending in the curve / hero (navy stage: clinic name kicker, h1, green LINE button, one "โทร หรือ WhatsApp" contact line, lead,
+open line with a clock icon; photo of the clinic team in front of the clinic, `team-clinic-front.webp`, captioned
+"ทีมงานของคลินิก") / 4 quick tiles straddling the stage's curve / services (sky): feature card with reception photo spans
+2 x 2 on desktop, 8 icon cards (9 cards in all, one per row of the clinic table in `docs/sources/facts.md`), quiz row styled
+apart / patient impressions (T-217) / full-width photo of the
 clinic's first-aid team / referral band (navy, arch on top): text, hospital services list, LINE + hospital website buttons,
 hospital photo with the 1719 card over it / patients from Laos (white): Lao line, 4 info cards / LINE band (sky): QR card + rows +
 button / visit card (door photo, address with 49000, hours, phone, LINE, Google Maps button) and the booking notice / emergency
@@ -593,8 +600,10 @@ Decisions taken while building (safe option each time):
   action bar replaces the fixed strip and the floating circle, see 5.9b.)
 - Sticky header: only the white logo row returns (fixed) once the whole header has scrolled away; the band scrolls away.
 - 404 pages (`404.html`, `en/404.html`, `lo/404.html`): a tiny inline script in `<head>` sets `<base>` to the folder of that
-  404 file (path up to `/site/`), so CSS, images and links work at any depth. The skip link points to `404.html#main` because of
-  the base. GitHub Pages serves only the artifact root `404.html`; the deploy workflow would have to copy one of these there.
+  404 file (path up to `/site/`), so CSS, images and links work at any depth. The skip link's markup says `404.html#main`, and a
+  one-line inline script right after it points it at the page's own address plus `#main`, so under `<base>` it never leaves the
+  page (T-219 round 4). GitHub Pages serves only the artifact root `404.html`: `.github/workflows/pages.yml` copies
+  `site/404.html` there with `sed`, setting its base to `/<repo>/site/`, and checks the result with `grep`.
 - `site/i18n/build_pages.py` copies the header, emergency strip and footer from `en/index.html` and `lo/index.html`; the blocks keep
   `<header class="site-header">`, a single-level `<div class="emergency-bar ...">` and `<ul class="lang-switch" aria-label="...">`
   for its regexes, and the floating LINE button lives inside the footer so inner pages get it too.
@@ -679,9 +688,9 @@ Tap targets: the visit card's linked values (`a.info-row__value`: phone, LINE, W
 `min-height: var(--tap)`; the source list of the Savannakhet guide gives each item a 44 px row (its links sit inside sentences).
 
 Copy (English wording from the review; Thai / Lao changed only where they had the same problem, no new facts):
-- EN hero lead (round 4) "A Bangkok Hospital Khon Kaen network clinic where doctors see every patient, with Lao-speaking staff.
+- EN hero lead (round 5) "A Bangkok Hospital Khon Kaen network clinic with doctors on site and Lao-speaking staff.
   Book ahead on LINE, WhatsApp or by phone." (LO lead now names WhatsApp too, like the Thai). "General medical care" (no "by doctors") on the card,
-  the booking choice and the English mock data. Vaccines: "Vaccines include 4-strain flu, 9-strain HPV and shingles."
+  the booking choice and the English mock data. Vaccines (round 5, sourced wording): "Vaccinations to build immunity."
   Anti-aging card: "Healthy aging and preventive care." (round 4: no hyphen; US spelling, as the English pages use since T-211; the Thai line is the
   clinic's own Facebook wording and stays).
 - One English name for the fax-claim service everywhere: "Direct billing to insurers (fax claim)" (home card and meta
@@ -699,8 +708,8 @@ Copy (English wording from the review; Thai / Lao changed only where they had th
   after the server answers 2xx, is "Request received".
 - `i18n.js`: "Try again in 1 second" (`retry_in_one`, used by `forms.js` for the last second); a full slot reads
   "09:00 (full)" / "(เต็ม)" / "(ເຕັມ)".
-- Savannakhet guide (EN): "The Thailand–Laos agreement on cross-border traffic covers Mukdahan and Savannakhet and requires a
-  passport at permanent border crossings." and "Tell us your insurer and the service you need, and our staff will check what
+- Savannakhet guide (EN): "This follows the Thailand–Laos agreement on cross-border traffic, which covers Mukdahan and
+  Savannakhet as border areas." (round 5: the passport rule is stated once, in the row's value) and "Tell us your insurer and the service you need, and our staff will check what
   your policy covers." (the extra "As per your policy terms." line is gone).
 
 Clean-up:
@@ -753,6 +762,37 @@ Tests: `site/tests/test_polish.py`, quiz checks in `tests/test_quiz.py` and `sit
   date next to the version id, the 404 skip link points at the page itself under `<base>`, and `--fw-heavy` is 700.
 - Pages workflow: every action is pinned to a commit SHA (`checkout` v4.2.2 as in `pr-checks.yml`, `upload-pages-artifact`
   v3.0.1, `deploy-pages` v4.0.5). No `*.md` is published.
+
+### T-219 round 5 (13 Dec 2026): findings of the fifth strict review
+
+- Clinic services follow `docs/sources/facts.md` ("Clinic services" table): 9 home cards, one per row (general, health check-up,
+  vaccination, consultation, telemedicine, anti-ageing, fax claim, referral center, emergencies). Vaccination says only
+  "วัคซีนเสริมภูมิคุ้มกันโรค" / "Vaccinations to build immunity." / "ວັກຊີນເສີມພູມຄຸ້ມກັນພະຍາດ." (no named vaccines); the
+  check-up says only "ตรวจเช็กสุขภาพที่คลินิก" / "Health check-ups at the clinic." / "ກວດເຊັກສຸຂະພາບທີ່ຄລີນິກ." (no blood or urine
+  detail); the consultation line is "ให้คำปรึกษาด้านสุขภาพ" and the record and test-result coordination moved to the new
+  referral-center card (`booking/?service=referral`, icon `hospital`). The lab-test card, its booking choice, its `build_pages.py`
+  strings and its id in `validate.js` `SERVICES` (and so the `?service=` whitelist) are gone; the API's synthetic service list
+  is untouched. The Savannakhet guide no longer lists example results (blood, X-ray, ultrasound, echo).
+  `site/tests/test_facts.py` checks the cards against the table and keeps the removed items off every TH / EN / LO page.
+- Emergency card: the link name ends with a hidden " (โทร 1669)" / " (call 1669)" / " (ໂທ 1669)".
+- Savannakhet guide (TH / EN / LO): the passport rule is stated once in its row (the "more" line only names the agreement),
+  and "about 20 minutes" appears once, in the checklist row (lead, route-sketch description and its "~20" label dropped);
+  the sources list still records it.
+- English: straight apostrophes and quotes on every English page (the reviews note, the quiz's "yes" / "no" lines).
+- Root `index.html`: each link is at least 44 px tall (`li a{display:inline-block;min-height:44px;padding:.6rem 0}`).
+- Structured data (JSON-LD, home pages): `name` is the Thai clinic name and `alternateName` "Bangkok Khon Kaen Clinic, Mukdahan
+  Branch" on all three; the English page gives the English address it already prints ("35 Phithak Phanom Khet Road, Mueang
+  Mukdahan, Mukdahan") and the hospital's English name as `alternateName`. The Thai and Lao pages keep the Thai address on
+  purpose: it is the clinic's postal address as written in Thailand.
+- Photos: `team-clinic-front-640.webp` and `hospital-building-khonkaen-640.webp` (640 x 427, made with Pillow) are offered
+  through `srcset` / `sizes` beside the full files, so small screens at 1x download about a third of the bytes.
+- Quiz (`colorectal-risk-quiz/`): its `motion.css` keeps only the 10 effects the quiz uses (fade-up, pop-in, title-rise,
+  stagger, heartbeat, hover-lift, jelly, ripple, line-bubble, phone-ring); no `infinite` loop is left (the heartbeat runs
+  3 times, like the site's idle loops); `--fw-heavy` is 700 in its `tokens.css`. `site/tests/test_polish.py` runs the
+  dead-selector check over the quiz too. The scoring block of `quiz.js` is unchanged (sha256-pinned in `tests/test_quiz.py`).
+- API mode, contact page: the topics vaccine, insurance-claim, referral and service-info are sent as "other" until the
+  contract adds them (`validate.js` `API_TOPICS`; noted in `api/README.md` and asked of the contract owner in `STATUS.md`).
+- `.github/workflows/pages.yml`: the stale "no recorded SHA" comment is gone (every action is pinned).
 
 ### T-217 (13 Dec 2026): patient impressions
 
