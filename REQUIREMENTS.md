@@ -15,11 +15,11 @@ Status labels: **confirmed** (from the existing code or the owner's own instruct
 | ID | Requirement | Owner | Status |
 |---|---|---|---|
 | F-01 | Colorectal risk quiz keeps computing results on the device only; no answers leave the browser | Claude | confirmed (current behaviour) |
-| F-02 | Landing page with clinic services, contact and directions | Claude | proposed |
-| F-03 | Online booking: choose service → date/time slot → contact details + PDPA consent → reference code | Claude (UI) + Codex (API) | confirmed by owner (booking is in scope) |
-| F-04 | Lead / contact form feeding a CRM | Claude (UI) + Codex (API, CRM) | confirmed by owner (CRM in scope) |
-| F-05 | Staff notification of new bookings/leads (automation) | Codex | confirmed by owner (automation in scope); channel open (Q-05) |
-| F-06 | Languages: Thai first; English and Lao versions | Claude | proposed (clinic serves the Mukdahan–Savannakhet corridor) |
+| F-02 | Landing page with clinic services, contact and directions | Claude | done (T-202, T-212) |
+| F-03 | Online booking: choose service → date/time slot → contact details + PDPA consent → reference code | Claude (UI) + Codex (API) | superseded 14 Dec 2026: static only; the booking form opens LINE OA @bknmuk or WhatsApp with the request filled in (no reference code) |
+| F-04 | Lead / contact form feeding a CRM | Claude (UI) + Codex (API, CRM) | superseded 14 Dec 2026: the contact form opens LINE OA @bknmuk or WhatsApp; no CRM is fed by the site |
+| F-05 | Staff notification of new bookings/leads (automation) | Codex | superseded 14 Dec 2026: requests arrive in the clinic's LINE OA / WhatsApp chats |
+| F-06 | Languages: Thai first; English and Lao versions | Claude | done (T-205, T-207; native readers still to check) |
 | F-07 | LINE contact link on result/contact screens | Claude | confirmed (already in quiz) |
 
 ## 3. Non-functional requirements
@@ -29,7 +29,7 @@ Status labels: **confirmed** (from the existing code or the owner's own instruct
 - **NF-04 Performance:** pages usable on 3G/4G mobile; Largest Contentful Paint < 2.5 s on mid-range phone; images optimised (no 200 KB inline images on new pages).
 - **NF-05 Accessibility:** WCAG 2.1 AA colour contrast, large readable text for older visitors, keyboard and screen-reader friendly.
 - **NF-06 Responsive:** works at 360–1440 px; mobile first.
-- **NF-07 Resilience:** if the API is unavailable, booking/contact screens fall back to phone and LINE contact.
+- **NF-07 Resilience:** superseded 14 Dec 2026: there is no API on the site; phone, LINE and WhatsApp are always shown.
 
 ## 4. Open questions (owner to answer — do not guess)
 - **Q-01** Is this repo (`hosting-backup`) the long-term home of the main clinic website, or only a backup? It is public; a private repo may be better once backend code and configuration grow.

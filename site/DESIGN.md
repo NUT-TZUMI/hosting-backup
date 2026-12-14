@@ -474,7 +474,7 @@ slide (`drawer-in`), floating LINE hide/show transition, and (T-217) smooth scro
 
 ## 7. Imagery (real photos only, from the 3 sources)
 
-Sources allowed (RULES.md): bangkokhospital.com/th/khonkaen pages; the clinic Facebook page (id 61561921286725); the
+Sources allowed (the owner's instruction of 13 Dec 2026, see `assets/img/SOURCES.md`): bangkokhospital.com/th/khonkaen pages; the clinic Facebook page (id 61561921286725); the
 Bangkok Hospital Khon Kaen Facebook page. Download, compress to WebP (and JPEG fallback), self-host in `assets/img/`.
 
 Choose photos that show:

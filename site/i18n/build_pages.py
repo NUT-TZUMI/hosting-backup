@@ -148,6 +148,9 @@ STRINGS = {
     f'หน้านี้สรุปส่วนที่เกี่ยวกับเว็บไซต์ของคลินิก จาก<a href="{POLICY}" rel="noopener">นโยบายความเป็นส่วนตัวของโรงพยาบาลกรุงเทพขอนแก่น</a> ถ้าข้อความต่างกัน ให้ถือตามนโยบายของโรงพยาบาล': (
         f'This page summarizes the parts of the <a href="{POLICY}" rel="noopener">Bangkok Hospital Khon Kaen privacy policy</a> (in Thai) that relate to the clinic\'s website. If the two differ, the hospital\'s policy applies.',
         f'ໜ້ານີ້ສະຫຼຸບສ່ວນທີ່ກ່ຽວກັບເວັບໄຊຂອງຄລີນິກ ຈາກ<a href="{POLICY}" rel="noopener">ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວຂອງໂຮງໝໍກຸງເທບຂອນແກ່ນ</a> (ພາສາໄທ) ຖ້າຂໍ້ຄວາມຕ່າງກັນ ໃຫ້ຖືຕາມນະໂຍບາຍຂອງໂຮງໝໍ'),
+    '<p class="field__hint" id="bk-required">ต้องกรอกทุกช่อง</p>': (
+        '<p class="field__hint" id="bk-required">Every field is needed.</p>',
+        '<p class="field__hint" id="bk-required">ຕ້ອງໃສ່ທຸກຊ່ອງ</p>'),
     "ต้องกรอกทุกช่อง ส่วนเบอร์โทรกับ LINE ID กรอกอย่างน้อยหนึ่งช่อง": (
         "Every field is needed; for the phone number and LINE ID, one of the two is enough.",
         "ຕ້ອງໃສ່ທຸກຊ່ອງ ສ່ວນເບີໂທ ກັບ LINE ID ໃສ່ຢ່າງໜ້ອຍໜຶ່ງຊ່ອງ"),

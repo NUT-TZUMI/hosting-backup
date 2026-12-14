@@ -1,7 +1,8 @@
 # Image sources (T-209, T-212)
 
-Every image in this folder, where it came from, and who is in it. RULES.md allows reuse of images from the
-Bangkok Hospital Khon Kaen website and the clinic's and hospital's Facebook pages (the owner's own organisation).
+Every image in this folder, where it came from, and who is in it. The owner's instruction of 13 Dec 2026 (the owner is the
+clinic's doctor) allows reuse of images and content from the Bangkok Hospital Khon Kaen website and the clinic's and
+hospital's Facebook pages, the owner's own organisation; the same three sources are named in `docs/sources/facts.md`.
 Photos were picked so that no member of the public and no patient data can be recognised. The X-ray room photo
 was left out so the site does not suggest an X-ray service. In line with that, the health check-up card no longer names a
 chest X-ray (T-219): no file in this repository gives a source for an X-ray in the clinic's check-up, so the card says only what

@@ -44,7 +44,7 @@ class Settings:
     consent_versions: tuple = ("privacy-bkn-2026-12-13b", "privacy-bkn-2026-12-13")  # b: notice names WhatsApp (T-218); the first text stays valid for pages cached before it
     allowed_origins: tuple = ()
     rate_limit: int = 5            # write requests (POST) per client ...
-    rate_window: int = 60          # ... per this many seconds (the pages say "try again in 1 minute")
+    rate_window: int = 60          # ... per this many seconds (one window for the limit and Retry-After)
     trust_proxy: bool = False      # read the client address from X-Forwarded-For (only behind your own proxy)
 
     @classmethod

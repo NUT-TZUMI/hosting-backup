@@ -50,6 +50,16 @@ class PrivacyNotice(unittest.TestCase):
         for lang, label in (("", "ฉบับของประกาศ:"), ("en/", "Version:"), ("lo/", "ສະບັບຂອງປະກາດ:")):
             self.assertIn(f"{label} {NOTICE_ID}", read(SITE / f"{lang}privacy/index.html"))
 
+    def test_forms_say_which_fields_are_needed(self):
+        # WCAG 3.3.2: the rule is stated before the fields, not only in the error summary (rounds 26-27)
+        for lang, booking, contact in (("", "ต้องกรอกทุกช่อง", "ต้องกรอกทุกช่อง ส่วนเบอร์โทรกับ LINE ID"),
+                                        ("en/", "Every field is needed.", "Every field is needed; for the phone number"),
+                                        ("lo/", "ຕ້ອງໃສ່ທຸກຊ່ອງ", "ຕ້ອງໃສ່ທຸກຊ່ອງ ສ່ວນເບີໂທ")):
+            self.assertIn(f'id="bk-required">{booking}', read(SITE / f"{lang}booking/index.html"), lang)
+            page = read(SITE / f"{lang}contact/index.html")
+            self.assertIn(f'id="lead-required">{contact}', page, lang)
+            self.assertIn('id="lead-line" name="line_id" type="text" autocomplete="off" maxlength="50" aria-describedby="lead-phone-hint lead-line-err"', page, lang)
+
     def test_no_claim_that_nothing_is_sent(self):
         en = read(SITE / "en/privacy/index.html")
         self.assertNotIn("Nothing is sent", en)
