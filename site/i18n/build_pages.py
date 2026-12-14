@@ -158,9 +158,9 @@ STRINGS = {
     "แบบฟอร์มนัดหมายและแบบฟอร์มติดต่อขอชื่อ เบอร์โทรศัพท์หรือ LINE ID บริการหรือเรื่องที่ต้องการ วิธีพบแพทย์ (กรณีส่งต่อโรงพยาบาล) วันและช่วงเวลาที่สะดวก และภาษาที่สะดวกให้ติดต่อกลับ ไม่มีช่องให้กรอกอาการหรือประวัติการรักษา": (
         "The booking and contact forms ask for your name, phone number or LINE ID, the service or topic, how you would like to see the doctor (for a hospital referral), the day and time of day that suit you, and the language for our reply. There is no box for symptoms or medical history.",
         "ແບບຟອມນັດໝາຍ ແລະ ແບບຟອມຕິດຕໍ່ ຂໍຊື່ ເບີໂທລະສັບ ຫຼື LINE ID ບໍລິການ ຫຼື ເລື່ອງທີ່ຕ້ອງການ ວິທີພົບທ່ານໝໍ (ກໍລະນີສົ່ງຕໍ່ໂຮງໝໍ) ມື້ ແລະ ຊ່ວງເວລາທີ່ສະດວກ ແລະ ພາສາທີ່ສະດວກໃຫ້ຕິດຕໍ່ກັບ. ບໍ່ມີຊ່ອງໃຫ້ໃສ່ອາການ ຫຼື ປະຫວັດການປິ່ນປົວ"),
-    "แบบประเมินความเสี่ยงมะเร็งลำไส้ใหญ่ประมวลผลในเครื่องของคุณ คำตอบไม่ถูกส่งออกไปที่ใด": (
+    "แบบประเมินความเสี่ยงมะเร็งลำไส้ใหญ่และไส้ตรงประมวลผลในเครื่องของคุณ คำตอบไม่ถูกส่งออกไปที่ใด": (
         "The colorectal cancer risk questionnaire runs on your own device. Your answers are not sent anywhere.",
-        "ແບບປະເມີນຄວາມສ່ຽງມະເຮັງລຳໄສ້ໃຫຍ່ ເຮັດວຽກໃນເຄື່ອງຂອງທ່ານ ຄຳຕອບບໍ່ຖືກສົ່ງອອກໄປໃສ"),
+        "ແບບປະເມີນຄວາມສ່ຽງມະເຮັງລຳໄສ້ໃຫຍ່ ແລະ ລຳໄສ້ຊື່ ເຮັດວຽກໃນເຄື່ອງຂອງທ່ານ ຄຳຕອບບໍ່ຖືກສົ່ງອອກໄປໃສ"),
     "<h2>คำขอที่ส่งทาง LINE หรือ WhatsApp</h2>": ("<h2>Requests sent on LINE or WhatsApp</h2>", "<h2>ຄຳຂໍທີ່ສົ່ງທາງ LINE ຫຼື WhatsApp</h2>"),
     f"ปุ่ม WhatsApp ทำงานแบบเดียวกัน เว็บไซต์จะเปิด WhatsApp พร้อมข้อมูลที่คุณเลือกไว้ เมื่อส่งแล้ว ข้อความจะไปถึง WhatsApp ของคลินิกที่หมายเลข {PHONE_TH} และอยู่ภายใต้ข้อกำหนดการใช้งานและนโยบายความเป็นส่วนตัวของ WhatsApp ด้วย": (
         f"The WhatsApp buttons work the same way: the website opens WhatsApp with your choices filled in. Once sent, the message goes to the clinic's WhatsApp at {PHONE_INTL} and is also covered by WhatsApp's terms of service and privacy policy.",

@@ -71,6 +71,12 @@ class ContactFacts(unittest.TestCase):
 
 
 class OneWording(unittest.TestCase):
+    def test_lao_pages_keep_the_thai_clinic_name(self):
+        # settled: the clinic's name is the Thai one on Lao pages too, never a Lao rendering (round 33)
+        root = Path(__file__).resolve().parents[2]
+        for p in [*(root / "site/lo").rglob("*.html"), *(root / "colorectal-risk-quiz/lo").rglob("*.html")]:
+            self.assertNotIn("ສາຂາມຸກດາຫານ", p.read_text(encoding="utf-8"), p)
+
     def test_1719_one_form_per_language(self):
         banned = ["รพ.กรุงเทพ", "สายด่วนโรงพยาบาลกรุงเทพขอนแก่น 1719", "สายด่วน 1719", "ສາຍດ່ວນໂຮງໝໍກຸງເທບຂອນແກ່ນ 1719",
                   "hotline (from Thai phones)", "ໂຮງໝໍກຸງເທບ (ໂທຈາກເບີໄທ)", "Call the Bangkok Hospital hotline"]

@@ -14,7 +14,12 @@ class Checks(unittest.TestCase):
         for line in (b"export BKN_LINE_CHANNEL_TOKEN=" + b"Jx8kQ2mN7pR4sT9v" * 2,
                      b"LINE_CHANNEL_SECRET=" + b"0123456789abcdef" * 2,
                      b"DB_PASSWORD=" + b"hunter2hunter2xyz",
-                     b'{"password": "' + b"hunter2hunter2xyz" + b'"}'):
+                     b'{"password": "' + b"hunter2hunter2xyz" + b'"}',
+                     b"Authorization: Bearer " + b"Jx8kQ2mN7pR4sT9v" * 2,
+                     b'curl -H "Authorization: Bearer ' + b"Jx8kQ2mN7pR4sT9v" * 2 + b'"',
+                     b'os.environ["BKN_LINE_CHANNEL_TOKEN"] = "' + b"Jx8kQ2mN7pR4sT9v" * 2 + b'"',
+                     b'setenv("LINE_TOKEN", "' + b"Jx8kQ2mN7pR4sT9v" * 2 + b'")',
+                     b"token=" + b"Jx8kQ2mN7pR4sT9v" * 2 + b"&x=1"):
             self.assertTrue(risky_file("notes.md", line), line)
         for line in (b"token = os.environ.get('BKN_LINE_CHANNEL_TOKEN')", b"password: required", b"channel_secret=",
                      b"BKN_LINE_CHANNEL_TOKEN  | empty | the channel access token, from the host's secret store"):

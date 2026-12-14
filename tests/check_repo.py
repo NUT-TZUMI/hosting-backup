@@ -23,7 +23,10 @@ SENSITIVE = re.compile(
     rb"|(?:postgres(?:ql)?|mysql|mongodb(?:\+srv)?)://[^/\s:]+:[^@\s]+@"
     # a key word anywhere in a name (BKN_LINE_CHANNEL_TOKEN, DB_PASSWORD), = or : with or without JSON quotes, then a value
     # of 16+ characters that ends there (so `token = os.environ.get(...)` is not a value)
-    rb"|(?i:(?:api[_-]?key|password|passwd|secret|token)[\"']?\s*[:=]\s*[\"']?[a-z0-9_./+=-]{16,}(?=[\"'\s,;}]|$))",
+    rb"|(?i:(?:api[_-]?key|password|passwd|secret|token)[\"']?\]?\s*[:=]\s*[\"']?[a-z0-9_./+=-]{16,}(?=[\"'\s,;}&]|$))"
+    # setenv("LINE_TOKEN", "...") and an Authorization header (the API sends the LINE token as Bearer)
+    rb"|(?i:(?:api[_-]?key|password|passwd|secret|token)[\"']\s*,\s*[\"'][a-z0-9_./+=-]{16,}[\"'])"
+    rb"|(?i:\bbearer\s+[a-z0-9._~+/=-]{20,})",
     re.M,
 )
 
