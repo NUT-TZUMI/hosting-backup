@@ -107,9 +107,8 @@
             <li><b>3</b>Your details</li>
             <li><b>4</b>Send</li>
           </ol>
-          <input type="hidden" name="consent_version" value="privacy-bkn-2026-12-13b">
 
-          <fieldset class="fieldset field m-shake-error" data-field="service_id" data-step="1">
+          <fieldset class="fieldset field m-shake-error" data-field="service_id">
             <legend><span class="step-num" aria-hidden="true">1</span>Choose a service</legend>
             <div class="choices" id="service-list">
               <label class="choice m-ripple"><input type="radio" name="service_id" value="general" id="svc-general"><span class="choice__title">General medical care</span></label>
@@ -133,14 +132,14 @@
           <p class="notice notice--info" id="service-offline" data-mode="api" role="status" hidden><span>This service can't be booked online yet. Message us on</span> <a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">LINE @bknmuk</a> or <a href="https://wa.me/66962932888" rel="noopener">WhatsApp</a>, or <a id="service-offline-contact" href="../contact/?topic=booking">ask our staff to contact you</a>.</p>
 
           <!-- T-214: route for the referral path (and any API service that lists visit_modes): both ways side by side, one must be chosen -->
-          <fieldset class="fieldset field m-shake-error" data-field="visit_mode" id="step-mode" data-step="1" hidden>
+          <fieldset class="fieldset field m-shake-error" data-field="visit_mode" id="step-mode" hidden>
             <legend><span class="step-num" aria-hidden="true">2</span>Choose how to see the doctor</legend>
             <p class="field__hint" id="mode-intro">The two options differ in where you go and whether you travel to Khon Kaen. Choose one, and our staff will reply to confirm.</p>
             <div class="choices grid route-compare" id="mode-list"></div>
             <p class="field__error"></p>
           </fieldset>
 
-          <fieldset class="fieldset" id="step-time" data-step="2">
+          <fieldset class="fieldset" id="step-time">
             <legend><span class="step-num" aria-hidden="true">2</span>Choose a day and time</legend>
             <div class="field m-shake-error" data-field="date">
               <label class="field__label" for="booking-date">Date</label>
@@ -164,7 +163,7 @@
             </div>
           </fieldset>
 
-          <fieldset class="fieldset" id="step-details" data-step="3">
+          <fieldset class="fieldset" id="step-details">
             <legend><span class="step-num" aria-hidden="true">3</span>Your contact details</legend>
             <div class="field m-shake-error" data-field="name">
               <label class="field__label" for="bk-name">Full name</label>

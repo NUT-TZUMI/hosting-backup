@@ -107,9 +107,8 @@
             <li><b>3</b>ข้อมูลติดต่อ</li>
             <li><b>4</b>ส่งคำขอ</li>
           </ol>
-          <input type="hidden" name="consent_version" value="privacy-bkn-2026-12-13b">
 
-          <fieldset class="fieldset field m-shake-error" data-field="service_id" data-step="1">
+          <fieldset class="fieldset field m-shake-error" data-field="service_id">
             <legend><span class="step-num" aria-hidden="true">1</span>เลือกบริการ</legend>
             <div class="choices" id="service-list">
               <label class="choice m-ripple"><input type="radio" name="service_id" value="general" id="svc-general"><span class="choice__title">ตรวจรักษาโรคทั่วไปโดยแพทย์</span></label>
@@ -133,14 +132,14 @@
           <p class="notice notice--info" id="service-offline" data-mode="api" role="status" hidden><span>บริการนี้ยังนัดผ่านเว็บไซต์ไม่ได้ ติดต่อทาง</span> <a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">LINE @bknmuk</a> หรือ <a href="https://wa.me/66962932888" rel="noopener">WhatsApp</a> หรือ <a id="service-offline-contact" href="../contact/?topic=booking">ฝากให้เจ้าหน้าที่ติดต่อกลับ</a></p>
 
           <!-- T-214: route for the referral path (and any API service that lists visit_modes): both ways side by side, one must be chosen -->
-          <fieldset class="fieldset field m-shake-error" data-field="visit_mode" id="step-mode" data-step="1" hidden>
+          <fieldset class="fieldset field m-shake-error" data-field="visit_mode" id="step-mode" hidden>
             <legend><span class="step-num" aria-hidden="true">2</span>เลือกวิธีพบแพทย์</legend>
             <p class="field__hint" id="mode-intro">สองทางนี้ต่างกันที่สถานที่และการเดินทาง เลือกหนึ่งทาง เจ้าหน้าที่จะตอบกลับเพื่อยืนยัน</p>
             <div class="choices grid route-compare" id="mode-list"></div>
             <p class="field__error"></p>
           </fieldset>
 
-          <fieldset class="fieldset" id="step-time" data-step="2">
+          <fieldset class="fieldset" id="step-time">
             <legend><span class="step-num" aria-hidden="true">2</span>เลือกวันและเวลา</legend>
             <div class="field m-shake-error" data-field="date">
               <label class="field__label" for="booking-date">วันที่</label>
@@ -164,7 +163,7 @@
             </div>
           </fieldset>
 
-          <fieldset class="fieldset" id="step-details" data-step="3">
+          <fieldset class="fieldset" id="step-details">
             <legend><span class="step-num" aria-hidden="true">3</span>ข้อมูลสำหรับติดต่อ</legend>
             <div class="field m-shake-error" data-field="name">
               <label class="field__label" for="bk-name">ชื่อ – นามสกุล</label>

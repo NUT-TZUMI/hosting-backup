@@ -499,6 +499,9 @@ class RoundFive(unittest.TestCase):
 
     def test_english_pages_use_straight_quotes(self):
         pages = [p for p in (SITE / "en").rglob("*.html")] + [QUIZ / "en" / "index.html"]
+        en_js = read(SITE / "assets" / "js" / "i18n.js").split("    en: {", 1)[1].split("    lo: {", 1)[0]
+        for mark in ("’", "‘", "“", "”"):
+            self.assertNotIn(mark, en_js, msg=f"i18n.js en: {mark}")  # round 14: shown on en/booking in API mode
         for path in pages:
             for mark in ("&#8217;", "&#8216;", "&#8220;", "&#8221;", "&rsquo;", "&lsquo;", "&ldquo;", "&rdquo;", "’", "‘", "“", "”"):
                 self.assertNotIn(mark, read(path), msg=f"{path.relative_to(ROOT)}: {mark}")

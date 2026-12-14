@@ -18,6 +18,10 @@ TOKENS = os.path.normpath(os.path.join(HERE, "..", "..", "assets", "css", "token
 # (foreground token, background token, minimum ratio, where it is used)
 # 4.5 = normal text, 3.0 = large text (>= 24 px or >= 19 px bold) and UI parts like borders/focus.
 PAIRS = [
+    ("--c-focus", "--c-white", 3.0, "focus ring on page (WCAG 1.4.11)"),
+    ("--c-sun-400", "--c-navy-900", 3.0, "focus ring on navy (WCAG 1.4.11)"),
+    ("--c-sky-300", "--c-navy-950", 4.5, "hero kicker, darkest end of the hero gradient"),
+    ("--c-sky-300", "--c-navy-900", 4.5, "hero kicker: it sits in the top half of the hero, before the navy-900 stop at 62%"),
     ("--c-gray-900", "--c-white", 4.5, "body text on page"),
     ("--c-gray-900", "--c-navy-050", 4.5, "body text on alternate section"),
     ("--c-gray-600", "--c-white", 4.5, "muted text on page"),

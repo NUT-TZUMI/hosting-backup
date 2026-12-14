@@ -1,4 +1,4 @@
-# DESIGN.md — คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร (final spec, as built in T-209, updated T-212 / T-213 / T-218 / T-217 / T-219 round 11, last updated 14 Dec 2026)
+# DESIGN.md — คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร (final spec, as built in T-209, updated T-212 / T-213 / T-218 / T-217 / T-219 round 14, last updated 14 Dec 2026)
 
 > สรุปภาษาไทย: เว็บคลินิกต้องดูเป็น "ครอบครัวเดียวกัน" กับเว็บโรงพยาบาลกรุงเทพขอนแก่น คือแถบบนสีกรมท่าเข้ม (เวลาเปิด สายด่วน 1719 ภาษา)
 > แถวโลโก้สีขาวกับปุ่มโทรสีแดง แถบกรมท่าโค้งลงมา รูปจริงเป็นตัวนำ ไทล์ทางลัดซ้อนบนรอยต่อ การ์ดบริการมีไอคอน แถบส่งต่อโรงพยาบาล 1719
@@ -118,7 +118,7 @@ Semantic roles (components use only these): all old `--color-*` roles kept, plus
 `--color-band-muted`, `--color-footer`, `--color-accent`, `--color-line-cta(-hover)`, `--color-icon`, `--color-icon-tile`,
 `--color-decor`, `--color-decor-warm`.
 
-Contrast (WCAG 2.1, computed by `tools/contrast.py`, all pass):
+Contrast (WCAG 2.1, computed by `site/design-system/tools/check_contrast.py`, all pass):
 
 | Pair | Ratio | Need |
 |---|---|---|
@@ -636,7 +636,7 @@ team 57 KB, hospital 101 KB, door 24 KB, QR 1 KB, BDMS logo 28 KB. Whole home pa
   the referral band's arch; the referral band is a navy-900 -> navy-950 linear gradient. No other section changed colour.
 - Service cards open booking with the service chosen (5.4). The Lao band links the Savannakhet travel guide built in T-216
   (`savannakhet/` in each language: "คู่มือเดินทางสำหรับผู้ป่วยจากสะหวันนะเขต" / "Travel guide for patients from Savannakhet" /
-  "ຄູ່ມືການເດີນທາງສຳລັບຄົນເຈັບຈາກສະຫວັນນະເຂດ"); `tests/check_repo.py` reports those 3 links missing until T-216 merges.
+  "ຄູ່ມືການເດີນທາງສຳລັບຄົນເຈັບຈາກສະຫວັນນະເຂດ");
 - Phone action bar on home, 404, booking, contact and privacy in TH / EN / LO (5.9b); floating LINE hidden on phones, back-to-top
   above the bar, drawer focus loop (5.1).
 - Page weight after T-212 (bytes on disk; first screen = HTML, 5 CSS, 2 JS, icon sprite, BKN logo, preloaded fonts, hero photo):

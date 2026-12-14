@@ -67,7 +67,7 @@ test("default: real services, LINE and call buttons, no mock data, no free text,
   const date = d.getElementById("booking-date");
   assert.strictEqual(date.min, window.BKNValidate.ymd(new Date()), "today or later");
   assert.ok(!f.elements.consent_pdpa.checked, "consent never pre-ticked");
-  assert.strictEqual(f.elements.consent_version.value, window.BKNValidate.CONSENT_VERSION);
+  assert.ok(!f.elements.consent_version, "no hidden consent id: validate.js adds CONSENT_VERSION to the payload (round 14)");
   window.close();
 });
 

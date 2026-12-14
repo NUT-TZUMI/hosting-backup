@@ -5,7 +5,7 @@
 > อยู่ใน `colorectal-risk-quiz/` ครบ 3 ภาษา คิดคะแนนในเครื่องผู้ใช้ด้วย `quiz.js` (ล็อกกฎด้วย sha256 ในชุดทดสอบ)
 > หลังบ้านเป็น Python + SQLite ใน `api/` และ `db/` ยังไม่ขึ้นออนไลน์ การขึ้น GitHub Pages กดรันด้วยมือเท่านั้น (ยังไม่เปิดเว็บ)
 
-## 1. Current state (checked against the repo, 14 Dec 2026, T-219 round 11)
+## 1. Current state (checked against the repo, 14 Dec 2026, T-219 round 14)
 
 ```
 /

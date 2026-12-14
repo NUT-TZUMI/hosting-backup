@@ -108,9 +108,8 @@
             <li><b>3</b>ຂໍ້ມູນຕິດຕໍ່</li>
             <li><b>4</b>ສົ່ງຄຳຂໍ</li>
           </ol>
-          <input type="hidden" name="consent_version" value="privacy-bkn-2026-12-13b">
 
-          <fieldset class="fieldset field m-shake-error" data-field="service_id" data-step="1">
+          <fieldset class="fieldset field m-shake-error" data-field="service_id">
             <legend><span class="step-num" aria-hidden="true">1</span>ເລືອກບໍລິການ</legend>
             <div class="choices" id="service-list">
               <label class="choice m-ripple"><input type="radio" name="service_id" value="general" id="svc-general"><span class="choice__title">ກວດປິ່ນປົວພະຍາດທົ່ວໄປໂດຍທ່ານໝໍ</span></label>
@@ -134,14 +133,14 @@
           <p class="notice notice--info" id="service-offline" data-mode="api" role="status" hidden><span>ບໍລິການນີ້ຍັງນັດຜ່ານເວັບໄຊບໍ່ໄດ້ ຕິດຕໍ່ທາງ</span> <a href="https://line.me/R/ti/p/@bknmuk" rel="noopener">LINE @bknmuk</a> ຫຼື <a href="https://wa.me/66962932888" rel="noopener">WhatsApp</a> ຫຼື <a id="service-offline-contact" href="../contact/?topic=booking">ຝາກໃຫ້ພະນັກງານຕິດຕໍ່ກັບ</a></p>
 
           <!-- T-214: route for the referral path (and any API service that lists visit_modes): both ways side by side, one must be chosen -->
-          <fieldset class="fieldset field m-shake-error" data-field="visit_mode" id="step-mode" data-step="1" hidden>
+          <fieldset class="fieldset field m-shake-error" data-field="visit_mode" id="step-mode" hidden>
             <legend><span class="step-num" aria-hidden="true">2</span>ເລືອກວິທີພົບທ່ານໝໍ</legend>
             <p class="field__hint" id="mode-intro">ສອງທາງນີ້ຕ່າງກັນທີ່ສະຖານທີ່ ແລະ ການເດີນທາງ ເລືອກໜຶ່ງທາງ ພະນັກງານຈະຕອບກັບເພື່ອຢືນຢັນ</p>
             <div class="choices grid route-compare" id="mode-list"></div>
             <p class="field__error"></p>
           </fieldset>
 
-          <fieldset class="fieldset" id="step-time" data-step="2">
+          <fieldset class="fieldset" id="step-time">
             <legend><span class="step-num" aria-hidden="true">2</span>ເລືອກມື້ ແລະ ເວລາ</legend>
             <div class="field m-shake-error" data-field="date">
               <label class="field__label" for="booking-date">ວັນທີ</label>
@@ -165,7 +164,7 @@
             </div>
           </fieldset>
 
-          <fieldset class="fieldset" id="step-details" data-step="3">
+          <fieldset class="fieldset" id="step-details">
             <legend><span class="step-num" aria-hidden="true">3</span>ຂໍ້ມູນສຳລັບຕິດຕໍ່</legend>
             <div class="field m-shake-error" data-field="name">
               <label class="field__label" for="bk-name">ຊື່ ແລະ ນາມສະກຸນ</label>

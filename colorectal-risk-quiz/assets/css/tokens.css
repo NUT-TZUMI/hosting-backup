@@ -4,7 +4,7 @@
    Spec: design/DESIGN.md (13 Dec 2026). Drop-in replacement for site/assets/css/tokens.css:
    every custom property name used anywhere in site/ is kept, so nothing breaks;
    values change and new tokens are added at the end of each group.
-   Contrast of every text/background pair: python3 design/tools/contrast.py (exit 1 on failure).
+   Contrast of every text/background pair: python3 site/design-system/tools/check_contrast.py (exit 1 on failure).
    Brand anchors: navy #092C74 and red #B31C27 from the owner's locked
    "BKN Mukdahan x BDMS" design system; sky blues follow the hospital site's
    blue curved header and light-blue sections. Eyedrop the hospital site once
@@ -78,7 +78,7 @@
   --c-green-700: #197548;  --c-green-050: #F2F8F5;
   --c-amber-700: #8A5600;  --c-amber-050: #FFF7E8;
   --c-blue-050:  #EEF5FB;
-  --c-focus:     #1D6FD1;  /* NEW raw value behind --color-focus, checked by contrast.py */
+  --c-focus:     #1D6FD1;  /* NEW raw value behind --color-focus, checked by site/design-system/tools/check_contrast.py */
 
   /* ---------- Semantic roles (components use these, not raw colours) ---------- */
   --color-bg:            var(--c-white);
