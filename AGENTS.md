@@ -52,6 +52,10 @@ Write as if your conversation will be lost and the other AI must continue tomorr
 - Keep `docs/handoff/<task-id>.md` up to date: goal, decisions and why, what is done, what is left,
   exact next step, how to run/test it. Update it **before every push**.
 - Add one line to the **Log** at the bottom of `STATUS.md` (via a board commit) when you claim, open a PR, get blocked, or finish.
+- When passing work between Claude and Codex, link the source PR and handoff in the next task.
+  Say what is on `main`, what exists only in a preview, and how to test the difference.
+  Leave the task `free` until the receiving developer claims it under §3 and records their branch.
+  A planned next step is not an acknowledgement. Recheck against current `main` after parallel PRs land.
 - Small commits with clear messages: `T-xxx: what changed`.
 
 ## 5. Delivering work (Pull Requests)
