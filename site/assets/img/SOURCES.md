@@ -25,6 +25,11 @@ for a referral (clinic Facebook post, 5 May 2026).
 
 Notes:
 - Facebook file URLs (fbcdn) are signed and expire, so the photo's post page is listed instead.
+- `clinic-entrance-door.webp`, `clinic-reception.webp`, `hospital-building-khonkaen.webp`, `team-clinic-front.webp` and
+  `team-first-aid-event.webp` carry an embedded C2PA (Content Credentials) record added when they passed through Claude's
+  file tools; it reads that Claude provided the file and may have created or modified it. The picture content comes from
+  the sources listed here ("copied unchanged" below refers to the picture, not this metadata). The `-640` resized copies
+  carry no record. The record is left in place on purpose; a Content Credentials viewer will show it.
 - `team-first-aid-event.webp`: clinic staff only, at a sports event (clinic Facebook post, 9 May 2026).
 - `team-clinic-front.webp` (added 13 Dec 2026, T-212): copied unchanged from the owner's picked set `clinic-web-redesign/img/` (sources.json), 1000 x 667, 60 KB. Everyone in it wears clinic or hospital staff uniform or badge; no patient and no member of the public. The building in this older photo may look different from the clinic front today (a May 2026 photo of the front was in the repository until T-219 round 6), so the page names it only as the clinic team, not as the current storefront.
 - `clinic-front.webp` (front of the clinic, from https://www.facebook.com/photo/?fbid=122180749118397376) was removed on 14 Dec 2026 (T-219 round 6): no page used it after T-212. It is still in the git history if a wayfinding photo is needed.

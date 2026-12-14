@@ -52,6 +52,30 @@ class Package(unittest.TestCase):
             if f.is_file() and rel != "SHA256SUMS.txt":
                 self.assertIn(rel, listed)
 
+    def test_build_refuses_folders_it_must_not_replace(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            keep = Path(tmp) / "desktop"
+            keep.mkdir()
+            (keep / "notes.txt").write_text("keep me", encoding="utf-8")
+            for bad in (ROOT, ROOT.parent, ROOT / "docs", keep):
+                with self.assertRaises(SystemExit, msg=bad):
+                    package.safe_target(bad)
+            self.assertEqual((keep / "notes.txt").read_text(encoding="utf-8"), "keep me")
+            self.assertTrue((ROOT / "docs").is_dir())
+            package.safe_target(ROOT / "dist" / "x")          # dist/ and a new folder are fine
+            package.safe_target(self.out)                      # so is an earlier copy
+
+    def test_relative_out_dir_builds(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            cwd = os.getcwd()
+            os.chdir(tmp)
+            try:
+                out = package.build(Path("rel-copy"))
+            finally:
+                os.chdir(cwd)
+            self.assertTrue(out.is_absolute())
+            self.assertTrue((out / "SHA256SUMS.txt").is_file())
+
     def test_links_resolve_and_nothing_is_loaded_from_another_site(self):
         self.assertEqual(package.check(self.out), [])
         for page in self.files("*.html"):

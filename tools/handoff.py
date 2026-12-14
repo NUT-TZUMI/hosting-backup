@@ -183,7 +183,9 @@ README = """ชุดไฟล์เว็บไซต์ คลินิกเ�
     ถ้าวางใต้ path ของเว็บโรงพยาบาล ให้ใช้ robots.txt ของโรงพยาบาลตามเดิม ตัวกันการค้นหาคือ noindex ในแต่ละหน้า
 
 ตรวจไฟล์
-  ไฟล์ครบและไม่เสียหาย: Linux/macOS: sha256sum -c SHA256SUMS.txt (ในโฟลเดอร์ที่แตก zip)
+  ไฟล์ครบและไม่เสียหาย (ในโฟลเดอร์ที่แตก zip):
+    Linux/macOS:        sha256sum -c SHA256SUMS.txt
+    Windows PowerShell: Get-Content SHA256SUMS.txt | % {{ $h,$f = $_ -split '  ',2; if ((Get-FileHash -Algorithm SHA256 $f).Hash -ne $h.ToUpper()) {{ "ไม่ตรง: $f" }} }}
   ไม่ถูกแก้ระหว่างทาง: เทียบค่า SHA-256 ของไฟล์ zip ทั้งไฟล์ กับค่าที่ผู้ส่งแจ้งแยกทางอื่น (เช่น อีเมลหรือ LINE)
     Windows PowerShell: Get-FileHash -Algorithm SHA256 <ชื่อไฟล์ zip>
     Linux/macOS:        sha256sum <ชื่อไฟล์ zip>

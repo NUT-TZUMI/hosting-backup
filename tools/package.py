@@ -3,6 +3,9 @@
 
     python3 tools/package.py [OUT_DIR]          default OUT_DIR: dist/bkn-mukdahan-website
 
+OUT_DIR is replaced. To keep anything else safe, the build refuses an OUT_DIR that is the repository, holds it, lies inside
+it outside dist/, or already exists without the SHA256SUMS.txt that an earlier build leaves.
+
 The copy holds only what a visitor's browser needs: the root index.html, robots.txt, site/ and colorectal-risk-quiz/,
 without tests, translation sources, the internal style guide, Markdown notes or the API. It works the same when
 uploaded under any folder of a web server (every link is relative) and when opened from disk by double-clicking
@@ -200,8 +203,20 @@ def csp(out: Path) -> str:
     ])
 
 
+def safe_target(out: Path) -> Path:
+    """The resolved OUT_DIR, or an error if replacing it could delete anything but an earlier copy."""
+    out, root = Path(out).resolve(), ROOT.resolve()
+    if out == root or root.is_relative_to(out):
+        raise SystemExit(f"refusing {out}: it is or holds the repository")
+    if out.is_relative_to(root) and not out.is_relative_to(root / "dist"):
+        raise SystemExit(f"refusing {out}: inside the repository, only dist/ is for builds")
+    if out.exists() and (not out.is_dir() or any(out.iterdir()) and not (out / "SHA256SUMS.txt").is_file()):
+        raise SystemExit(f"refusing {out}: it exists and is not an earlier copy (no SHA256SUMS.txt); choose a new folder")
+    return out
+
+
 def build(out: Path = DEFAULT_OUT) -> Path:
-    out = Path(out)
+    out = safe_target(out)   # absolute from here on: check() compares resolved paths
     copy_tree(out)
     for page in sorted(out.rglob("*.html")):
         html = page.read_text(encoding="utf-8")
