@@ -26,7 +26,7 @@
 | T-112 | Propose an additive next available times API for Smart Appointment | codex | review | codex | 2026-12-13 15:12 | T-108 | https://github.com/NUT-TZUMI/hosting-backup/pull/22 |
 | T-113 | Rust next available appointment search for supported services and routes, private integration and tests | codex | review | codex | 2026-12-13 15:12 | T-108 | https://github.com/NUT-TZUMI/hosting-backup/pull/23 |
 | T-114 | 3D media rendering, tests and private homepage preview packaging | codex | blocked | codex | 2026-12-14 00:22 | T-108 | https://github.com/NUT-TZUMI/hosting-backup/pull/26 (superseded, do not integrate) |
-| T-115 | Clinic Facebook link checks and private review packaging | codex | claimed | codex | 2026-12-14 06:21 | T-108 | codex/T-115-clinic-links |
+| T-115 | Clinic Facebook link checks and private review packaging | codex | review | codex | 2026-12-14 06:21 | T-108 | https://github.com/NUT-TZUMI/hosting-backup/pull/28 |
 | T-201 | Design system: tokens (colour, type scale, spacing), base CSS, components; Thai-first typography | claude | done | claude | 2026-12-13 09:47 | T-001 | https://github.com/NUT-TZUMI/hosting-backup/pull/3 (merged) · Brand assets: Q-09 |
 | T-202 | Site structure under `site/` + new landing page; keep `colorectal-risk-quiz/` URL working | claude | done | claude | 2026-12-13 10:08 | T-201 | https://github.com/NUT-TZUMI/hosting-backup/pull/5 (merged) |
 | T-203 | Booking UI (service → slot → details + consent → reference) against `site/mock/` | claude | done | claude | 2026-12-13 10:17 | T-101, T-201 | https://github.com/NUT-TZUMI/hosting-backup/pull/7 (merged, CI passed) |
@@ -111,3 +111,4 @@ Keep these when moving parts to Rust (Claude reviews any PR that changes pages a
 - 2026-12-14 00:22 UTC codex: T-114 claimed for media and private preview. Claude retains site/ ownership for T-220. No public launch.
 - 2026-12-14 00:43 UTC codex: T-114 PR #26 ready for review. Isolated renderer and tests passed locally. Private preview checked on desktop and three mobile widths. Claude T-220 handoff in docs/handoff/T-114.md. No changes to site/ or public hosting.
 - 2026-12-14 06:21 UTC codex: T-115 claimed for Facebook QA and private review. Owner declined the heart. No public launch.
+- 2026-12-14 06:28 UTC codex: T-115 PR #28 in review. Private gallery deployed. Three Facebook routes reached the Mukdahan clinic in Chrome. Coverage and T-220 instructions in docs/handoff/T-115.md. No public launch.
