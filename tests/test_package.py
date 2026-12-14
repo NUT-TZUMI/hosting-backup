@@ -81,6 +81,12 @@ class Package(unittest.TestCase):
             self.assertTrue(out.is_absolute())
             self.assertTrue((out / "SHA256SUMS.txt").is_file())
 
+    def test_noindex_tag_is_alone_on_its_line(self):
+        # README-TH tells IT to delete that tag at launch: deleting its line must take nothing else with it
+        for page in self.out.rglob("*.html"):
+            lines = [l.strip() for l in page.read_text(encoding="utf-8").splitlines() if "noindex" in l and "<meta" in l]
+            self.assertEqual(lines, ['<meta name="robots" content="noindex, nofollow">'], page)
+
     def test_every_file_with_a_c2pa_record_is_named_in_sources(self):
         sources = (ROOT / "site/assets/img/SOURCES.md").read_text(encoding="utf-8")
         carriers = [f for f in self.out.rglob("*") if f.is_file() and b"c2pa" in f.read_bytes().lower()]

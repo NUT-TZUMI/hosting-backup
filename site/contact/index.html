@@ -97,6 +97,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
             <div><p><strong>กรุณาแก้ข้อมูลต่อไปนี้</strong></p><ul></ul></div>
           </div>
+          <p class="field__hint" id="lead-required">ต้องกรอกทุกช่อง ส่วนเบอร์โทรกับ LINE ID กรอกอย่างน้อยหนึ่งช่อง</p>
 
           <div class="field m-shake-error" data-field="topic">
             <label class="field__label" for="lead-topic">เรื่องที่ต้องการติดต่อ</label>
@@ -128,7 +129,7 @@
 
           <div class="field m-shake-error" data-field="line_id">
             <label class="field__label" for="lead-line">LINE ID</label>
-            <input class="input m-focus-glow" id="lead-line" name="line_id" type="text" autocomplete="off" maxlength="50" aria-describedby="lead-line-err">
+            <input class="input m-focus-glow" id="lead-line" name="line_id" type="text" autocomplete="off" maxlength="50" aria-describedby="lead-phone-hint lead-line-err">
             <p class="field__error" id="lead-line-err"></p>
           </div>
 

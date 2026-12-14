@@ -148,6 +148,9 @@ STRINGS = {
     f'หน้านี้สรุปส่วนที่เกี่ยวกับเว็บไซต์ของคลินิก จาก<a href="{POLICY}" rel="noopener">นโยบายความเป็นส่วนตัวของโรงพยาบาลกรุงเทพขอนแก่น</a> ถ้าข้อความต่างกัน ให้ถือตามนโยบายของโรงพยาบาล': (
         f'This page summarizes the parts of the <a href="{POLICY}" rel="noopener">Bangkok Hospital Khon Kaen privacy policy</a> (in Thai) that relate to the clinic\'s website. If the two differ, the hospital\'s policy applies.',
         f'ໜ້ານີ້ສະຫຼຸບສ່ວນທີ່ກ່ຽວກັບເວັບໄຊຂອງຄລີນິກ ຈາກ<a href="{POLICY}" rel="noopener">ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວຂອງໂຮງໝໍກຸງເທບຂອນແກ່ນ</a> (ພາສາໄທ) ຖ້າຂໍ້ຄວາມຕ່າງກັນ ໃຫ້ຖືຕາມນະໂຍບາຍຂອງໂຮງໝໍ'),
+    "ต้องกรอกทุกช่อง ส่วนเบอร์โทรกับ LINE ID กรอกอย่างน้อยหนึ่งช่อง": (
+        "Every field is needed; for the phone number and LINE ID, one of the two is enough.",
+        "ຕ້ອງໃສ່ທຸກຊ່ອງ ສ່ວນເບີໂທ ກັບ LINE ID ໃສ່ຢ່າງໜ້ອຍໜຶ່ງຊ່ອງ"),
     "<h2>ข้อมูลที่กรอกบนเว็บไซต์</h2>": ("<h2>What you enter on the website</h2>", "<h2>ຂໍ້ມູນທີ່ໃສ່ໃນເວັບໄຊ</h2>"),
     "แบบฟอร์มนัดหมายและแบบฟอร์มติดต่อขอชื่อ เบอร์โทรศัพท์หรือ LINE ID บริการหรือเรื่องที่ต้องการ วิธีพบแพทย์ (กรณีส่งต่อโรงพยาบาล) วันและช่วงเวลาที่สะดวก และภาษาที่สะดวกให้ติดต่อกลับ ไม่มีช่องให้กรอกอาการหรือประวัติการรักษา": (
         "The booking and contact forms ask for your name, phone number or LINE ID, the service or topic, how you would like to see the doctor (for a hospital referral), the day and time of day that suit you, and the language for our reply. There is no box for symptoms or medical history.",

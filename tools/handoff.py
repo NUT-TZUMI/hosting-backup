@@ -178,7 +178,7 @@ README = """ชุดไฟล์เว็บไซต์ คลินิกเ�
   4. ไม่ต้องมีฐานข้อมูล PHP Python หรือโปรแกรมอื่นบนเซิร์ฟเวอร์
 
 ก่อนเปิดให้คนทั่วไปเห็น (หลังได้อนุญาตโฆษณาตามมาตรา 38)
-  - ลบบรรทัด <meta name="robots" content="noindex, nofollow"> ในทุกหน้า
+  - ลบแท็ก <meta name="robots" content="noindex, nofollow"> ในทุกหน้า (แท็กนี้อยู่บรรทัดของตัวเองทุกหน้า)
   - robots.txt (ไฟล์ชั้นนอกสุดของโฟลเดอร์ {site}) มีผลเฉพาะเมื่อโฟลเดอร์นี้เป็นรากของโดเมน (เช่นใช้โดเมนแยก) ถ้าเป็นเช่นนั้นให้แก้จาก Disallow: / เป็น Allow: /
     ถ้าวางใต้ path ของเว็บโรงพยาบาล ให้ใช้ robots.txt ของโรงพยาบาลตามเดิม ตัวกันการค้นหาคือ noindex ในแต่ละหน้า
 
@@ -220,7 +220,8 @@ def reference_docx(work: Path) -> Path:
     document = parts["word/document.xml"].decode("utf-8")
     page = ('<w:sectPr><w:pgSz w:w="11906" w:h="16838" /><w:pgMar w:top="850" w:right="964" w:bottom="850" '
             'w:left="964" w:header="425" w:footer="425" w:gutter="0" /></w:sectPr>')
-    parts["word/document.xml"] = document.replace("</w:body>", page + "</w:body>").encode("utf-8")
+    assert document.count("<w:sectPr />") == 1, "pandoc's reference.docx changed: set the page another way"
+    parts["word/document.xml"] = document.replace("<w:sectPr />", page, 1).encode("utf-8")
     with zipfile.ZipFile(ref, "w", zipfile.ZIP_DEFLATED) as zf:
         for name, data in parts.items():
             zf.writestr(name, data)
@@ -266,6 +267,10 @@ def main(target: Path) -> None:
         pages = subprocess.run(["pdfinfo", str(stage / "SECURITY-TH.pdf")], capture_output=True, text=True, check=True).stdout
         if re.search(r"^Pages:\s+(\d+)", pages, re.M).group(1) != "1":
             raise SystemExit("SECURITY-TH.pdf must stay one page: shorten docs/handoff/SECURITY-TH.md")
+        for name in ("SECURITY-TH", "REPORT-TH"):
+            info = subprocess.run(["pdfinfo", str(stage / f"{name}.pdf")], capture_output=True, text=True, check=True).stdout
+            if not re.search(r"^Page size:\s+595\.\d+ x 841\.\d+ pts \(A4\)", info, re.M):
+                raise SystemExit(f"{name}.pdf is not A4: " + re.search(r"^Page size:.*$", info, re.M).group(0))
         files = sorted(p for p in stage.rglob("*") if p.is_file())
         (stage / "SHA256SUMS.txt").write_text(
             "".join(f"{sha256(p)}  {p.relative_to(stage).as_posix()}\n" for p in files), encoding="utf-8")
