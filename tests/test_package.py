@@ -1,5 +1,6 @@
 """The offline handoff copy (tools/package.py): only the static site, every link relative and resolvable, icons and fonts
 inside the files, nothing loaded from another site, nothing that sends data, and checksums that match (T-219)."""
+import base64
 import hashlib
 import json
 import os
@@ -95,7 +96,6 @@ class Package(unittest.TestCase):
         self.assertIn("sprite.svg#", (ROOT / "site/index.html").read_text(encoding="utf-8"))
         self.assertTrue((ROOT / "site/assets/fonts/NotoSansThai.woff2").is_file())
 
-    @unittest.skipUnless(os.environ.get("JSDOM_PATH"), "set JSDOM_PATH to open the copy from disk in jsdom")
     def test_csp_allows_only_own_files_and_the_inline_scripts_by_hash(self):
         policy = dict(part.split(" ", 1) for part in package.csp(self.out).split("; "))
         self.assertEqual(policy["default-src"], "'none'")
@@ -105,7 +105,6 @@ class Package(unittest.TestCase):
         scripts = [m.group(1) for page in self.out.rglob("*.html")
                    for m in re.finditer(r"<script>(.*?)</script>", page.read_text(encoding="utf-8"), re.S)]
         self.assertTrue(scripts)
-        import base64
         for body in scripts:
             digest = base64.b64encode(hashlib.sha256(body.encode("utf-8")).digest()).decode("ascii")
             self.assertIn("'sha256-" + digest + "'", policy["script-src"])
@@ -113,6 +112,7 @@ class Package(unittest.TestCase):
             for src in re.findall(r'<script\b[^>]*\bsrc="([^"]+)"', page.read_text(encoding="utf-8")):
                 self.assertNotRegex(src, r"^(?:[a-z]+:|//)")
 
+    @unittest.skipUnless(os.environ.get("JSDOM_PATH"), "set JSDOM_PATH to open the copy from disk in jsdom")
     def test_copy_works_when_opened_from_disk(self):
         out = subprocess.check_output(["node", str(ROOT / "tests/package_open.cjs"), str(self.out)], timeout=60)
         result = json.loads(out)
