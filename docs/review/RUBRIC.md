@@ -84,7 +84,7 @@ with a screen reader or the accessibility tree for the header, forms and 404.
 | Fax-claim text uses the source's words verbatim, with "subject to your policy terms" | Avoid a promise the source does not make |
 | Telemedicine is "by video at the clinic" everywhere | That is how the source and the owner describe it |
 | No count-up numbers, no open-now dot, no auto-rotating carousel | They showed wrong values mid-motion or misled ("open now" at night) |
-| Footer shows BDMS once ("ในเครือ" / "Member of" / "ໃນເຄືອ") and Facebook once | Less clutter; one footer per language |
+| Footer shows BDMS once ("ในเครือ" / "Member of" / "ໃນເຄືອ"); Facebook as the icon (clinic share link) plus one "backup link" row (profile.php) | Less clutter; one footer per language; T-115 / T-220 asked for the share link with the page ID as an independent fallback |
 | No CSP meta tag; the CSP is a header from `tools/handoff.py` (`CSP-header.txt`) | headers belong to the host; the header lists the inline scripts by hash and keeps `style-src 'unsafe-inline'` for style attributes |
 | Pages workflow runs only by hand (`workflow_dispatch`) | Publishing is the owner's launch decision |
 | The API refuses free text (`note`, `message`): 400 unless absent or blank | PDPA: no symptoms collected |
