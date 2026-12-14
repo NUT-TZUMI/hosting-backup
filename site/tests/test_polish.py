@@ -53,8 +53,11 @@ class PrivacyNotice(unittest.TestCase):
         en = read(SITE / "en/privacy/index.html")
         self.assertNotIn("Nothing is sent", en)
         self.assertNotIn("nothing is sent", en)
-        self.assertIn("Nothing reaches the clinic until you press Send. If the app is not installed, the link opens "
-                      "LINE's or WhatsApp's website, which receives the filled-in text.", en)
+        # the text travels in the link: a browser (a computer, or a phone without the app) hands it to line.me / wa.me
+        self.assertIn("Nothing reaches the clinic until you press Send. The filled-in text is part of the link: when the link "
+                      "opens in a browser (for example on a computer, or on a device without the app), LINE's or WhatsApp's "
+                      "website receives that text.", en)
+        self.assertIn("วิธีพบแพทย์ (กรณีส่งต่อโรงพยาบาล)", read(SITE / "privacy/index.html"))
         self.assertNotIn("ข้อมูลยังไม่ถูกส่ง", read(SITE / "privacy/index.html"))
         self.assertIn("ข้อมูลจะยังไม่ถึงคลินิกจนกว่าคุณจะกดส่ง", read(SITE / "privacy/index.html"))
 

@@ -149,9 +149,9 @@ STRINGS = {
         f'This page summarizes the parts of the <a href="{POLICY}" rel="noopener">Bangkok Hospital Khon Kaen privacy policy</a> (in Thai) that relate to the clinic\'s website. If the two differ, the hospital\'s policy applies.',
         f'ໜ້ານີ້ສະຫຼຸບສ່ວນທີ່ກ່ຽວກັບເວັບໄຊຂອງຄລີນິກ ຈາກ<a href="{POLICY}" rel="noopener">ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວຂອງໂຮງໝໍກຸງເທບຂອນແກ່ນ</a> (ພາສາໄທ) ຖ້າຂໍ້ຄວາມຕ່າງກັນ ໃຫ້ຖືຕາມນະໂຍບາຍຂອງໂຮງໝໍ'),
     "<h2>ข้อมูลที่กรอกบนเว็บไซต์</h2>": ("<h2>What you enter on the website</h2>", "<h2>ຂໍ້ມູນທີ່ໃສ່ໃນເວັບໄຊ</h2>"),
-    "แบบฟอร์มนัดหมายและแบบฟอร์มติดต่อขอชื่อ เบอร์โทรศัพท์หรือ LINE ID บริการหรือเรื่องที่ต้องการ วันและช่วงเวลาที่สะดวก และภาษาที่สะดวกให้ติดต่อกลับ ไม่มีช่องให้กรอกอาการหรือประวัติการรักษา": (
-        "The booking and contact forms ask for your name, phone number or LINE ID, the service or topic, the day and time of day that suit you, and the language for our reply. There is no box for symptoms or medical history.",
-        "ແບບຟອມນັດໝາຍ ແລະ ແບບຟອມຕິດຕໍ່ ຂໍຊື່ ເບີໂທລະສັບ ຫຼື LINE ID ບໍລິການ ຫຼື ເລື່ອງທີ່ຕ້ອງການ ມື້ ແລະ ຊ່ວງເວລາທີ່ສະດວກ ແລະ ພາສາທີ່ສະດວກໃຫ້ຕິດຕໍ່ກັບ. ບໍ່ມີຊ່ອງໃຫ້ໃສ່ອາການ ຫຼື ປະຫວັດການປິ່ນປົວ"),
+    "แบบฟอร์มนัดหมายและแบบฟอร์มติดต่อขอชื่อ เบอร์โทรศัพท์หรือ LINE ID บริการหรือเรื่องที่ต้องการ วิธีพบแพทย์ (กรณีส่งต่อโรงพยาบาล) วันและช่วงเวลาที่สะดวก และภาษาที่สะดวกให้ติดต่อกลับ ไม่มีช่องให้กรอกอาการหรือประวัติการรักษา": (
+        "The booking and contact forms ask for your name, phone number or LINE ID, the service or topic, how you would like to see the doctor (for a hospital referral), the day and time of day that suit you, and the language for our reply. There is no box for symptoms or medical history.",
+        "ແບບຟອມນັດໝາຍ ແລະ ແບບຟອມຕິດຕໍ່ ຂໍຊື່ ເບີໂທລະສັບ ຫຼື LINE ID ບໍລິການ ຫຼື ເລື່ອງທີ່ຕ້ອງການ ວິທີພົບທ່ານໝໍ (ກໍລະນີສົ່ງຕໍ່ໂຮງໝໍ) ມື້ ແລະ ຊ່ວງເວລາທີ່ສະດວກ ແລະ ພາສາທີ່ສະດວກໃຫ້ຕິດຕໍ່ກັບ. ບໍ່ມີຊ່ອງໃຫ້ໃສ່ອາການ ຫຼື ປະຫວັດການປິ່ນປົວ"),
     "แบบประเมินความเสี่ยงมะเร็งลำไส้ใหญ่ประมวลผลในเครื่องของคุณ คำตอบไม่ถูกส่งออกไปที่ใด": (
         "The colorectal cancer risk questionnaire runs on your own device. Your answers are not sent anywhere.",
         "ແບບປະເມີນຄວາມສ່ຽງມະເຮັງລຳໄສ້ໃຫຍ່ ເຮັດວຽກໃນເຄື່ອງຂອງທ່ານ ຄຳຕອບບໍ່ຖືກສົ່ງອອກໄປໃສ"),
@@ -159,9 +159,9 @@ STRINGS = {
     f"ปุ่ม WhatsApp ทำงานแบบเดียวกัน เว็บไซต์จะเปิด WhatsApp พร้อมข้อมูลที่คุณเลือกไว้ เมื่อส่งแล้ว ข้อความจะไปถึง WhatsApp ของคลินิกที่หมายเลข {PHONE_TH} และอยู่ภายใต้ข้อกำหนดการใช้งานและนโยบายความเป็นส่วนตัวของ WhatsApp ด้วย": (
         f"The WhatsApp buttons work the same way: the website opens WhatsApp with your choices filled in. Once sent, the message goes to the clinic's WhatsApp at {PHONE_INTL} and is also covered by WhatsApp's terms of service and privacy policy.",
         f"ປຸ່ມ WhatsApp ເຮັດວຽກແບບດຽວກັນ: ເວັບໄຊຈະເປີດ WhatsApp ພ້ອມຂໍ້ມູນທີ່ທ່ານເລືອກໄວ້. ເມື່ອສົ່ງແລ້ວ ຂໍ້ຄວາມຈະໄປເຖິງ WhatsApp ຂອງຄລີນິກທີ່ເບີ {PHONE_INTL} ແລະ ຢູ່ພາຍໃຕ້ຂໍ້ກຳນົດການນຳໃຊ້ ແລະ ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວຂອງ WhatsApp ນຳ"),
-    "ข้อมูลจะยังไม่ถึงคลินิกจนกว่าคุณจะกดส่ง ถ้าเครื่องไม่มีแอป ลิงก์จะเปิดเว็บไซต์ของ LINE หรือ WhatsApp ซึ่งจะได้รับข้อความที่กรอกไว้": (
-        "Nothing reaches the clinic until you press Send. If the app is not installed, the link opens LINE's or WhatsApp's website, which receives the filled-in text.",
-        "ຂໍ້ມູນຈະຍັງບໍ່ເຖິງຄລີນິກຈົນກວ່າທ່ານຈະກົດສົ່ງ. ຖ້າເຄື່ອງບໍ່ມີແອັບ ລິ້ງຈະເປີດເວັບໄຊຂອງ LINE ຫຼື WhatsApp ເຊິ່ງຈະໄດ້ຮັບຂໍ້ຄວາມທີ່ໃສ່ໄວ້."),
+    "ข้อมูลจะยังไม่ถึงคลินิกจนกว่าคุณจะกดส่ง ข้อความที่กรอกไว้อยู่ในลิงก์ เมื่อลิงก์เปิดในเบราว์เซอร์ (เช่น บนคอมพิวเตอร์ หรือเครื่องที่ไม่มีแอป) เว็บไซต์ของ LINE หรือ WhatsApp จะได้รับข้อความนั้น": (
+        "Nothing reaches the clinic until you press Send. The filled-in text is part of the link: when the link opens in a browser (for example on a computer, or on a device without the app), LINE's or WhatsApp's website receives that text.",
+        "ຂໍ້ມູນຈະຍັງບໍ່ເຖິງຄລີນິກຈົນກວ່າທ່ານຈະກົດສົ່ງ. ຂໍ້ຄວາມທີ່ໃສ່ໄວ້ຢູ່ໃນລິ້ງ ເມື່ອລິ້ງເປີດໃນບຣາວເຊີ (ເຊັ່ນ ໃນຄອມພິວເຕີ ຫຼື ເຄື່ອງທີ່ບໍ່ມີແອັບ) ເວັບໄຊຂອງ LINE ຫຼື WhatsApp ຈະໄດ້ຮັບຂໍ້ຄວາມນັ້ນ."),
     "ฉบับของประกาศ:": ("Version:", "ສະບັບຂອງປະກາດ:"),
     'ปรับปรุงล่าสุด <time datetime="2026-12-14">14 ธ.ค. 2569</time>': (
         'Updated <time datetime="2026-12-14">December 14, 2026</time>', 'ປັບປຸງລ່າສຸດ <time datetime="2026-12-14">14 ທັນວາ 2026</time>'),

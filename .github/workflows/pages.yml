@@ -19,7 +19,7 @@ jobs:
     steps:
       # Every action is pinned to a full commit SHA (checkout uses the same pin as pr-checks.yml).
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-      # T-106: publish the new site under /site/ next to the existing backup page and quiz (their URLs stay the same).
+      # T-106: publish the new site under /site/ next to the root link page and the quiz (their URLs stay the same).
       # Tests, docs, the internal style guide and its tool scripts are not published.
       - run: |
           mkdir _site && cp -r index.html robots.txt colorectal-risk-quiz _site/

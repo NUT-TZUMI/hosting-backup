@@ -45,6 +45,13 @@ class Package(unittest.TestCase):
         for licence in ("site/assets/fonts/OFL.txt", "site/assets/icons/LICENSE-icons.txt"):
             self.assertIn(licence, names, "licence texts ship with the fonts and icons")
 
+    def test_copy_holds_only_files_tracked_in_git(self):
+        listed = set(subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split("\n"))
+        for f in self.out.rglob("*"):
+            rel = f.relative_to(self.out).as_posix()
+            if f.is_file() and rel != "SHA256SUMS.txt":
+                self.assertIn(rel, listed)
+
     def test_links_resolve_and_nothing_is_loaded_from_another_site(self):
         self.assertEqual(package.check(self.out), [])
         for page in self.files("*.html"):

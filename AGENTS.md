@@ -18,7 +18,7 @@ The human owner (Nut) approves and merges.
 
 - Do not edit files in the other agent's area. If you need a change there, add a task to `STATUS.md`
   assigned to the other agent and describe exactly what you need.
-- Frontend lives in `site/`, `colorectal-risk-quiz/` and the root `index.html` (backup page).
+- Frontend lives in `site/`, `colorectal-risk-quiz/` and the root `index.html` (link page).
   Backend lives in `api/` and `db/` (with its tests in `tests/`). `.github/workflows/` belongs to Codex.
 
 ## 2. Branches

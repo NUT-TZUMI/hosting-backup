@@ -24,6 +24,7 @@ import base64
 import hashlib
 import re
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -48,20 +49,24 @@ REF = re.compile(r'\b(?:href|src)="([^"]*)"')
 ID = re.compile(r'\bid="([^"]+)"')
 
 
+def tracked(paths: list[str]) -> list[Path]:
+    listed = subprocess.run(["git", "ls-files", "-z", "--", *paths], cwd=ROOT, capture_output=True, check=True).stdout
+    return sorted(Path(p) for p in listed.decode("utf-8").split("\0") if p and (ROOT / p).is_file())
+
+
 def copy_tree(out: Path) -> None:
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True)
     for name in TOP_FILES:
         shutil.copy2(ROOT / name, out / name)
-    for tree in TREES:
-        for src in sorted((ROOT / tree).rglob("*")):
-            rel = src.relative_to(ROOT)
-            if src.is_dir() or SKIP_DIRS & set(rel.parts) or src.suffix in SKIP_SUFFIXES or src.name.startswith("."):
-                continue
-            dst = out / rel
-            dst.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(src, dst)
+    for rel in tracked(TREES):   # only files in git: nothing ignored or untracked can reach the copy
+        src = ROOT / rel
+        if SKIP_DIRS & set(rel.parts) or src.suffix in SKIP_SUFFIXES or src.name.startswith("."):
+            continue
+        dst = out / rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src, dst)
 
 
 def symbols_of(sprite: Path) -> dict[str, str]:
