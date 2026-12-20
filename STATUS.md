@@ -135,4 +135,4 @@ Keep these when moving parts to Rust (Claude reviews any PR that changes pages a
 - 2026-12-14 09:27 UTC codex: T-117 reopened on codex/T-117-restricted-preview after the owner requested a short public link with automatic expiry after seven days. No login, token or invitation. Production and Pages stay unchanged.
 - 2026-12-14 09:31 UTC codex: T-117 [PR #31](https://github.com/NUT-TZUMI/hosting-backup/pull/31) updated. Seven-day public preview verified in Chrome with no invitation, including appointment navigation. Automatic expiry on 21 Dec 2026 at 16:29 Bangkok time. Permanent site and Pages unchanged.
 - 2026-12-20 05:55 UTC claude: claimed T-221 (owner sent bangkokhospital.com/th/khonkaen as the style to follow; the hospital site has a new light look since our T-209 copy). Branch claude/T-221-hospital-2026-look. Codex PRs and the T-117 preview untouched. No public launch.
-2026-12-20 06:04 UTC claude: T-221 in review (PR from `claude/T-221-hospital-2026-look`, handoff docs/handoff/T-221.md). No public launch.
+- 2026-12-20 06:04 UTC claude: T-221 in review (PR from `claude/T-221-hospital-2026-look`, handoff docs/handoff/T-221.md). No public launch.
