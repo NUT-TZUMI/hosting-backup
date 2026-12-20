@@ -2,15 +2,25 @@
    home.css — sections of the home page (TH / EN / LO) and the 404 page. T-209.
    Load order: tokens, base, components, motion, home (this file last, so it can
    tune motion.css: the back-to-top position, photo crops).
-   Spec: site/DESIGN.md. Rhythm (T-212): navy band + navy hero stage (one stage) -> tiles -> sky -> photo
-   -> navy -> white -> sky -> white -> footer.
-   T-217: the white reviews section sits between the services sky and the photo band (sky -> white -> photo). Never two sky or two navy sections in a row.
+   Spec: site/DESIGN.md. Rhythm (T-221, the hospital's current look): one near-white page (--c-page); the hero is an
+   info card + quick-tile card on the left and a large rounded photo on the right; sections sit on the page or in white
+   panels (radius 24, blue-tinted shadow) that alternate: services (page) -> reviews (panel) -> photo -> referral (panel)
+   -> Lao (page) -> LINE (panel) -> visit (page) -> footer. Never two panels in a row.
    ========================================================================== */
 
 /* ---------- motion.css tuning ---------- */
-.m-back-to-top-hop { right: auto; left: var(--float-offset); }
+/* T-221: back-to-top is the white side tab above the LINE tab on the right edge (the hospital's ↑ tab) */
+.m-back-to-top-hop {
+  left: auto; right: 0; bottom: calc(var(--space-9) + 4.5rem + var(--space-2) + env(safe-area-inset-bottom));
+  width: 4.5rem; height: 3.25rem; border: 1px solid var(--c-gray-200); border-right: 0; border-radius: 12px 0 0 12px;
+  background: var(--c-white); color: var(--c-navy-900); box-shadow: var(--shadow-float);
+}
+.m-back-to-top-hop:hover { background: var(--c-navy-050); color: var(--c-navy-900); }
 @media (max-width: 1023px) {
-  .has-emergency-bar .m-back-to-top-hop { bottom: calc(var(--mbar-h) + var(--float-offset) + env(safe-area-inset-bottom)); }
+  .has-emergency-bar .m-back-to-top-hop { bottom: calc(4.25rem + var(--space-7) + 4.5rem + var(--space-2) + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 767px) {   /* phones: no LINE tab (the phone bar has LINE), so the arrow tab sits just above the bar */
+  .has-emergency-bar .m-back-to-top-hop { bottom: calc(var(--mbar-h) + var(--space-4) + env(safe-area-inset-bottom)); }
 }
 /* idle motions are set in motion.css: each stops within 5 s (WCAG 2.2.2, DESIGN.md 6.5); no loop count is raised here */
 
@@ -28,145 +38,140 @@
 .info-row__value { font-family: var(--font-heading); font-weight: var(--fw-bold); color: var(--c-navy-900); font-size: 1.1875rem; line-height: 1.45; }
 a.info-row__value { display: inline-flex; align-items: center; min-height: var(--tap); color: var(--color-link); }   /* T-219: 48 px tap target */
 
-/* ---------- Hero (T-212): a navy stage with the clinic team photo, ending in the white curve ----------
-   Cinematic, not flashy: one navy gradient (no blobs, no glass), one large real photo, white type, the same
-   curve as the header and footer. The header curve sits on navy-950 here, so the band reads as one stage. */
-.page-home .header-band .curve-wrap { background: var(--c-navy-950); }
-.hero { position: relative; background: var(--c-white); }
-.hero__stage {
-  position: relative; isolation: isolate;
-  padding-block: var(--space-5) calc(var(--curve-h) + var(--space-6));
-  background: linear-gradient(168deg, var(--c-navy-950) 0%, var(--c-navy-900) 62%, var(--c-navy-700) 140%);
-  color: var(--c-white);
+/* ---------- Hero (T-221): the hospital's current first screen ----------
+   Left: a light info card (clinic name, headline, LINE + call, opening hours) and under it one white card with the
+   four quick tiles in a 2 x 2 grid, the first tile in red. Right: the clinic team photo, large and rounded.
+   No navy stage, no curve, no blur: one light linear gradient on the card (--gradient-card), nothing behind text. */
+.hero { position: relative; }
+.hero__stage { position: relative; padding-block: var(--space-5) var(--space-7); background: none; color: var(--color-text); }
+.hero__grid { display: grid; gap: var(--space-5); align-items: stretch; }
+.hero__side { display: grid; gap: var(--space-4); align-content: start; min-width: 0; }
+.hero__text {
+  padding: var(--space-5);
+  background: var(--c-white) var(--gradient-card);
+  border: 1px solid var(--c-gray-200); border-radius: var(--radius);
+  box-shadow: var(--shadow-1);
 }
-.hero__grid { display: grid; gap: var(--space-5); align-items: center; }
 .hero__media {
-  order: -1; position: relative; margin: 0; width: 100%;
-  aspect-ratio: 16 / 10; max-height: 36vh; overflow: hidden;
-  border-radius: var(--radius-lg); background: var(--c-navy-700);
-  box-shadow: 0 24px 60px rgba(2, 10, 30, .45);
+  position: relative; margin: 0; width: 100%; min-height: 15rem;
+  aspect-ratio: 16 / 10; overflow: hidden;
+  border-radius: var(--radius-lg); background: var(--c-navy-050);
+  box-shadow: var(--shadow-2);
 }
 .hero__media.m-photo-kenburns img, .hero__media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
-.hero__media::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(0deg, rgba(6, 26, 71, .62) 0%, rgba(6, 26, 71, 0) 40%);
-}
 .hero__credit {
   position: absolute; left: var(--space-4); bottom: var(--space-3); z-index: 1; margin: 0;
-  padding: .15rem .5rem; border-radius: var(--radius-sm); background: rgba(6, 26, 71, .88);
-  color: var(--c-white); font-family: var(--font-heading); font-weight: var(--fw-semibold); font-size: var(--fs-small);
+  padding: .15rem .6rem; border-radius: var(--radius-pill); background: rgba(255, 255, 255, .92);
+  color: var(--c-navy-900); font-family: var(--font-heading); font-weight: var(--fw-semibold); font-size: var(--fs-small);
 }
-.hero__cut { position: absolute; left: 0; right: 0; bottom: -1px; z-index: 1; width: 100%; height: var(--curve-h); fill: var(--c-white); }
-.hero__cut-line { fill: none; stroke: var(--c-sky-300); stroke-width: 2; vector-effect: non-scaling-stroke; }
 .hero__kicker {
-  display: flex; align-items: center; gap: var(--space-3); margin: 0 0 var(--space-3);
-  font-family: var(--font-heading); font-weight: var(--fw-bold); font-size: var(--fs-kicker); color: var(--c-sky-300);
+  display: flex; align-items: center; gap: .5em; margin: 0 0 var(--space-2);
+  font-family: var(--font-heading); font-weight: var(--fw-semibold); font-size: 1.125rem; line-height: 1.4; color: var(--c-navy-900);
 }
-.hero__kicker::before { content: ""; width: 2.25rem; height: 4px; border-radius: 4px; background: var(--c-sun-400); flex: none; }
+.hero__kicker::before {   /* the hospital card's location pin, drawn in CSS (same Font Awesome shape as i-location-dot) */
+  content: ""; flex: none; width: .8em; height: 1.05em; background: var(--c-navy-700);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20384%20512'%3E%3Cpath%20d='M215.7%20499.2C267%20435%20384%20279.4%20384%20192C384%2086%20298%200%20192%200S0%2086%200%20192c0%2087.4%20117%20243%20168.3%20307.2c12.3%2015.3%2035.1%2015.3%2047.4%200zM192%20128a64%2064%200%201%201%200%20128%2064%2064%200%201%201%200-128z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20384%20512'%3E%3Cpath%20d='M215.7%20499.2C267%20435%20384%20279.4%20384%20192C384%2086%20298%200%20192%200S0%2086%200%20192c0%2087.4%20117%20243%20168.3%20307.2c12.3%2015.3%2035.1%2015.3%2047.4%200zM192%20128a64%2064%200%201%201%200%20128%2064%2064%200%201%201%200-128z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
 .hero__title {
-  margin: 0 0 var(--space-5);
+  margin: 0 0 var(--space-4);
   font-size: var(--fs-display); line-height: var(--lh-display); font-weight: var(--fw-heavy);
-  color: var(--c-white); text-wrap: initial;
+  color: var(--c-navy-900); text-wrap: initial;
 }
 /* T-219 round 6: "in Mukdahan town" stays on one line on phones down to 320 px (no lone "town") */
 html[lang="en"] .hero__title { font-size: max(1.8125rem, min(var(--fs-display), 9vw)); text-wrap: balance; }
-.hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); margin-bottom: var(--space-5); }
-.hero .hero__lead { margin-bottom: var(--space-4); color: var(--c-navy-200); }
-.hero .link-phone, .hero .link-phone:hover { color: var(--c-white); }
-.hero .link-phone .icon { color: var(--c-sky-300); }
+.hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); margin-bottom: var(--space-4); }
+.hero .hero__lead { margin-bottom: var(--space-4); color: var(--color-text-muted); font-size: 1.125rem; }
+.hero .link-phone, .hero .link-phone:hover { color: var(--c-navy-900); }
+.hero .link-phone .icon { color: var(--c-red-600); }
 /* T-219: one contact line under the LINE button, "Call or WhatsApp +66 96 293 2888"; "Call" and "WhatsApp" are two links
    (tel: and wa.me), each 48 px tall, underlined so they read as links inside the line. LINE stays the one primary action. */
 .hero__contact {
   display: flex; flex-wrap: wrap; align-items: center; column-gap: .45em; margin: 0;
-  font-family: var(--font-heading); font-weight: var(--fw-bold); font-size: 1.1875rem; color: var(--c-white);
+  font-family: var(--font-heading); font-weight: var(--fw-bold); font-size: 1.1875rem; color: var(--c-navy-900);
 }
 .hero__contact .link-phone { min-height: var(--tap); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .25em; }
 .hero__contact .link-phone:hover { text-decoration-thickness: 3px; }
-.hero__stage a:focus-visible { box-shadow: var(--focus-ring-on-navy); }
+.hero__contact .link-phone .icon[class] { color: var(--c-red-600); }
+.hero__contact a[href^="https://wa"] .icon { color: var(--color-wa-icon); }
 .hero__open {
   display: inline-flex; align-items: center; gap: .65em; margin: 0;
-  padding: .5rem 1rem; border-radius: var(--radius-sm);
-  background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .2);
-  font-family: var(--font-heading); font-weight: var(--fw-bold); color: var(--c-white);
+  padding: .45rem 1rem; border-radius: var(--radius-pill);
+  background: var(--c-navy-050); border: 1px solid var(--c-gray-200);
+  font-family: var(--font-heading); font-weight: var(--fw-bold); color: var(--c-navy-900);
 }
-.hero__cue {
-  position: absolute; left: 50%; bottom: calc(var(--curve-h) + var(--space-2)); z-index: 2; margin-left: calc(var(--tap) / -2);
-  display: none; place-items: center; width: var(--tap); height: var(--tap); border-radius: 50%;
-  color: var(--c-white);
-}
+.hero__cue { display: none; }
 @media (max-width: 767px) {
   .hero__actions .btn { width: 100%; }
 }
 @media (min-width: 1024px) {
-  /* bottom room: the scroll cue sits above the tile row, which rises 96 px onto the stage */
-  .hero__stage { padding-block: var(--space-8) calc(var(--curve-h) + var(--space-9) + var(--tap)); }
-  .hero__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-8); }
-  .hero__media {
-    order: 0; aspect-ratio: 3 / 2.2; max-height: 38rem;
-    margin-right: calc(-1 * var(--gutter)); border-radius: var(--radius-lg) 0 0 var(--radius-lg);
-  }
-  .hero__media::after {
-    background:
-      linear-gradient(90deg, rgba(6, 26, 71, .55) 0%, rgba(6, 26, 71, 0) 26%),
-      linear-gradient(0deg, rgba(6, 26, 71, .6) 0%, rgba(6, 26, 71, 0) 36%);
-  }
-  .hero__credit { left: var(--space-6); bottom: var(--space-5); }
-  .hero__cue { display: grid; bottom: calc(var(--curve-h) + var(--space-9)); }
+  .hero__stage { padding-block: var(--space-6) var(--space-8); }
+  .hero__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-6); }
+  .hero__text { padding: var(--space-6); }
+  .hero__media { aspect-ratio: auto; min-height: 100%; }
+  .hero__credit { left: var(--space-5); bottom: var(--space-4); }
 }
 
-/* ---------- Quick-action tiles, pulled up over the hero's curve ---------- */
-.quick-tiles { position: relative; z-index: 2; background: linear-gradient(to bottom, var(--c-white) 50%, var(--color-bg-alt) 50%); }
-/* T-212: on the home page the tiles rise onto the navy stage, like cards in front of a screen.
-   The part of the tile row that lies over the stage stays transparent; below it the services sky begins,
-   and the stage's curve is filled with that same sky, so navy flows into sky with no white seam. */
-.hero--cinema .hero__cut { fill: var(--color-bg-alt); }
-.hero--cinema + .quick-tiles {
-  margin-top: calc(-1 * var(--space-6));
-  background: linear-gradient(to bottom, transparent var(--space-6), var(--color-bg-alt) var(--space-6));
+/* ---------- Quick tiles (T-221): one white card, 2 x 2, icon over label, the first tile red ---------- */
+.quick-tiles { position: relative; }
+.page-404 .quick-tiles { padding-bottom: var(--space-8); }
+.quick-tiles__list {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; list-style: none; margin-block: 0;
 }
-@media (min-width: 1024px) {
-  .hero--cinema + .quick-tiles { margin-top: calc(-1 * var(--space-9)); background: linear-gradient(to bottom, transparent var(--space-9), var(--color-bg-alt) var(--space-9)); }
+.hero .quick-tiles__list, .page-404 .quick-tiles__list {
+  padding: 0; overflow: hidden;
+  background: var(--c-white); border: 1px solid var(--c-gray-200); border-radius: var(--radius); box-shadow: var(--shadow-1);
 }
-.page-404 .quick-tiles { background: var(--c-white); padding-bottom: var(--space-8); }
-.quick-tiles__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); list-style: none; margin-block: 0; }
 .quick-tiles__list li { margin: 0; max-width: none; }
+.quick-tiles__list li:nth-child(odd) { border-right: 1px solid var(--c-gray-200); }
+.quick-tiles__list li:nth-child(-n+2) { border-bottom: 1px solid var(--c-gray-200); }
 .tile {
-  display: flex; flex-direction: column; gap: var(--space-3); height: 100%;
-  padding: var(--space-4);
-  background: var(--c-white); border: 1px solid var(--color-line); border-radius: var(--radius);
-  box-shadow: var(--shadow-2);
-  color: var(--c-navy-900); text-decoration: none;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-2); height: 100%;
+  min-height: 8.5rem; padding: var(--space-4) var(--space-3);
+  background: transparent; border: 0; border-radius: 0;
+  color: var(--c-navy-900); text-align: center; text-decoration: none;
 }
-.tile:hover { color: var(--c-navy-900); border-color: var(--c-navy-500); }
-.tile__text { display: grid; gap: .15rem; }
+.tile:hover { color: var(--c-navy-900); background: var(--c-navy-050); }
+.tile .icon-tile { width: 3rem; height: 3rem; background: none; color: var(--c-navy-900); }
+.tile .icon-tile .icon { width: 2rem; height: 2rem; }
+.quick-tiles__list li:first-child .tile, .quick-tiles__list li:first-child .tile .icon-tile { color: var(--c-red-600); }
+.tile__text { display: grid; gap: .1rem; }
 .tile__label { font-family: var(--font-heading); font-weight: var(--fw-bold); font-size: 1.1875rem; line-height: 1.3; }
+.quick-tiles__list li + li .tile__label { color: var(--c-navy-700); }
 .tile__hint { font-size: var(--fs-small); color: var(--color-text-muted); overflow-wrap: anywhere; }
 /* T-219 round 6: the phone number never breaks ("+66 96 293 2888" is 122 px at 16 px; a 320 px screen leaves 114 px
    inside the tile once the padding is 12 px, so the number drops to 14 px there) */
 .tile__hint--phone { white-space: nowrap; overflow-wrap: normal; }
 @media (max-width: 359px) {
-  .tile { padding: var(--space-3); }
+  .tile { padding: var(--space-3) var(--space-2); }
   .tile__hint--phone { font-size: .875rem; }
 }
-.tile.m-hover-lift::before { border-radius: inherit; box-shadow: var(--shadow-lift); }
-@media (min-width: 768px) {
-  .quick-tiles__list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-5); }
-  .tile { flex-direction: row; align-items: center; padding: var(--space-5); }
-  .tile__label { font-size: 1.25rem; }
+.tile.m-hover-lift::before { display: none; }   /* the tiles share one card: hover tints, no lift */
+@media (min-width: 640px) and (max-width: 1023px) {   /* tablets: one row of four under the info card */
+  .hero .quick-tiles__list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .hero .quick-tiles__list li { border-bottom: 0; border-right: 1px solid var(--c-gray-200); }
+  .hero .quick-tiles__list li:last-child { border-right: 0; }
 }
 
 /* ---------- Services ---------- */
-.services { padding-top: var(--space-8); }
+.services { padding-top: var(--space-7); background: none; }
+/* T-221: like the hospital's "บริการของเรา": the title block on the left, the services on the right (from 1024 px) */
+@media (min-width: 1024px) {
+  .services > .container { display: grid; grid-template-columns: minmax(0, 3.2fr) minmax(0, 8.8fr); column-gap: var(--space-7); align-items: start; }
+  .services .section-head { grid-row: span 2; position: sticky; top: calc(var(--header-h-compact) + var(--space-5)); margin-bottom: 0; }
+  .services .service-grid, .services .quiz-row { grid-column: 2; }
+}
 .service-grid { display: grid; gap: var(--space-4); list-style: none; margin: 0; padding: 0; }
 .service-grid > li { margin: 0; max-width: none; display: flex; }
 .service-card {
   position: relative; display: flex; flex-direction: column; width: 100%;
   background: var(--c-white); border: 1px solid var(--color-line); border-radius: var(--radius);
+  box-shadow: var(--shadow-1);
 }
 .service-card:hover, .service-card:focus-within { border-color: var(--c-navy-500); }
 .service-card.m-hover-lift::before { border-radius: inherit; box-shadow: var(--shadow-lift); }
 .service-card__body { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-5); flex: 1; }
-.service-card__name { margin: 0; font-size: var(--fs-h3); font-weight: var(--fw-bold); }
+.service-card__name { margin: 0; font-size: var(--fs-h3); font-weight: var(--fw-bold); line-height: 1.35; }
 .service-card__link { color: var(--c-navy-900); text-decoration: none; }
 .service-card__link::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
 .service-card__link:focus-visible { box-shadow: none; }
@@ -176,6 +181,8 @@ html[lang="en"] .hero__title { font-size: max(1.8125rem, min(var(--fs-display), 
 .service-card__photo { aspect-ratio: 16 / 9; border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0; }
 .service-card__photo img { width: 100%; height: 100%; object-fit: cover; }
 .service-card--feature .service-card__name { font-size: var(--fs-h2); }
+.service-card .icon-tile { width: 3.25rem; height: 3.25rem; }
+.service-card .icon-tile .icon { width: 1.6rem; height: 1.6rem; }
 .service-card--emergency { border-color: var(--c-red-600); }
 .service-card--emergency .link-arrow { color: var(--c-red-700); }
 @media (min-width: 640px) {
@@ -183,7 +190,7 @@ html[lang="en"] .hero__title { font-size: max(1.8125rem, min(var(--fs-display), 
   .service-grid > li:first-child { grid-column: 1 / -1; }
 }
 @media (min-width: 1024px) {
-  .service-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
+  .service-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
   .service-grid > li:first-child { grid-column: span 2; grid-row: span 2; }
   .service-card--feature .service-card__photo { aspect-ratio: auto; flex: 1; min-height: 16rem; }
   .service-card--feature .service-card__body { flex: 0 0 auto; }
@@ -192,8 +199,8 @@ html[lang="en"] .hero__title { font-size: max(1.8125rem, min(var(--fs-display), 
 .quiz-row {
   display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-5);
   margin-top: var(--space-6); padding: var(--space-5);
-  border: 2px dashed var(--c-sky-300); border-radius: var(--radius);
-  background: rgba(255, 255, 255, .6); color: var(--color-text); text-decoration: none;
+  border: 1px solid var(--c-gray-200); border-radius: var(--radius);
+  background: var(--c-navy-050); color: var(--color-text); text-decoration: none;
 }
 .quiz-row:hover { color: var(--color-text); border-color: var(--c-navy-500); background: var(--c-white); }
 .quiz-row.m-hover-lift::before { border-radius: inherit; box-shadow: var(--shadow-lift); }
@@ -207,58 +214,71 @@ html[lang="en"] .hero__title { font-size: max(1.8125rem, min(var(--fs-display), 
 /* T-219: the photo is 1000 x 452 px, so it is never drawn wider than 1000 px or taller than 452 px (no upscaling).
    On wide screens it sits centred, with rounded top corners, on a band whose lower part is already referral navy, so the
    photo looks set into the navy band rather than stretched; on phones and tablets it still runs edge to edge. */
-.photo-band {
-  position: relative; margin: 0;
-  background: linear-gradient(180deg, transparent 0 45%, var(--color-band) 45% 100%);
-}
-/* T-212: navy fade at the bottom of the photo, so it runs into the referral band's arch like a film still */
-.photo-band::after {
-  content: ""; position: absolute; inset: 0 max(0px, calc((100% - 1000px) / 2)); pointer-events: none;
-  background: linear-gradient(0deg, rgba(9, 44, 116, .92) 0%, rgba(9, 44, 116, .35) 30%, rgba(9, 44, 116, 0) 55%);
+.photo-band { position: relative; margin: 0 auto var(--space-7); padding-inline: var(--gutter); max-width: calc(1000px + 2 * var(--gutter)); }
+/* T-221: a light fade at the foot of the photo keeps the white caption chip readable; no navy band */
+.photo-band__link::after {
+  content: ""; position: absolute; inset: 0; border-radius: var(--radius-lg); pointer-events: none;
+  background: linear-gradient(0deg, rgba(0, 34, 97, .45) 0%, rgba(0, 34, 97, 0) 45%);
 }
 .photo-band img {
-  display: block; width: 100%; max-width: 1000px; margin-inline: auto;
+  display: block; width: 100%; max-width: 1000px; margin-inline: auto; border-radius: var(--radius-lg);
   height: clamp(15rem, 34vw, 28.25rem); object-fit: cover; object-position: 50% 40%;
+  box-shadow: var(--shadow-2);
 }
-@media (min-width: 1040px) { .photo-band img { border-radius: var(--radius-lg) var(--radius-lg) 0 0; } }
 /* the image's alt is empty: the caption inside the same link names it (WCAG H2) */
-.photo-band__link { display: block; max-width: 1000px; margin-inline: auto; color: inherit; text-decoration: none; }
-.photo-band__text { position: absolute; left: 0; right: 0; bottom: calc(var(--curve-h) + var(--space-4)); z-index: 1; }
+.photo-band__link { position: relative; display: block; max-width: 1000px; margin-inline: auto; color: inherit; text-decoration: none; border-radius: var(--radius-lg); }
+.photo-band__text { position: absolute; left: 0; right: 0; bottom: var(--space-4); z-index: 1; }
 .photo-band__text.container { max-width: 1000px; }
 /* T-220: the whole photo is a link to the clinic's Facebook page; the caption shows hover and keyboard focus */
 .photo-band__link:hover .photo-band__caption small, .photo-band__link:focus-visible .photo-band__caption small { text-decoration: underline; }
-.photo-band__link:focus-visible .photo-band__caption { outline: 3px solid var(--c-white); outline-offset: 3px; }
+.photo-band__link:focus-visible .photo-band__caption { outline: 3px solid var(--color-focus); outline-offset: 3px; }
 .photo-band__caption {
   display: inline-grid; gap: .1rem; max-width: 30rem;
   padding: var(--space-3) var(--space-4); border-radius: var(--radius-sm);
-  background: rgba(6, 26, 71, .88); color: var(--c-white);
+  background: var(--c-white); color: var(--c-navy-900); box-shadow: var(--shadow-1);
   font-family: var(--font-heading); font-weight: var(--fw-bold); line-height: 1.4;
 }
-.photo-band__caption small { font-family: var(--font-body); font-weight: var(--fw-regular); font-size: var(--fs-small); color: var(--c-navy-200); }
+.photo-band__caption small { font-family: var(--font-body); font-weight: var(--fw-regular); font-size: var(--fs-small); color: var(--color-text-muted); }
 
-/* ---------- Referral band (navy, arch on top) ---------- */
-.referral { position: relative; padding-block: var(--space-7) var(--section-pad); background: linear-gradient(180deg, var(--color-band) 0%, var(--c-navy-950) 100%); color: var(--c-white); }
+/* ---------- White section panels (T-221): like the hospital's "แพ็กเกจและโปรโมชั่น" panel ---------- */
+.reviews, .referral, .line-band { padding-inline: var(--gutter); background: none; }
+.reviews > .container, .referral > .container, .line-band > .container {
+  max-width: var(--container);
+  padding: clamp(var(--space-5), 1rem + 3vw, var(--space-8));
+  background: var(--color-surface); border: 1px solid var(--c-gray-200); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-2);
+}
+.reviews.section, .line-band.section { padding-block: var(--space-6); }
+.referral { padding-block: 0 var(--space-6); }
+
+/* ---------- Referral to Bangkok Hospital Khon Kaen (T-221: a white panel, navy type) ---------- */
+.referral { position: relative; color: var(--color-text); }
 .referral__curve { position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); line-height: 0; pointer-events: none; }
-.referral h2, .referral h3 { color: var(--c-white); }
+.referral h2, .referral h3 { color: var(--c-navy-900); }
 .referral h2 { margin-top: var(--space-4); }
-.referral .lead { color: var(--c-white); }
-.referral p { color: var(--c-navy-200); }
+.referral .lead { color: var(--color-text); }
+.referral p { color: var(--color-text-muted); }
+.referral .icon-tile--on-navy { background: var(--color-icon-tile); color: var(--c-navy-900); }
+.referral .btn--on-navy { background: var(--c-white); color: var(--c-navy-900); border-color: var(--c-gray-200); }
+.referral .btn--on-navy:hover { background: var(--c-navy-050); color: var(--c-navy-900); border-color: var(--c-navy-500); }
+.referral .btn--on-navy:focus-visible { box-shadow: var(--focus-ring); }
 .referral__grid { row-gap: var(--space-7); }
 .referral__list-h { font-size: var(--fs-h4); margin-top: var(--space-6); }
 .referral__list { list-style: none; margin: 0 0 var(--space-6); padding: 0; display: grid; gap: var(--space-2); }
-.referral__list li { display: flex; gap: var(--space-3); margin: 0; color: var(--c-white); }
-.referral__list .icon { color: var(--c-sky-300); margin-top: .3em; }
+.referral__list li { display: flex; gap: var(--space-3); margin: 0; color: var(--color-text); }
+.referral__list .icon { color: var(--c-navy-700); margin-top: .3em; }
 .referral__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
 .referral__photo { border-radius: var(--radius-lg); aspect-ratio: 4 / 5; }
 .referral__photo img { width: 100%; height: 100%; object-fit: cover; }
-.referral .m-photo-reveal-mask::after { background: var(--c-navy-700); }
+.referral .m-photo-reveal-mask::after { background: var(--c-navy-050); }
 .hotline {
   display: grid; gap: .1rem; margin-top: calc(-1 * var(--space-7)); margin-left: var(--space-5); position: relative; width: fit-content;
   padding: var(--space-4) var(--space-5); border-radius: var(--radius);
   background: var(--c-white); color: var(--c-navy-900); text-decoration: none; box-shadow: var(--shadow-float);
+  border: 1px solid var(--c-gray-200);
 }
 .hotline:hover { color: var(--c-navy-900); }
-.hotline:focus-visible { box-shadow: var(--focus-ring-on-navy); }
+.hotline:focus-visible { box-shadow: var(--focus-ring); }
 .hotline__label { font-size: var(--fs-small); font-weight: var(--fw-semibold); color: var(--color-text-muted); }
 .hotline__number { display: inline-flex; align-items: center; gap: .3em; font-family: var(--font-heading); font-weight: var(--fw-heavy); font-size: clamp(2.5rem, 2rem + 2vw, 3.5rem); line-height: 1.1; }
 .hotline__number .icon { color: var(--c-red-600); width: .7em; height: .7em; }
@@ -273,7 +293,7 @@ html[lang="en"] .hero__title { font-size: max(1.8125rem, min(var(--fs-display), 
 .lao__grid { position: relative; align-items: start; row-gap: var(--space-6); }
 .lao__wave { color: var(--c-navy-500); }
 .lao__wave .icon { width: .9em; height: .9em; }
-.lao__lo { padding: var(--space-3) var(--space-4); border-left: 4px solid var(--c-sky-400); background: var(--c-sky-050); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; line-height: var(--lh-lao); font-size: 1.1875rem; color: var(--c-navy-900); }
+.lao__lo { padding: var(--space-3) var(--space-4); border-left: 4px solid var(--c-navy-700); background: var(--c-white); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; line-height: var(--lh-lao); font-size: 1.1875rem; color: var(--c-navy-900); }
 .lao__lo a { font-weight: var(--fw-bold); white-space: nowrap; }
 .lao__guide { margin: 0 0 var(--space-5); }
 .lao__guide .link-arrow { color: var(--color-link); font-size: 1.125rem; }
@@ -290,7 +310,7 @@ html[lang="en"] .hero__title { font-size: max(1.8125rem, min(var(--fs-display), 
 .qr-card {
   position: relative; display: grid; justify-items: center; gap: var(--space-3);
   width: fit-content; margin: 0 auto; padding: var(--space-6) var(--space-6) var(--space-5);
-  background: var(--c-white); border-radius: var(--radius-lg); box-shadow: var(--shadow-2);
+  background: var(--c-navy-050); border: 1px solid var(--c-gray-200); border-radius: var(--radius-lg);
 }
 .qr-card img { width: 200px; height: 200px; background: none; image-rendering: pixelated; }
 .qr-card figcaption { display: inline-flex; align-items: center; gap: .5em; font-weight: var(--fw-semibold); color: var(--c-navy-900); text-align: center; }
@@ -336,11 +356,12 @@ html[lang="en"] .hero__title { font-size: max(1.8125rem, min(var(--fs-display), 
 .nf__actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--space-3) var(--space-5); margin-top: var(--space-4); }
 .m-back-to-top-hop .icon { width: 1.25rem; height: 1.25rem; }
 
-/* T-209 review round 1: on phones the headline and the call/LINE buttons come first, the photo follows. */
+/* T-209 review round 1, T-221: on phones the headline and the LINE / call links come first, then the four tiles,
+   then the photo (the info card and the tile card are one column, the photo follows it). */
 @media (max-width: 639px) {
-  .hero__media { order: 1; max-height: 30vh; }
+  .hero__media { max-height: 32vh; }
 }
-/* T-210, T-219 round 6: under 640 px the navy band (.header-band__name) already names the clinic, so the hero kicker
+/* T-210, T-219 round 6: under 640 px the menu row (.header-band__name) already names the clinic, so the hero kicker
    with the same name is hidden on the home pages */
 @media (max-width: 639px) { .page-home .hero__kicker { display: none; } }
 
@@ -359,7 +380,7 @@ html[lang="en"] .hero__title { font-size: max(1.8125rem, min(var(--fs-display), 
 .reviews__controls[hidden] { display: none; }
 .reviews__btn {
   display: grid; place-items: center; width: var(--tap); height: var(--tap); padding: 0;
-  border: 2px solid var(--c-navy-500); border-radius: 50%; background: var(--c-white); color: var(--c-navy-900); cursor: pointer;
+  border: 1px solid var(--c-navy-500); border-radius: 50%; background: var(--c-white); color: var(--c-navy-900); cursor: pointer; box-shadow: var(--shadow-1);
 }
 .reviews__btn .icon { width: 1.25rem; height: 1.25rem; }
 .reviews__btn:hover { background: var(--c-navy-050); border-color: var(--c-navy-900); }
@@ -379,7 +400,7 @@ html[lang="en"] .hero__title { font-size: max(1.8125rem, min(var(--fs-display), 
 .review-card__quote { position: relative; margin: 0; padding-top: var(--space-5); }
 .review-card__quote::before {
   content: "\201C"; position: absolute; top: -.35em; left: -.05em; font-family: var(--font-heading); font-weight: var(--fw-bold);
-  font-size: 3.5rem; line-height: 1; color: var(--c-sky-300);
+  font-size: 3.5rem; line-height: 1; color: var(--c-navy-200);
 }
 .review-card__quote p { margin: 0; font-size: var(--fs-lead); line-height: 1.55; color: var(--color-text); }
 .review-card__by { display: flex; align-items: center; gap: var(--space-3); }
@@ -396,4 +417,10 @@ html[lang="en"] .hero__title { font-size: max(1.8125rem, min(var(--fs-display), 
 @media (min-width: 1024px) { .review-card { flex-basis: calc((100% - 2 * var(--space-4)) / 3); } }
 @media screen and (prefers-reduced-motion: no-preference) {
   .reviews__viewport { scroll-behavior: smooth; }
+}
+
+/* ---------- T-221: phones ---------- */
+@media (max-width: 639px) {
+  .reviews > .container, .referral > .container, .line-band > .container { border-radius: var(--radius); }
+  .hero__text { padding: var(--space-4); }
 }

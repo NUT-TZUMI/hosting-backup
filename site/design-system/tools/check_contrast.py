@@ -53,6 +53,15 @@ PAIRS = [
     ("--c-navy-900", "--c-navy-100", 4.5, "reviewer initial in its sky circle (T-217)"),
     ("--c-navy-500", "--c-white", 3.0, "review prev / next button border (UI, T-217)"),
     ("--c-gray-600", "--c-white", 4.5, "review source line, note, and the dimmed prev / next icon at the row ends (T-217)"),
+    ("--c-gray-900", "--c-page", 4.5, "body text on the near-white page (T-221)"),
+    ("--c-gray-600", "--c-page", 4.5, "muted text on the near-white page (T-221)"),
+    ("--c-navy-900", "--c-page", 4.5, "headings on the near-white page (T-221)"),
+    ("--c-navy-700", "--c-page", 4.5, "links and tile labels on the near-white page (T-221)"),
+    ("--c-navy-900", "--c-navy-050", 4.5, "top strip text, menu row hover (T-221)"),
+    ("--c-white", "--c-slate-600", 4.5, "footer text and links on the slate area (T-221)"),
+    ("--c-white", "--c-navy-950", 4.5, "footer bottom bar text (T-221)"),
+    ("--c-white", "--c-red-500", 4.5, "light end of the red button gradient (T-221)"),
+    ("--c-red-600", "--c-white", 3.0, "red phone icon and the first quick tile (UI graphic and bold label, T-221)"),
 ]
 
 

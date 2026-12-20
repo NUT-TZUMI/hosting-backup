@@ -23,6 +23,7 @@ for a referral (clinic Facebook post, 5 May 2026).
 | `favicon.svg` | https://www.bangkokhospital.com/th/khonkaen | cut from `logo-bkn.svg` (its B+ mark only, paths unchanged; T-219) | Favicon of every page (a copy sits in `colorectal-risk-quiz/assets/img/`) | - |
 | `logo-bdms.svg` | https://www.bangkokhospital.com/th/khonkaen | https://static.bangkokhospital.com/uploads/2020/03/bdms-logo.svg | BDMS logo | - |
 | `line-oa-qr.png` | this repository: `colorectal-risk-quiz/line-oa-qr.png` | same file, copied | QR code that opens https://line.me/R/ti/p/@bknmuk | - |
+| `footer-mukdahan.svg` | this repository (T-221) | drawn for this site by Claude in SVG code, no outside artwork | Mukdahan riverside above the footer: hills, the Mekong, the 2nd Thai-Lao Friendship Bridge, Mukdahan Tower, trees (a simple drawing in the spirit of the hospital site's regional footer drawing) | - |
 
 Notes:
 - Facebook file URLs (fbcdn) are signed and expire, so the photo's post page is listed instead.
@@ -38,5 +39,5 @@ Notes:
 - `team-first-aid-event.webp`: clinic staff only, at a sports event (clinic Facebook post, 9 May 2026).
 - `team-clinic-front.webp` (added 13 Dec 2026, T-212): copied unchanged from the owner's picked set `clinic-web-redesign/img/` (sources.json), 1000 x 667, 60 KB. Everyone in it wears clinic or hospital staff uniform or badge; no patient and no member of the public. The building in this older photo may look different from the clinic front today (a May 2026 photo of the front was in the repository until T-219 round 6), so the page names it only as the clinic team, not as the current storefront.
 - `clinic-front.webp` (front of the clinic, from https://www.facebook.com/photo/?fbid=122180749118397376) was removed on 14 Dec 2026 (T-219 round 6): no page used it after T-212. It is still in the git history if a wayfinding photo is needed.
-- Logos are shown as transparent images, never in a white box; on the navy footer they are turned white with a CSS filter.
+- Logos are shown as transparent images, never in a white box; on the slate footer the BKN logo is turned white with a CSS filter. T-221: the BDMS mark keeps its own colours on the footer's "member of" panel, as on the hospital site.
 - Icons are not here: `assets/icons/sprite.svg` is Font Awesome Free 6.7.2 (CC BY 4.0), see `assets/icons/LICENSE-icons.txt`.
