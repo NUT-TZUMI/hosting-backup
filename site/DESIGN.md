@@ -1,6 +1,11 @@
-# DESIGN.md — คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร (final spec, as built in T-209, updated T-212 / T-213 / T-218 / T-217 / T-219 round 17, last updated 14 Dec 2026)
+# DESIGN.md — คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร (final spec, as built in T-209, updated T-212 / T-213 / T-218 / T-217 / T-219 round 17 / T-221, last updated 20 Dec 2026)
 
-> สรุปภาษาไทย: เว็บคลินิกต้องดูเป็น "ครอบครัวเดียวกัน" กับเว็บโรงพยาบาลกรุงเทพขอนแก่น คือแถบบนสีกรมท่าเข้ม (เวลาเปิด สายด่วนโรงพยาบาลกรุงเทพ 1719 ภาษา)
+> (T-221, 20 ธ.ค. 2569) เว็บโรงพยาบาลกรุงเทพขอนแก่นเปลี่ยนหน้าตาใหม่เป็นโทนสว่าง เว็บคลินิกจึงเปลี่ยนตาม: แถบบนสีฟ้าอ่อนพร้อมเส้นไล่สีแดงไปกรมท่า
+> แถวโลโก้สีขาว เมนูพื้นสว่าง การ์ดข้อมูลสีขาวคู่ไทล์ทางลัดและรูปทีมมุมโค้ง ปุ่มแคปซูลทุกปุ่ม แผงสีขาวลอยบนพื้นเทาอ่อน
+> ส่วนท้ายสีเทาอมฟ้าพร้อมภาพวาดสะพานมิตรภาพและหอแก้วมุกดาหาร แถบล่างกรมท่าเข้มกับแผงขาว "ในเครือ BDMS" แท็บลอยขอบขวา
+> ข้อ 0 ด้านล่างคือสเปกปัจจุบัน ส่วนที่เขียนถึงแถบโค้งกรมท่าในข้อ 1 ถึง 10 เป็นประวัติของ T-209 ถ้าขัดกันให้ถือข้อ 0
+>
+> สรุปภาษาไทย (T-209): เว็บคลินิกต้องดูเป็น "ครอบครัวเดียวกัน" กับเว็บโรงพยาบาลกรุงเทพขอนแก่น คือแถบบนสีกรมท่าเข้ม (เวลาเปิด สายด่วนโรงพยาบาลกรุงเทพ 1719 ภาษา)
 > แถวโลโก้สีขาวกับปุ่มโทรสีแดง แถบกรมท่าโค้งลงมา รูปจริงเป็นตัวนำ ไทล์ทางลัดซ้อนบนรอยต่อ การ์ดบริการมีไอคอน แถบส่งต่อโรงพยาบาล 1719
 > แถบผู้ป่วยลาว แถบ LINE @bknmuk พร้อม QR การ์ดแผนที่ ส่วนท้ายกรมท่าพร้อมโลโก้ BKN และ BDMS ปุ่ม LINE ลอยมุมขวาล่าง
 > (T-218) ทุกจุดที่มี LINE @bknmuk มี WhatsApp ของคลินิกอยู่ข้างกัน เบอร์เดียวกับโทรศัพท์ 096-293-2888 (wa.me/66962932888)
@@ -51,6 +56,68 @@ copy; `site/i18n/build_pages.py` copies each language's home-page header and foo
 privacy pages, one folder deeper (`./#services` becomes `../#services`). Lao pages also preload `NotoSansLao.woff2`.
 
 Until launch every page keeps `<meta name="robots" content="noindex, nofollow">`.
+
+---
+
+## 0. T-221 (20 Dec 2026): the hospital's current look
+
+The hospital redesigned bangkokhospital.com/th/khonkaen in 2026: the navy curve band is gone and the site is light, with
+white cards on a near-white page. The owner asked for "style นี้" on 20 Dec 2026, so the clinic follows the new look.
+This section is the current spec; where sections 1 to 10 describe the navy curve look, this section wins. Content, links,
+the LINE / WhatsApp hand-off, noindex, the 33 animations and every text rule stay as they were.
+
+### 0.1 Reference board (read in the owner's Chrome, 20 Dec 2026, desktop 1280 px)
+
+| Seen on the hospital site | How the clinic does it |
+|---|---|
+| Top strip `#F5F8FF` with a 5 px rule from red to navy under it | `.utility-bar` light, `::after` with `--gradient-rule` (`--rule-h` 5 px) |
+| White logo row; red phone icon with navy bold "1719" | White `.site-header__main`; `.phone-pill` white pill, gray-200 border, red icon, navy bold number |
+| Light nav row, navy links, chevrons | `.header-band` on `--c-page`, navy links, red underline on hover / current |
+| Hero: info card on the left (white to faint blue, 0.67 px `#E8EBF6` border, radius 16), quick tiles card under it with the first tile red, big rounded photo on the right | `.hero__side` holds `.hero__text` (`--gradient-card`) and the quick tiles; `.hero__media` rounded `--radius-lg`; desktop grid 5fr / 7fr |
+| Services: title block left, icon cards right | `.services > .container` grid 4fr / 8fr, sticky title from 1024 px |
+| Packages / news on a big white panel, radius about 24 | `.reviews`, `.referral`, `.line-band` sit in white panels (`--radius-lg`, gray-200 border, `--shadow-2`) |
+| Cards radius 12, soft blue-tinted shadows | `.card`, `.service-card`: `--shadow-1` (rgba of navy), no grey shadows |
+| Red gradient pill for the main call | `.btn--emergency` `--gradient-red`; primary buttons `--gradient-navy`; every button `--radius-pill` |
+| Footer: a drawing of the region above slate columns, then a navy bottom bar with a white "MEMBER OF BDMS" panel | `assets/img/footer-mukdahan.svg` (drawn for this site: hills, the Mekong, the 2nd Friendship Bridge, Mukdahan Tower) above `--color-footer` slate `#556978`; `.site-footer__bottom` navy-950 bar; `.site-footer__member` white panel with the BDMS logo in its own colours |
+| Right-edge floating tabs (↑, CHAT) | `.float-line` white side tab "แชท LINE" with the LINE glyph; `.m-back-to-top-hop` white ↑ tab above it (48 px on phones, where the phone bar carries LINE) |
+| Font aktiv-grotesk-thai (Adobe, licensed) | Not copied: self-hosted Noto Sans Thai / Looped / Lao stay |
+
+### 0.2 Tokens changed (all in `tokens.css`)
+
+| Token | Value | Use |
+|---|---|---|
+| `--c-navy-950` | `#002261` | footer bottom bar |
+| `--c-navy-900` | `#002D73` | headings, nav text, primary buttons, theme colour |
+| `--c-navy-700` | `#0147A3` | icons, links, tile labels |
+| `--c-navy-100` / `--c-sky-100` | `#E7EDFF` | tints |
+| `--c-navy-050` / `--c-sky-050` | `#F5F8FF` | top strip, tinted rows |
+| `--c-red-700` / `--c-red-600` / `--c-red-500` | `#96010B` / `#BE000D` / `#D40004` | call and emergency only |
+| `--c-gray-900` | `#363636` | body text |
+| `--c-gray-200` | `#E8EBF6` | card and panel borders |
+| `--c-page` (`--color-bg`) | `#FBFBFC` | page background; `--color-surface` is white for cards and panels |
+| `--c-slate-600` (`--color-footer`) | `#556978` | footer columns |
+| `--gradient-rule`, `--gradient-red`, `--gradient-navy`, `--gradient-card` | as in tokens.css | the 5 px rule, the red and navy pills, the hero card |
+| Type | h1 44, h2 34, h3 24, display 32 to 44 px | bigger, bolder headings like the hospital's |
+| `--radius-lg` | 24 px | panels and the hero photo; cards keep 12 to 16 px |
+
+Contrast: `design-system/tools/check_contrast.py` has the T-221 pairs (text on `--c-page`, white on slate 5.71:1, white on
+navy-950 14.98:1, white on red-500 5.52:1); 44 of 44 pairs pass.
+
+### 0.3 Phones (390 px)
+
+Info card first (headline, LINE button, call / WhatsApp), then the tiles in one white card (2 x 2, first tile red), then the
+photo (max 32vh). Panels keep side gutters. The footer drawing is shifted to show the bridge end and the tower
+(`background-position: 72% bottom`). No sideways scroll, no tap target under 44 px, no text under 16 px on the TH, EN and
+LO home pages and the inner pages checked on 20 Dec 2026 (form radio and check boxes are wrapped by their labels).
+
+### 0.4 Don't (adds to section 9)
+
+1. No navy curve bands, curve masks or curve tops: `.curve-wrap`, `.site-footer__curve`, `.referral__curve` and
+   `.hero__cut` stay in the markup for now but are hidden.
+2. No copying of the hospital's images, logo artwork, icons, font files or code; only layout, colour values, spacing and
+   component shapes, read from the live page.
+3. Gradients only from the four tokens above, never behind body text, never as blobs.
+4. No raw hex outside `tokens.css` (the site tests check this).
 
 ---
 
@@ -531,10 +598,11 @@ written, with the source, the date read and an exact count, and on the approval 
 8. No middle-dot meta strings ("A · B · C") and no typed "→" glued to link text (use the arrow icon).
 9. No stock or AI people, no illustrated doctors, no 3D blobs.
 10. No auto-rotating carousel, no autoplay video, no motion on text being read, no infinite loops.
-11. No pure black `#000`; ink is `#14213D`. No cream backgrounds; the world is white and sky blue.
+11. No pure black `#000`; body text is `--c-gray-900`, headings navy. No cream backgrounds; the page is `#FBFBFC` with white panels (T-221).
 12. No third-party runtime loads (fonts, icons, maps, analytics) and no Google Maps iframe.
 13. Red only for call / emergency / errors; LINE green only for LINE; WhatsApp colour only on the WhatsApp glyph.
-14. No pill-shaped everything: pills only for the floating LINE button, phone pill and language chips.
+14. ~~No pill-shaped everything: pills only for the floating LINE button, phone pill and language chips.~~ T-221: every
+    button is a pill, as on the hospital site; cards and panels stay rounded rectangles.
 15. No break inside a Thai word; no letter-spacing or italics on Thai.
 16. Never the old personal LINE link; only @bknmuk. WhatsApp only `https://wa.me/66962932888`, never another number.
 17. Hospital-only services never appear as clinic services; they live in the referral band.
