@@ -127,7 +127,7 @@ html[lang="en"] .hero__title { font-size: max(1.8125rem, min(var(--fs-display), 
 .quick-tiles__list li:nth-child(-n+2) { border-bottom: 1px solid var(--c-gray-200); }
 .tile {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-2); height: 100%;
-  min-height: 8.5rem; padding: var(--space-4) var(--space-3);
+  min-height: 7.5rem; padding: var(--space-4) var(--space-3);
   background: transparent; border: 0; border-radius: 0;
   color: var(--c-navy-900); text-align: center; text-decoration: none;
 }
@@ -157,7 +157,8 @@ html[lang="en"] .hero__title { font-size: max(1.8125rem, min(var(--fs-display), 
 .services { padding-top: var(--space-7); background: none; }
 /* T-221: like the hospital's "บริการของเรา": the title block on the left, the services on the right (from 1024 px) */
 @media (min-width: 1024px) {
-  .services > .container { display: grid; grid-template-columns: minmax(0, 3.2fr) minmax(0, 8.8fr); column-gap: var(--space-7); align-items: start; }
+  .services > .container { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: var(--space-7); align-items: start; }
+  .services .section-head .lead { font-size: 1.125rem; }
   .services .section-head { grid-row: span 2; position: sticky; top: calc(var(--header-h-compact) + var(--space-5)); margin-bottom: 0; }
   .services .service-grid, .services .quiz-row { grid-column: 2; }
 }

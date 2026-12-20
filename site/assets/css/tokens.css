@@ -145,7 +145,7 @@
   --fs-h3:    clamp(1.25rem, 1.18rem + .3vw, 1.5rem);     /* T-221: 20 -> 24 px */
   --fs-h2:    clamp(1.625rem, 1.4rem + 1vw, 2.125rem);    /* T-221: 26 -> 34 px, as the hospital's section titles */
   --fs-h1:    clamp(1.875rem, 1.5rem + 1.6vw, 2.75rem);   /* T-221: 30 -> 44 px */
-  --fs-display: clamp(2rem, 1.55rem + 2vw, 3rem);         /* T-221: 32 -> 48 px: hero headline inside the info card */
+  --fs-display: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);     /* T-221: 32 -> 44 px: hero headline inside the info card */
   --fs-kicker: clamp(1.0625rem, 1rem + .25vw, 1.25rem);   /* NEW 17 -> 20 px: short line above an h2 */
 
   --lh-body: 1.65;      /* Thai needs room for tone marks above and vowels below */

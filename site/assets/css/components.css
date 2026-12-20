@@ -400,7 +400,7 @@ html[lang="en"] .header-band .m-underline-draw::after { left: var(--space-3); ri
   position: fixed; right: 0; z-index: 55;
   bottom: calc(var(--space-9) + env(safe-area-inset-bottom));
 }
-.float-line__btn {
+.float-line .float-line__btn {   /* two classes: outranks `.site-footer a` (the tab lives in the footer) */
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .15rem;
   width: 4.5rem; min-height: 4.5rem; padding: .5rem .25rem;
   border: 1px solid var(--c-gray-200); border-right: 0; border-radius: 12px 0 0 12px;
@@ -408,8 +408,8 @@ html[lang="en"] .header-band .m-underline-draw::after { left: var(--space-3); ri
   font-family: var(--font-heading); font-weight: var(--fw-bold); font-size: .9375rem; line-height: 1.2; text-align: center; text-decoration: none;
   box-shadow: var(--shadow-float);
 }
-.float-line__btn:hover { background: var(--c-navy-050); color: var(--c-navy-900); }
-.float-line__btn .icon { width: 1.9rem; height: 1.9rem; color: var(--c-line-600); }
+.float-line .float-line__btn:hover { background: var(--c-navy-050); color: var(--c-navy-900); }
+.float-line .float-line__btn .icon { width: 1.9rem; height: 1.9rem; color: var(--c-line-600); }
 .float-line.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(12px) scale(.9); }
 @media (prefers-reduced-motion: no-preference) {
   .float-line { transition: opacity var(--dur) var(--ease-out), transform var(--dur) var(--ease-spring), visibility 0s linear var(--dur); }
