@@ -23,7 +23,7 @@ for a referral (clinic Facebook post, 5 May 2026).
 | `favicon.svg` | https://www.bangkokhospital.com/th/khonkaen | cut from `logo-bkn.svg` (its B+ mark only, paths unchanged; T-219) | Favicon of every page (a copy sits in `colorectal-risk-quiz/assets/img/`) | - |
 | `logo-bdms.svg` | https://www.bangkokhospital.com/th/khonkaen | https://static.bangkokhospital.com/uploads/2020/03/bdms-logo.svg | BDMS logo | - |
 | `line-oa-qr.png` | this repository: `colorectal-risk-quiz/line-oa-qr.png` | same file, copied | QR code that opens https://line.me/R/ti/p/@bknmuk | - |
-| `footer-mukdahan.svg` | this repository (T-221) | drawn for this site by Claude in SVG code, no outside artwork | Mukdahan riverside above the footer: hills, the Mekong, the 2nd Thai-Lao Friendship Bridge, Mukdahan Tower, trees (a simple drawing in the spirit of the hospital site's regional footer drawing) | - |
+| `footer-mukdahan.svg` | this repository (T-221) | drawn for this site by Claude in SVG code, no outside artwork; Ho Kaeo Mukdahan redrawn 20 Dec 2026 to match its real shape (saucer deck, glass ball), checked against the photo File:Mukdahan Haw Kaew.JPG on Wikimedia Commons (looked at, not copied) | Mukdahan riverside above the footer: hills, the Mekong, the 2nd Thai-Lao Friendship Bridge, Mukdahan Tower, trees (a simple drawing in the spirit of the hospital site's regional footer drawing) | - |
 
 Notes:
 - Facebook file URLs (fbcdn) are signed and expire, so the photo's post page is listed instead.
