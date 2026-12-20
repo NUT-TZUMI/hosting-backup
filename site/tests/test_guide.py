@@ -205,7 +205,7 @@ class ReviewFixes(unittest.TestCase):
             html = path.read_text(encoding="utf-8")
             self.assertRegex(html, r'<body class="has-emergency-bar[" ]', path)
         for path in GUIDES.values():
-            self.assertIn('<meta name="theme-color" content="#092C74">', path.read_text(encoding="utf-8"), path)
+            self.assertIn('<meta name="theme-color" content="#002D73">', path.read_text(encoding="utf-8"), path)
         for path in (GUIDES["lo"], SITE / "lo/booking/index.html"):
             self.assertIn('<link rel="preload" href="../../assets/fonts/NotoSansLao.woff2" as="font" type="font/woff2" crossorigin>',
                           path.read_text(encoding="utf-8"), path)

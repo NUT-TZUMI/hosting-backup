@@ -294,8 +294,10 @@ class CinematicHome(unittest.TestCase):
             self.assertRegex(lao, r'<a class="link-arrow" href="savannakhet/">', code)
 
     def test_hero_is_a_navy_stage_with_a_real_team_photo(self):
+        """T-221: the hospital's current first screen: a light info card and the quick-tile card on the left, the team photo right."""
         css = (SITE / "assets/css/home.css").read_text(encoding="utf-8")
-        self.assertRegex(css, r"\.hero__stage \{[^}]*linear-gradient\([^)]*--c-navy-950", "navy gradient stage")
+        self.assertRegex(css, r"\.hero__stage \{[^}]*background: none", "no navy stage since T-221")
+        self.assertRegex(css, r"\.hero__text \{[^}]*--gradient-card", "the info card")
         for banned in ("radial-gradient", "backdrop-filter", "blur("):
             self.assertNotIn(banned, css, "no gradient blobs, no glassmorphism")
         for code, path in HOMES.items():
@@ -304,6 +306,9 @@ class CinematicHome(unittest.TestCase):
             self.assertIn("assets/img/team-clinic-front.webp", img, code)
             self.assertIn('fetchpriority="high"', img, code)
             self.assertIn('class="hero__cut"', hero, code)
+            side = block(hero, '<div class="hero__side">', '<figure class="hero__media')
+            self.assertIn('<div class="hero__text">', side, code)
+            self.assertIn('<nav class="quick-tiles"', side, code)
 
     def test_first_screen_stays_light(self):
         """HTML + CSS + JS + sprite + logo + preloaded fonts + hero photo, raw bytes, under ~450 KB per home page."""

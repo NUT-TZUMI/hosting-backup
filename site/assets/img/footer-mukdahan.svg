@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 180" preserveAspectRatio="xMidYMax slice">
+  <!-- T-221: drawn for this site (no outside artwork). Mukdahan riverside above the footer, in the spirit of the
+       hospital site's regional footer drawing: far hills, the Mekong, the 2nd Thai-Lao Friendship Bridge,
+       Ho Kaeo Mukdahan tower, trees. The last layer is the footer's slate (#556978), so the drawing flows into it. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FBFBFC" stop-opacity="0"/>
+      <stop offset="1" stop-color="#EAF2FF"/>
+    </linearGradient>
+    <linearGradient id="river" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9CC9EC"/>
+      <stop offset="1" stop-color="#6FA9D6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1440" height="180" fill="url(#sky)"/>
+  <!-- far hills (Laos bank) -->
+  <path d="M0 118C90 92 170 84 260 98S420 74 520 88 700 102 800 86 980 64 1090 84 1290 96 1440 78V180H0Z" fill="#D4E6CC"/>
+  <path d="M0 132C120 110 230 112 340 122S560 104 690 116 900 126 1010 110 1240 104 1440 116V180H0Z" fill="#B3D3A4"/>
+  <!-- the Mekong -->
+  <path d="M0 140C240 132 520 134 780 140S1180 146 1440 138V160H0Z" fill="url(#river)"/>
+  <path d="M60 146h120M260 150h90M430 145h140M640 151h80M820 147h130" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="2" stroke-linecap="round" fill="none"/>
+  <!-- 2nd Thai-Lao Friendship Bridge: a long low deck on piers across the river -->
+  <g fill="#3E5C76">
+    <path d="M70 124H760V130H70Z"/>
+    <path d="M70 121H760V123H70Z" fill="#6D88A0"/>
+    <rect x="98" y="130" width="6" height="16"/><rect x="168" y="130" width="6" height="18"/><rect x="238" y="130" width="6" height="19"/>
+    <rect x="308" y="130" width="6" height="20"/><rect x="378" y="130" width="6" height="20"/><rect x="448" y="130" width="6" height="20"/>
+    <rect x="518" y="130" width="6" height="20"/><rect x="588" y="130" width="6" height="19"/><rect x="658" y="130" width="6" height="18"/>
+    <rect x="728" y="130" width="6" height="16"/>
+  </g>
+  <!-- Ho Kaeo Mukdahan (Mukdahan Tower), drawn from photos of the real tower: a low nine-sided two-storey hall,
+       a slim white round shaft, the wide cream viewing deck (ribbed underside, a ring of dark windows) at about
+       50 m, and the large silver glass ball on top (65.5 m). Proportions: deck about 3x and ball about 1.7x the shaft. -->
+  <g stroke="#3E5C76" stroke-width="2" stroke-linejoin="round">
+    <path d="M1047 151H1133L1130 140H1050Z" fill="#FFFFFF"/>
+    <path d="M1056 140H1124L1121 132H1059Z" fill="#FFFFFF"/>
+    <path d="M1063 132H1117L1113 128.5H1067Z" fill="#E7EDFF"/>
+    <rect x="1083.5" y="55" width="13" height="73.5" fill="#FFFFFF"/>
+    <circle cx="1090" cy="28" r="11.5" fill="#D3DBE3"/>
+    <path d="M1083.5 60C1083.5 54 1073 52.5 1070.5 47.5H1109.5C1107 52.5 1096.5 54 1096.5 60Z" fill="#F5EFDF"/>
+    <path d="M1069.5 47.5H1110.5V44H1069.5Z" fill="#F5EFDF"/>
+    <path d="M1070.5 44H1109.5V39.5H1070.5Z" fill="#33475B"/>
+    <path d="M1069.5 39.5H1110.5V36.5H1069.5Z" fill="#F5EFDF"/>
+    <path d="M1088 16.5H1092V15H1088Z" fill="#D3DBE3"/>
+  </g>
+  <g fill="none" stroke-linecap="round">
+    <path d="M1079.5 25.5H1100.5" stroke="#6D88A0" stroke-width="2"/>
+    <path d="M1080 32.5H1100M1090 17.5V36M1084.5 19Q1081 28.5 1084 36M1095.5 19Q1099 28.5 1096 36" stroke="#A9B8C6" stroke-width="1.2"/>
+    <path d="M1084 21.5Q1086 19 1088.5 18.5" stroke="#FFFFFF" stroke-width="2"/>
+    <path d="M1086.5 57.5L1076 48.5M1089 58.5L1085.5 48.5M1091 58.5L1094.5 48.5M1093.5 57.5L1104 48.5" stroke="#CFC4A6" stroke-width="1.2"/>
+    <path d="M1087 72h6M1087 86h6M1087 100h6M1087 114h6" stroke="#8FA6BA" stroke-width="2"/>
+    <path d="M1058 145h6M1068 145h6M1078 145h4M1098 145h4M1106 145h6M1116 145h6M1066 136h5M1076 136h5M1099 136h5M1109 136h5" stroke="#8FA6BA" stroke-width="2"/>
+  </g>
+  <rect x="1085" y="143" width="10" height="8" fill="#3E5C76"/>
+  <!-- trees -->
+  <g fill="#5E9A55">
+    <circle cx="880" cy="124" r="20"/><circle cx="905" cy="116" r="24"/><circle cx="932" cy="128" r="16"/>
+    <circle cx="1200" cy="118" r="22"/><circle cx="1226" cy="126" r="18"/><circle cx="1330" cy="112" r="26"/><circle cx="1362" cy="124" r="18"/>
+    <circle cx="20" cy="120" r="22"/><circle cx="44" cy="128" r="16"/>
+  </g>
+  <g fill="#3F7A41">
+    <circle cx="896" cy="132" r="14"/><circle cx="1214" cy="132" r="14"/><circle cx="1346" cy="130" r="16"/><circle cx="30" cy="134" r="12"/>
+  </g>
+  <g stroke="#4B3A2A" stroke-width="4">
+    <path d="M905 136v18M1214 140v14M1346 140v14M30 140v14"/>
+  </g>
+  <!-- near bank, flowing into the footer's slate -->
+  <path d="M0 158C200 150 420 152 640 158S1040 162 1240 154 1400 154 1440 152V180H0Z" fill="#7E9472"/>
+  <path d="M0 168C260 162 520 164 760 168S1180 172 1440 164V180H0Z" fill="#556978"/>
+</svg>

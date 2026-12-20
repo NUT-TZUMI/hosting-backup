@@ -1,7 +1,9 @@
 /* ==========================================================================
    components.css — UI components. Needs tokens.css + base.css first.
    Owner: Claude (frontend). Spec: site/DESIGN.md. Tasks: T-201, T-209 (redesign in the
-   Bangkok Hospital Khon Kaen family: curved navy band, red phone pill, LINE green, solid icons).
+   Bangkok Hospital Khon Kaen family), T-221 (the hospital's current look: light strip + red-to-navy rule,
+   white logo row, light menu row, pill buttons, white cards with blue-tinted shadows, slate footer with a
+   navy bottom bar and a BDMS member panel, side tabs for LINE and back-to-top).
    Live examples: site/design-system/index.html. Page sections of the home page: home.css.
    Animations: motion.css (m-* classes). Everything here works without motion.css and without JS.
    ========================================================================== */
@@ -23,7 +25,7 @@
   min-height: var(--tap);
   padding: .65rem 1.4rem;
   border: 2px solid transparent;
-  border-radius: var(--radius);
+  border-radius: var(--radius-pill);   /* T-221: pills, as the hospital's buttons */
   font: inherit; font-family: var(--font-heading); font-weight: var(--fw-bold); line-height: 1.3;
   text-decoration: none; text-align: center;
   cursor: pointer;
@@ -33,17 +35,17 @@
 .btn:active { transform: translateY(1px); }
 .btn svg { width: 1.25em; height: 1.25em; flex: none; fill: currentColor; }
 
-.btn--primary { background: var(--color-primary); color: var(--color-primary-text); }
+.btn--primary { background: var(--color-primary) var(--gradient-navy); color: var(--color-primary-text); }
 .btn--primary:hover { background: var(--color-primary-hover); color: var(--color-primary-text); }
 
-.btn--outline { background: transparent; color: var(--color-primary); border-color: var(--color-primary); }
-.btn--outline:hover { background: var(--color-bg-tint); color: var(--color-primary); }
+.btn--outline { background: var(--c-white); color: var(--color-primary); border-color: var(--c-gray-200); }
+.btn--outline:hover { background: var(--color-bg-tint); color: var(--color-primary); border-color: var(--c-navy-500); }
 
 .btn--on-navy { background: transparent; color: var(--c-white); border-color: var(--c-white); }
 .btn--on-navy:hover { background: var(--c-white); color: var(--c-navy-900); }
 .btn--on-navy:focus-visible { box-shadow: var(--focus-ring-on-navy); }
 
-.btn--emergency { background: var(--color-emergency); color: var(--color-emergency-text); }
+.btn--emergency { background: var(--color-emergency) var(--gradient-red); color: var(--color-emergency-text); }
 .btn--emergency:hover { background: var(--c-red-700); color: var(--color-emergency-text); }
 
 /* LINE @bknmuk only: green fill, white text (4.63:1) */
@@ -77,25 +79,26 @@
 
 .btn[disabled], .btn[aria-disabled="true"] { opacity: .5; cursor: not-allowed; transform: none; }
 
-/* ---------- Site header: utility bar, white logo row, navy band with the curve ---------- */
+/* ---------- Site header (T-221): light top strip, red-to-navy rule, white logo row, light menu row ---------- */
 .site-header { position: relative; z-index: 50; background: var(--c-white); }
 .site-header:has(.nav-drawer[open]) { z-index: 80; }   /* open menu sits above the emergency strip and floating LINE */
 
-.utility-bar { background: var(--c-navy-950); color: var(--c-navy-200); font-size: var(--fs-small); }
+.utility-bar { background: var(--c-navy-050); color: var(--c-navy-900); font-size: var(--fs-small); }
+.utility-bar::after { content: ""; display: block; height: var(--rule-h); background: var(--gradient-rule); }   /* T-221: the hospital's rule */
 .utility-bar__inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: 44px; }
 .utility-bar__hours { display: inline-flex; align-items: center; gap: .55em; margin: 0; max-width: none; }
 .utility-bar__end { display: flex; align-items: center; gap: var(--space-2); margin-left: auto; }
-.utility-bar a { color: var(--c-white); text-decoration: none; }
-.utility-bar a:hover { text-decoration: underline; color: var(--c-white); }
-.utility-bar a:focus-visible { box-shadow: var(--focus-ring-on-navy); }
+.utility-bar a { color: var(--c-navy-900); text-decoration: none; }
+.utility-bar a:hover { text-decoration: underline; color: var(--c-navy-900); }
 .utility-bar__hotline { display: inline-flex; align-items: center; gap: .4em; min-height: 44px; padding-inline: var(--space-2); font-weight: var(--fw-bold); }
-.utility-bar__hotline b { font-family: var(--font-heading); font-size: 1.0625rem; color: var(--c-white); }
+.utility-bar__hotline b { font-family: var(--font-heading); font-size: 1.0625rem; color: var(--c-navy-900); }
+.utility-bar__hotline .icon { color: var(--c-red-600); }
 
 /* T-219 round 4: a still clock icon beside the opening hours (a blinking dot read as "open now" at any hour) */
-.utility-bar__hours .icon, .hero__open .icon { color: var(--c-sun-400); }
+.utility-bar__hours .icon, .hero__open .icon { color: var(--c-navy-700); }
 
 .site-header__row { min-height: var(--header-h); }
-.site-header__main { background: var(--c-white); }
+.site-header__main { background: var(--c-white); border-bottom: 1px solid var(--c-gray-200); }
 .site-header__inner {
   display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
   min-height: var(--header-h);
@@ -117,23 +120,23 @@
 }
 .brand:hover { color: var(--color-heading); }
 .brand__logo { width: auto; height: 42px; background: none; flex: none; }
-.brand__rule { flex: none; width: 1px; height: 36px; background: var(--color-line-strong); }
+.brand__rule { flex: none; width: 1px; height: 36px; background: var(--c-gray-200); }
 .brand__name { font-family: var(--font-heading); font-weight: var(--fw-bold); font-size: 1rem; line-height: 1.3; color: var(--c-navy-900); }
 .brand__name span { display: block; font-weight: var(--fw-semibold); color: var(--c-navy-700); }
 .site-header__actions { display: flex; align-items: center; gap: var(--space-2); }
 .site-header__actions .btn { padding-inline: 1rem; }
 
-/* Red phone pill, like the hospital's red "โทร 1719" */
+/* T-221: the call link reads like the hospital's header "1719": red phone icon, navy bold number, no fill */
 .phone-pill {
   display: inline-flex; align-items: center; gap: .5em;
-  min-height: var(--tap); padding: 0 1.15rem;
-  border-radius: var(--radius-pill);
-  background: var(--c-red-600); color: var(--c-white);
-  font-family: var(--font-heading); font-weight: var(--fw-bold); white-space: nowrap;
+  min-height: var(--tap); padding: 0 1rem;
+  border: 1px solid var(--c-gray-200); border-radius: var(--radius-pill);
+  background: var(--c-white); color: var(--c-navy-900);
+  font-family: var(--font-heading); font-weight: var(--fw-bold); font-size: 1.1875rem; white-space: nowrap;
   text-decoration: none;
 }
-.phone-pill:hover { background: var(--c-red-700); color: var(--c-white); }
-.phone-pill .icon { width: 1.1em; height: 1.1em; }
+.phone-pill:hover { background: var(--c-navy-050); border-color: var(--c-navy-500); color: var(--c-navy-900); }
+.phone-pill .icon { width: 1.1em; height: 1.1em; color: var(--c-red-600); }
 
 /* Mobile menu: <details>, so it opens without JavaScript */
 .nav-drawer { position: relative; }
@@ -170,26 +173,24 @@
 @media (min-width: 1024px) { .nav-drawer { display: none; } }
 
 /* Navy band with quick links; ends in the curve (same path on hero, referral band and footer) */
-.header-band { background: var(--color-band); color: var(--color-band-text); }
-.header-band__nav ul { display: flex; flex-wrap: wrap; gap: var(--space-1); list-style: none; margin: 0; padding: var(--space-2) 0 0; }
+.header-band { background: var(--c-page); color: var(--c-navy-900); border-bottom: 1px solid var(--c-gray-200); }   /* T-221: light menu row */
+.header-band__nav ul { display: flex; flex-wrap: wrap; gap: var(--space-1); list-style: none; margin: 0; padding: 0; }
 .header-band__nav li { margin: 0; }
 .header-band__nav a {
   display: inline-flex; align-items: center; gap: .55em; min-height: 52px; padding: 0 var(--space-4);
   border-radius: var(--radius-sm);
-  color: var(--c-white); font-family: var(--font-heading); font-weight: var(--fw-bold); text-decoration: none;
+  color: var(--c-navy-900); font-family: var(--font-heading); font-weight: var(--fw-semibold); text-decoration: none;
 }
-.header-band__nav a:hover { background: rgba(255, 255, 255, .1); color: var(--c-white); }
-.header-band__nav a:focus-visible { box-shadow: var(--focus-ring-on-navy); }
-.header-band__nav .icon { color: var(--c-sky-300); }
-.header-band .m-underline-draw::after { background: var(--c-sun-400); left: var(--space-4); right: var(--space-4); bottom: .55rem; }
-@media (max-width: 1023px) { .header-band__nav { display: none; } .header-band { padding-top: var(--space-2); } }
+.header-band__nav a:hover { background: var(--c-navy-050); color: var(--c-navy-900); }
+.header-band__nav .icon { color: var(--c-navy-700); width: 1.1em; height: 1.1em; }
+.header-band .m-underline-draw::after { background: var(--c-red-600); left: var(--space-4); right: var(--space-4); bottom: .55rem; }
+@media (max-width: 1023px) { .header-band__nav { display: none; } }
 /* T-219 round 6: the referral link carries the service's full name, so the row is tighter until 1280 px; the English
    row ("Referral to Bangkok Hospital Khon Kaen") needs 1280 px, below that the menu button has the same links */
 @media (min-width: 1024px) and (max-width: 1279px) {
   .header-band__nav a { padding: 0 var(--space-3); font-size: 1rem; }
   .header-band .m-underline-draw::after { left: var(--space-3); right: var(--space-3); }
   html[lang="en"] .header-band__nav { display: none; }
-  html[lang="en"] .header-band { padding-top: var(--space-2); }
 }
 html[lang="en"] .header-band__nav a { padding: 0 var(--space-3); font-size: 1rem; }
 html[lang="en"] .header-band .m-underline-draw::after { left: var(--space-3); right: var(--space-3); }
@@ -199,6 +200,8 @@ html[lang="en"] .header-band .m-underline-draw::after { left: var(--space-3); ri
 .curve__fill { fill: var(--color-band); }
 .curve__line { fill: none; stroke: var(--c-sky-300); stroke-width: 2; vector-effect: non-scaling-stroke; }
 .header-band .curve-wrap { background: var(--c-white); }
+/* T-221: the hospital's current site has no curves; the curve SVGs stay in the HTML (motion catalogue) but are not drawn */
+.curve-wrap, .site-footer__curve, .referral__curve, .hero__cut { display: none; }
 
 /* ---------- Language switcher (in the utility bar) ---------- */
 .lang-switch { display: flex; gap: var(--space-1); list-style: none; margin: 0; padding: 0; }
@@ -211,8 +214,8 @@ html[lang="en"] .header-band .m-underline-draw::after { left: var(--space-3); ri
   color: var(--color-text-muted);
 }
 .lang-switch a[aria-current="page"] { color: var(--color-heading); background: var(--color-bg-tint); }
-.utility-bar .lang-switch a { min-height: 44px; color: var(--c-navy-200); }
-.utility-bar .lang-switch a[aria-current="page"] { color: var(--c-navy-900); background: var(--c-white); }
+.utility-bar .lang-switch a { min-height: 44px; color: var(--c-gray-600); }
+.utility-bar .lang-switch a[aria-current="page"] { color: var(--c-navy-900); background: var(--c-white); box-shadow: inset 0 0 0 1px var(--c-gray-200); }
 
 @media (max-width: 639px) {
   /* T-219 round 7: the long words leave the screen but stay in the link's name (same clip as .visually-hidden) */
@@ -243,9 +246,10 @@ html[lang="en"] .header-band .m-underline-draw::after { left: var(--space-3); ri
 .card {
   display: flex; flex-direction: column; gap: var(--space-3);
   padding: var(--space-5);
-  background: var(--color-bg);
+  background: var(--color-surface);
   border: var(--border);
   border-radius: var(--radius);
+  box-shadow: var(--shadow-1);
 }
 .card > :last-child { margin-bottom: 0; }
 .card__title { margin: 0; font-size: var(--fs-h4); }
@@ -333,22 +337,31 @@ html[lang="en"] .header-band .m-underline-draw::after { left: var(--space-3); ri
 .emergency-bar .btn { min-height: 44px; padding: .35rem 1rem; white-space: nowrap; }
 .emergency-bar--fixed { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; padding-bottom: calc(var(--space-2) + env(safe-area-inset-bottom)); }
 @media (min-width: 1024px) {
-  .emergency-bar { justify-content: flex-start; padding-block: var(--space-4) calc(var(--space-4) + var(--curve-h)); padding-inline: max(var(--gutter), calc((100% - var(--container)) / 2)); }
+  .emergency-bar { justify-content: flex-start; padding-block: var(--space-4); padding-inline: max(var(--gutter), calc((100% - var(--container)) / 2)); }
   .emergency-bar--fixed { position: static; }
 }
 
-/* ---------- Footer: navy-950, curve on top, BKN + BDMS logos ---------- */
+/* ---------- Footer (T-221): a Mukdahan riverside drawing on the light page, the slate link area,
+   then a navy-950 bottom bar with a white "member of BDMS" panel, as on the hospital's site ---------- */
 .site-footer {
-  position: relative;
-  padding-block: var(--space-6) var(--space-6);
-  background: var(--color-footer); color: var(--c-navy-200);
+  position: relative; isolation: isolate; overflow-x: clip;
+  margin-top: clamp(7rem, 5rem + 8vw, 11rem);   /* room for the drawing, which sits above the slate area */
+  padding-block: var(--space-7) 0;
+  background: var(--color-footer); color: var(--c-white);
 }
+.site-footer::before {   /* drawn for this site (assets/img/footer-mukdahan.svg): hills, the Mekong, the 2nd Friendship Bridge, Mukdahan Tower */
+  content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); z-index: -1;
+  height: clamp(7rem, 5rem + 8vw, 11rem);
+  background: url("../img/footer-mukdahan.svg") center bottom / cover no-repeat;
+  pointer-events: none;
+}
+@media (max-width: 767px) { .site-footer::before { background-position: 72% bottom; } }   /* phones: the bridge end, trees and Mukdahan Tower */
 .site-footer__curve { position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); line-height: 0; pointer-events: none; }
 .site-footer__curve .curve__fill { fill: var(--color-footer); }
 .site-footer a { color: var(--c-white); }
 .site-footer a:hover { color: var(--c-white); text-decoration-thickness: 2px; }
-.site-footer a:focus-visible { box-shadow: var(--focus-ring-on-navy); }
-.site-footer h2, .site-footer h3 { margin: 0 0 var(--space-3); color: var(--c-white); font-size: var(--fs-h4); font-weight: var(--fw-bold); }
+.site-footer a:focus-visible { box-shadow: 0 0 0 3px var(--c-slate-600), 0 0 0 6px var(--c-white); }
+.site-footer h2, .site-footer h3 { margin: 0 0 var(--space-3); color: var(--c-white); font-size: 1.1875rem; font-weight: var(--fw-bold); }
 .site-footer p { max-width: 34em; }
 .site-footer__grid { row-gap: var(--space-6); }
 .site-footer__logos { display: flex; align-items: center; gap: var(--space-4); margin-bottom: var(--space-4); }
@@ -359,46 +372,52 @@ html[lang="en"] .header-band .m-underline-draw::after { left: var(--space-3); ri
 .site-footer__list a {
   display: inline-flex; align-items: center; gap: .6em; min-height: 44px;
 }
-.site-footer__list .icon { color: var(--c-sky-300); }
+.site-footer__list .icon { color: var(--c-white); }
 .site-footer__icons { display: flex; gap: var(--space-2); margin-top: var(--space-4); list-style: none; padding: 0; }
 .site-footer__icons li { margin: 0; }
 .site-footer__icons a {
   display: grid; place-items: center; width: var(--tap); height: var(--tap); border-radius: 50%;
-  background: rgba(255, 255, 255, .1); text-decoration: none;
+  background: var(--c-white); color: var(--c-navy-900); text-decoration: none;
 }
-.site-footer__icons a:hover { background: rgba(255, 255, 255, .2); }
-.site-footer__bottom {
+.site-footer__icons a:hover { background: var(--c-navy-050); color: var(--c-navy-900); }
+.site-footer__icons a .icon { color: var(--c-navy-900); }
+.site-footer__bottom {   /* T-221: full-width navy-950 bar (the ::before paints the bleed), white BDMS panel at the end */
+  position: relative;
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4);
-  margin-top: var(--space-7); padding-top: var(--space-5); border-top: 1px solid rgba(255, 255, 255, .18);
-  font-size: var(--fs-small);
+  margin-top: var(--space-7); padding-block: var(--space-4);
+  font-size: var(--fs-small); color: var(--c-white);
 }
-.site-footer__member { display: flex; align-items: center; gap: var(--space-3); margin: 0; }
+.site-footer__bottom::before { content: ""; position: absolute; inset: 0 calc(50% - 50vw); z-index: -1; background: var(--c-navy-950); }
+.site-footer__member {
+  display: flex; align-items: center; gap: var(--space-3); margin: 0; order: 2;
+  padding: var(--space-2) var(--space-4); border-radius: var(--radius-sm);
+  background: var(--c-page); color: var(--c-navy-900); font-family: var(--font-heading); font-weight: var(--fw-bold); letter-spacing: .02em;
+}
+.site-footer .site-footer__member img { filter: none; }   /* the BDMS mark in its own colours on the white panel */
 .site-footer__bottom p { margin: 0; }
 
-/* ---------- Floating LINE button (like the hospital's chat button) ---------- */
+/* ---------- Floating LINE (T-221): a white side tab on the right edge, like the hospital's CHAT tab ---------- */
 .float-line {
-  position: fixed; right: var(--float-offset); z-index: 55;
-  bottom: calc(var(--float-offset) + env(safe-area-inset-bottom));
+  position: fixed; right: 0; z-index: 55;
+  bottom: calc(var(--space-9) + env(safe-area-inset-bottom));
 }
-.float-line__btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: .5em;
-  min-height: 56px; padding: 0 1.35rem;
-  border-radius: var(--radius-pill);
-  background: var(--color-line-cta); color: var(--c-white);
-  font-family: var(--font-heading); font-weight: var(--fw-bold); text-decoration: none;
+.float-line .float-line__btn {   /* two classes: outranks `.site-footer a` (the tab lives in the footer) */
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .15rem;
+  width: 4.5rem; min-height: 4.5rem; padding: .5rem .25rem;
+  border: 1px solid var(--c-gray-200); border-right: 0; border-radius: 12px 0 0 12px;
+  background: var(--c-white); color: var(--c-navy-900);
+  font-family: var(--font-heading); font-weight: var(--fw-bold); font-size: .9375rem; line-height: 1.2; text-align: center; text-decoration: none;
   box-shadow: var(--shadow-float);
 }
-.float-line__btn:hover { background: var(--color-line-cta-hover); color: var(--c-white); }
-.float-line__btn .icon { width: 1.6em; height: 1.6em; }
+.float-line .float-line__btn:hover { background: var(--c-navy-050); color: var(--c-navy-900); }
+.float-line .float-line__btn .icon { width: 1.9rem; height: 1.9rem; color: var(--c-line-600); }
 .float-line.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(12px) scale(.9); }
 @media (prefers-reduced-motion: no-preference) {
   .float-line { transition: opacity var(--dur) var(--ease-out), transform var(--dur) var(--ease-spring), visibility 0s linear var(--dur); }
   .float-line:not(.is-hidden) { transition-delay: 0s; }
 }
 @media (max-width: 1023px) {
-  .has-emergency-bar .float-line { bottom: calc(4.25rem + var(--float-offset) + env(safe-area-inset-bottom)); }
-  .float-line__btn { width: 60px; height: 60px; padding: 0; }
-  .float-line__text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .has-emergency-bar .float-line { bottom: calc(4.25rem + var(--space-7) + env(safe-area-inset-bottom)); }
 }
 
 /* ---------- Added in T-202 ---------- */
@@ -453,7 +472,7 @@ html[lang="en"] .header-band .m-underline-draw::after { left: var(--space-3); ri
   .header-band__name {
     display: block; margin: 0; padding: var(--space-2) var(--space-4) 0;
     font-family: var(--font-heading); font-weight: var(--fw-bold); font-size: 1rem; line-height: 1.4;
-    color: var(--c-white); text-align: left;
+    color: var(--c-navy-900); text-align: left; padding-bottom: var(--space-2);
   }
 }
 

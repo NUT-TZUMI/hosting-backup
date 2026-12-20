@@ -28,7 +28,7 @@ class LaunchHygiene(unittest.TestCase):
     def test_root_page_title_and_link_colour(self):
         html = read(ROOT / "index.html")
         self.assertIn("<title>ลิงก์เว็บไซต์ · คลินิกเวชกรรมกรุงเทพขอนแก่น สาขามุกดาหาร</title>", html)
-        self.assertIn("a{color:#092C74}", html)   # navy-900 on white: 12.93:1
+        self.assertIn("a{color:#002D73}", html)   # navy-900 on white (T-221: hospital navy), 13.4:1
 
     def test_pages_workflow_is_manual_and_ships_robots(self):
         wf = read(ROOT / ".github/workflows/pages.yml")
@@ -388,7 +388,7 @@ class RoundFour(unittest.TestCase):
             self.assertEqual(meta("title"), h.unescape(re.search(r"<title>(.*?)</title>", head, re.S).group(1).strip()), msg=path)
             self.assertEqual(meta("description"), h.unescape(re.search(r'<meta name="description" content="([^"]*)">', head).group(1)), msg=path)
             self.assertNotRegex(head, r"og:(url|image)", msg=path)   # both need the final domain
-            self.assertIn('<meta name="theme-color" content="#092C74">', head, msg=path)
+            self.assertIn('<meta name="theme-color" content="#002D73">', head, msg=path)
             icon = re.search(r'<link rel="icon" href="([^"]+)" type="image/svg\+xml">', head)
             self.assertTrue(icon, msg=path)
             base = path.parent if "404" not in path.name else (SITE / ("" if path.parent == SITE else path.parent.name))
