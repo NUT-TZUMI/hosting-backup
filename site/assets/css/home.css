@@ -21,6 +21,7 @@
 }
 @media (max-width: 767px) {   /* phones: no LINE tab (the phone bar has LINE), so the arrow tab sits just above the bar */
   .has-emergency-bar .m-back-to-top-hop { bottom: calc(var(--mbar-h) + var(--space-4) + env(safe-area-inset-bottom)); }
+  .m-back-to-top-hop { width: 3rem; height: 3rem; }   /* 48 px: still a full tap target, covers less of the text it floats over */
 }
 /* idle motions are set in motion.css: each stops within 5 s (WCAG 2.2.2, DESIGN.md 6.5); no loop count is raised here */
 

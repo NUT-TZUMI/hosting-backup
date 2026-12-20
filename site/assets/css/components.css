@@ -355,6 +355,7 @@ html[lang="en"] .header-band .m-underline-draw::after { left: var(--space-3); ri
   background: url("../img/footer-mukdahan.svg") center bottom / cover no-repeat;
   pointer-events: none;
 }
+@media (max-width: 767px) { .site-footer::before { background-position: 72% bottom; } }   /* phones: the bridge end, trees and Mukdahan Tower */
 .site-footer__curve { position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); line-height: 0; pointer-events: none; }
 .site-footer__curve .curve__fill { fill: var(--color-footer); }
 .site-footer a { color: var(--c-white); }
