@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 180" preserveAspectRatio="xMidYMax slice">
   <!-- T-221: drawn for this site (no outside artwork). Mukdahan riverside above the footer, in the spirit of the
        hospital site's regional footer drawing: far hills, the Mekong, the 2nd Thai-Lao Friendship Bridge,
-       Mukdahan Tower, trees. The last layer is the footer's slate (#556978), so the drawing flows into it. -->
+       Ho Kaeo Mukdahan tower, trees. The last layer is the footer's slate (#556978), so the drawing flows into it. -->
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#FBFBFC" stop-opacity="0"/>
@@ -28,18 +28,30 @@
     <rect x="518" y="130" width="6" height="20"/><rect x="588" y="130" width="6" height="19"/><rect x="658" y="130" width="6" height="18"/>
     <rect x="728" y="130" width="6" height="16"/>
   </g>
-  <!-- Mukdahan Tower: base hall, shaft, viewing deck, spire with the glass ball -->
-  <g>
-    <path d="M1046 150H1134L1126 132H1054Z" fill="#FFFFFF" stroke="#3E5C76" stroke-width="2" stroke-linejoin="round"/>
-    <path d="M1060 132H1120V124H1060Z" fill="#E7EDFF" stroke="#3E5C76" stroke-width="2" stroke-linejoin="round"/>
-    <rect x="1082" y="56" width="16" height="68" fill="#FFFFFF" stroke="#3E5C76" stroke-width="2"/>
-    <path d="M1068 56H1112L1106 44H1074Z" fill="#FFFFFF" stroke="#3E5C76" stroke-width="2" stroke-linejoin="round"/>
-    <path d="M1072 44H1108V38H1072Z" fill="#0147A3"/>
-    <path d="M1076 38H1104L1090 22Z" fill="#FFFFFF" stroke="#3E5C76" stroke-width="2" stroke-linejoin="round"/>
-    <path d="M1090 22V12" stroke="#3E5C76" stroke-width="2"/>
-    <circle cx="1090" cy="9" r="5" fill="#F2B632" stroke="#C88A10" stroke-width="1.5"/>
-    <path d="M1086 70h8M1086 82h8M1086 94h8M1086 106h8" stroke="#8FA6BA" stroke-width="2"/>
+  <!-- Ho Kaeo Mukdahan (Mukdahan Tower), drawn from photos of the real tower: a low nine-sided two-storey hall,
+       a slim white round shaft, the wide cream viewing deck (ribbed underside, a ring of dark windows) at about
+       50 m, and the large silver glass ball on top (65.5 m). Proportions: deck about 3x and ball about 1.7x the shaft. -->
+  <g stroke="#3E5C76" stroke-width="2" stroke-linejoin="round">
+    <path d="M1047 151H1133L1130 140H1050Z" fill="#FFFFFF"/>
+    <path d="M1056 140H1124L1121 132H1059Z" fill="#FFFFFF"/>
+    <path d="M1063 132H1117L1113 128.5H1067Z" fill="#E7EDFF"/>
+    <rect x="1083.5" y="55" width="13" height="73.5" fill="#FFFFFF"/>
+    <circle cx="1090" cy="24.5" r="11" fill="#D3DBE3"/>
+    <path d="M1083.5 60C1083.5 54 1073 52.5 1070.5 47.5H1109.5C1107 52.5 1096.5 54 1096.5 60Z" fill="#F5EFDF"/>
+    <path d="M1069.5 47.5H1110.5V44H1069.5Z" fill="#F5EFDF"/>
+    <path d="M1070.5 44H1109.5V39.5H1070.5Z" fill="#33475B"/>
+    <path d="M1069.5 39.5H1110.5V36.5H1069.5Z" fill="#F5EFDF"/>
+    <path d="M1088 13.5H1092V12H1088Z" fill="#D3DBE3"/>
   </g>
+  <g fill="none" stroke-linecap="round">
+    <path d="M1080 22H1100" stroke="#6D88A0" stroke-width="2"/>
+    <path d="M1080.5 29H1099.5M1090 14V36M1084.5 15.5Q1081.5 25 1084.5 35M1095.5 15.5Q1098.5 25 1095.5 35" stroke="#A9B8C6" stroke-width="1.2"/>
+    <path d="M1084 18Q1086 15.5 1088.5 15" stroke="#FFFFFF" stroke-width="2"/>
+    <path d="M1086.5 57.5L1076 48.5M1089 58.5L1085.5 48.5M1091 58.5L1094.5 48.5M1093.5 57.5L1104 48.5" stroke="#CFC4A6" stroke-width="1.2"/>
+    <path d="M1087 72h6M1087 86h6M1087 100h6M1087 114h6" stroke="#8FA6BA" stroke-width="2"/>
+    <path d="M1058 145h6M1068 145h6M1078 145h4M1098 145h4M1106 145h6M1116 145h6M1066 136h5M1076 136h5M1099 136h5M1109 136h5" stroke="#8FA6BA" stroke-width="2"/>
+  </g>
+  <rect x="1085" y="143" width="10" height="8" fill="#3E5C76"/>
   <!-- trees -->
   <g fill="#5E9A55">
     <circle cx="880" cy="124" r="20"/><circle cx="905" cy="116" r="24"/><circle cx="932" cy="128" r="16"/>
