@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: BKN Clinic Mukdahan website API
-  version: 0.2.0-draft
+  version: 0.3.0-draft
   description: >
     Shared contract between the frontend (Claude) and the backend (ChatGPT Codex).
     Change only through a PR titled "contract: ...". See docs/API_CONTRACT.md.
@@ -75,6 +75,40 @@ paths:
         '409': { $ref: '#/components/responses/Error' }
         '429': { $ref: '#/components/responses/Error' }
         '500': { $ref: '#/components/responses/Error' }
+  /bookings/status:
+    post:
+      summary: Show the progress of one private request
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+      requestBody:
+        $ref: '#/components/requestBodies/TrackingAccess'
+      responses:
+        '200':
+          description: Private status with no contact details. Never cache.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/BookingProgress' }
+        '400': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+        '500': { $ref: '#/components/responses/Error' }
+  /bookings/calendar:
+    post:
+      summary: Download a private calendar event for a confirmed future appointment only
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+      requestBody:
+        $ref: '#/components/requestBodies/TrackingAccess'
+      responses:
+        '200':
+          description: Generic private iCalendar attachment in UTC. Never cache.
+          content:
+            text/calendar:
+              schema: { type: string, format: binary }
+        '400': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+        '500': { $ref: '#/components/responses/Error' }
   /leads:
     post:
       summary: Contact form to CRM
@@ -100,6 +134,12 @@ paths:
         '429': { $ref: '#/components/responses/Error' }
         '500': { $ref: '#/components/responses/Error' }
 components:
+  requestBodies:
+    TrackingAccess:
+      required: true
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/TrackingAccess' }
   parameters:
     AcceptLanguage:
       name: Accept-Language
@@ -143,6 +183,37 @@ components:
         end: { type: string, format: date-time }
         service_id: { type: string, minLength: 1 }
         available: { type: boolean }
+    TrackingCode:
+      type: string
+      pattern: '^[A-Z2-7]{26}$'
+      minLength: 26
+      maxLength: 26
+      description: Private random code disclosed only at creation. Never include it in a URL.
+    TrackingAccess:
+      type: object
+      additionalProperties: false
+      required: [reference, tracking_code]
+      properties:
+        reference: { type: string, pattern: '^BKN-[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{5}$', maxLength: 9 }
+        tracking_code: { $ref: '#/components/schemas/TrackingCode' }
+    BookingProgress:
+      type: object
+      additionalProperties: false
+      required: [status, received_at, updated_at, slot_start, slot_end, calendar_available]
+      properties:
+        status: { type: string, enum: [pending, confirmed, cancelled] }
+        received_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+        slot_start: { type: string, format: date-time }
+        slot_end: { type: string, format: date-time }
+        visit_mode: { $ref: '#/components/schemas/VisitMode' }
+        calendar_available: { type: boolean }
+      allOf:
+        - anyOf:
+            - properties:
+                status: { type: string, enum: [confirmed] }
+            - properties:
+                calendar_available: { type: boolean, enum: [false] }
     BookingRequest:
       type: object
       required: [service_id, slot_start, name, phone, consent_pdpa, consent_version]
@@ -154,6 +225,7 @@ components:
         phone: { $ref: '#/components/schemas/Phone' }
         preferred_language: { type: string, enum: [th, en, lo, zh, vi], default: th }
         note: { type: string, maxLength: 500 }
+        tracking_requested: { type: boolean, default: false }
         consent_pdpa: { type: boolean, enum: [true] }
         consent_version: { type: string, minLength: 1, maxLength: 64, pattern: '\S' }
     Booking:
@@ -162,6 +234,7 @@ components:
       required: [reference, status, service_id, slot_start]
       properties:
         reference: { type: string, example: BKN-7Q4K2 }
+        tracking_code: { $ref: '#/components/schemas/TrackingCode' }
         status: { type: string, enum: [pending, confirmed, cancelled] }
         service_id: { type: string, minLength: 1 }
         slot_start: { type: string, format: date-time }
@@ -177,6 +250,8 @@ components:
         phone: { $ref: '#/components/schemas/Phone' }
         line_id: { type: string, minLength: 1, maxLength: 50, pattern: '\S' }
         topic: { type: string, enum: [booking, checkup-package, other] }
+        preferred_language: { type: string, enum: [th, en, lo, zh, vi] }
+        assistance: { type: string, enum: [travel, referral, telemedicine, vaccine, insurance-claim, service-info] }
         message: { type: string, maxLength: 1000 }
         source_page: { type: string }
         consent_pdpa: { type: boolean, enum: [true] }
