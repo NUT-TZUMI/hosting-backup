@@ -1,0 +1,8 @@
+{
+  "status": "confirmed",
+  "received_at": "2029-12-30T09:12:00+07:00",
+  "updated_at": "2029-12-31T10:05:00+07:00",
+  "slot_start": "2030-01-07T10:00:00+07:00",
+  "slot_end": "2030-01-07T10:30:00+07:00",
+  "calendar_available": true
+}
